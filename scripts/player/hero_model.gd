@@ -1,0 +1,311 @@
+class_name HeroModel
+extends Node3D
+## Ionut's original avocado: his mesh, his rig, his three animations.
+## The body is rebuilt from solid voxels so bites can be taken out of it and grow back.
+
+enum Mood { HAPPY, WORRIED, EFFORT, HURT }
+
+const RIG := preload("res://assets/hero/avocado_rig.glb")
+const BODY := "res://assets/hero/avocado_body.vox"
+const SEED := "res://assets/hero/avocado_seed.vox"
+const SHADER := preload("res://shaders/hero.gdshader")
+const HEIGHT := 1.7
+const UNIT := HEIGHT / 5.128  ## Blender units to game units
+# From assets/hero/hero.json, written by tools/build_hero.py
+const ARMATURE_HEIGHT := 1.85155
+const BODY_ORIGIN := Vector3(-1.13592, 1.79995, -1.05663)
+const BODY_VOXEL := 0.0583792
+const SEED_ORIGIN := Vector3(-0.59578, 2.46985, -0.55624)
+const SEED_VOXEL := 0.0435242
+const JOINTS := [["Root", 0.0], ["Spine1", 2.427], ["Spine2", 3.033], ["Head", 4.109]]
+# Where bites come out of the body, in body voxels: rim, tip, bottom and back, never the face.
+const BITES: Array[Vector4] = [
+	Vector4(3, 15, 11, 6.5), Vector4(35, 15, 11, 6.5), Vector4(19, 55, 9, 6.5), Vector4(34, 29, 9, 6.0), Vector4(4, 29, 9, 6.0),
+	Vector4(18, 1, 9, 6.0), Vector4(24, 24, 1, 7.0), Vector4(4, 40, 7, 5.5), Vector4(13, 38, 2, 6.5), Vector4(33, 41, 7, 5.5)]
+
+var pose: HeroPose
+var body: MeshInstance3D
+var belly_seed: MeshInstance3D
+var overhead_seed: MeshInstance3D
+var charge := 0.0:
+	set(value):
+		charge = value
+		_update_seed()
+var has_seed := true:
+	set(value):
+		has_seed = value
+		_update_seed()
+var panic := false
+
+var _skeleton: Skeleton3D
+var _anim: AnimationPlayer
+var _eyes: Array[MeshInstance3D] = []
+var _mouth: MeshInstance3D
+var _material: ShaderMaterial
+var _full: VoxelGrid
+var _grid: VoxelGrid
+var _weights := []
+var _bitten: Array[Dictionary] = []
+var _task := -1
+var _result := []
+var _stale := false
+var _squash := 0.0
+var _squash_speed := 0.0
+var _blink := 2.0
+var _mood := Mood.HAPPY
+var _mood_time := 0.0
+var _rig: Node3D
+
+
+func _ready() -> void:
+	_rig = RIG.instantiate()
+	add_child(_rig)
+	_rig.scale = Vector3.ONE * UNIT
+	_rig.rotation.y = PI  # the model looks at +z, the game walks towards -z
+	_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF  # animated every frame
+	_skeleton = _rig.find_children("*", "Skeleton3D")[0]
+	_anim = _rig.find_children("*", "AnimationPlayer")[0]
+	for clip in _anim.get_animation_list():
+		_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/ink.gdshader")
+	for mesh: MeshInstance3D in _skeleton.find_children("*", "MeshInstance3D"):
+		mesh.material_override = ink
+		if mesh.name.contains("Eye"):
+			_eyes.append(mesh)
+		elif mesh.name.contains("Mouth"):
+			_mouth = mesh
+	_material = ShaderMaterial.new()
+	_material.shader = SHADER
+
+	_full = VoxelGrid.load_vox(BODY)
+	_grid = _full.duplicate_grid()
+	for y in _full.ny + 1:
+		_weights.append(_weights_at(BODY_ORIGIN.y + y * BODY_VOXEL))
+	body = _skinned_mesh()
+	_show_body(_build_body())
+	belly_seed = _skinned_mesh()
+	var pip := VoxelGrid.load_vox(SEED)
+	var dims := Vector3i(pip.nx, pip.ny, pip.nz)
+	var stiff := []
+	for y in pip.ny + 1:
+		stiff.append(_weights_at(3.1))
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, VoxelMesher.build(pip.cells, dims, pip.palette, Vector3i.ZERO, dims, SEED_VOXEL, SEED_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, stiff))
+	belly_seed.mesh = mesh
+	belly_seed.material_override = VoxelBody.MATERIAL
+	overhead_seed = MeshInstance3D.new()
+	overhead_seed.mesh = VoxelMesher.whole_mesh(pip, SEED_VOXEL * UNIT * 1.35)
+	overhead_seed.material_override = VoxelBody.MATERIAL
+	overhead_seed.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(overhead_seed)
+	pose = HeroPose.new()
+	_skeleton.add_child(pose)
+	_update_seed()
+	_anim.play("Idle")
+
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+
+
+func _skinned_mesh() -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.material_override = _material
+	_skeleton.add_child(mi)
+	mi.skeleton = NodePath("..")
+	mi.skin = _skeleton.create_skin_from_rest_transforms()
+	return mi
+
+
+## The spine bends the body smoothly: which bones move a voxel depends only on its height.
+func _weights_at(height: float) -> Array:
+	var bones := PackedInt32Array()
+	var weights := PackedFloat32Array()
+	for j in JOINTS.size():
+		var here := 1.0 if j == 0 else smoothstep(JOINTS[j][1] - 0.35, JOINTS[j][1] + 0.35, height)
+		var above := smoothstep(JOINTS[j + 1][1] - 0.35, JOINTS[j + 1][1] + 0.35, height) if j + 1 < JOINTS.size() else 0.0
+		bones.append(_skeleton.find_bone(JOINTS[j][0]))
+		weights.append(here - above)
+	return [bones, weights]
+
+
+# --- looks ------------------------------------------------------------------
+
+func _build_body() -> Array:
+	var dims := Vector3i(_grid.nx, _grid.ny, _grid.nz)
+	return VoxelMesher.build(_grid.cells.duplicate(), dims, _grid.palette, Vector3i.ZERO, dims, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, _weights)
+
+
+func _show_body(arrays: Array) -> void:
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	body.mesh = mesh
+
+
+func _rebuild() -> void:
+	if _task >= 0:
+		_stale = true
+		return
+	_stale = false
+	_task = WorkerThreadPool.add_task(func() -> void: _result = _build_body(), true)
+
+
+## Takes a bite out of the side facing `from` (a direction in world space).
+func bite(from: Vector3) -> void:
+	var toward := (_skeleton.global_basis.inverse() * from).normalized()
+	var middle := Vector3(_full.nx, _full.ny, _full.nz) * 0.5
+	var best := -1
+	var score := -INF
+	for i in BITES.size():
+		if _bitten.any(func(old: Dictionary) -> bool: return old.spot == i):
+			continue
+		var b := BITES[i]
+		var s := (Vector3(b.x, b.y, b.z) - middle).normalized().dot(toward) + randf() * 0.5
+		if s > score:
+			score = s
+			best = i
+	if best < 0:
+		return
+	var spot := BITES[best]
+	var at := Vector3(spot.x, spot.y, spot.z)
+	var gone := PackedInt32Array()
+	for z in _grid.nz:
+		for y in range(maxi(0, int(at.y - spot.w) - 1), mini(_grid.ny, int(at.y + spot.w) + 2)):
+			for x in _grid.nx:
+				var i := _grid.index(x, y, z)
+				if _grid.cells[i] != 0 and Vector3(x, y, z).distance_squared_to(at) < spot.w * spot.w * randf_range(0.75, 1.15):
+					gone.append(i)
+	var where := _skeleton.global_transform * (BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT + at * BODY_VOXEL)
+	for k in range(0, gone.size(), maxi(1, gone.size() / 40)):
+		Debris.add(where, from * -2.5 + Vector3.UP * 2.0, _grid.palette[_grid.cells[gone[k]]], 0.09, 2.6)
+	for i in gone:
+		_grid.cells[i] = 0
+	_bitten.append({"spot": best, "cells": gone})
+	_rebuild()
+
+
+## Grows the oldest bites back.
+func heal(bites: int) -> void:
+	for n in mini(bites, _bitten.size()):
+		var b: Dictionary = _bitten.pop_front()
+		for i: int in b.cells:
+			_grid.cells[i] = _full.cells[i]
+	_rebuild()
+
+
+func bites_taken() -> int:
+	return _bitten.size()
+
+
+func set_brown(amount: float) -> void:
+	_material.set_shader_parameter("brown", amount)
+
+
+func flash(strength := 1.0) -> void:
+	var t := create_tween()
+	t.tween_method(func(v: float) -> void:
+		body.set_instance_shader_parameter("flash", v), strength, 0.0, 0.25)
+
+
+func _update_seed() -> void:
+	if belly_seed == null:
+		return
+	belly_seed.visible = has_seed and charge <= 0.0
+	overhead_seed.visible = has_seed and charge > 0.0
+
+
+## Where the seed sits, for popping it out.
+func belly_position() -> Vector3:
+	return _skeleton.global_transform * Vector3(0.0, 3.05 - ARMATURE_HEIGHT, 0.1)
+
+
+# --- movement ---------------------------------------------------------------
+
+## Picks one of the three original animations by speed.
+func move(speed: float, on_floor: bool) -> void:
+	var clip := &"Idle"
+	var rate := 1.0
+	if not on_floor:
+		clip = &"Running"
+		rate = 1.1
+	elif speed > 3.2:
+		clip = &"Running"
+		rate = clampf(speed * 0.42, 1.6, 4.2)
+	elif speed > 0.25:
+		clip = &"Walking"
+		rate = clampf(speed * 2.2, 1.5, 6.0)
+	if _anim.current_animation != clip:
+		_anim.play(clip, 0.14)
+	_anim.speed_scale = rate
+
+
+## Squashes (positive) or stretches (negative), then springs back.
+func squash(amount: float) -> void:
+	_squash = amount
+	_squash_speed = 0.0
+
+
+func set_mood(mood: Mood, seconds := 0.0) -> void:
+	_mood = mood
+	_mood_time = seconds
+
+
+func _process(delta: float) -> void:
+	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+		_show_body(_result)
+		if _stale:
+			_rebuild()
+	_squash_speed += (-_squash * 420.0 - _squash_speed * 22.0) * delta
+	_squash += _squash_speed * delta
+	var s := clampf(_squash, -0.45, 0.45)
+	_rig.scale = Vector3(1.0 + s * 0.6, 1.0 - s, 1.0 + s * 0.6) * UNIT
+	pose.panic = move_toward(pose.panic, 1.0 if panic and charge <= 0.0 else 0.0, delta * 7.0)
+	pose.carry = move_toward(pose.carry, 1.0 if has_seed and charge > 0.0 else 0.0, delta * 12.0)
+	overhead_seed.position = Vector3(0, lerpf(HEIGHT * 0.75, HEIGHT + 0.34, pose.carry), -0.05)
+	overhead_seed.rotation += Vector3(delta * 5.0 * charge, delta * 2.0, 0)
+	_animate_face(delta)
+
+
+func _animate_face(delta: float) -> void:
+	_blink -= delta
+	var closed := 1.0 if _blink < 0.0 else 0.0
+	if _blink < -0.11:
+		_blink = randf_range(1.6, 4.5)
+	if _mood_time > 0.0:
+		_mood_time -= delta
+		if _mood_time <= 0.0:
+			_mood = Mood.HAPPY
+	var mood := _mood
+	if mood == Mood.HAPPY and panic:
+		mood = Mood.WORRIED
+	var wide := 0.0
+	var frown := 0.0
+	var open := 0.0
+	match mood:
+		Mood.WORRIED:
+			wide = 1.0
+			frown = 1.0
+		Mood.EFFORT:
+			closed = maxf(closed, 0.5)
+			open = 0.5
+		Mood.HURT:
+			closed = 1.0
+			frown = 1.0
+			open = 1.0
+	var k := 1.0 - exp(-delta * 22.0)
+	for eye in _eyes:
+		_blend(eye, "blink", closed, k)
+		_blend(eye, "wide", wide * (1.0 - closed), k)
+	_blend(_mouth, "frown", frown, k)
+	_blend(_mouth, "open", open, k)
+
+
+func _blend(mi: MeshInstance3D, key: String, target: float, k: float) -> void:
+	var i := mi.find_blend_shape_by_name(key)
+	if i >= 0:
+		mi.set_blend_shape_value(i, lerpf(mi.get_blend_shape_value(i), target, k))

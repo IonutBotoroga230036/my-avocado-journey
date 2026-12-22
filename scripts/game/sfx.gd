@@ -1,0 +1,122 @@
+extends Node
+## Plays every sound. Autoload: Sfx.play("ui"), Sfx.play_at("wood", position).
+## Files live in assets/audio. "wood_0.wav", "wood_1.wav"... are variations of "wood".
+
+const DIR := "res://assets/audio/"
+const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow"]
+const SINGLE := ["throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
+	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "music_sneak"]
+
+var _streams := {}
+var _near: Array[AudioStreamPlayer3D] = []
+var _flat: Array[AudioStreamPlayer] = []
+var _last := {}
+var _music: AudioStreamPlayer
+var _purr: AudioStreamPlayer
+var muted_music := false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for bus in ["Music", "Effects"]:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), -14.0)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Effects"), -3.0)
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = -1.0
+	AudioServer.add_bus_effect(0, limiter)
+	for n in NAMES:
+		_streams[n] = [load(DIR + n + "_0.wav"), load(DIR + n + "_1.wav"), load(DIR + n + "_2.wav")]
+	for n in SINGLE:
+		_streams[n] = [load(DIR + n + ".wav")]
+	for i in 20:
+		var p := AudioStreamPlayer3D.new()
+		p.bus = "Effects"
+		p.unit_size = 11.0
+		p.max_db = 3.0
+		p.attenuation_filter_cutoff_hz = 20500.0
+		add_child(p)
+		_near.append(p)
+	for i in 8:
+		var p := AudioStreamPlayer.new()
+		p.bus = "Effects"
+		add_child(p)
+		_flat.append(p)
+	_music = _looper("music_sneak", "Music")
+	_purr = _looper("purr", "Effects")
+
+
+func _looper(n: String, bus: String) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	var s: AudioStreamWAV = _streams[n][0]
+	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	s.loop_begin = 0
+	s.loop_end = int(s.get_length() * s.mix_rate)
+	p.stream = s
+	p.bus = bus
+	add_child(p)
+	return p
+
+
+func _pick(n: String) -> AudioStream:
+	var list: Array = _streams.get(n, [])
+	if list.is_empty():
+		push_warning("No sound called '%s'" % n)
+		return null
+	# Ten things breaking in the same instant should not be ten times as loud.
+	var now := Time.get_ticks_msec()
+	if now - int(_last.get(n, -1000)) < 45:
+		return null
+	_last[n] = now
+	return list.pick_random()
+
+
+func play_at(n: String, at: Vector3, volume := 1.0, pitch := 1.0) -> void:
+	var s := _pick(n)
+	if s == null:
+		return
+	for p in _near:
+		if not p.playing:
+			p.stream = s
+			p.global_position = at
+			p.volume_db = linear_to_db(clampf(volume, 0.05, 1.5))
+			p.pitch_scale = pitch * randf_range(0.93, 1.07)
+			p.play()
+			return
+
+
+func play(n: String, volume := 1.0, pitch := 1.0) -> void:
+	var s := _pick(n)
+	if s == null:
+		return
+	for p in _flat:
+		if not p.playing:
+			p.stream = s
+			p.volume_db = linear_to_db(clampf(volume, 0.05, 1.5))
+			p.pitch_scale = pitch
+			p.play()
+			return
+
+
+func music(on: bool) -> void:
+	if on and not muted_music:
+		if not _music.playing:
+			_music.volume_db = 0.0
+			_music.play()
+	elif _music.playing:
+		var t := create_tween()
+		t.tween_property(_music, "volume_db", -40.0, 1.2)
+		t.tween_callback(_music.stop)
+
+
+func purr(on: bool) -> void:
+	if on != _purr.playing:
+		_purr.playing = on
+
+
+func toggle_music() -> bool:
+	muted_music = not muted_music
+	music(not muted_music)
+	return not muted_music

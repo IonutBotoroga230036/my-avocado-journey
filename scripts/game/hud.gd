@@ -1,0 +1,365 @@
+class_name Hud
+extends CanvasLayer
+## Everything drawn on top of the game: bars, crosshair, seed marker, subtitles, cards.
+
+const FONT := preload("res://assets/fonts/PixelifySans.ttf")
+const INK := Color(0.10, 0.09, 0.08)
+const PAPER := Color(0.99, 0.96, 0.88)
+const GREEN := Color(0.55, 0.78, 0.27)
+const ROT := Color(0.42, 0.26, 0.13)
+const SEED_COLOR := Color(1.0, 0.62, 0.22)
+const DANGER := Color(0.95, 0.30, 0.22)
+
+var hero: Avocado
+var seed_body: Seed
+var cat: Cat
+var exit_point := Vector3.INF
+
+var fighting := false  ## bars, crosshair and markers
+var _paper: Control
+var _bold: FontVariation
+var _icon: ImageTexture
+var _energy := 1.0
+var _energy_ghost := 1.0
+var _fresh_ghost := 1.0
+var _flash := 0.0
+var _hint := ""
+var _hint_time := 0.0
+var _hint_in := 0.0
+var _subtitle := ""
+var _letters := 0.0
+var _bars := 0.0
+var _want_bars := 0.0
+var _boss_in := 0.0
+var _card: Array[String] = []
+var _card_light := false  ## dark letters on a bright background
+var _title: Array[String] = []
+var _card_in := 0.0
+var _card_dark := 0.0
+var _name_card := 0.0
+var _help := false
+var _time := 0.0
+var _fade: ColorRect
+
+
+func _ready() -> void:
+	layer = 10
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_bold = FontVariation.new()
+	_bold.base_font = FONT
+	_bold.variation_opentype = {"wght": 700}
+	_fade = ColorRect.new()
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.color = Color(0.09, 0.11, 0.08, 1.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper = Control.new()
+	_paper.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper.draw.connect(_draw_all)
+	add_child(_fade)
+	add_child(_paper)
+	_icon = _make_icon()
+
+
+## A tiny portrait, taken straight from the avocado's own voxels.
+func _make_icon() -> ImageTexture:
+	var g := VoxelGrid.load_vox(HeroModel.BODY)
+	var img := Image.create(g.nx + 4, g.ny + 4, false, Image.FORMAT_RGBA8)
+	for y in g.ny:
+		for x in g.nx:
+			for z in range(g.nz - 1, -1, -1):
+				var v := g.cells[g.index(x, y, z)]
+				if v != 0:
+					var c := g.palette[v].linear_to_srgb()
+					c.a = 1.0
+					img.set_pixel(x + 2, g.ny + 1 - y, c)
+					break
+	var shape := img.duplicate() as Image
+	for y in g.ny + 4:
+		for x in g.nx + 4:
+			if shape.get_pixel(x, y).a > 0.0:
+				continue
+			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2)]:
+				var p := Vector2i(x, y) + d
+				if Rect2i(Vector2i.ZERO, img.get_size()).has_point(p) and shape.get_pixelv(p).a > 0.0:
+					img.set_pixel(x, y, Color(0.14, 0.27, 0.07))
+					break
+	for e: Vector2i in [Vector2i(11, 16), Vector2i(26, 16)]:
+		for y in 7:
+			for x in 7:
+				if Vector2(x - 3, y - 3).length() < 3.4:
+					img.set_pixel(e.x + x, e.y + y, INK)
+	for m: Vector2i in [Vector2i(18, 24), Vector2i(19, 25), Vector2i(20, 26), Vector2i(21, 26), Vector2i(22, 26), Vector2i(23, 25), Vector2i(24, 24)]:
+		img.set_pixelv(m, INK)
+	return ImageTexture.create_from_image(img)
+
+
+# --- called by the game ----------------------------------------------------------
+
+func fade(to_dark: bool, seconds: float, color := Color(0.09, 0.11, 0.08)) -> void:
+	var from := _fade.color.a
+	_fade.color = Color(color, from)
+	var t := create_tween()
+	t.tween_property(_fade, "color:a", 1.0 if to_dark else 0.0, seconds)
+	await t.finished
+
+
+func hint(text: String, seconds := 5.0) -> void:
+	_hint = _keys(text)
+	_hint_time = seconds
+	_hint_in = 0.0
+
+
+func _keys(text: String) -> String:
+	var pad := not Input.get_connected_joypads().is_empty()
+	return text.format({"throw": "RT" if pad else "left mouse", "call": "Y" if pad else "E"})
+
+
+func clear_hint() -> void:
+	_hint_time = 0.0
+
+
+func say(text: String) -> void:
+	_subtitle = text
+	_letters = 0.0
+
+
+func cinema(on: bool) -> void:
+	_want_bars = 1.0 if on else 0.0
+	if not on:
+		_subtitle = ""
+
+
+func boss_card(seconds: float) -> void:
+	_name_card = seconds
+
+
+## Title at the top, last line at the bottom, room for a face in between.
+func title(lines: Array[String]) -> void:
+	_title = lines
+
+
+func card(lines: Array[String], dark := 0.55, on_light := false) -> void:
+	_card = lines
+	_card_in = 0.0
+	_card_dark = dark
+	_card_light = on_light
+
+
+func toggle_help(on: bool) -> void:
+	_help = on
+
+
+func hurt_flash() -> void:
+	_flash = 1.0
+
+
+func reset_bars() -> void:
+	_energy = 1.0
+	_energy_ghost = 1.0
+	_fresh_ghost = 1.0
+
+
+# --- drawing -----------------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	_time += delta
+	_hint_time -= delta
+	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
+	_letters += delta * 34.0
+	_bars = lerpf(_bars, _want_bars, 1.0 - exp(-7.0 * delta))
+	_boss_in = lerpf(_boss_in, 1.0 if fighting and cat.energy > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
+	_card_in = minf(_card_in + delta * 1.6, 1.0)
+	_name_card -= delta
+	_flash = maxf(_flash - delta * 1.8, 0.0)
+	if cat:
+		_energy = lerpf(_energy, cat.energy / cat.energy_max, 1.0 - exp(-14.0 * delta))
+		_energy_ghost = maxf(_energy, _energy_ghost - delta * 0.12)
+	if hero:
+		_fresh_ghost = maxf(hero.freshness / 100.0, _fresh_ghost - delta * 0.12)
+	_paper.queue_redraw()
+
+
+func _text(font: Font, at: Vector2, text: String, size: int, color: Color, align := HORIZONTAL_ALIGNMENT_CENTER, width := -1.0, outline := 8) -> void:
+	if outline > 0:
+		_paper.draw_multiline_string_outline(font, at, text, align, width, size, -1, outline, Color(INK, color.a * 0.85))
+	_paper.draw_multiline_string(font, at, text, align, width, size, -1, color)
+
+
+func _centered(font: Font, y: float, text: String, size: int, color: Color, outline := 8) -> void:
+	var w := _paper.size.x
+	_text(font, Vector2(w * 0.1, y), text, size, color, HORIZONTAL_ALIGNMENT_CENTER, w * 0.8, outline)
+
+
+func _bar(rect: Rect2, share: float, ghost: float, color: Color) -> void:
+	_paper.draw_rect(rect.grow(5), INK)
+	_paper.draw_rect(rect, Color(0.24, 0.22, 0.20))
+	_paper.draw_rect(Rect2(rect.position, Vector2(rect.size.x * clampf(ghost, 0, 1), rect.size.y)), Color(PAPER, 0.85))
+	var fill := Rect2(rect.position, Vector2(rect.size.x * clampf(share, 0, 1), rect.size.y))
+	_paper.draw_rect(fill, color)
+	_paper.draw_rect(Rect2(fill.position, Vector2(fill.size.x, rect.size.y * 0.32)), Color(1, 1, 1, 0.22))
+
+
+func _draw_all() -> void:
+	var s := _paper.size
+	if _flash > 0.0:
+		_edges(DANGER, _flash * 0.55)
+	if fighting:
+		if hero.freshness < 30.0:
+			_edges(ROT, 0.35 + 0.15 * sin(_time * 5.0))
+		_draw_freshness(s)
+		_draw_seed_marker(s)
+		_draw_crosshair(s)
+	if exit_point != Vector3.INF:
+		_marker(s, exit_point, Color(1.0, 0.92, 0.55), "outside")
+	if _boss_in > 0.02:
+		_draw_boss(s)
+	if _hint_time > 0.0:
+		_draw_hint(s)
+	if _bars > 0.01:
+		var h := s.y * 0.105 * _bars
+		_paper.draw_rect(Rect2(0, 0, s.x, h), Color(0.04, 0.04, 0.04))
+		_paper.draw_rect(Rect2(0, s.y - h, s.x, h), Color(0.04, 0.04, 0.04))
+	if _subtitle != "":
+		_centered(FONT, s.y * 0.80, _subtitle.left(int(_letters)), 34, PAPER)
+	if _name_card > 0.0:
+		var a := clampf(_name_card * 3.0, 0.0, 1.0)
+		_centered(_bold, s.y * 0.30, Story.BOSS_NAME, 110, Color(PAPER, a), 22)
+		_centered(FONT, s.y * 0.30 + 52, Story.BOSS_LINE, 34, Color(SEED_COLOR, a))
+	if _help:
+		_draw_help(s)
+	if not _title.is_empty():
+		_centered(_bold, s.y * 0.19, _title[0], 118, PAPER, 26)
+		_centered(FONT, s.y * 0.19 + 56, _title[1], 36, PAPER)
+		_centered(FONT, s.y * 0.92, _title[2], 34, Color(SEED_COLOR, 0.65 + 0.35 * sin(_time * 3.5)))
+	if not _card.is_empty():
+		_draw_card(s)
+
+
+func _edges(color: Color, strength: float) -> void:
+	var s := _paper.size
+	var clear := Color(color, 0.0)
+	var c := Color(color, strength)
+	var d := minf(s.x, s.y) * 0.22
+	_paper.draw_polygon([Vector2.ZERO, Vector2(s.x, 0), Vector2(s.x - d, d), Vector2(d, d)], [c, c, clear, clear])
+	_paper.draw_polygon([Vector2(0, s.y), Vector2(s.x, s.y), Vector2(s.x - d, s.y - d), Vector2(d, s.y - d)], [c, c, clear, clear])
+	_paper.draw_polygon([Vector2.ZERO, Vector2(0, s.y), Vector2(d, s.y - d), Vector2(d, d)], [c, c, clear, clear])
+	_paper.draw_polygon([Vector2(s.x, 0), s, Vector2(s.x - d, s.y - d), Vector2(s.x - d, d)], [c, c, clear, clear])
+
+
+func _draw_boss(s: Vector2) -> void:
+	var w := minf(620.0, s.x * 0.5)
+	var y := lerpf(-60.0, 58.0, _boss_in)
+	var r := Rect2(s.x * 0.5 - w * 0.5, y, w, 20)
+	_text(_bold, Vector2(r.position.x, y - 14), Story.BOSS_NAME, 30, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(FONT, Vector2(r.position.x, y - 14), "energy", 22, Color(PAPER, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, w)
+	_bar(r, _energy, _energy_ghost, Color(1.0, 0.78, 0.30).lerp(DANGER, 1.0 - _energy))
+	for part: float in [0.33, 0.66]:
+		_paper.draw_rect(Rect2(r.position.x + w * part - 2, y, 4, 20), INK)
+
+
+func _draw_freshness(s: Vector2) -> void:
+	var fresh := hero.freshness / 100.0
+	var at := Vector2(34, s.y - 34)
+	var wobble := sin(_time * 14.0) * 3.0 * _flash
+	_paper.draw_texture_rect(_icon, Rect2(at.x + wobble, at.y - 104, 74, 104), false, Color.WHITE.lerp(Color(0.72, 0.5, 0.32), 1.0 - fresh))
+	var seed_at := at + Vector2(37 + wobble, -40)
+	if hero.has_seed:
+		_paper.draw_circle(seed_at, 15.5, Color(0.42, 0.18, 0.05))
+		_paper.draw_circle(seed_at, 12.5, Color(0.72, 0.33, 0.10))
+		_paper.draw_rect(Rect2(seed_at + Vector2(-7, -8), Vector2(6, 4)), Color(0.92, 0.55, 0.28))
+	var r := Rect2(at.x + 92, at.y - 34, minf(300.0, s.x * 0.24), 18)
+	_text(_bold, Vector2(r.position.x, r.position.y - 13), "FRESHNESS", 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+	_bar(r, fresh, _fresh_ghost, ROT.lerp(GREEN, clampf(fresh * 1.25, 0.0, 1.0)))
+
+
+func _draw_crosshair(s: Vector2) -> void:
+	var c := s * 0.5
+	if hero.call_progress > 0.0:
+		_paper.draw_arc(c, 34, -PI / 2, -PI / 2 + TAU * hero.call_progress, 40, SEED_COLOR, 7)
+	if not hero.has_seed:
+		_paper.draw_circle(c, 2.5, Color(PAPER, 0.35))
+		return
+	if hero.charging:
+		var r := lerpf(34.0, 15.0, hero.charge)
+		_paper.draw_arc(c, r, 0, TAU, 40, Color(INK, 0.7), 7)
+		_paper.draw_arc(c, r, -PI / 2, -PI / 2 + TAU * hero.charge, 40, SEED_COLOR if hero.charge < 1.0 else DANGER, 4)
+	_paper.draw_circle(c, 5.0, Color(INK, 0.7))
+	_paper.draw_circle(c, 3.0, PAPER)
+
+
+func _draw_seed_marker(s: Vector2) -> void:
+	if hero.has_seed:
+		return
+	var stolen := seed_body.state == Seed.State.STOLEN
+	var at := cat.rig.tail_tip.global_position if stolen else seed_body.global_position
+	_marker(s, at + Vector3.UP * 0.7, DANGER if stolen else SEED_COLOR, "grab the tail!" if stolen else "seed")
+
+
+## A little arrow above something, or at the edge of the screen when it is out of view.
+func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
+	var cam := _paper.get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var p := cam.unproject_position(at)
+	var behind := cam.is_position_behind(at)
+	var margin := 70.0
+	var frame := Rect2(Vector2(margin, margin + 40), s - Vector2(margin * 2, margin * 2 + 90))
+	var bounce := sin(_time * 7.0) * 5.0
+	if not behind and frame.has_point(p):
+		var tip := p + Vector2(0, -8 + bounce)
+		_paper.draw_colored_polygon([tip + Vector2(0, 3), tip + Vector2(-17, -23), tip + Vector2(17, -23)], INK)
+		_paper.draw_colored_polygon([tip + Vector2(0, -3), tip + Vector2(-11, -19), tip + Vector2(11, -19)], color)
+		_text(_bold, tip + Vector2(-100, -32), label, 22, color, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		return
+	var dir := (p - s * 0.5) * (-1.0 if behind else 1.0)
+	if dir.length() < 1.0:
+		dir = Vector2.DOWN
+	dir = dir.normalized()
+	var half := frame.size * 0.5
+	var k := minf(half.x / maxf(absf(dir.x), 0.001), half.y / maxf(absf(dir.y), 0.001))
+	var e := frame.get_center() + dir * k + dir * bounce
+	var side := dir.orthogonal()
+	_paper.draw_colored_polygon([e + dir * 26, e - dir * 12 + side * 21, e - dir * 12 - side * 21], INK)
+	_paper.draw_colored_polygon([e + dir * 18, e - dir * 7 + side * 13, e - dir * 7 - side * 13], color)
+
+
+func _draw_hint(s: Vector2) -> void:
+	var a := clampf(_hint_time * 2.5, 0.0, 1.0) * _hint_in
+	var size := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_CENTER, s.x * 0.6, 28)
+	var box := Rect2(s.x * 0.5 - size.x * 0.5 - 24, 106.0 - (1.0 - _hint_in) * 14.0, size.x + 48, size.y + 22)
+	_paper.draw_rect(box.grow(4), Color(INK, 0.9 * a))
+	_paper.draw_rect(box, Color(PAPER, 0.95 * a))
+	_text(_bold, Vector2(s.x * 0.5 - s.x * 0.3, box.position.y + 37), _hint, 28, Color(INK, a), HORIZONTAL_ALIGNMENT_CENTER, s.x * 0.6, 0)
+
+
+func _draw_help(s: Vector2) -> void:
+	var pad := not Input.get_connected_joypads().is_empty()
+	var rows := [["Move", "Left stick" if pad else "W A S D"], ["Jump", "A" if pad else "Space"], ["Dash", "X" if pad else "Shift"],
+		["Throw seed (hold)", "RT" if pad else "Left mouse"], ["Slam (with seed)", "B" if pad else "Right mouse"], ["Call seed (hold)", "Y" if pad else "E"],
+		["Pause / restart", "Start" if pad else "Esc / R"], ["Music", "" if pad else "M"], ["This list", "Back" if pad else "Tab"]]
+	var w := 400.0
+	var step := 31.0
+	var box := Rect2(s.x - w - 34, s.y * 0.68 - rows.size() * step - 30, w, rows.size() * step + 30)
+	_paper.draw_rect(box.grow(4), Color(INK, 0.9))
+	_paper.draw_rect(box, Color(PAPER, 0.92))
+	for i in rows.size():
+		var y := box.position.y + 37 + i * step
+		_text(FONT, Vector2(box.position.x + 20, y), rows[i][0], 22, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, 0)
+		_text(_bold, Vector2(box.position.x + 20, y), rows[i][1], 22, Color(0.70, 0.32, 0.08), HORIZONTAL_ALIGNMENT_RIGHT, w - 40, 0)
+
+
+## First line big, the rest small, the last one blinking.
+func _draw_card(s: Vector2) -> void:
+	var a := smoothstep(0.0, 1.0, _card_in)
+	var ink := Color(0.20, 0.17, 0.12) if _card_light else PAPER
+	var accent := Color(0.74, 0.36, 0.08) if _card_light else SEED_COLOR
+	var outline := 0 if _card_light else 8
+	_paper.draw_rect(Rect2(Vector2.ZERO, s), Color(0.05, 0.05, 0.04, _card_dark * a))
+	var y := s.y * 0.36
+	_centered(_bold, y, _card[0], 104, Color(Color(0.27, 0.44, 0.12) if _card_light else PAPER, a), 0 if _card_light else 24)
+	y += 62
+	for i in range(1, _card.size()):
+		var last := i == _card.size() - 1
+		_centered(FONT, y, _card[i], 32, Color(accent, a * (0.65 + 0.35 * sin(_time * 3.5))) if last else Color(ink, a), outline)
+		y += 48

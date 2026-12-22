@@ -1,0 +1,70 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.17, 0.14, 0.13, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.86, 0.96, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+tonemap_white = 3.0
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 2.2
+ssil_enabled = true
+ssil_radius = 6.0
+ssil_intensity = 0.9
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.04
+glow_hdr_threshold = 1.15
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.006
+volumetric_fog_albedo = Color(1, 0.95, 0.86, 1)
+volumetric_fog_anisotropy = 0.45
+volumetric_fog_length = 40.0
+adjustment_enabled = true
+adjustment_contrast = 1.04
+adjustment_saturation = 1.08
+
+[node name="Light" type="Node3D"]
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.156434, -0.608764, 0.777777, 0, 0.787465, 0.616359, -0.987688, 0.0964196, -0.123187, 12, 12, 0)
+light_color = Color(1, 0.89, 0.7, 1)
+light_energy = 3.0
+light_angular_distance = 0.6
+light_volumetric_fog_energy = 1.6
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+directional_shadow_mode = 1
+directional_shadow_max_distance = 42.0
+
+[node name="SunBounce" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.5, 2)
+light_color = Color(1, 0.84, 0.62, 1)
+light_energy = 1.1
+light_specular = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 19.0
+omni_attenuation = 0.8
+
+[node name="CoolFill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7, 4)
+light_color = Color(0.74, 0.84, 1, 1)
+light_energy = 0.9
+light_specular = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 17.0
+omni_attenuation = 0.8
+
+[node name="FridgeLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, 4.2, -7.4)
+light_color = Color(0.8, 0.94, 1, 1)
+light_energy = 1.8
+light_volumetric_fog_energy = 0.6
+omni_range = 7.5

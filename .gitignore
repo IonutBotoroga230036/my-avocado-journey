@@ -1,0 +1,10 @@
+# Godot rebuilds these by itself
+.godot/
+/android/
+
+# exported builds
+/build/
+*.tmp
+
+# Python helpers
+__pycache__/

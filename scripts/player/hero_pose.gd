@@ -1,0 +1,56 @@
+class_name HeroPose
+extends SkeletonModifier3D
+## Adds arm poses on top of the hand-made Idle / Walking / Running animations.
+
+var panic := 0.0  ## arms in the air, flailing
+var carry := 0.0  ## both arms up, holding the seed overhead
+var tuck := 0.0  ## arms and legs pulled in, for the ground pound
+
+var _time := 0.0
+var _upper := PackedInt32Array()
+var _lower := PackedInt32Array()
+var _thigh := PackedInt32Array()
+var _shin := PackedInt32Array()
+
+
+func _process_modification_with_delta(delta: float) -> void:
+	var sk := get_skeleton()
+	if sk == null:
+		return
+	if _upper.is_empty():
+		_upper = [sk.find_bone("UpperArm.L"), sk.find_bone("UpperArm.R")]
+		_lower = [sk.find_bone("LowerArm.L"), sk.find_bone("LowerArm.R")]
+		_thigh = [sk.find_bone("UpperLeg.L"), sk.find_bone("UpperLeg.R")]
+		_shin = [sk.find_bone("LowerLeg.L"), sk.find_bone("LowerLeg.R")]
+	_time += delta
+	for s in 2:
+		var side := 1.0 if s == 0 else -1.0
+		if panic > 0.01:
+			var wave := sin(_time * 19.0 + s * 2.1)
+			_raise(sk, s, side * deg_to_rad(66.0 + wave * 20.0), -0.35 * side * wave, panic)
+		if carry > 0.01:
+			_raise(sk, s, side * deg_to_rad(108.0), 0.25 * side, carry)
+		if tuck > 0.01:
+			_raise(sk, s, side * deg_to_rad(20.0), 0.9 * side, tuck)
+			_bend(sk, _thigh[s], -1.5, tuck)
+			_bend(sk, _shin[s], 1.9, tuck)
+
+
+## Points an arm up from its rest pose (straight out to the side).
+func _raise(sk: Skeleton3D, s: int, angle: float, elbow: float, weight: float) -> void:
+	var pose := sk.get_bone_global_pose(_upper[s])
+	var rest := sk.get_bone_global_rest(_upper[s]).basis.orthonormalized()
+	pose.basis = pose.basis.orthonormalized().slerp(Basis(Vector3.BACK, angle) * rest, weight)
+	sk.set_bone_global_pose(_upper[s], pose)
+	var lower := sk.get_bone_rest(_lower[s]).basis.get_rotation_quaternion()
+	var straight := sk.get_bone_pose_rotation(_lower[s]).slerp(lower, weight)
+	sk.set_bone_pose_rotation(_lower[s], straight)
+	var low := sk.get_bone_global_pose(_lower[s])
+	low.basis = Basis(Vector3.BACK, elbow * weight) * low.basis
+	sk.set_bone_global_pose(_lower[s], low)
+
+
+func _bend(sk: Skeleton3D, bone: int, angle: float, weight: float) -> void:
+	var pose := sk.get_bone_global_pose(bone)
+	pose.basis = Basis(Vector3.RIGHT, angle * weight) * pose.basis
+	sk.set_bone_global_pose(bone, pose)
