@@ -36,8 +36,10 @@ enum Tool { SEED, BOW }
 @export_group("Climbing")
 @export var arm_reach := 2.0  ## how high above his feet he can grab an edge
 @export var climb_time := 0.3
-@export_group("Butter")
-@export var slide := 30.0  ## how hard a slope pulls him down
+@export_group("Butter and ice")
+@export var slide := 30.0  ## how hard a slope of butter pulls him down
+@export var ice_slide := 17.0  ## the same for ice
+@export var ice_grip := 1.35  ## on the ground it is 11
 @export_group("Throw")
 @export var slowest_throw := 17.0
 @export var fastest_throw := 35.0
@@ -318,10 +320,14 @@ func _physics_process(delta: float) -> void:
 		top = tiptoe_speed
 	var grip := 11.0 if on_floor else 4.5
 	var on_butter := on_floor and _under == "butter"
-	floor_stop_on_slope = not on_butter
+	var on_ice := on_floor and _under == "ice"
+	floor_stop_on_slope = not (on_butter or on_ice)
 	if on_butter:
 		grip = 0.5
 		top *= 1.9
+	elif on_ice:
+		grip = ice_grip
+		top *= 1.1
 	if _stun > 0.0:
 		grip = 1.2
 	var flat := Vector3(velocity.x, 0, velocity.z)
@@ -337,7 +343,10 @@ func _physics_process(delta: float) -> void:
 	if on_butter:  # it is always downhill, and there is nothing to hold on to
 		var down := get_floor_normal()
 		flat += Vector3(down.x, 0, down.z) * slide * delta
-	_slip = move_toward(_slip, 1.0 if on_butter and flat.length() > 4.0 else 0.0, delta * 6.0)
+	elif on_ice:
+		var down := get_floor_normal()
+		flat += Vector3(down.x, 0, down.z) * ice_slide * delta
+	_slip = move_toward(_slip, 1.0 if on_butter and flat.length() > 4.0 or on_ice and flat.length() > 7.5 else 0.0, delta * 6.0)
 	velocity.x = flat.x
 	velocity.z = flat.z
 	_fall_down(delta, on_floor)
@@ -511,7 +520,7 @@ func is_on_something_soft() -> bool:
 	return _under == "soft" or (seed_body.level != null and seed_body.level.is_soft(global_position))
 
 
-## Butter slides, jelly bounces.
+## Butter and ice slide, jelly bounces.
 func _feel_the_floor() -> void:
 	if not is_on_floor():
 		return
@@ -705,9 +714,9 @@ func _look_after_seed(delta: float) -> void:
 		if gap < 1.15:
 			_catch_seed()
 			return
-		if gap < 3.0 and seed_body.since_thrown > 0.6:  # it wants to come home
+		if gap < 3.0 and seed_body.since_thrown > 0.6 and seed_body.wants_home:
 			seed_body.apply_central_force((middle - seed_body.global_position).normalized() * 34.0)
-	if can.call and Input.is_action_pressed("call") and seed_body.is_loose() and seed_body.since_thrown > 0.4 and velocity.length() < 3.0:
+	if can.call and Input.is_action_pressed("call") and (seed_body.is_loose() or seed_body.is_frozen()) and seed_body.since_thrown > 0.4 and velocity.length() < 3.0:
 		call_progress = minf(call_progress + delta / 0.8, 1.0)
 		if call_progress >= 1.0:
 			call_progress = 0.0

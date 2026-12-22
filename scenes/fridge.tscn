@@ -72,7 +72,7 @@ anchor = 3
 sound = "plant"
 
 [node name="MushroomB" type="Node3D" parent="."]
-transform = Transform3D(0.64279, 0.0, 0.76604, 0.0, 1.0, -0.0, -0.76604, 0.0, 0.64279, -9.2, 0, -5.4)
+transform = Transform3D(0.64279, 0.0, 0.76604, 0.0, 1.0, -0.0, -0.76604, 0.0, 0.64279, -6.4, 0, -5.6)
 script = ExtResource("2")
 model = "res://assets/props/mushroom.vox"
 voxel_size = 0.16
@@ -134,6 +134,55 @@ model = "res://assets/props/cucumber.vox"
 voxel_size = 0.2
 sound = "plant"
 
+[node name="PepperRed" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0.0, 0.34202, 0.0, 1.0, -0.0, -0.34202, 0.0, 0.93969, -16.4, 0, -4.9)
+script = ExtResource("2")
+model = "res://assets/props/fridge/pepper_red.vox"
+voxel_size = 0.17
+sound = "plant"
+
+[node name="PepperYellow" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.6, 0, 5.5)
+script = ExtResource("2")
+model = "res://assets/props/fridge/pepper_yellow.vox"
+voxel_size = 0.17
+sound = "plant"
+
+[node name="Eggplant" type="Node3D" parent="."]
+transform = Transform3D(0.99027, 0.0, 0.13917, 0.0, 1.0, -0.0, -0.13917, 0.0, 0.99027, -0.4, 0, 5.8)
+script = ExtResource("2")
+model = "res://assets/props/fridge/eggplant.vox"
+voxel_size = 0.17
+sound = "plant"
+
+[node name="Corn" type="Node3D" parent="."]
+transform = Transform3D(0.99756, -0.0, -0.06976, 0.0, 1.0, -0.0, 0.06976, 0.0, 0.99756, -10.4, 0, 6.1)
+script = ExtResource("2")
+model = "res://assets/props/fridge/corn.vox"
+voxel_size = 0.16
+sound = "plant"
+
+[node name="Onion" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 0.2, 0, -6.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/onion.vox"
+voxel_size = 0.12
+sound = "plant"
+
+[node name="Leek" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 15.4, 0, -6.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/leek.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="Lettuce" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 16.2, 0, -0.6)
+script = ExtResource("2")
+model = "res://assets/props/fridge/lettuce.vox"
+voxel_size = 0.13
+sound = "plant"
+
 [node name="CreamA" type="Node3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 8.4, 10.0, -5.4)
 script = ExtResource("2")
@@ -159,10 +208,10 @@ sound = "paper"
 loot = "lime"
 
 [node name="MilkIsland" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -2.8, 10.0, -5.4)
+transform = Transform3D(0.61566, 0.0, 0.78801, 0.0, 1.0, -0.0, -0.78801, 0.0, 0.61566, -2.8, 10.0, -5.0)
 script = ExtResource("2")
-model = "res://assets/props/milk_big.vox"
-voxel_size = 0.2
+model = "res://assets/props/fridge/milk_missing.vox"
+voxel_size = 0.1
 sound = "paper"
 
 [node name="YogurtC" type="Node3D" parent="."]
@@ -272,6 +321,27 @@ model = "res://assets/props/milk_big.vox"
 voxel_size = 0.2
 sound = "paper"
 
+[node name="EggCarton" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 8.3, 10.0, 5.6)
+script = ExtResource("2")
+model = "res://assets/props/fridge/egg_carton.vox"
+voxel_size = 0.15
+sound = "paper"
+
+[node name="CreamCan" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 6.7, 10.0, -6.0)
+script = ExtResource("2")
+model = "res://assets/props/fridge/cream_can.vox"
+voxel_size = 0.17
+sound = "metal"
+
+[node name="BakingSoda" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -4.6, 10.0, -6.3)
+script = ExtResource("2")
+model = "res://assets/props/fridge/baking_soda.vox"
+voxel_size = 0.11
+sound = "paper"
+
 [node name="KetchupA" type="Node3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -11.0, 20.0, -5.4)
 script = ExtResource("2")
@@ -294,12 +364,27 @@ voxel_size = 0.135
 sound = "paper"
 loot = "lime"
 
+[node name="NoteDad" type="Node3D" parent="."]
+transform = Transform3D(0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 1.0, -0.0, 0.0, -9.5, 20.8, 4.0)
+script = ExtResource("2")
+model = "res://assets/props/fridge/note_dad.vox"
+voxel_size = 0.085
+anchor = 2
+sound = "paper"
+
 [node name="Wall" type="Node3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -5.6, 20.0, 0.0)
 script = ExtResource("2")
 model = "res://assets/props/leftovers.vox"
 voxel_size = 0.2
 toughness = 0.75
+sound = "paper"
+
+[node name="Sushi" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -1.4, 20.0, 5.6)
+script = ExtResource("2")
+model = "res://assets/props/fridge/sushi.vox"
+voxel_size = 0.12
 sound = "paper"
 
 [node name="JamB" type="Node3D" parent="."]
@@ -316,6 +401,13 @@ script = ExtResource("2")
 model = "res://assets/props/ketchup.vox"
 voxel_size = 0.2
 sound = "paper"
+
+[node name="Olives" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 8.4, 26.0, 5.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/olives.vox"
+voxel_size = 0.13
+sound = "glass"
 
 [node name="StairTupper" type="Node3D" parent="."]
 transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, 13.6, 20.0, 2.4)
@@ -357,6 +449,20 @@ script = ExtResource("2")
 model = "res://assets/props/pizza.vox"
 voxel_size = 0.15
 sound = "paper"
+
+[node name="Noodles" type="Node3D" parent="."]
+transform = Transform3D(0.93969, -0.0, -0.34202, 0.0, 1.0, -0.0, 0.34202, 0.0, 0.93969, 16.4, 20.0, 5.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/noodle_box.vox"
+voxel_size = 0.14
+sound = "paper"
+
+[node name="TinOpen" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.6, 20.0, -5.6)
+script = ExtResource("2")
+model = "res://assets/props/fridge/tin_open.vox"
+voxel_size = 0.13
+sound = "metal"
 
 [node name="ButterA" type="Node3D" parent="."]
 transform = Transform3D(0.97437, -0.22495, 0.0, 0.2244, 0.972, -0.06976, 0.01569, 0.06797, 0.99756, 3.9, 28.5, -0.6)
@@ -418,6 +524,64 @@ voxel_size = 0.13
 toughness = 2.5
 sound = "plant"
 surface = "jelly"
+
+[node name="PuddingA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.2, 30.0, 5.6)
+script = ExtResource("2")
+model = "res://assets/props/fridge/pudding_choc.vox"
+voxel_size = 0.13
+sound = "paper"
+
+[node name="PuddingB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 9.4, 30.0, 5.9)
+script = ExtResource("2")
+model = "res://assets/props/fridge/pudding_vanilla.vox"
+voxel_size = 0.11
+sound = "paper"
+
+[node name="DonutA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -13.0, 30.0, 5.7)
+script = ExtResource("2")
+model = "res://assets/props/fridge/donut_pink.vox"
+voxel_size = 0.12
+sound = "paper"
+
+[node name="DonutB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -7.9, 30.0, 5.7)
+script = ExtResource("2")
+model = "res://assets/props/fridge/donut_choc.vox"
+voxel_size = 0.11
+sound = "paper"
+
+[node name="Macarons" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 12.0, 30.0, -5.9)
+script = ExtResource("2")
+model = "res://assets/props/fridge/macarons.vox"
+voxel_size = 0.12
+sound = "paper"
+
+[node name="Bunny" type="Node3D" parent="."]
+transform = Transform3D(0.90631, 0.0, 0.42262, 0.0, 1.0, -0.0, -0.42262, 0.0, 0.90631, -17.0, 30.0, -5.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/choc_bunny.vox"
+voxel_size = 0.11
+sound = "plant"
+
+[node name="BerryA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -7.2, 30.0, -5.8)
+script = ExtResource("2")
+model = "res://assets/props/fridge/strawberry.vox"
+voxel_size = 0.13
+anchor = 3
+sound = "plant"
+
+[node name="BerryB" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0.0, 0.86603, 0.0, 1.0, -0.0, -0.86603, 0.0, 0.5, -7.6, 30.0, -4.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/strawberry.vox"
+voxel_size = 0.12
+anchor = 3
+sound = "plant"
 
 [node name="Platter" type="Node3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 0.6, 40.0, -1.4)
@@ -489,33 +653,211 @@ model = "res://assets/props/broccoli.vox"
 voxel_size = 0.2
 sound = "plant"
 
+[node name="Salad" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 12.4, 40.0, 4.7)
+script = ExtResource("2")
+model = "res://assets/props/fridge/salad_bowl.vox"
+voxel_size = 0.12
+sound = "glass"
+
+[node name="Gravy" type="Node3D" parent="."]
+transform = Transform3D(0.99027, 0.0, 0.13917, 0.0, 1.0, -0.0, -0.13917, 0.0, 0.99027, -2.6, 40.0, -5.8)
+script = ExtResource("2")
+model = "res://assets/props/fridge/gravy_boat.vox"
+voxel_size = 0.12
+sound = "glass"
+
+[node name="Sausages" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 6.6, 40.0, -5.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/sausages.vox"
+voxel_size = 0.13
+sound = "plant"
+
+[node name="CheeseUp" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.82, 48.32, 0.0)
+script = ExtResource("2")
+model = "res://assets/props/fridge/cheese_slice.vox"
+voxel_size = 0.1
+sound = "plant"
+
 [node name="Salami" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 1.0, 60.0, -1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 1.9, 58.5, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/salami.vox"
-voxel_size = 0.16
+voxel_size = 0.128
 anchor = 1
 toughness = 1.6
 sound = "plant"
 
 [node name="SalamiB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -2.4, 60.0, -4.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -0.8, 58.5, -4.6)
 script = ExtResource("2")
 model = "res://assets/props/salami.vox"
-voxel_size = 0.17
+voxel_size = 0.12
 anchor = 1
 sound = "plant"
 
 [node name="SalamiC" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 3.6, 60.0, 4.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 4.2, 58.5, 4.2)
 script = ExtResource("2")
 model = "res://assets/props/salami.vox"
-voxel_size = 0.17
+voxel_size = 0.125
 anchor = 1
 sound = "plant"
 
+[node name="Ham" type="Node3D" parent="."]
+transform = Transform3D(0.86603, 0.0, 0.5, 0.0, 1.0, -0.0, -0.5, 0.0, 0.86603, 4.6, 58.5, -4.6)
+script = ExtResource("2")
+model = "res://assets/props/fridge/ham.vox"
+voxel_size = 0.14
+anchor = 1
+sound = "plant"
+
+[node name="HamB" type="Node3D" parent="."]
+transform = Transform3D(0.98481, 0.0, 0.17365, 0.0, 1.0, -0.0, -0.17365, 0.0, 0.98481, -1.6, 58.5, 4.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/ham.vox"
+voxel_size = 0.12
+anchor = 1
+sound = "plant"
+
+[node name="CheeseAcross" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -3.78, 48.32, 0.0)
+script = ExtResource("2")
+model = "res://assets/props/fridge/cheese_slice.vox"
+voxel_size = 0.1
+sound = "plant"
+
+[node name="CheeseWheel" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0.0, 0.34202, 0.0, 1.0, -0.0, -0.34202, 0.0, 0.93969, 10.4, 50.0, -5.0)
+script = ExtResource("2")
+model = "res://assets/props/fridge/cheese_wheel.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="SodaRed" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.6, 50.0, 5.9)
+script = ExtResource("2")
+model = "res://assets/props/can_red.vox"
+voxel_size = 0.15
+sound = "metal"
+
+[node name="SpoolRed" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.2, 50.0, 0.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/spool_red.vox"
+voxel_size = 0.15
+toughness = 2.0
+heavy = true
+
+[node name="SpoolGreen" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.2, 52.4, 0.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/spool_green.vox"
+voxel_size = 0.14
+toughness = 2.0
+heavy = true
+
+[node name="SpoolBlue" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -15.4, 50.0, -4.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/spool_blue.vox"
+voxel_size = 0.24
+toughness = 2.0
+heavy = true
+
+[node name="SpoolBlueB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -15.4, 53.84, -4.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/spool_blue.vox"
+voxel_size = 0.24
+toughness = 2.0
+heavy = true
+
+[node name="ButtonRed" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -13.6, 50.0, 5.8)
+script = ExtResource("2")
+model = "res://assets/props/fridge/button_red.vox"
+voxel_size = 0.11
+sound = "stone"
+
+[node name="ButtonBlue" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0.0, 0.34202, 0.0, 1.0, -0.0, -0.34202, 0.0, 0.93969, -13.4, 50.0, -1.9)
+script = ExtResource("2")
+model = "res://assets/props/fridge/button_blue.vox"
+voxel_size = 0.09
+sound = "stone"
+
+[node name="Thimble" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -17.2, 50.0, -2.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/thimble.vox"
+voxel_size = 0.11
+sound = "metal"
+
+[node name="Tape" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -17.0, 50.0, 3.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/tape_measure.vox"
+voxel_size = 0.09
+sound = "stone"
+
+[node name="FishBox" type="Node3D" parent="."]
+transform = Transform3D(0.9703, -0.0, -0.24192, 0.0, 1.0, -0.0, 0.24192, 0.0, 0.9703, 13.4, 60.0, 5.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/fish_fingers.vox"
+voxel_size = 0.13
+sound = "paper"
+
+[node name="IceCream" type="Node3D" parent="."]
+transform = Transform3D(0.97815, 0.0, 0.20791, 0.0, 1.0, -0.0, -0.20791, 0.0, 0.97815, 10.6, 60.0, -5.4)
+script = ExtResource("2")
+model = "res://assets/props/fridge/ice_cream.vox"
+voxel_size = 0.13
+sound = "paper"
+
+[node name="IceTray" type="Node3D" parent="."]
+transform = Transform3D(0.17365, 0.0, 0.98481, 0.0, 1.0, -0.0, -0.98481, 0.0, 0.17365, 17.0, 60.0, 3.2)
+script = ExtResource("2")
+model = "res://assets/props/fridge/ice_tray.vox"
+voxel_size = 0.12
+sound = "glass"
+
+[node name="Lump" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0.0, -0.34202, 0.0, 1.0, -0.0, 0.34202, -0.0, -0.93969, -3.2, 67.2, 4.9)
+script = ExtResource("2")
+model = "res://assets/props/fridge/foil_lump.vox"
+voxel_size = 0.13
+sound = "metal"
+
+[node name="OilA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -8.2, 75.0, -4.45)
+script = ExtResource("2")
+model = "res://assets/props/fridge/oil_tin.vox"
+voxel_size = 0.15
+toughness = 6
+heavy = true
+sound = "metal"
+
+[node name="OilB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -8.2, 75.0, 0.65)
+script = ExtResource("2")
+model = "res://assets/props/fridge/oil_tin.vox"
+voxel_size = 0.15
+toughness = 6
+heavy = true
+sound = "metal"
+
+[node name="CheeseTop" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.82, 73.32, 0.0)
+script = ExtResource("2")
+model = "res://assets/props/fridge/cheese_slice.vox"
+voxel_size = 0.1
+sound = "plant"
+
 [node name="CreamB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.0, 50.0, -5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.0, 75.0, -5.2)
 script = ExtResource("2")
 model = "res://assets/props/cream_box.vox"
 voxel_size = 0.2
@@ -523,14 +865,14 @@ sound = "paper"
 loot = "lime"
 
 [node name="JuiceB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.4, 50.0, 4.8)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.4, 75.0, 4.8)
 script = ExtResource("2")
 model = "res://assets/props/juice.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="MilkTop" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 10.8, 50.0, -5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 10.6, 75.0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/milk_big.vox"
 voxel_size = 0.2

@@ -125,7 +125,7 @@ func _kind_of(what: Object, pull: bool) -> String:
 		return "metal" if pull else "go"
 	if b.anchor == VoxelBody.Anchor.LOOSE and not b.freeze:
 		return "pull" if pull else "go"
-	if b.kind in ["metal", "glass"]:
+	if b.slick or b.kind in ["metal", "glass"]:
 		return "metal"
 	return "rip" if pull else "go"
 

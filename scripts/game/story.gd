@@ -48,9 +48,16 @@ const LEMON_HELLO := [
 	"And you are going brown around the edges. Lime helps. Don't look at me like that. I am a lemon.",
 	"The door only opens from the very top. I never made it up there.",
 	"Go. Before Mom gets hungry again."]
-const LEMON_OUCH := "Ow! I am ninety days old. Have some respect."
+## When he gets hit. After so many times he says something else.
+const LEMON_OUCH := {
+	1: "Ow! I am ninety days old. Have some respect.",
+	4: "Stop that. I bruise easily.",
+	7: "Is this funny to you? Is this what they teach you in the shop?",
+	10: "All right! Take my sticker. Take it and go."}
+const LEMON_DARK := "Who turned off the light?!"
+const SHAKE_OFF := "Frozen solid! Press {jump} a few times to shake it off."
 ## What he shouts after you, from further and further away. One line per shelf.
-const LEMON_BELOW := ["", "You are up! Mind the eggs. They hold a grudge.", "Those boxes have been there since Easter!", "...don't eat... the butter...", "", ""]
+const LEMON_BELOW := ["", "You are up! Mind the eggs. They hold a grudge.", "Those boxes have been there since Easter!", "...don't eat... the butter...", "", "", "", ""]
 const LEMON_LIGHT := "So that is what morning looks like."
 
 # Lessons in the fridge. They stay on screen until you have done it.
@@ -69,15 +76,52 @@ const L_CALL := "Stand still and hold {call}. Your seed always finds you."
 const L_BUTTER := "Butter! No brakes, and it is all downhill."
 const L_JELLY := "Jelly! Jump on it. Press {slam} in the air and it throws you twice as high."
 const L_PARTS := "Too high, even for jelly. But everything you need for a bow is on this shelf."
-const L_FLY := "Aim at the edge of the shelf above, hold {use} and fly."
-const L_ACROSS := "Aim at the other side and hold {use}. Or swing on a salami."
+const L_FLY := "See that slice of cheese up there? Toothpicks love cheese. Aim at it, hold {use} and fly."
+const FLY_HERE := "fly here"
+const L_ACROSS := "Aim at the cheese on the other side and hold {use}. Or swing on a salami."
 const L_PICKS := "You carry two toothpicks. Stand still for a moment and they grow back."
+const L_BAR := "A drawbridge made of chocolate. Aim high and pull it over with {alt}."
+const BAR_LOW := "Too low, it only wobbles. Aim higher."
+const L_TIN := "Up! Climb the yarn."
+const L_ICE := "Ice! You stop when the ice lets you."
+const L_FREEZE := "Too high, even with two jumps. Throw your seed to the foot of the ice and leave it there for a moment."
+const L_CUBE := "A step! Push it to the wall, jump on top, and then up with two jumps."
+const L_BREAK := "Stand still and hold {call}. The ice breaks and your seed comes to you."
+const L_DIAL := "The hole in the ceiling is frozen shut. Throw your seed at the thermostat!"
+const DIAL := "thermostat"
+const L_RACK := "Across the bottles in the door! Stay in the middle of the lids, but not for long."
 const L_WEDGE := "One bit of cheese holds that melon. With {alt} the string brings things to you."
 const PARTS := {"part_wishbone": "Wishbone", "part_band": "Rubber band", "part_twine": "Kitchen string", "part_picks": "Toothpicks"}
 const NO_WISHBONE := "There is something hard in that chicken. Throw your seed at it!"
 const BOW := "THE WISHBONE BOW"
 const BOW_LINE := "makes one wish come true: up"
+const NEW_STICKER := "NEW STICKER"
+const STICKER_WHERE := "All of them are in the main menu."
+const FIRST_ONE := "THE FIRST ONE"  ## written on masking tape, on the ice
 const FELL := ["Oops.", "Again.", "Gravity.", "That was the short way down."]
+
+# The one in the biscuit tin.
+const PINS := "Pincushion"
+const PINS_SAYS := [
+	"Biscuits? No. There are no biscuits. There are never any biscuits.",
+	"And I am not a tomato. I have told them. Two years in the fridge."]
+const PINS_OUCH := "Ow! Poking people is my job."
+
+# The one in the freezer.
+const POP := "Popsicle"
+const POP_SHOUT := ["Hello? Is that somebody with legs?", "Careful! In here, everything that lies still turns to ice."]
+const POP_HELLO := [
+	"You made it over! Nobody ever makes it over.",
+	"One bite. Somebody took one bite and put me back. That was two summers ago.",
+	"There is a joke on my stick, you know. I have never been able to read it.",
+	"The way up? That hole up there. Frozen shut.",
+	"And whatever you do, do not touch that thermostat."]
+const POP_WARM := ["Is it just me, or is it getting warm in here?", "Oh. That was you. Well. It had to happen one day."]
+const POP_READS := "Wait. I can see my stick from down here!"
+const JOKE := ["Why did the popsicle never cross the road?", "It was July."]
+const POP_LAUGHS := "Ha! July. That is terrible. I love it."
+const POP_BYE := "Don't look so sad, green one. I was juice before, and now I am juice again. Up you go."
+const POP_STEP := "You are standing on my face. It is fine."
 
 # Chapter 2, opening scene. Old Lemon has watched this kitchen for ninety days.
 const WORLD := "It was a lot bigger than the fridge."
@@ -183,6 +227,8 @@ const RECEIPT := [
 	["eggs", "Eggs stepped on"],
 	["falls", "Falls"],
 	["ruined", "Household items ruined"],
+	["bottles", "Bottles knocked over"],
+	["stickers", "Stickers found"],
 ]
 const TOTAL := "VOXELS BROKEN"
 const TIME := "TIME"

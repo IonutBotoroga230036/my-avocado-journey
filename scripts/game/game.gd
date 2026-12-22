@@ -92,6 +92,23 @@ func _tell(key: String, text: String, seconds: float, times := 1) -> void:
 	hud.hint(text, seconds)
 
 
+# --- hidden stickers ------------------------------------------------------------------
+
+## Hides one somewhere in this chapter. `inside` has to be broken open first.
+func hide_sticker(look: String, at: Vector3, inside: VoxelBody = null) -> void:
+	var s := HiddenSticker.hide_at(self, hero, look, at, inside)
+	if s:
+		s.found.connect(found_sticker)
+
+
+## He found one, or earned one.
+func found_sticker(look: String) -> void:
+	if not Sticker.give(look, hero.model):
+		return
+	Sfx.play("sticker", 1.0)
+	hud.sticker_card(look)
+
+
 # --- camera shots -------------------------------------------------------------------
 
 func _camera(from: Vector3, look: Vector3, fov := 50.0) -> void:

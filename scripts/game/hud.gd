@@ -34,6 +34,10 @@ var _hint_in := 0.0
 var _subtitle := ""
 var _letters := 0.0
 var _speaker := ""
+var _sticker_view: Control
+var _caption: PanelContainer  ## what somebody says, on a dark strip so it can be read everywhere
+var _caption_name: Label
+var _caption_text: Label
 var _mumble := 0.0
 var _bars := 0.0
 var _want_bars := 0.0
@@ -48,6 +52,8 @@ var _name := ""
 var _name_line := ""
 var _name_y := 0.30
 var _empty := 0.0
+var _new_look := ""  ## the sticker he just found
+var _look_time := 0.0
 var _note := ""
 var skip_hold := 0.0  ## 0..1 while the skip button is held
 var _skip_show := 0.0
@@ -79,9 +85,61 @@ func _ready() -> void:
 	_paper.draw.connect(_draw_all)
 	add_child(_fade)
 	add_child(_paper)
+	_make_caption()
+	_sticker_view = Control.new()
+	_sticker_view.size = Vector2(300, 200)
+	_sticker_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sticker_view.visible = false
+	_sticker_view.draw.connect(func() -> void:
+		if _new_look != "":
+			Sticker.paint(_sticker_view, Story.hero_name(), _new_look, Vector2(300, 200)))
+	add_child(_sticker_view)
 	_icon = _make_icon()
 	_paper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_draw_faces()
+
+
+func _make_caption() -> void:
+	_caption = PanelContainer.new()
+	var strip := StyleBoxFlat.new()
+	strip.bg_color = Color(0.05, 0.05, 0.05, 0.62)
+	strip.set_content_margin_all(12.0)
+	strip.content_margin_left = 24.0
+	strip.content_margin_right = 24.0
+	strip.anti_aliasing = false
+	_caption.add_theme_stylebox_override("panel", strip)
+	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_caption.visible = false
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 2)
+	_caption.add_child(rows)
+	_caption_name = _caption_line(rows, _bold, 28, Color(1.0, 0.86, 0.35))
+	_caption_text = _caption_line(rows, FONT, 34, PAPER)
+	_caption_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_caption_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	add_child(_caption)
+
+
+func _caption_line(rows: Control, font: Font, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.add_theme_font_override("font", font)
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_outline_color", INK)
+	l.add_theme_constant_override("outline_size", 6)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rows.add_child(l)
+	return l
+
+
+func _place_caption() -> void:
+	_caption.visible = _subtitle != ""
+	if not _caption.visible:
+		return
+	_caption_text.visible_characters = int(_letters)
+	var s := _paper.size
+	_caption.reset_size()
+	_caption.position = Vector2((s.x - _caption.size.x) * 0.5, s.y * (0.875 if is_film() else 0.89) - _caption.size.y)
 
 
 ## A tiny portrait, taken straight from the avocado's own voxels.
@@ -155,6 +213,12 @@ func say(text: String) -> void:
 	_letters = 0.0
 	if text == "":
 		_speaker = ""
+	_caption_name.visible = _speaker != ""
+	_caption_name.text = _speaker
+	_caption_text.text = _subtitle
+	var wide := _paper.size.x * 0.66
+	_caption_text.custom_minimum_size.x = minf(FONT.get_string_size(_subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 8.0, wide)
+	_place_caption()
 
 
 func is_film() -> bool:
@@ -231,6 +295,29 @@ func card(lines: Array[String], dark := 0.55, on_light := false) -> void:
 	_card_light = on_light
 
 
+## He found a sticker: show it, and how many there are.
+func sticker_card(look: String) -> void:
+	_new_look = look
+	_look_time = 4.2
+	_sticker_view.queue_redraw()
+
+
+func _draw_sticker(s: Vector2) -> void:
+	var a := minf(clampf(_look_time * 3.0, 0.0, 1.0), clampf((4.2 - _look_time) * 6.0, 0.0, 1.0))
+	var size := Vector2(300, 200)
+	var pop := 1.0 + 0.25 * maxf(0.0, 1.0 - (4.2 - _look_time) * 5.0)
+	var at := Vector2(s.x - 350.0, 150.0 - (1.0 - a) * 40.0)
+	_sticker_view.visible = true
+	_sticker_view.modulate.a = a
+	_sticker_view.scale = Vector2.ONE * pop
+	_sticker_view.pivot_offset = size * 0.5
+	_sticker_view.rotation = 0.06 * sin(_time * 2.2)
+	_sticker_view.position = at
+	_text(_bold, Vector2(at.x - 20, at.y + 236), tr(Story.NEW_STICKER), 30, Color(PAPER, a), HORIZONTAL_ALIGNMENT_CENTER, 340)
+	_text(FONT, Vector2(at.x - 20, at.y + 268), "%d / %d" % [Sticker.found().size(), Sticker.LOOKS.size()], 26, Color(PAPER, a * 0.9), HORIZONTAL_ALIGNMENT_CENTER, 340)
+	_text(FONT, Vector2(at.x - 20, at.y + 298), tr(Story.STICKER_WHERE), 22, Color(PAPER, a * 0.75), HORIZONTAL_ALIGNMENT_CENTER, 340)
+
+
 ## A small line in the corner.
 func note(text: String, seconds := 2.5) -> void:
 	_note = text
@@ -258,6 +345,7 @@ func _process(delta: float) -> void:
 	_hint_time -= delta
 	_note_time -= delta
 	_skip_show -= delta
+	_look_time -= delta
 	_empty -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
 	_letters += delta * 34.0
@@ -280,6 +368,7 @@ func _process(delta: float) -> void:
 		_energy_ghost = maxf(_energy, _energy_ghost - delta * 0.12)
 	if hero:
 		_fresh_ghost = maxf(hero.freshness / 100.0, _fresh_ghost - delta * 0.12)
+	_place_caption()
 	_paper.queue_redraw()
 
 
@@ -326,14 +415,14 @@ func _draw_all() -> void:
 		_draw_slots(s)
 	if _hint_time > 0.0:
 		_draw_hint(s)
+	if _look_time > 0.0:
+		_draw_sticker(s)
+	elif _sticker_view.visible:
+		_sticker_view.visible = false
 	if _bars > 0.01:
 		var h := s.y * 0.105 * _bars
 		_paper.draw_rect(Rect2(0, 0, s.x, h), Color(0.04, 0.04, 0.04))
 		_paper.draw_rect(Rect2(0, s.y - h, s.x, h), Color(0.04, 0.04, 0.04))
-	if _subtitle != "":
-		if _speaker != "":
-			_centered(_bold, s.y * 0.80 - 44, _speaker, 30, Color(1.0, 0.86, 0.35))
-		_centered(FONT, s.y * 0.80, _subtitle.left(int(_letters)), 34, PAPER)
 	if is_film() and (_skip_show > 0.0 or skip_hold > 0.0):
 		_draw_skip(s)
 	if _note_time > 0.0:

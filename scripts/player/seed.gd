@@ -4,7 +4,7 @@ extends RigidBody3D
 
 signal smashed(count: int)
 
-enum State { HELD, FREE, STOLEN }
+enum State { HELD, FREE, STOLEN, FROZEN }
 
 const RADIUS := 0.29
 const MODEL := "res://assets/hero/avocado_seed.vox"
@@ -19,6 +19,8 @@ var level: Level
 var carrier: Node3D  ## the cat's mouth while stolen
 var since_thrown := 0.0
 var charge := 0.0
+var ice: IceCube  ## what it is frozen into
+var wants_home := true  ## rolls towards him when he is close
 
 var _before := Vector3.ZERO
 var _smash_wait := 0.0
@@ -91,6 +93,8 @@ func _set_physics(on: bool) -> void:
 
 ## Back in the belly.
 func hold() -> void:
+	if ice:
+		break_free()
 	state = State.HELD
 	carrier = null
 	_ghost = 0.0
@@ -133,8 +137,30 @@ func steal(mouth: Node3D) -> void:
 	_set_physics(false)
 
 
+## The freezer got it. From now on it goes where the ice goes.
+func freeze_into(cube: IceCube) -> void:
+	ice = cube
+	state = State.FROZEN
+	_ghost = 0.0
+	_set_physics(false)
+
+
+func is_frozen() -> bool:
+	return state == State.FROZEN
+
+
+func break_free() -> void:
+	if is_instance_valid(ice):
+		ice.shatter()
+	ice = null
+	if state == State.FROZEN:
+		_release(global_position, Vector3.UP * 3.0)
+
+
 ## Hops back to whoever calls it. It ignores obstacles on the way, so it can never get stuck.
 func hop_to(who: Node3D) -> void:
+	if ice:
+		break_free()
 	var to := who.global_position + Vector3.UP * 0.8 - global_position
 	var time := clampf(to.length() / 13.0, 0.45, 1.2)
 	linear_velocity = to / time + Vector3.UP * 0.5 * 24.0 * time
@@ -162,6 +188,9 @@ func _physics_process(delta: float) -> void:
 		State.STOLEN:
 			if is_instance_valid(carrier):
 				global_transform = Transform3D(carrier.global_basis.orthonormalized(), carrier.global_position)
+		State.FROZEN:
+			if is_instance_valid(ice):
+				global_position = ice.global_position
 		State.FREE:
 			if _ghost > 0.0:
 				_ghost -= delta
@@ -171,7 +200,7 @@ func _physics_process(delta: float) -> void:
 			if level and not level.bounds.grow(0.6).has_point(p):
 				var inside := level.bounds.grow(-2.0)
 				_release(p.clamp(inside.position, inside.end), Vector3.ZERO)
-	if state == State.FREE or (state == State.STOLEN and carrier):
+	if state in [State.FREE, State.FROZEN] or (state == State.STOLEN and carrier):
 		_draw_ring()
 	else:
 		_ring.visible = false
@@ -192,6 +221,8 @@ func _integrate_forces(physics: PhysicsDirectBodyState3D) -> void:
 			(other as Cat).hit_by_seed.call_deferred(at, speed, charge)
 			physics.linear_velocity = normal * 5.0 + Vector3.UP * 5.5 + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1))
 			break
+		if other is VoxelBody and hard > 5.0 and _smash_wait <= 0.0:
+			(other as VoxelBody).knocked.emit.call_deferred(hard)
 		if other is VoxelBody and _smash_wait <= 0.0 and hard > break_speed and speed > break_speed:
 			_smash_wait = 0.05
 			_smash.call_deferred(at, _before)

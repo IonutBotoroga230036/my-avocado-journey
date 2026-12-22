@@ -13,7 +13,7 @@ var level: Level
 @export_range(0.0005, 0.01) var mouse_speed := 0.0023
 @export_range(0.5, 8.0) var stick_speed := 3.0
 @export var invert_y := false
-@export_range(0.3, 1.4) var highest_look := 1.1  ## how far up he can look, in radians
+@export_range(0.3, 1.4) var highest_look := 1.3  ## how far up he can look, in radians
 
 var active := true
 var yaw := 0.0

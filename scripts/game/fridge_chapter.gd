@@ -13,11 +13,20 @@ const SPOTS := [
 	{"shelf": 3, "at": Vector3(10.6, 30.05, 0.0), "yaw": PI / 2, "from": 12.4, "way": -1.0},
 	{"shelf": 3, "at": Vector3(-7.4, 30.05, -1.4), "yaw": PI / 2, "from": -6.6, "way": -1.0},
 	{"shelf": 4, "at": Vector3(-10.8, 40.05, 0.0), "yaw": -PI / 2, "from": -12.4, "way": 1.0},
-	{"shelf": 5, "at": Vector3(10.6, 50.05, 0.0), "yaw": PI / 2, "from": 12.4, "way": -1.0},
-	{"shelf": 5, "at": Vector3(-7.4, 50.05, 2.4), "yaw": PI / 2, "from": -6.2, "way": -1.0},
+	{"shelf": 5, "at": Vector3(10.4, 50.05, 0.0), "yaw": PI / 2, "from": 12.4, "way": -1.0},
+	{"shelf": 5, "at": Vector3(-4.3, 50.05, 0.0), "yaw": PI / 2, "from": -3.3, "way": -1.0},
+	{"shelf": 6, "at": Vector3(-11.4, 60.05, 0.0), "yaw": -PI / 2, "from": -12.4, "way": 1.0},
+	{"shelf": 6, "at": Vector3(10.4, 60.05, 0.0), "yaw": -PI / 2, "from": 9.4, "way": 1.0},
+	{"shelf": 7, "at": Vector3(10.4, 75.05, 0.6), "yaw": PI / 2, "from": 12.4, "way": -1.0},
+	{"shelf": 7, "at": Vector3(-7.6, 75.05, 5.0), "yaw": PI / 2, "from": -6.4, "way": -1.0},
 ]
+const LANDING := 9  ## numbers of the places above that other things depend on
+const FREEZER := 10
+const THERMOSTAT := 11
+const TOP := 75.0
 const LEMON_AT := Vector3(-13.0, 0, -3.4)
-const MELON_AT := Vector3(-12.6, 52.8, -2.6)
+const ONION := Vector3(0.2, 0, -6.2)
+const MELON_AT := Vector3(-12.9, TOP + 2.8, -2.6)
 
 @onready var fridge: Fridge = $Level
 
@@ -37,11 +46,17 @@ var _talk := 0
 var _ouch := 0.0
 var _eggs_wait := 0.0
 var _lime: Lime  ## the one he learns to eat
+var _met_pop := false  ## has talked to the popsicle...
+var _knows_way := false  ## ...and listened until the end
+var _met_pins := false
+var _thawing := false
+var _lemon_hits := 0
+var _tears := 0.0
 
 
 func _setup() -> void:
 	number = 1
-	hero.browning = 0.02  # it is cold, he stays fresh
+	fridge.hero = hero
 	hero.can.bow = false
 	_build_lemon()
 	_build_melon()
@@ -50,6 +65,26 @@ func _setup() -> void:
 		if v < 45.0:
 			_tell("fresh", Story.FRESH, 6.0))
 	fridge.damaged_anything.connect(_on_damaged)
+	hero.bow.hooked.connect(_on_hooked)
+	fridge.tin.wobbled.connect(func() -> void: hud.hint(Story.BAR_LOW, 2.4))
+	fridge.freezer.turned_up.connect(_thaw)
+	fridge.freezer.he_froze.connect(func() -> void: hud.hint(Story.SHAKE_OFF, 6.0))
+	fridge.freezer.he_thawed.connect(func() -> void:
+		hud.clear_hint()
+		found_sticker("frozen"))
+	fridge.went_dark.connect(func() -> void: _shout(Story.LEMON_DARK))
+	_hide_stickers()
+
+
+## One on every shelf.
+func _hide_stickers() -> void:
+	hide_sticker("bio", Vector3(-17.2, 0.95, 0.6))
+	hide_sticker("free", Vector3(-17.0, 17.9, 5.2))
+	hide_sticker("sale", Vector3(-5.6, 21.3, 5.2), fridge.body("Wall"))
+	hide_sticker("sweet", Vector3(-10.6, 31.7, -4.2), fridge.body("Cake"))
+	hide_sticker("chef", Vector3(-10.6, 45.0, 5.2))
+	hide_sticker("made", Vector3(-17.3, 50.95, -6.3))
+	hide_sticker("top", DoorRack.CORK + Vector3.UP * 0.95)
 
 
 func _build_lemon() -> void:
@@ -90,7 +125,7 @@ func _build_melon() -> void:
 	body.collision_layer = 1
 	body.add_child(shape)
 	_melon.add_child(body)
-	_wedge_at = Vector3(MELON_AT.x, 50.0, MELON_AT.z + 2.7)
+	_wedge_at = Vector3(MELON_AT.x, TOP, MELON_AT.z + 2.7)
 	_wedge = fridge.make("wedge", _wedge_at, 0.17, VoxelBody.Anchor.LOOSE, "plant", PI * 0.5)
 	_wedge.toughness = 1.5
 
@@ -178,13 +213,19 @@ func _again() -> void:
 		hero.start_with(62.0)
 		_lime = Lime.put(self, hero, Vector3(-5.9, 0.8, -1.4))
 	hud.reset_bars()
+	if checkpoint >= FREEZER:
+		fridge.tin.open_now()
+	if checkpoint > THERMOSTAT:
+		_met_pop = true
+		fridge.warm_up(1.0)
+		fridge.freezer.finish_thaw()
 	if spot.shelf > 4 or (spot.shelf == 4 and Save.read("progress", "bow")):
 		_give_bow(false)
 	elif spot.shelf == 4:
 		_hide_parts()
 	Save.reached(1, checkpoint)
 	Sfx.purr(false)
-	Sfx.tune("music_fridge")
+	Sfx.tune("music_ice" if _is_cold(spot.at) else "music_fridge")
 
 
 # --- every frame --------------------------------------------------------------------------
@@ -201,13 +242,13 @@ func _process(delta: float) -> void:
 		_fall()
 	if seed_body.is_loose() and seed_body.global_position.y < SPOTS[checkpoint].at.y - 1.6:
 		seed_body.hop_to(hero)
-	if seed_body.is_loose() and seed_body.global_position.distance_to(LEMON_AT + Vector3.UP) < 2.0 and seed_body.linear_velocity.length() > 6.0 and _ouch <= 0.0:
-		_ouch = 6.0
-		_shout(Story.LEMON_OUCH)
+	if seed_body.is_loose() and seed_body.global_position.distance_to(LEMON_AT + Vector3.UP) < 2.0 and seed_body.linear_velocity.length() > 5.0 and _ouch <= 0.0:
+		_hit_the_lemon()
 	_eggs_wait -= delta
 	if _eggs_wait <= 0.0 and checkpoint == 2 and at.x > -4.8:
 		_eggs_wait = 1.0
 		fridge.fresh_eggs()
+	_look_around(at)
 	_teach(at)
 	if not _rolling and (not is_instance_valid(_wedge) or _wedge.is_queued_for_deletion() or _wedge.global_position.distance_to(_wedge_at) > 1.1):
 		_roll()
@@ -228,8 +269,45 @@ func _reach_spots(at: Vector3) -> void:
 			return
 
 
+func _is_cold(at: Vector3) -> bool:
+	return fridge.shelf_of(at.y) == 6 and fridge.freezer.cold
+
+
+## People to meet, and things that happen when he gets somewhere.
+func _look_around(at: Vector3) -> void:
+	hero.browning = 0.0 if _is_cold(at) else 0.02  # nobody goes brown in a freezer
+	var shelf := fridge.shelf_of(at.y)
+	if shelf == 0 and hero.model.visible and Vector2(at.x - ONION.x, at.z - ONION.z).length() < 2.6:  # nobody can stand next to an onion
+		_tears -= get_process_delta_time()
+		if _tears <= 0.0:
+			_tears = 0.28
+			hero.model.set_mood(HeroModel.Mood.WORRIED, 0.8)
+			for side: float in [-0.16, 0.16]:
+				Debris.add(at + Vector3.UP * 1.3 + hero.facing() * 0.36 + hero.facing().cross(Vector3.UP) * side, hero.facing() * 1.2 + Vector3.UP * 0.8, Color8(120, 190, 240).srgb_to_linear(), 0.08, 0.7)
+	if shelf == 5 and at.x < -12.8 and not _met_pins:
+		_met_pins = true
+		_chat(Story.PINS, Story.PINS_SAYS)
+	elif shelf == 5 and _met_pins and at.y > 51.2 and at.y < 52.4 and hero.is_on_floor() and Vector2(at.x - BiscuitTin.PINS.x, at.z - BiscuitTin.PINS.z).length() < 1.4:
+		if _ouch <= 0.0:
+			_ouch = 8.0
+			_shout(Story.PINS_OUCH, Story.PINS)
+	elif shelf == 6 and fridge.freezer.cold:
+		if at.y > 66.8 and at.x > Freezer.CREST - 0.6:
+			fridge.freezer.avalanche()
+		if at.x > 10.0 and at.y < 62.0 and not _met_pop:
+			_met_pop = true
+			await _chat(Story.POP, Story.POP_HELLO)
+			_knows_way = true
+	elif shelf == 6 and at.y < 60.6 and _ouch <= 0.0 and Vector2(at.x - Freezer.POPSICLE.x, at.z - Freezer.POPSICLE.z).length() < 1.1:
+		_ouch = 20.0
+		_shout(Story.POP_STEP, Story.POP)
+
+
 func _arrive_on(shelf: int) -> void:
 	Sfx.play("heal", 0.5, 0.8)
+	Sfx.tune("music_ice" if shelf == 6 and fridge.freezer.cold else "music_fridge")
+	if shelf == 6 and fridge.freezer.cold:
+		_chat(Story.POP, Story.POP_SHOUT)
 	if Story.LEMON_BELOW[shelf] != "":
 		_shout(Story.LEMON_BELOW[shelf])
 	if shelf == 4:
@@ -238,13 +316,36 @@ func _arrive_on(shelf: int) -> void:
 		_give_bow(false)  # someone found a way around, good for them
 
 
-func _shout(text: String) -> void:
+func _shout(text: String, who := Story.LEMON) -> void:
+	_chat(who, [text])
+
+
+## Somebody talks while he does what he wants.
+func _chat(who: String, lines: Array) -> void:
 	_talk += 1
 	var mine := _talk
-	hud.talk(Story.LEMON, text)
-	await get_tree().create_timer(Story.reading_time(text) + 0.6, false).timeout
-	if mine == _talk and stage == Stage.PLAY:
-		hud.say("")
+	fridge.freezer.polite = true
+	for line: String in lines:
+		hud.talk(who, line)
+		await get_tree().create_timer(Story.reading_time(line) + 0.6, false).timeout
+		if mine != _talk or stage != Stage.PLAY:
+			return
+	hud.say("")
+	fridge.freezer.polite = false
+
+
+## He does not like it. Ten times, and he pays to make it stop.
+func _hit_the_lemon() -> void:
+	_ouch = 0.8
+	_lemon_hits += 1
+	_lemon.scale = Vector3(1.15, 0.8, 1.15)
+	create_tween().tween_property(_lemon, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	Sfx.play_at("splat", LEMON_AT, 0.4, 1.4)
+	Debris.puff(LEMON_AT + Vector3.UP, Color("f6ec8a"), 8, 0.07, 3.0)
+	if Story.LEMON_OUCH.has(_lemon_hits):
+		_shout(Story.LEMON_OUCH[_lemon_hits])
+	if _lemon_hits == 10:
+		found_sticker("lemon")
 
 
 func _fall() -> void:
@@ -262,6 +363,7 @@ func _fall() -> void:
 	eye.pitch = -0.18
 	eye.snap()
 	fridge.fresh_eggs()
+	fridge.rack.tidy_up()
 	hud.fade(false, 0.2)
 	hud.hint(Story.FELL.pick_random(), 1.3)
 	_falling = false
@@ -286,11 +388,24 @@ func _make_lessons() -> void:
 		{"text": Story.L_CALL, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 2 and at.y > 24.8 and not hero.has_seed, "done": func(at: Vector3) -> bool: return hero.has_seed or at.y > 29.0},
 		{"text": Story.L_BUTTER, "when": on.call(3, 12.4, -1.0), "done": func(at: Vector3) -> bool: return at.x < -6.6},
 		{"text": Story.L_JELLY, "when": on.call(3, -6.6, -1.0), "done": func(at: Vector3) -> bool: return at.y > 38.5},
-		{"text": Story.L_FLY, "point": Vector3(12.5, 49.9, 0.0), "label": "fly here", "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 4 and hero.can.bow, "done": func(at: Vector3) -> bool: return at.y > 49.5},
+		{"text": Story.L_FLY, "point": Vector3(12.6, 49.6, 0.0), "label": Story.FLY_HERE, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 4 and hero.can.bow, "done": func(at: Vector3) -> bool: return at.y > 49.5},
 		{"text": Story.L_PICKS, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 5 and at.x > 6.0 and hero.bow.left < 2.0, "done": func(_at: Vector3) -> bool: return hero.bow.left >= 2.0},
-		{"text": Story.L_ACROSS, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 5 and at.x > -5.0, "done": func(at: Vector3) -> bool: return at.x < -5.8},
-		{"text": Story.L_WEDGE, "when": on.call(5, -5.8, -1.0), "done": func(_at: Vector3) -> bool: return _rolling},
+		{"text": Story.L_ACROSS, "point": Vector3(-3.0, 49.6, 0.0), "label": Story.FLY_HERE, "when": on.call(5, -2.6, 1.0), "done": func(at: Vector3) -> bool: return at.x < -3.0},
+		{"text": Story.L_BAR, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 5 and at.x < -3.0 and at.x > -7.0 and not fridge.tin.is_open, "done": func(_at: Vector3) -> bool: return fridge.tin.is_open},
+		{"text": Story.L_TIN, "when": on.call(5, -12.6, -1.0), "done": func(at: Vector3) -> bool: return at.y > 58.0},
+		{"text": Story.L_ICE, "when": on.call(6, -12.4, 1.0), "done": func(at: Vector3) -> bool: return at.x > -8.6},
+		{"text": Story.L_FREEZE, "when": func(at: Vector3) -> bool: return _before_the_ice(at) and not seed_body.is_frozen(), "done": func(at: Vector3) -> bool: return seed_body.is_frozen() or at.y > 66.0},
+		{"text": Story.L_CUBE, "when": func(at: Vector3) -> bool: return _before_the_ice(at) and seed_body.is_frozen(), "done": func(at: Vector3) -> bool: return at.y > 66.8},
+		{"text": Story.L_BREAK, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.y > 66.8 and seed_body.is_frozen(), "done": func(_at: Vector3) -> bool: return hero.has_seed},
+		{"text": Story.L_DIAL, "point": Freezer.DIAL + Vector3(-0.6, 0, 0), "label": Story.DIAL, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.x > 8.8 and fridge.freezer.cold and _knows_way, "done": func(_at: Vector3) -> bool: return not fridge.freezer.cold},
+		{"text": Story.L_FLY, "point": Vector3(12.6, TOP - 0.4, 0.0), "label": Story.FLY_HERE, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.x > 8.8 and not fridge.freezer.cold, "done": func(at: Vector3) -> bool: return at.y > TOP - 0.5},
+		{"text": Story.L_RACK, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 7 and at.x > -5.8, "done": func(at: Vector3) -> bool: return at.x < -6.4},
+		{"text": Story.L_WEDGE, "when": on.call(7, -10.2, -1.0), "done": func(_at: Vector3) -> bool: return _rolling},
 	]
+
+
+func _before_the_ice(at: Vector3) -> bool:
+	return fridge.shelf_of(at.y) == 6 and at.x < Freezer.WALL and at.x > -8.6 and at.y < 66.0
 
 
 func _wall_open() -> bool:
@@ -421,6 +536,116 @@ func _give_bow(show_it: bool) -> void:
 	hud.fighting = true
 
 
+func _on_hooked(what: Node, _kind: String) -> void:
+	if what == fridge.tin.bar and not fridge.tin.is_open:
+		fridge.tin.pull(hero.bow.anchor)
+		if not hero.bow.pulling:  # he wanted to fly there, but it comes to him
+			hero.bow.let_go(false)
+
+
+# --- spring in the freezer -------------------------------------------------------------------------
+
+## Somebody touched the thermostat.
+func _thaw() -> void:
+	if stage != Stage.PLAY or _thawing:
+		return
+	_thawing = true
+	_talk += 1
+	var ice := fridge.freezer
+	hero.controllable = false
+	hero.velocity = Vector3.ZERO
+	hud.fighting = false
+	_end_lesson()
+	start_film()
+	Stats.keep()
+	hud.say("")
+	Sfx.play("clunk", 1.0)
+	_camera(Freezer.DIAL + Vector3(-5.6, 0.7, 1.8), Freezer.DIAL + Vector3(0, 0.1, 0), 40.0)
+	await _wait(0.5)
+	for i in 4:
+		create_tween().tween_property(ice.knob, "rotation:z", deg_to_rad(-104.0 + 52.0 * (i + 1)), 0.12)
+		Sfx.play("click", 1.0, 0.9 + i * 0.08)
+		await _wait(0.34)
+	Sfx.music(false)
+	Sfx.play("power_down", 1.0)
+	create_tween().tween_method(fridge.dim_freezer, 0.0, 0.85, 1.6)
+	eye.shake(0.35)
+	await _wait(2.0)
+	if not _skip:
+		_camera(Vector3(8.4, 66.4, 6.0), Vector3(15.6, 64.0, -2.6), 58.0)
+		_glide(Vector3(9.4, 65.0, 5.2), Vector3(15.6, 65.0, -2.2), 4.4, 54.0)
+		create_tween().tween_method(fridge.dim_freezer, 0.85, 0.0, 1.8)
+		create_tween().tween_method(fridge.warm_up, 0.0, 0.98, 3.8)
+		for i in 9:
+			Sfx.play("drip", 0.7, randf_range(0.8, 1.3))
+			await _wait(0.4)
+	if is_instance_valid(ice.plug):
+		Sfx.play("splash", 1.0)
+		eye.shake(0.4)
+		for i in 5:
+			Debris.puff(Vector3(randf_range(13.0, 17.4), 70.0, randf_range(-5.0, 5.0)), Color8(150, 214, 250), 16, 0.12, 3.0, Vector3.DOWN * 6.0)
+		ice.plug.queue_free()
+	await _wait(1.0)
+	await _popsicle_melts()
+	fridge.warm_up(1.0)
+	fridge.dim_freezer(0.0)
+	ice.finish_thaw()
+	if not hero.has_seed:
+		hero._catch_seed()
+	hud.say("")
+	Sfx.tune("music_fridge")
+	_take_over(eye.yaw if absf(hero.global_position.x - 14.0) > 5.0 else -PI * 0.5, -0.1)
+	hud.fighting = true
+
+
+func _popsicle_melts() -> void:
+	var ice := fridge.freezer
+	var at := Freezer.POPSICLE
+	var front := ice.popsicle.global_basis.z
+	if _skip:
+		return
+	_camera(at + front * 4.2 + Vector3.UP * 2.3, at + Vector3.UP * 1.9, 42.0)
+	_glide(at + front * 3.7 + Vector3.UP * 2.1, at + Vector3.UP * 1.8, 5.0, 40.0)
+	_say(Story.POP_WARM[0], Story.POP)
+	await _wait(1.2)
+	ice.show_popsicle(1)
+	Sfx.play("drip", 0.9, 0.7)
+	await _read()
+	_say(Story.POP_WARM[1], Story.POP)
+	for i in 4:
+		Debris.puff(at + front * 0.5 + Vector3(randf_range(-0.6, 0.6), 1.0, 0), [Color("e83e3c"), Color("fac842"), Color("60ba54")].pick_random(), 3, 0.08, 1.0)
+		Sfx.play("drip", 0.8, randf_range(0.6, 0.9))
+		await _wait(0.7)
+	await _read()
+	if _skip:
+		return
+	hud.say("")
+	var sink := create_tween()
+	sink.tween_property(ice.popsicle, "scale", Vector3(1.25, 0.12, 1.25), 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await _wait(0.9)
+	ice.popsicle.scale = Vector3.ONE
+	ice.show_popsicle(2)
+	Sfx.play("splat", 0.8, 0.7)
+	for c: Color in [Color("e83e3c"), Color("fac842"), Color("60ba54")]:
+		Debris.puff(at + Vector3.UP * 0.4, c, 10, 0.1, 3.4)
+	_glide(at + front * 3.2 + Vector3.UP * 2.0, at + Vector3.UP * 0.25, 1.6, 44.0)
+	await _wait(2.4)
+	_say(Story.POP_READS, Story.POP)
+	await _read()
+	if _skip:
+		return
+	_glide(at + front * 2.5 + Vector3.UP * 1.9, at + Vector3.UP * 1.45, 1.4, 46.0)
+	for line: String in Story.JOKE:
+		_say("\u201c%s\u201d" % tr(line), Story.POP)
+		await _read()
+		await _wait(0.4)
+	_glide(at + front * 3.4 + Vector3.UP * 1.8, at + Vector3.UP * 0.15, 1.2, 42.0)
+	_say(Story.POP_LAUGHS, Story.POP)
+	await _read()
+	_say(Story.POP_BYE, Story.POP)
+	await _read()
+
+
 # --- the way out ------------------------------------------------------------------------------------
 
 func _roll() -> void:
@@ -433,10 +658,10 @@ func _roll() -> void:
 	hud.set_slots({})
 	start_film()
 	Sfx.music(false)
-	if absf(hero.global_position.x - MELON_AT.x) < 3.6:  # out of the way
-		hero.place(Vector3(MELON_AT.x + 4.4, 50.05, -1.0), 0.0)
+	if hero.global_position.z < 6.0 and absf(hero.global_position.x - MELON_AT.x) < 3.4:  # out of the way
+		hero.place(Vector3(-16.7, TOP + 0.05, 1.2), 0.0)
 	hero._facing = PI  # everybody looks at the door
-	_camera(Vector3(-5.2, 52.4, -4.8), MELON_AT + Vector3(0.6, -0.6, 2.4), 56.0)
+	_camera(Vector3(-16.6, TOP + 5.6, -6.2), MELON_AT + Vector3(0.4, -1.0, 4.4), 62.0)
 	Sfx.play("slide", 1.0, 0.7)
 	var from := _melon.position
 	var to := Vector3(from.x, from.y, 4.0)
@@ -458,7 +683,7 @@ func _roll() -> void:
 	create_tween().tween_method(fridge.open_door, 0.0, 1.0, 2.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await _wait(0.7)
 	# He walks to the edge and sees the light.
-	var edge := Vector3(-8.0, 50.02, 5.6)
+	var edge := Vector3(-13.0, TOP + 0.02, 5.6)
 	hero.collision_mask = 0
 	hero.set_physics_process(false)
 	hero.bow.let_go(false)

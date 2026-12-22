@@ -11,6 +11,7 @@ var _no_title: Array[String] = []
 const SPOT := Vector3(19.2, 9.02, 3.5)
 
 var _cat: CatRig
+var _hero: HeroModel
 var _blur := CameraAttributesPractical.new()
 
 
@@ -18,7 +19,8 @@ func _ready() -> void:
 	Controls.setup()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var hero := HeroModel.new()
+	_hero = HeroModel.new()
+	var hero := _hero
 	add_child(hero)
 	hero.position = SPOT
 	hero.rotation.y = -PI * 0.5 - 0.45
@@ -49,7 +51,10 @@ func _ready() -> void:
 	add_child(_menu)
 	_menu.open("main")
 	_menu.picked.connect(_pick)
-	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page == "settings" else _title))
+	_menu.dressed.connect(func(look: String) -> void:
+		_hero.wear(look)
+		_hero.squash(-0.25))
+	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers"] else _title))
 	Sfx.tune("music_home")
 	Sfx.ambience("birds", self, Vector3(46, 16, 2), 0.5, 16.0)
 

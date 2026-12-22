@@ -90,6 +90,8 @@ func _setup() -> void:
 		hud.hint(Story.PHASE_2 if p == 2 else Story.PHASE_3, 3.0)
 		Sfx.hurry(1.04 if p == 2 else 1.09))
 	Save.reached(2, checkpoint)
+	hide_sticker("high", Vector3(-9.0, 19.3, -30.3))
+	hide_sticker("cat", Vector3(-36.5, 17.8, -10.2))
 
 
 func _open() -> void:
@@ -262,6 +264,8 @@ func _got_tag() -> void:
 		return
 	_busy = true
 	has_tag = true
+	if sneak.peeks <= 1:  # once it opens an eye no matter what he does
+		found_sticker("ninja")
 	stage = Stage.OPENING
 	hero.controllable = false
 	sneak.stop()
@@ -379,6 +383,8 @@ func _lose() -> void:
 		return
 	stage = Stage.OPENING
 	visits += 1
+	if visits == 1:
+		hide_sticker("lost", Stash.AT + Vector3(-7.0, 0.9, -3.7))
 	hero.controllable = false
 	hud.fighting = false
 	hud.boss_awake = false

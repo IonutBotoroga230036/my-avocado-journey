@@ -38,26 +38,26 @@ func safe_place(_near: Vector3) -> Vector3:
 	return Vector3.UP
 
 
-func add_body(b: VoxelBody) -> VoxelBody:
+func add_body(b: VoxelBody, parent: Node3D = null) -> VoxelBody:
 	bodies.append(b)
-	add_child(b)
+	(parent if parent else self as Node3D).add_child(b)
 	b.damaged.connect(_on_damaged)
 	return b
 
 
 ## Shorthand for a prop made in code instead of placed in the editor.
-func make(model: String, at: Vector3, size: float, how := VoxelBody.Anchor.LOOSE, sound := "wood", yaw := 0.0) -> VoxelBody:
+func make(model: String, at: Vector3, size: float, how := VoxelBody.Anchor.LOOSE, sound := "wood", yaw := 0.0, parent: Node3D = null) -> VoxelBody:
 	var b := VoxelBody.new()
 	b.kind = sound
 	b.setup(VoxelGrid.load_vox("res://assets/props/%s.vox" % model).duplicate_grid(), size, how, VoxelProp.PIVOT[how])
 	b.transform = Transform3D(Basis(Vector3.UP, yaw), at)
-	return add_body(b)
+	return add_body(b, parent)
 
 
 # --- building blocks ----------------------------------------------------------------
 
 ## `side` is the direction this part is seen from, see VoxelMesher.N.
-func _add_room_part(made: Array, at: Vector3, side: int, polish := {}) -> void:
+func _add_room_part(made: Array, at: Vector3, side: int, polish := {}, voxel := 0.15, parent: Node3D = null) -> VoxelBody:
 	var b := VoxelBody.new()
 	b.kind = "stone"
 	b.toughness = 1.25
@@ -65,9 +65,9 @@ func _add_room_part(made: Array, at: Vector3, side: int, polish := {}) -> void:
 	b.flat_side = side
 	b.picture = made[1]
 	b.polish = polish
-	b.setup(made[0], 0.15, VoxelBody.Anchor.ROOM)
+	b.setup(made[0], voxel, VoxelBody.Anchor.ROOM)
 	b.position = at
-	add_body(b)
+	return add_body(b, parent)
 
 
 func _add_blocker(at: Vector3, size: Vector3) -> void:

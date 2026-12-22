@@ -37,7 +37,7 @@ func _ready() -> void:
 	_mm.use_colors = true
 	_mm.mesh = box
 	_mm.instance_count = MAX
-	_mm.custom_aabb = AABB(Vector3(-40, -5, -40), Vector3(80, 60, 80))
+	_mm.custom_aabb = AABB(Vector3(-40, -5, -40), Vector3(80, 100, 80))
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = _mm
 	mi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

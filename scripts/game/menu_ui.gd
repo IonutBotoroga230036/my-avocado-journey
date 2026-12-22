@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Main menu, pause menu, chapter list and settings. One panel, several pages.
 
 signal turned(page: String)
+signal dressed(look: String)  ## he puts on another sticker
 signal picked(what: String)  ## "new", "continue", "resume", "restart", "menu", "quit" or "chapter:2"
 
 const QUALITY := ["Low", "Medium", "High"]
@@ -42,6 +43,7 @@ func open(page: String) -> void:
 		"chapters": _show_chapters()
 		"settings": _show_settings()
 		"name": _show_name()
+		"stickers": _show_stickers()
 
 
 func close() -> void:
@@ -53,7 +55,7 @@ func close() -> void:
 
 ## Esc or B: one step back. Returns false when there is nowhere to go back to.
 func back() -> bool:
-	if _where in ["settings", "chapters", "name"]:
+	if _where in ["settings", "chapters", "name", "stickers"]:
 		open(home)
 		return true
 	return false
@@ -119,6 +121,7 @@ func _show_main() -> void:
 		_button(list, "Continue", _say("continue"))
 	_button(list, "New game", func() -> void: open("name"))
 	_button(list, "Chapters", func() -> void: open("chapters"))
+	_button(list, "Stickers", func() -> void: open("stickers"))
 	_button(list, "Settings", func() -> void: open("settings"))
 	_button(list, "Quit", _say("quit"))
 	_focus_first(list)
@@ -162,6 +165,72 @@ func _show_name() -> void:
 		edit.grab_focus.call_deferred()
 	else:
 		go.grab_focus.call_deferred()
+
+
+## The album. What he has found he can wear, for the rest there is a hint.
+func _show_stickers() -> void:
+	var list := _column(true, 700)
+	var have := Sticker.found()
+	_title(list, tr("Stickers") + "  %d / %d" % [have.size(), Sticker.LOOKS.size()], 52)
+	var panel := PanelContainer.new()
+	list.add_child(panel)
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 12)
+	panel.add_child(rows)
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	rows.add_child(grid)
+	var words := Label.new()
+	words.custom_minimum_size = Vector2(640, 74)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.add_theme_font_size_override("font_size", 26)
+	rows.add_child(words)
+	var now := [str(Save.read("progress", "sticker"))]
+	var worn: Button
+	for look: String in Sticker.LOOKS:
+		var got := have.has(look)
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(122, 86)
+		b.draw.connect(func() -> void: _draw_look(b, look, got, now[0] == look))
+		b.mouse_entered.connect(b.grab_focus)
+		b.focus_entered.connect(func() -> void:
+			Sfx.play("ui", 0.25, 1.4)
+			var all: Dictionary = Sticker.LOOKS[look]
+			words.text = "%s.  %s" % [tr(all.top), tr(all.bottom)] if got and look != "plain" else tr(all.where))
+		b.pressed.connect(func() -> void:
+			if not got:
+				Sfx.play("tink", 0.6)
+				return
+			now[0] = look
+			Save.write("progress", "sticker", look)
+			Sfx.play("peel", 0.8)
+			dressed.emit(look)
+			for other in grid.get_children():
+				(other as Control).queue_redraw())
+		grid.add_child(b)
+		if look == now[0]:
+			worn = b
+	_button(list, "Back", back)
+	if worn:
+		worn.grab_focus.call_deferred()
+
+
+func _draw_look(b: Button, look: String, got: bool, worn: bool) -> void:
+	var size := Vector2(108, 72)
+	var at := (b.size - size) * 0.5
+	if got:
+		b.draw_set_transform(at)
+		Sticker.paint(b, Story.hero_name(), look, size, at)
+	else:
+		b.draw_set_transform(b.size * 0.5, 0.0, Vector2(1.48, 1.0))
+		b.draw_circle(Vector2.ZERO, 34.0, Color(Ui.INK, 0.22))
+		b.draw_set_transform(Vector2.ZERO)
+		b.draw_string(Ui.bold(), Vector2(0, b.size.y * 0.5 + 14), "?", HORIZONTAL_ALIGNMENT_CENTER, b.size.x, 40, Color(Ui.INK, 0.45))
+	if worn:
+		b.draw_set_transform(Vector2.ZERO)
+		b.draw_rect(Rect2(Vector2(3, 3), b.size - Vector2(6, 6)), Ui.RUST, false, 6)
 
 
 func _show_pause() -> void:

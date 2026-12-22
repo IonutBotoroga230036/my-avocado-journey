@@ -12,6 +12,9 @@ const SHADER := preload("res://shaders/hero.gdshader")
 const HEIGHT := 1.7
 const UNIT := HEIGHT / 5.128  ## Blender units to game units
 const LEG := 0.58  ## how much of that is legs
+const HAT_VOXEL := 0.033
+const HAT_DROP := {"headband": 0.40, "ears": 0.14, "cap": 0.10, "halo": -0.05}  ## some sit deeper
+const HAT_AT := Vector3(0.0, 4.62, -0.42)  ## in his Blender units
 const BOW_VOXEL := 0.036
 const BOW_GRIP := 12.0  ## where the hand goes, in voxels from the string side
 # From assets/hero/hero.json, written by tools/build_hero.py
@@ -77,6 +80,8 @@ var loaded := true
 var _shot := 0.0
 var _hide := 0.0
 var _sticker: MeshInstance3D
+var _hat: MeshInstance3D
+var _hat_place := Transform3D.IDENTITY
 
 
 func _ready() -> void:
@@ -159,7 +164,6 @@ func _stick_on() -> void:
 	_sticker = MeshInstance3D.new()
 	_sticker.mesh = Sticker.patch(_full, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector2(11.5, 21.0), Vector2(18.0, 12.0))
 	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = Sticker.picture(self, Story.hero_name(), str(Save.read("progress", "sticker")))
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	mat.alpha_scissor_threshold = 0.5
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -171,6 +175,26 @@ func _stick_on() -> void:
 	_skeleton.add_child(holder)
 	holder.add_child(_sticker)
 	_sticker.transform = _skeleton.get_bone_global_rest(_skeleton.find_bone("Spine1")).affine_inverse()
+	_hat = MeshInstance3D.new()
+	_hat.material_override = VoxelBody.MATERIAL
+	var head := BoneAttachment3D.new()
+	head.bone_name = "Head"
+	_skeleton.add_child(head)
+	head.add_child(_hat)
+	_hat_place = _skeleton.get_bone_global_rest(_skeleton.find_bone("Head")).affine_inverse() * Transform3D(Basis(Vector3.RIGHT, -0.06), HAT_AT - Vector3.UP * ARMATURE_HEIGHT)
+	_hat.transform = _hat_place
+	wear(str(Save.read("progress", "sticker")))
+
+
+## Another sticker on his back, and what comes with it on his head.
+func wear(look: String) -> void:
+	(_sticker.material_override as StandardMaterial3D).albedo_texture = Sticker.picture(self, Story.hero_name(), look)
+	var hat := str((Sticker.LOOKS.get(look, Sticker.LOOKS.plain) as Dictionary).hat)
+	_hat.visible = hat != ""
+	if hat != "":
+		_hat.position = _hat_place.origin - _hat_place.basis.y.normalized() * float(HAT_DROP.get(hat, 0.0))
+		var g := VoxelGrid.load_vox("res://assets/props/hats/%s.vox" % hat)
+		_hat.mesh = VoxelMesher.whole_mesh(g, HAT_VOXEL / UNIT, Vector3(-g.nx * 0.5, 0, -(19.5 if hat == "headband" else g.nz * 0.5)) * HAT_VOXEL / UNIT)
 
 
 func _show_bow() -> void:

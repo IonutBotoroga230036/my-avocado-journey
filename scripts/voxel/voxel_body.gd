@@ -8,6 +8,8 @@ signal yanked  ## pulled by the string
 @warning_ignore("unused_signal")
 signal stepped_on  ## the avocado stands on it, sent by avocado.gd
 signal burst(at: Vector3)  ## a thrown object hit something
+@warning_ignore("unused_signal")
+signal knocked(speed: float)  ## the seed hit it, sent by seed.gd
 
 enum Anchor { FLOOR, CEILING, BACK, LOOSE, ROOM }
 
@@ -32,6 +34,8 @@ var heavy := false  ## solid enough to knock a cat silly
 var kind := "wood"  ## picks the breaking sound
 var loot := ""  ## what falls out when it breaks
 var surface := ""  ## "jelly" bounces, "butter" slides
+var slick := false  ## hard and smooth: no toothpick sticks in it
+var look: ShaderMaterial  ## its own material instead of the usual one
 var ruined := false  ## already counted as broken
 var missile := false  ## thrown by the cat: bursts on impact
 var see_through := false  ## room parts that may fade when they block the view
@@ -277,6 +281,8 @@ func _show_room(job: VoxelJob) -> void:
 
 
 func _material() -> Material:
+	if look:
+		return look
 	if anchor == Anchor.ROOM and not see_through:
 		return _own_material if _own_material else MATERIAL
 	return SHINY.get(kind, PROP_MATERIAL)

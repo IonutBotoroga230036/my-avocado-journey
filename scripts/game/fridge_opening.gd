@@ -105,14 +105,14 @@ func play() -> void:
 	# 1. From inside: the door opens, a hand puts him on the top shelf.
 	if game._skip: return
 	game.show_melon(false)
-	var spot := Vector3(-9.2, 50.0, 2.2)
+	var spot := Vector3(-12.4, FridgeChapter.TOP, 2.2)
 	fridge.open_door(0.0)
 	_whole.visible = true
 	_whole.rotation = Vector3(0, 0.5, 0)
 	_hand.visible = true
 	_hand.rotation = Vector3(0.35, PI, 0)
 	_carry(spot + Vector3(0.6, 5.0, 9.0))
-	game._camera(Vector3(-11.6, 51.1, -3.6), Vector3(-7.6, 52.3, 7.0), 58.0)
+	game._camera(Vector3(-14.8, FridgeChapter.TOP + 1.1, -3.6), Vector3(-10.8, FridgeChapter.TOP + 2.3, 7.0), 58.0)
 	hud.say("")
 	hud.fade(false, 0.5)
 	await game._wait(0.5)

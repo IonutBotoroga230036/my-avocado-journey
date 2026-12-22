@@ -6,6 +6,8 @@ A story-driven game in which everything is made of voxels and everything can be 
 
 ![The fridge](docs/fridge.png)
 
+![The freezer](docs/freezer.png)
+
 ![The kitchen, early in the morning](docs/sneaking.png)
 
 ![The kitchen, a bit later](docs/screenshot.png)
@@ -39,7 +41,13 @@ On a receipt, S (or X) saves it as a picture in your Pictures folder.
 
 ## Chapter 1: The Fridge
 
-Mom comes home, the avocado gets cut in half, and the half with the seed wakes up in the vegetable drawer. Six shelves up is the only way out. Every shelf teaches something: climbing, dashing, throwing, being light without the seed, butter, jelly, and finally the bow.
+Mom comes home, the avocado gets cut in half, and the half with the seed wakes up in the vegetable drawer. The only way out is at the very top, eight shelves up. Every shelf teaches something: climbing, dashing, throwing, being light without the seed, butter, jelly, and the bow. Then it gets colder:
+
+- **Shelf 6:** salami, and a drawbridge made of chocolate. A toothpick high up in it pulls it over.
+- **Shelf 7, the freezer:** everything that lies still turns to ice. That is a problem, and also the way up. It goes for him, too.
+- **Shelf 8:** the way leads over the bottles in the door. They wobble more the longer you stand on them.
+
+Toothpicks stick in food, not in glass, plastic or ice. A slice of cheese on an edge means: this one holds.
 
 Falling puts you back at the last spot. Continue in the menu takes you to the shelf you had reached.
 
@@ -71,9 +79,13 @@ He steps out of the fridge at the very top. The curtains are closed, the cat is 
 - "Come here" makes small things fly to you, drags chairs, and rips chunks out of anything fixed.
 - **Tap** "take me there" instead of holding it and a bit of string stays behind. Cats cannot resist string.
 - You have **two toothpicks**. They grow back while you stand on the ground.
-- Every chapter gives him one toy and takes it away at the end. The bow does not fit through the cat flap.
+- Every chapter gives him one toy and takes it away at the end. He leaves the string to the cat.
 
 At the end of each chapter you get a receipt with everything you did.
+
+## Hidden stickers
+
+There are 14 of them: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
 ## Change things without code
 
@@ -88,7 +100,10 @@ At the end of each chapter you get a receipt with everything you did.
 | How well the cat hears, and how loud everything is | The list at the top of `scripts/game/sneak.gd` |
 | The light in the kitchen, dark and sunny | `scenes/kitchen_light.tscn`, and `MOODS` in `scripts/level/kitchen.gd` |
 | Shelves, holes and light of the fridge | The lists at the top of `scripts/level/fridge.gd` |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine` |
+| How long it takes to freeze, how slippery ice is | `CHILL` in `scripts/level/freezer.gd`, **Butter and ice** on the Avocado |
+| Which bottles stand in the door, and when they tip over | The top of `scripts/level/door_rack.gd` |
+| Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: `_hide_stickers` in `fridge_chapter.gd` |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats` |
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
@@ -104,7 +119,7 @@ scripts/player/  avocado, seed, bow and string, camera
 scripts/cat/     cat.gd is the brain, cat_rig.gd is the body
 scripts/level/   the rooms and pickups
 scripts/game/    story text, game flow, menus, HUD, sound, saving, statistics, receipt
-assets/hero/     your original 2023 avocado, converted from avocado.blend
+assets/hero/     your original 2023 avocado, converted from avocado.blend. the_first_one.glb is him exactly as he came out of Blender
 tools/           Python scripts that generated the assets
 docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list
 ```

@@ -10,6 +10,11 @@ const ORANGE := Color(1.0, 0.62, 0.22)
 const RUST := Color(0.70, 0.32, 0.08)
 
 
+## A text in the language of the player. For places that cannot call tr().
+static func words(text: String) -> String:
+	return TranslationServer.translate(text)
+
+
 static func bold() -> Font:
 	return BOLD
 

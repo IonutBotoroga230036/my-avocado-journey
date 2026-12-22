@@ -6,11 +6,49 @@ extends RefCounted
 
 const SIZE := Vector2i(384, 256)
 
-## Every look: rim, middle, letters, small line above, small line below.
-## The first one is what he starts with, the others are hidden in the game.
+## Every look: rim, middle and letters, the small line above and below his name, something to
+## wear, and a hint where it is hidden. The first one is what he starts with.
 const LOOKS := {
-	"plain": [Color("f7f3e4"), Color("2f6b2c"), Color("fdf7e2"), "HASS AVOCADO", "#4046"],
+	"plain": {"colors": [Color("f7f3e4"), Color("2f6b2c"), Color("fdf7e2")], "top": "HASS AVOCADO", "bottom": "#4046", "hat": "", "where": "This is how they sell them."},
+	"bio": {"colors": [Color("e9f6d2"), Color("5b9a34"), Color("f8ffe6")], "top": "100% ORGANIC", "bottom": "#94046", "hat": "sprout", "where": "The Fridge. Look behind you."},
+	"free": {"colors": [Color("fff3d6"), Color("d9822b"), Color("fff8e4")], "top": "FREE RANGE", "bottom": "NEVER IN A CAGE", "hat": "shell", "where": "The Fridge. One bottle of milk stands apart from the others."},
+	"sale": {"colors": [Color("ffe24a"), Color("d3302b"), Color("fff2a8")], "top": "REDUCED", "bottom": "- 50 %", "hat": "paper", "where": "The Fridge. Dad keeps something in his leftovers."},
+	"sweet": {"colors": [Color("ffe6f0"), Color("e06aa0"), Color("fff4f9")], "top": "EXTRA SWEET", "bottom": "MAY CONTAIN NUTS", "hat": "cherry", "where": "The Fridge. There is something in the cake."},
+	"chef": {"colors": [Color("e8c35a"), Color("26262c"), Color("f3dc94")], "top": "CHEF'S CHOICE", "bottom": "SERVES ONE", "hat": "chef", "where": "The Fridge. The broccoli at dinner has the best view."},
+	"made": {"colors": [Color("f3e3c4"), Color("3a6ea8"), Color("fff6e2")], "top": "HANDMADE", "bottom": "WITH LOVE", "hat": "thimble", "where": "The Fridge. Behind the biggest yarn in the biscuit tin."},
+	"frozen": {"colors": [Color("eafaff"), Color("3f9fd6"), Color("f2fcff")], "top": "KEEP FROZEN", "bottom": "BELOW -18", "hat": "bobble", "where": "The Fridge. Go into the freezer and do nothing at all."},
+	"top": {"colors": [Color("f4d77a"), Color("6c3f96"), Color("fbeaad")], "top": "TOP SHELF", "bottom": "PREMIUM", "hat": "crown", "where": "The Fridge. On the most expensive thing in it."},
+	"lemon": {"colors": [Color("fff7b0"), Color("e0b21c"), Color("fffce0")], "top": "NOT A LEMON", "bottom": "PROMISE", "hat": "peel", "where": "The Fridge. Annoy somebody who is ninety days old."},
+	"ninja": {"colors": [Color("b9bdcc"), Color("17171d"), Color("dfe2f0")], "top": "NEVER SEEN", "bottom": "BY ANYBODY", "hat": "headband", "where": "The Kitchen. Take the tag, and give the cat no reason to open an eye."},
+	"high": {"colors": [Color("dcefff"), Color("e3532f"), Color("fff5ea")], "top": "HIGH QUALITY", "bottom": "HANDLE WITH CARE", "hat": "propeller", "where": "The Kitchen. Closer to the ceiling than to the floor."},
+	"cat": {"colors": [Color("f4c9d2"), Color("4c4a5e"), Color("fff0f3")], "top": "CAT APPROVED", "bottom": "9 OUT OF 10", "hat": "ears", "where": "The Kitchen. Its second favourite place."},
+	"lost": {"colors": [Color("d8cfc0"), Color("8a4b35"), Color("fff1dc")], "top": "LOST PROPERTY", "bottom": "NO REFUNDS", "hat": "cap", "where": "The Kitchen. You only find this one if you lose."},
+	"over": {"colors": [Color("e8cf9a"), Color("5a3a1e"), Color("f7e3b8")], "top": "OVERRIPE", "bottom": "BEST BEFORE: NO", "hat": "halo", "where": "Finish both chapters in overripe mode."},
 }
+
+
+static func found() -> Array:
+	var list: Array = (Save.read("progress", "stickers") as Array).duplicate()
+	if not list.has("plain"):
+		list.push_front("plain")
+	return list
+
+
+static func has(look: String) -> bool:
+	return found().has(look)
+
+
+## He keeps it and puts it on right away. Returns false when he had it already.
+static func give(look: String, hero: HeroModel = null) -> bool:
+	if has(look):
+		return false
+	Save.write("progress", "stickers", found() + [look])
+	Save.write("progress", "sticker", look)
+	Stats.add("stickers")
+	if hero:
+		hero.wear(look)
+		hero.squash(-0.3)
+	return true
 
 
 ## A texture that draws itself once. `keeper` is any node in the scene, it owns the little stage.
@@ -29,22 +67,23 @@ static func picture(keeper: Node, name: String, look := "plain") -> Texture2D:
 
 
 ## Paints the sticker onto any control, as big as `size`.
-static func paint(c: Control, name: String, look: String, size: Vector2) -> void:
-	var l: Array = LOOKS.get(look, LOOKS.plain)
+static func paint(c: Control, name: String, look: String, size: Vector2, at := Vector2.ZERO) -> void:
+	var all: Dictionary = LOOKS.get(look, LOOKS.plain)
+	var l: Array = all.colors
 	var k := size.x / 384.0
-	c.draw_set_transform(size * 0.5, 0.0, Vector2(1.48, 1.0))
+	c.draw_set_transform(at + size * 0.5, 0.0, Vector2(1.48, 1.0))
 	c.draw_circle(Vector2.ZERO, 124.0 * k, Color(0, 0, 0, 0.25))
 	c.draw_circle(Vector2.ZERO, 121.0 * k, l[0])
 	c.draw_circle(Vector2.ZERO, 108.0 * k, l[1])
-	c.draw_set_transform(Vector2.ZERO)
+	c.draw_set_transform(at)
 	c.draw_rect(Rect2(size.x * 0.5 - 165 * k, size.y * 0.5 - 38 * k, 330 * k, 76 * k), l[0])
 	var big := Ui.bold()
 	var points := 76
 	while points > 20 and big.get_string_size(name, HORIZONTAL_ALIGNMENT_CENTER, -1, int(points * k)).x > 312.0 * k:
 		points -= 2
 	c.draw_string(big, Vector2(0, size.y * 0.5 + points * 0.34 * k), name, HORIZONTAL_ALIGNMENT_CENTER, size.x, int(points * k), l[1])
-	c.draw_string(big, Vector2(0, size.y * 0.5 - 56 * k), l[3], HORIZONTAL_ALIGNMENT_CENTER, size.x, int(25 * k), l[2])
-	c.draw_string(big, Vector2(0, size.y * 0.5 + 80 * k), l[4], HORIZONTAL_ALIGNMENT_CENTER, size.x, int(30 * k), l[2])
+	c.draw_string(big, Vector2(0, size.y * 0.5 - 56 * k), Ui.words(all.top), HORIZONTAL_ALIGNMENT_CENTER, size.x, int(25 * k), l[2])
+	c.draw_string(big, Vector2(0, size.y * 0.5 + 80 * k), Ui.words(all.bottom), HORIZONTAL_ALIGNMENT_CENTER, size.x, int((30 if str(all.bottom).length() < 10 else 21) * k), l[2])
 
 
 ## A mesh that lies on the back of a voxel body like paper. `middle` and `size` in voxels.

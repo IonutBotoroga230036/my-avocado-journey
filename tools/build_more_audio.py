@@ -82,3 +82,25 @@ out("birds", room(morning, .8, .3, 6000)[:len(morning)] + lp(noise(14.0), 700) *
 rr = noise(.7); grains = (rng.uniform(0, 1, len(rr)) < .02) * rng.uniform(.4, 1, len(rr))
 out("rip", bp(rr, 900, 6500) * (.35 + 5 * lp(grains, 260)) * np.linspace(.4, 1, len(rr)) * env(len(rr), .01, 1.4, 1.5), .6)
 out("whoosh", bp(noise(.5), 250, 1900) * np.sin(np.pi * np.linspace(0, 1, int(SR * .5))) ** 2, .5)
+
+# --- 0.7: ice, bottles and a very cold little tune (the one Mom hums, played on icicles)
+def bell(m, sec=2.6): f = midi(m); x = t(sec); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 2.2) + .34 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 5) + .16 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-x * 9)) * np.minimum(1, np.arange(len(x)) / 60)
+def pad(m, sec): x = t(sec); f = midi(m); y = sum(np.sin(2 * np.pi * f * k * x * (1 + .0012 * d)) / k for k in (1, 2, 3) for d in (-1, 1)); return lp(y * np.sin(np.pi * np.linspace(0, 1, len(x))) ** .7, 900)
+s = Song(92, 16, 3)
+cold = [(50, 57, 65), (50, 57, 65), (48, 55, 64), (48, 55, 64), (46, 53, 62), (46, 53, 62), (45, 52, 61), (45, 52, 61), (43, 50, 58), (43, 50, 58), (50, 57, 65), (50, 57, 65), (45, 52, 61), (45, 52, 61), (50, 57, 62), (50, 57, 62)]
+air = [(0, 81, 0), (2, 86, 0), (3, 85, 0), (4, 83, 0), (5, 81, 0), (6, 79, 0), (8, 81, 0), (9, 79, 0), (12, 77, 0), (14, 81, 0), (15, 79, 0), (16, 77, 0), (17, 74, 0), (18, 76, 0), (21, 73, 0), (24, 74, 0), (26, 82, 0), (27, 81, 0), (28, 79, 0), (29, 77, 0), (30, 81, 0), (33, 77, 0), (36, 76, 0), (38, 79, 0), (39, 77, 0), (40, 76, 0), (41, 73, 0), (42, 74, 0)]
+for b, ch in enumerate(cold):
+    if b % 2 == 0:
+        for m in ch: s.put(pad(m, 60 / 92 * 6.2), b * 3, .11)
+    for i, k in enumerate((0, 1, 2, 1, 2, 1)): s.put(bell(ch[k] + 24, 1.4), b * 3 + i * .5, .05 if i else .08, .004)
+for beat, m, _ in air: s.put(bell(m), beat, .30, .006); s.put(bell(m + 12, 1.2), beat + .04, .05)
+out("music_ice", s.finish(2.8, .42, 6500), .6, True)
+roll = np.zeros(int(SR * 2.8))
+for k in range(420):
+    at = rng.uniform(0, 1) ** .8 * 2.5; g = np.exp(-((at - .8) / .9) ** 2) * rng.uniform(.2, 1); p = ping(rng.uniform(900, 2600), .07, ((1, 1), (1.7, .5)), .10) * g; i = int(at * SR); roll[i:i + len(p)] += p[:len(roll) - i]
+out("peas", roll + lp(noise(2.8), 260) * np.exp(-((t(2.8) - .9) / .8) ** 2) * 1.4, .7)
+sp = noise(.9); out("splash", mix((bp(sp, 400, 3800) * env(len(sp), .004, .5, 3), 0), *[(sweep(rng.uniform(500, 900), rng.uniform(1200, 2200), .06, .6) * env(int(SR * .06), .003, .05) * .35, rng.uniform(.05, .6)) for i in range(12)]), .65)
+x = t(2.2); down = 50 * np.exp(-x * 1.1) + 9; ph = 2 * np.pi * np.cumsum(down) / SR; shudder = 1 + .5 * np.sin(2 * np.pi * (13 * np.exp(-x * .9)) * x)
+out("power_down", (np.sin(ph) + .7 * np.sin(2 * ph) + .4 * np.sin(4 * ph) + .25 * np.sin(6 * ph)) * shudder * np.clip(1 - x / 2.2, 0, 1) ** .6 + mix((burst(200, 1500, .2, .09) * 1.6, 1.9), (np.zeros(len(x)), 0))[:len(x)], .7)
+out("cork", mix((burst(300, 2400, .12, .05) * 1.4, 0), (sweep(240, 900, .09, .5) * env(int(SR * .09), .002, .08), 0), (hp(noise(1.1), 4200) * env(int(SR * 1.1), .02, .9, 3) * .35, .06)), .8)
+out("sticker", mix((bp(noise(.12), 2200, 9000) * np.linspace(.3, 1, int(SR * .12)) * .5, 0), *[(ping(midi(m), .7, ((1, 1), (3.0, .25), (5.8, .1)), .8) * .7, .12 + i * .085) for i, m in enumerate((74, 78, 81, 86))]), .6)

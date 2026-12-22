@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/ice.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/clear = 0.72
+shader_parameter/bend = 0.03
+shader_parameter/blur = 1.2
+shader_parameter/see_through = 1.0
