@@ -91,16 +91,16 @@ func _lens(blur_from: float) -> void:
 func play() -> void:
 	var fridge := game.fridge
 	var hud := game.hud
-	hud.cinema(true)
 	game.hero.visible = false
 	Sfx.music(false)
 	Sfx.play("door", 0.7, 0.8)
 	await game._wait(0.9)
 	Sfx.play("hum", 0.75)
-	hud.say(Story.OPENING_1)
+	game._say(Story.OPENING_1)
 	await game._wait(1.6)
 	Sfx.play("crinkle", 0.8)
 	await game._wait(1.5)
+	await game._read()
 
 	# 1. From inside: the door opens, a hand puts him on the top shelf.
 	if game._skip: return
@@ -128,8 +128,8 @@ func play() -> void:
 	await game._wait(0.55)
 	Sfx.play("door", 1.0, 0.85)
 	await game._wait(0.9)
-	hud.say(Story.OPENING_2)
-	await game._wait(2.4)
+	game._say(Story.OPENING_2)
+	await game._read()
 	hud.say("")
 	await hud.fade(true, 0.4, Color(0.02, 0.02, 0.03))
 
@@ -147,7 +147,7 @@ func play() -> void:
 	game._camera(SET + Vector3(-2.6, 2.6, 4.4), SET + Vector3(0.3, 0.7, 0), 44.0)
 	game._glide(SET + Vector3(-1.4, 2.4, 3.9), SET + Vector3(0.2, 0.6, 0), 3.4, 40.0)
 	hud.fade(false, 0.35)
-	hud.say(Story.OPENING_3)
+	game._say(Story.OPENING_3)
 	await game._wait(1.3)
 	await _go(_fist, SET + Vector3(2.1, 2.5, 0.2), 0.9)
 	await game._wait(0.45)
@@ -175,8 +175,8 @@ func play() -> void:
 	away.tween_method(func(k: float) -> void:
 		_hand.global_position = (SET + Vector3(1.0, 0.9, 0.9)).lerp(SET + Vector3(4.5, 6.5, 5.0), k * k)
 		_other.global_position = _hand.global_position + grip, 0.0, 1.0, 1.1)
-	hud.say(Story.OPENING_4)
-	await game._wait(3.0)
+	game._say(Story.OPENING_4)
+	await game._read()
 	hud.say("")
 	await hud.fade(true, 0.5, Color(0.02, 0.02, 0.03))
 

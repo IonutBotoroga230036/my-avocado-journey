@@ -12,6 +12,8 @@ const SHADER := preload("res://shaders/hero.gdshader")
 const HEIGHT := 1.7
 const UNIT := HEIGHT / 5.128  ## Blender units to game units
 const LEG := 0.58  ## how much of that is legs
+const BOW_VOXEL := 0.036
+const BOW_GRIP := 12.0  ## where the hand goes, in voxels from the string side
 # From assets/hero/hero.json, written by tools/build_hero.py
 const ARMATURE_HEIGHT := 1.85155
 const BODY_ORIGIN := Vector3(-1.13592, 1.79995, -1.05663)
@@ -37,6 +39,7 @@ var has_seed := true:
 		has_seed = value
 		_update_seed()
 var panic := false
+var slip := 0.0  ## no grip: arms flailing
 var hanging := false  ## both arms up, on the string or on a ledge
 var has_bow := false:
 	set(value):
@@ -66,8 +69,12 @@ var _mood := Mood.HAPPY
 var _mood_time := 0.0
 var _rig: Node3D
 var _bow: MeshInstance3D
-var _bow_held: MeshInstance3D
+var _bow_held: Node3D
+var _loaded: MeshInstance3D  ## the toothpick on the string
+var _hand: BoneAttachment3D
+var loaded := true
 var _shot := 0.0
+var _sticker: MeshInstance3D
 
 
 func _ready() -> void:
@@ -114,25 +121,54 @@ func _ready() -> void:
 	add_child(overhead_seed)
 	pose = HeroPose.new()
 	_skeleton.add_child(pose)
+	_stick_on()
 	_bow = MeshInstance3D.new()
-	_bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), 0.2)
+	_bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), BOW_VOXEL / UNIT)
 	_bow.material_override = VoxelBody.MATERIAL
 	var back := BoneAttachment3D.new()
 	back.bone_name = "Spine2"
 	_skeleton.add_child(back)
 	back.add_child(_bow)
-	_bow_held = MeshInstance3D.new()
-	_bow_held.mesh = _bow.mesh
-	_bow_held.material_override = VoxelBody.MATERIAL
-	var hand := BoneAttachment3D.new()
-	hand.bone_name = "Hand.L"
-	_skeleton.add_child(hand)
-	hand.add_child(_bow_held)
-	_bow_held.rotation = Vector3(0.0, 0.0, -PI * 0.5)
-	_bow_held.position = Vector3(-0.75, 0.12, 0.0)
+	# In his hand it always stays upright, so it hangs on the model and only follows the hand.
+	_bow_held = Node3D.new()
+	_bow_held.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(_bow_held)
+	var grid := VoxelGrid.load_vox("res://assets/props/bow.vox")
+	var held := MeshInstance3D.new()
+	held.mesh = VoxelMesher.whole_mesh(grid, BOW_VOXEL, Vector3(-grid.nx * 0.5, -grid.ny * 0.5, -BOW_GRIP) * BOW_VOXEL)
+	held.material_override = VoxelBody.MATERIAL
+	held.rotation.y = PI
+	_bow_held.add_child(held)
+	_loaded = MeshInstance3D.new()
+	_loaded.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/arrow.vox"), 0.05)
+	_loaded.material_override = VoxelBody.MATERIAL
+	_loaded.position = Vector3(0, 0.06, -0.02)
+	_bow_held.add_child(_loaded)
+	_hand = BoneAttachment3D.new()  # knows about the arm poses, unlike the skeleton itself
+	_hand.bone_name = "Hand.L"
+	_skeleton.add_child(_hand)
 	_show_bow()
 	_update_seed()
 	_anim.play("Idle")
+
+
+## The sticker with his name, low on his back where no bite ever reaches.
+func _stick_on() -> void:
+	_sticker = MeshInstance3D.new()
+	_sticker.mesh = Sticker.patch(_full, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector2(11.5, 21.0), Vector2(18.0, 12.0))
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = Sticker.picture(self, Story.hero_name(), str(Save.read("progress", "sticker")))
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mat.alpha_scissor_threshold = 0.5
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 0.45
+	_sticker.material_override = mat
+	_sticker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var holder := BoneAttachment3D.new()
+	holder.bone_name = "Spine1"
+	_skeleton.add_child(holder)
+	holder.add_child(_sticker)
+	_sticker.transform = _skeleton.get_bone_global_rest(_skeleton.find_bone("Spine1")).affine_inverse()
 
 
 func _show_bow() -> void:
@@ -328,11 +364,17 @@ func _process(delta: float) -> void:
 	_rig.scale = Vector3(1.0 + s * 0.6, 1.0 - s, 1.0 + s * 0.6) * UNIT
 	_rig.position.y = -(1.0 - pose.legs) * LEG
 	_shot -= delta
-	pose.shoot = move_toward(pose.shoot, 1.0 if _shot > 0.0 else 0.0, delta * 14.0)
-	pose.panic = move_toward(pose.panic, 1.0 if panic and charge <= 0.0 and not hanging and _shot <= 0.0 else 0.0, delta * 7.0)
+	# With the bow in hand the arm is always half raised, and goes all the way up for a shot.
+	var ready_to_shoot := 0.62 if has_bow and bow_in_hand and not hanging and charge <= 0.0 else 0.0
+	pose.shoot = move_toward(pose.shoot, 1.0 if _shot > 0.0 else ready_to_shoot, delta * (14.0 if _shot > 0.0 else 7.0))
+	pose.panic = move_toward(pose.panic, 1.0 if (panic or slip > 0.4) and charge <= 0.0 and not hanging and _shot <= 0.0 else 0.0, delta * 7.0)
 	pose.carry = move_toward(pose.carry, 1.0 if (has_seed and charge > 0.0) or (hanging and _shot <= 0.0) else 0.0, delta * 12.0)
-	_bow.position = Vector3(0.0, 0.05, -1.28)
-	_bow.rotation = Vector3(0.0, 0.0, 0.6)
+	_bow.position = Vector3(0.0, 0.05, -1.34)
+	_bow.rotation = Vector3(0.0, PI * 0.5, 0.0)
+	if _bow_held.visible:
+		_bow_held.position = to_local(_hand.global_position)
+		_bow_held.rotation = Vector3(0.0, 0.0, lerpf(0.35, 0.12, pose.shoot)) if not hanging else Vector3(-0.9, 0.0, 0.2)
+		_loaded.visible = loaded and _shot <= 0.0 and not hanging
 	overhead_seed.position = Vector3(0, lerpf(HEIGHT * 0.75, HEIGHT + 0.34, pose.carry), -0.05)
 	overhead_seed.rotation += Vector3(delta * 5.0 * charge, delta * 2.0, 0)
 	_animate_face(delta)
@@ -348,7 +390,7 @@ func _animate_face(delta: float) -> void:
 		if _mood_time <= 0.0:
 			_mood = Mood.HAPPY
 	var mood := _mood
-	if mood == Mood.HAPPY and panic:
+	if mood == Mood.HAPPY and (panic or slip > 0.4):
 		mood = Mood.WORRIED
 	var wide := 0.0
 	var frown := 0.0

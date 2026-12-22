@@ -19,8 +19,8 @@ const MASK := 0b11011  # room, props, cat, seed
 
 @export var reach := 28.0
 @export var arrow_speed := 120.0
-@export var reel_speed := 11.0
-@export var reel_start := 0.45  ## seconds until it pulls at full speed
+@export var reel_speed := 14.0
+@export var reel_start := 0.35  ## seconds until it pulls at full speed
 @export_group("Limits")
 @export var toothpicks := 2  ## shots before he needs solid ground again
 @export var grow_back := 1.8  ## seconds of standing to get one back

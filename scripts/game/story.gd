@@ -13,7 +13,22 @@ const CHAPTERS := [
 	{"name": "Soil", "scene": ""},
 ]
 
-const SKIP := "press again to skip"
+const SKIP := "hold {skip} to skip"
+
+
+## How long a line stays on screen: slow readers first. The player can change it in the settings.
+static func reading_time(text: String) -> float:
+	return maxf(2.2, 1.4 + text.length() * 0.068) * float(Save.read("game", "reading"))
+
+
+## What the player called him, written on a little fruit sticker.
+const NAME_LENGTH := 12
+const NAMES := ["Avo", "Pit", "Hass", "Pablo", "Guac", "Bernard", "Avogadro", "Smash", "Pedro", "Olive", "Alvaro", "Peppa", "Toast", "Gwen", "Greg", "Dip"]
+
+
+static func hero_name() -> String:
+	var n := str(Save.read("progress", "name"))
+	return n if n != "" else "Avocado"
 
 # Chapter 1, opening scene.
 const OPENING_1 := "Tuesday. Mom came home from the store."
@@ -28,6 +43,7 @@ const LEMON_HELLO := [
 	"Don't look so shocked. Everybody grows legs in here, if you wait long enough.",
 	"That hole in your belly? That is not a wound, kid. That is a tree.",
 	"It needs soil, water and light. There is none of that in here.",
+	"And you are going brown around the edges. Lime helps. Don't look at me like that. I am a lemon.",
 	"The door only opens from the very top. I never made it up there.",
 	"Go. Before Mom gets hungry again."]
 const LEMON_OUCH := "Ow! I am ninety days old. Have some respect."
@@ -37,6 +53,8 @@ const LEMON_LIGHT := "So that is what morning looks like."
 
 # Lessons in the fridge. They stay on screen until you have done it.
 const L_MOVE := "Walk with {move}, look around with {look}."
+const L_LIME := "Air turns you brown. Eat lime to stay fresh!"
+const LIME := "lime"
 const L_JUMP := "Jump with {jump}."
 const L_CLIMB := "Too high to jump over? Jump against it and he pulls himself up."
 const L_UP := "There is a hole in the shelf above. Climb!"
@@ -46,7 +64,7 @@ const L_THROW := "Leftovers in the way. Hold {use} to aim, let go to throw your 
 const L_FETCH := "Now go and get it back!"
 const L_LIGHT := "The seed is heavy. Throw it up there first. Without it you can jump twice."
 const L_CALL := "Stand still and hold {call}. Your seed always finds you."
-const L_BUTTER := "Butter. There are no brakes."
+const L_BUTTER := "Butter! No brakes, and it is all downhill."
 const L_JELLY := "Jelly! Jump on it. Press {slam} in the air and it throws you twice as high."
 const L_PARTS := "Too high, even for jelly. But everything you need for a bow is on this shelf."
 const L_FLY := "Aim at the edge of the shelf above, hold {use} and fly."
@@ -128,6 +146,9 @@ const FRESHNESS := "FRESHNESS LEFT"
 const VERDICT := "You were"
 const THANKS := "Thank you. No refunds on broken cups."
 const ANY_KEY := "press any key"
+const PICTURE := "{picture} saves this as a picture"
+const PICTURE_SAVED := "Saved in your Pictures folder"
+const PICTURE_FAILED := "Could not save it"
 # Name, line, what it is about, and how much of it per minute is a lot. The last one is for everybody else.
 const TITLES := [
 	["THE WRECKING HALF", "Nothing was left standing.", "voxels", 30000],

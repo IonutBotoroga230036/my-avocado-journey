@@ -30,7 +30,9 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Call the seed, hold while standing still | E | Y |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
 
-Press any key twice to skip an opening scene.
+Hold Enter (or Y) to skip a scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
+
+On a receipt, S (or X) saves it as a picture in your Pictures folder.
 
 ## Chapter 1: The Fridge
 

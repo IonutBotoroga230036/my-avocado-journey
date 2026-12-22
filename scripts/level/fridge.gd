@@ -76,7 +76,8 @@ func _ready() -> void:
 	# Two plastic dividers in the vegetable drawer, and the cheese drawer on the third shelf.
 	_part(_slab(pal, Vector3i(2, 3, NZ)), Vector3(-5.0, 0, 0), 1 << 3)
 	_part(_slab(pal, Vector3i(2, 7, NZ)), Vector3(1.4, 0, 0), 1 << 3)
-	_part(_slab(pal, Vector3i(18, 13, NZ)), Vector3(6.4, 2 * STEP, 0), 1 << 3)
+	# 6 high: out of reach with the seed, even with a dash. There is nothing around to climb on.
+	_part(_slab(pal, Vector3i(18, 15, NZ)), Vector3(6.4, 2 * STEP, 0), 1 << 3)
 	_rods()
 	build_props()
 	_lights()

@@ -10,14 +10,14 @@ script = ExtResource("1")
 [node name="Light" parent="." instance=ExtResource("3")]
 
 [node name="CucumberA" type="Node3D" parent="."]
-transform = Transform3D(0.99756, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.99756, -11.0, 0, -5.4)
+transform = Transform3D(0.99756, 0.0, 0.06976, 0.0, 1.0, -0.0, -0.06976, 0.0, 0.99756, -11.0, 0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/cucumber.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="CarrotA" type="Node3D" parent="."]
-transform = Transform3D(0.9703, 0, -0.24192, 0, 1, 0, 0.24192, 0, 0.9703, -8.0, 0, 5.2)
+transform = Transform3D(0.9703, -0.0, -0.24192, 0.0, 1.0, -0.0, 0.24192, 0.0, 0.9703, -8.0, 0, 5.2)
 script = ExtResource("2")
 model = "res://assets/props/carrot.vox"
 voxel_size = 0.2
@@ -25,7 +25,7 @@ anchor = 3
 sound = "plant"
 
 [node name="CarrotB" type="Node3D" parent="."]
-transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -13.4, 0, 5.6)
+transform = Transform3D(0.93969, 0.0, 0.34202, 0.0, 1.0, -0.0, -0.34202, 0.0, 0.93969, -13.4, 0, 5.6)
 script = ExtResource("2")
 model = "res://assets/props/carrot.vox"
 voxel_size = 0.2
@@ -33,14 +33,14 @@ anchor = 3
 sound = "plant"
 
 [node name="BroccoliA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -15.6, 0, 0.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -15.6, 0, 0.6)
 script = ExtResource("2")
 model = "res://assets/props/broccoli.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="TomatoA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -2.6, 0, 4.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -2.6, 0, 4.4)
 script = ExtResource("2")
 model = "res://assets/props/tomato.vox"
 voxel_size = 0.2
@@ -48,7 +48,7 @@ anchor = 3
 sound = "plant"
 
 [node name="TomatoB" type="Node3D" parent="."]
-transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -1.4, 0, -4.6)
+transform = Transform3D(0.76604, 0.0, 0.64279, 0.0, 1.0, -0.0, -0.64279, 0.0, 0.76604, -1.4, 0, -4.6)
 script = ExtResource("2")
 model = "res://assets/props/tomato.vox"
 voxel_size = 0.2
@@ -56,7 +56,7 @@ anchor = 3
 sound = "plant"
 
 [node name="TomatoC" type="Node3D" parent="."]
-transform = Transform3D(0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, 0.34202, -3.4, 0, -5.3)
+transform = Transform3D(0.34202, 0.0, 0.93969, 0.0, 1.0, -0.0, -0.93969, 0.0, 0.34202, -3.4, 0, -5.3)
 script = ExtResource("2")
 model = "res://assets/props/tomato.vox"
 voxel_size = 0.2
@@ -64,7 +64,7 @@ anchor = 3
 sound = "plant"
 
 [node name="MushroomA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -7.2, 0, -3.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -7.2, 0, -3.6)
 script = ExtResource("2")
 model = "res://assets/props/mushroom.vox"
 voxel_size = 0.2
@@ -72,7 +72,7 @@ anchor = 3
 sound = "plant"
 
 [node name="MushroomB" type="Node3D" parent="."]
-transform = Transform3D(0.64279, 0, 0.76604, 0, 1, 0, -0.76604, 0, 0.64279, -9.2, 0, -5.4)
+transform = Transform3D(0.64279, 0.0, 0.76604, 0.0, 1.0, -0.0, -0.76604, 0.0, 0.64279, -9.2, 0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/mushroom.vox"
 voxel_size = 0.16
@@ -80,21 +80,21 @@ anchor = 3
 sound = "plant"
 
 [node name="BroccoliB" type="Node3D" parent="."]
-transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, 4.4, 0, -4.4)
+transform = Transform3D(0.86603, 0.0, 0.5, 0.0, 1.0, -0.0, -0.5, 0.0, 0.86603, 4.4, 0, -4.4)
 script = ExtResource("2")
 model = "res://assets/props/broccoli.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="GrapesA" type="Node3D" parent="."]
-transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, 4.6, 0, 4.8)
+transform = Transform3D(0.98481, 0.0, 0.17365, 0.0, 1.0, -0.0, -0.17365, 0.0, 0.98481, 4.6, 0, 4.8)
 script = ExtResource("2")
 model = "res://assets/props/grapes.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="StairPunnet" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 9.2, 0, 2.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 9.2, 0, 2.6)
 script = ExtResource("2")
 model = "res://assets/props/punnet.vox"
 voxel_size = 0.2
@@ -103,7 +103,7 @@ sound = "paper"
 loot = "lime"
 
 [node name="StairCabbage" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 13.0, 0, -2.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 13.0, 0, -2.6)
 script = ExtResource("2")
 model = "res://assets/props/cabbage.vox"
 voxel_size = 0.2
@@ -112,7 +112,7 @@ heavy = true
 sound = "plant"
 
 [node name="StairJuice" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 15.8, 0, 3.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 15.8, 0, 3.4)
 script = ExtResource("2")
 model = "res://assets/props/juice.vox"
 voxel_size = 0.2
@@ -121,28 +121,28 @@ heavy = true
 sound = "paper"
 
 [node name="BroccoliC" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 8.0, 0, -5.0)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 8.0, 0, -5.0)
 script = ExtResource("2")
 model = "res://assets/props/broccoli.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="CucumberB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 11.0, 0, 6.0)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.0, 0, 6.0)
 script = ExtResource("2")
 model = "res://assets/props/cucumber.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="CreamA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 8.4, 10.0, -5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 8.4, 10.0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/cream_box.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="YogurtA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 10.8, 10.0, -5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 10.8, 10.0, -5.2)
 script = ExtResource("2")
 model = "res://assets/props/yogurt.vox"
 voxel_size = 0.2
@@ -150,7 +150,7 @@ anchor = 3
 sound = "paper"
 
 [node name="YogurtB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 11.2, 10.0, 5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 11.2, 10.0, 5.4)
 script = ExtResource("2")
 model = "res://assets/props/yogurt.vox"
 voxel_size = 0.2
@@ -159,14 +159,14 @@ sound = "paper"
 loot = "lime"
 
 [node name="MilkIsland" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -2.8, 10.0, -5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -2.8, 10.0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/milk_big.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="YogurtC" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -1.6, 10.0, 5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -1.6, 10.0, 5.4)
 script = ExtResource("2")
 model = "res://assets/props/yogurt.vox"
 voxel_size = 0.2
@@ -174,7 +174,7 @@ anchor = 3
 sound = "paper"
 
 [node name="Egg0" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -6.4, 8.04, -1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -6.4, 8.04, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -182,7 +182,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="Egg1" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -8.3, 8.04, -1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -8.3, 8.04, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -190,7 +190,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="Egg2" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -10.2, 8.04, -1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -10.2, 8.04, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -198,7 +198,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="Egg3" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -6.6, 8.04, 1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -6.6, 8.04, 1.6)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -206,7 +206,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="Egg4" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -8.5, 8.04, 1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -8.5, 8.04, 1.6)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -214,7 +214,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="Egg5" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -10.4, 8.04, 1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -10.4, 8.04, 1.6)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -222,7 +222,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="Egg6" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -11.9, 8.04, 0.0)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -11.9, 8.04, 0.0)
 script = ExtResource("2")
 model = "res://assets/props/egg.vox"
 voxel_size = 0.2
@@ -230,7 +230,7 @@ sound = "glass"
 surface = "egg"
 
 [node name="StairCream" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -13.9, 10.0, 3.2)
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, -13.9, 10.0, 3.2)
 script = ExtResource("2")
 model = "res://assets/props/cream_box.vox"
 voxel_size = 0.2
@@ -239,7 +239,7 @@ heavy = true
 sound = "paper"
 
 [node name="StairMilkBox" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -16.2, 10.0, -1.6)
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, -16.2, 10.0, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/tupper.vox"
 voxel_size = 0.2
@@ -248,7 +248,7 @@ heavy = true
 sound = "paper"
 
 [node name="StairMilkBox2" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -16.2, 12.4, -1.6)
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, -16.2, 12.4, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/tupper.vox"
 voxel_size = 0.2
@@ -257,7 +257,7 @@ heavy = true
 sound = "paper"
 
 [node name="StairMilk" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -14.4, 10.0, -5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -14.4, 10.0, -5.2)
 script = ExtResource("2")
 model = "res://assets/props/milk_big.vox"
 voxel_size = 0.2
@@ -266,28 +266,28 @@ heavy = true
 sound = "paper"
 
 [node name="MilkBack" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -17.0, 10.0, 5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -17.0, 10.0, 5.2)
 script = ExtResource("2")
 model = "res://assets/props/milk_big.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="KetchupA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -11.0, 20.0, -5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -11.0, 20.0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/ketchup.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="MustardA" type="Node3D" parent="."]
-transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -8.8, 20.0, -5.6)
+transform = Transform3D(0.93969, 0.0, 0.34202, 0.0, 1.0, -0.0, -0.34202, 0.0, 0.93969, -8.8, 20.0, -5.6)
 script = ExtResource("2")
 model = "res://assets/props/mustard.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="PizzaA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -9.5, 20.0, 4.0)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -9.5, 20.0, 4.0)
 script = ExtResource("2")
 model = "res://assets/props/pizza.vox"
 voxel_size = 0.135
@@ -295,55 +295,30 @@ sound = "paper"
 loot = "lime"
 
 [node name="Wall" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -5.6, 20.0, 0.0)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -5.6, 20.0, 0.0)
 script = ExtResource("2")
 model = "res://assets/props/leftovers.vox"
 voxel_size = 0.2
 toughness = 0.75
 sound = "paper"
 
-[node name="CanA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.4, 20.0, -5.4)
-script = ExtResource("2")
-model = "res://assets/props/can_red.vox"
-voxel_size = 0.24
-anchor = 3
-sound = "metal"
-
-[node name="CanB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -1.8, 20.0, -5.6)
-script = ExtResource("2")
-model = "res://assets/props/can_green.vox"
-voxel_size = 0.24
-anchor = 3
-sound = "metal"
-
-[node name="JamA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -2.4, 20.0, 5.2)
+[node name="JamB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 4.6, 26.0, -5.2)
 script = ExtResource("2")
 model = "res://assets/props/jam_big.vox"
 voxel_size = 0.2
-anchor = 3
 sound = "glass"
 loot = "lime"
 
-[node name="JamB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 4.6, 25.2, -5.2)
-script = ExtResource("2")
-model = "res://assets/props/jam_big.vox"
-voxel_size = 0.2
-anchor = 3
-sound = "glass"
-
 [node name="KetchupB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 7.0, 25.2, -5.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 7.0, 26.0, -5.6)
 script = ExtResource("2")
 model = "res://assets/props/ketchup.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="StairTupper" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 13.6, 20.0, 2.4)
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, 13.6, 20.0, 2.4)
 script = ExtResource("2")
 model = "res://assets/props/tupper.vox"
 voxel_size = 0.2
@@ -352,7 +327,7 @@ heavy = true
 sound = "paper"
 
 [node name="StairTupperB" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 13.6, 22.4, 2.4)
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, 13.6, 22.4, 2.4)
 script = ExtResource("2")
 model = "res://assets/props/tupper.vox"
 voxel_size = 0.2
@@ -361,7 +336,7 @@ heavy = true
 sound = "paper"
 
 [node name="StairTupperC" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 13.6, 24.8, 2.4)
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, -0.0, -1.0, 0.0, 0.0, 13.6, 24.8, 2.4)
 script = ExtResource("2")
 model = "res://assets/props/tupper.vox"
 voxel_size = 0.2
@@ -370,39 +345,39 @@ heavy = true
 sound = "paper"
 
 [node name="JamC" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 15.4, 20.9, -4.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 15.4, 20.9, -4.6)
 script = ExtResource("2")
 model = "res://assets/props/jam_big.vox"
 voxel_size = 0.2
 sound = "glass"
 
 [node name="PizzaB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 14.6, 20.0, -3.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 14.6, 20.0, -3.4)
 script = ExtResource("2")
 model = "res://assets/props/pizza.vox"
 voxel_size = 0.15
 sound = "paper"
 
 [node name="ButterA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 3.8, 28.0, -1.8)
+transform = Transform3D(0.97437, -0.22495, 0.0, 0.2244, 0.972, -0.06976, 0.01569, 0.06797, 0.99756, 3.9, 28.5, -0.6)
 script = ExtResource("2")
-model = "res://assets/props/butter.vox"
+model = "res://assets/props/butter_slide.vox"
 voxel_size = 0.2
 toughness = 1.6
 sound = "paper"
 surface = "butter"
 
 [node name="ButterB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -2.2, 28.0, 1.8)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 0.97815, -0.20791, 0.0, 0.20791, 0.97815, -4.0, 27.8, 1.0)
 script = ExtResource("2")
-model = "res://assets/props/butter.vox"
+model = "res://assets/props/butter_pat.vox"
 voxel_size = 0.2
 toughness = 1.6
 sound = "paper"
 surface = "butter"
 
 [node name="YogurtD" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 10.0, 30.0, -5.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 10.0, 30.0, -5.6)
 script = ExtResource("2")
 model = "res://assets/props/yogurt.vox"
 voxel_size = 0.2
@@ -410,7 +385,7 @@ anchor = 3
 sound = "paper"
 
 [node name="JellyA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -10.0, 30.0, 1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -10.0, 30.0, 1.6)
 script = ExtResource("2")
 model = "res://assets/props/jelly_yellow.vox"
 voxel_size = 0.2
@@ -419,7 +394,7 @@ sound = "plant"
 surface = "jelly"
 
 [node name="JellyB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -15.3, 30.0, -1.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -15.3, 30.0, -1.4)
 script = ExtResource("2")
 model = "res://assets/props/jelly_red.vox"
 voxel_size = 0.2
@@ -428,7 +403,7 @@ sound = "plant"
 surface = "jelly"
 
 [node name="Cake" type="Node3D" parent="."]
-transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, -10.6, 30.0, -4.2)
+transform = Transform3D(-0.93969, 0.0, -0.34202, 0.0, 1.0, -0.0, 0.34202, -0.0, -0.93969, -10.6, 30.0, -4.2)
 script = ExtResource("2")
 model = "res://assets/props/cake.vox"
 voxel_size = 0.15
@@ -436,7 +411,7 @@ sound = "paper"
 loot = "lime"
 
 [node name="JellyC" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -16.2, 30.0, 5.0)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.2, 30.0, 5.0)
 script = ExtResource("2")
 model = "res://assets/props/jelly_green.vox"
 voxel_size = 0.13
@@ -445,7 +420,7 @@ sound = "plant"
 surface = "jelly"
 
 [node name="Platter" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.6, 40.0, -1.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 0.6, 40.0, -1.4)
 script = ExtResource("2")
 model = "res://assets/props/platter.vox"
 voxel_size = 0.2
@@ -454,7 +429,7 @@ heavy = true
 sound = "glass"
 
 [node name="Chicken" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.6, 40.6, -1.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 0.6, 40.6, -1.4)
 script = ExtResource("2")
 model = "res://assets/props/chicken.vox"
 voxel_size = 0.2
@@ -462,14 +437,14 @@ toughness = 1.1
 sound = "plant"
 
 [node name="Asparagus" type="Node3D" parent="."]
-transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, -8.6, 40.0, -4.6)
+transform = Transform3D(0.99027, 0.0, 0.13917, 0.0, 1.0, -0.0, -0.13917, 0.0, 0.99027, -8.6, 40.0, -4.6)
 script = ExtResource("2")
 model = "res://assets/props/asparagus.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="CheeseCubes" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 6.4, 40.0, 4.9)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 6.4, 40.0, 4.9)
 script = ExtResource("2")
 model = "res://assets/props/cheese_cubes.vox"
 voxel_size = 0.2
@@ -477,14 +452,14 @@ toughness = 1.4
 sound = "plant"
 
 [node name="GrapesB" type="Node3D" parent="."]
-transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, -6.6, 40.0, 5.0)
+transform = Transform3D(-0.93969, 0.0, 0.34202, 0.0, 1.0, -0.0, -0.34202, 0.0, -0.93969, -6.6, 40.0, 5.0)
 script = ExtResource("2")
 model = "res://assets/props/grapes.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="TomatoD" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.6, 40.0, 5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -3.6, 40.0, 5.4)
 script = ExtResource("2")
 model = "res://assets/props/tomato.vox"
 voxel_size = 0.2
@@ -492,14 +467,14 @@ anchor = 3
 sound = "plant"
 
 [node name="MustardB" type="Node3D" parent="."]
-transform = Transform3D(0.98481, 0, -0.17365, 0, 1, 0, 0.17365, 0, 0.98481, 10.6, 40.0, -5.6)
+transform = Transform3D(0.98481, -0.0, -0.17365, 0.0, 1.0, -0.0, 0.17365, 0.0, 0.98481, 10.6, 40.0, -5.6)
 script = ExtResource("2")
 model = "res://assets/props/mustard.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="JamD" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 13.4, 40.0, -5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 13.4, 40.0, -5.2)
 script = ExtResource("2")
 model = "res://assets/props/jam_big.vox"
 voxel_size = 0.2
@@ -508,14 +483,14 @@ sound = "glass"
 loot = "lime"
 
 [node name="BroccoliD" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -10.6, 40.0, 5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -10.6, 40.0, 5.2)
 script = ExtResource("2")
 model = "res://assets/props/broccoli.vox"
 voxel_size = 0.2
 sound = "plant"
 
 [node name="Salami" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 1.0, 60.0, -1.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 1.0, 60.0, -1.6)
 script = ExtResource("2")
 model = "res://assets/props/salami.vox"
 voxel_size = 0.16
@@ -524,7 +499,7 @@ toughness = 1.6
 sound = "plant"
 
 [node name="SalamiB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -2.4, 60.0, -4.6)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -2.4, 60.0, -4.6)
 script = ExtResource("2")
 model = "res://assets/props/salami.vox"
 voxel_size = 0.17
@@ -532,7 +507,7 @@ anchor = 1
 sound = "plant"
 
 [node name="SalamiC" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 3.6, 60.0, 4.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 3.6, 60.0, 4.2)
 script = ExtResource("2")
 model = "res://assets/props/salami.vox"
 voxel_size = 0.17
@@ -540,7 +515,7 @@ anchor = 1
 sound = "plant"
 
 [node name="CreamB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -16.0, 50.0, -5.2)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.0, 50.0, -5.2)
 script = ExtResource("2")
 model = "res://assets/props/cream_box.vox"
 voxel_size = 0.2
@@ -548,14 +523,14 @@ sound = "paper"
 loot = "lime"
 
 [node name="JuiceB" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -16.4, 50.0, 4.8)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, -16.4, 50.0, 4.8)
 script = ExtResource("2")
 model = "res://assets/props/juice.vox"
 voxel_size = 0.2
 sound = "paper"
 
 [node name="MilkTop" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 10.8, 50.0, -5.4)
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 10.8, 50.0, -5.4)
 script = ExtResource("2")
 model = "res://assets/props/milk_big.vox"
 voxel_size = 0.2

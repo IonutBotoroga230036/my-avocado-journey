@@ -35,6 +35,8 @@ enum Tool { SEED, BOW }
 @export_group("Climbing")
 @export var arm_reach := 2.0  ## how high above his feet he can grab an edge
 @export var climb_time := 0.3
+@export_group("Butter")
+@export var slide := 30.0  ## how hard a slope pulls him down
 @export_group("Throw")
 @export var slowest_throw := 17.0
 @export var fastest_throw := 35.0
@@ -52,6 +54,7 @@ var seed_body: Seed
 var camera_rig: CameraRig
 var model: HeroModel
 var freshness := 100.0
+var best_freshness := 100.0  ## he gets older: every part of the game takes a bit off the top
 var has_seed := true
 var controllable := false
 var charge := 0.0
@@ -83,6 +86,7 @@ var _drawing := 0.0  ## seconds until the new tool is ready
 var _reach_for := Vector3.ZERO  ## keeps trying to grab an edge in this direction...
 var _reach_time := 0.0  ## ...for this long
 var _under := ""  ## what he stands on: "", "jelly", "butter"
+var _slip := 0.0  ## 1 = arms flailing on butter
 var _arc: MeshInstance3D
 
 
@@ -226,8 +230,8 @@ func heal(amount: float) -> void:
 
 
 func _change_freshness(by: float, from: Vector3) -> void:
-	freshness = clampf(freshness + by, 0.0, 100.0)
-	var bites := clampi(floori((100.0 - freshness) / bite_every), 0, HeroModel.BITES.size())
+	freshness = clampf(freshness + by, 0.0, best_freshness)
+	var bites := clampi(floori((best_freshness - freshness) / bite_every), 0, HeroModel.BITES.size())
 	if by < -1.0 and model.bites_taken() < bites:
 		for i in bites - model.bites_taken():
 			model.bite(from)
@@ -241,6 +245,12 @@ func _change_freshness(by: float, from: Vector3) -> void:
 		controllable = false
 		model.set_mood(HeroModel.Mood.HURT, 99.0)
 		browned.emit()
+
+
+## Sets it without taking a bite out of him.
+func start_with(amount: float) -> void:
+	freshness = minf(amount, best_freshness)
+	_change_freshness(0.0, Vector3.ZERO)
 
 
 ## After a zip: hop, and grab whatever edge is there.
@@ -288,9 +298,11 @@ func _physics_process(delta: float) -> void:
 	if charging:
 		top *= 0.55
 	var grip := 11.0 if on_floor else 4.5
-	if on_floor and _under == "butter":
-		grip = 0.9
-		top *= 1.7
+	var on_butter := on_floor and _under == "butter"
+	floor_stop_on_slope = not on_butter
+	if on_butter:
+		grip = 0.5
+		top *= 1.9
 	if _stun > 0.0:
 		grip = 1.2
 	var flat := Vector3(velocity.x, 0, velocity.z)
@@ -303,6 +315,10 @@ func _physics_process(delta: float) -> void:
 		flat = _dash_dir * dash_speed
 		if _dash_left <= 0.0:
 			flat *= 0.45
+	if on_butter:  # it is always downhill, and there is nothing to hold on to
+		var down := get_floor_normal()
+		flat += Vector3(down.x, 0, down.z) * slide * delta
+	_slip = move_toward(_slip, 1.0 if on_butter and flat.length() > 4.0 else 0.0, delta * 6.0)
 	velocity.x = flat.x
 	velocity.z = flat.z
 	_fall_down(delta, on_floor)
@@ -617,6 +633,8 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 		_facing = lerp_angle(_facing, atan2(-wish.x, -wish.z), 1.0 - exp(-14.0 * delta))
 	model.rotation.y = _facing
 	model.rotation.x = lerpf(model.rotation.x, (-0.28 if _dash_left > 0.0 else -0.012 * flat.length()) if not _gone else -1.45, 1.0 - exp(-12.0 * delta))
+	model.slip = _slip
+	model.loaded = bow.left >= 1.0
 	model.pose.tuck = move_toward(model.pose.tuck, 1.0 if _slam > 0 else 0.0, delta * 9.0)
 	model.hanging = bow.is_hanging() or _climb > 0.12
 	model.move(flat.length(), is_on_floor() or _slam > 0 or _climb > 0.0)

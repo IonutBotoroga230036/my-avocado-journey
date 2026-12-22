@@ -22,12 +22,12 @@ props = [
     # 2: leftovers. Left to right: a wall to shoot through, the cheese drawer that is too high with the seed, stairs.
     ("KetchupA", "ketchup", (-11.0, 2 * S, -5.4), 0, dict(sound="paper")), ("MustardA", "mustard", (-8.8, 2 * S, -5.6), 20, dict(sound="paper")), ("PizzaA", "pizza", (-9.5, 2 * S, 4.0), 0, dict(sound="paper", loot="lime", voxel=0.135)),
     ("Wall", "leftovers", (-5.6, 2 * S, 0.0), 0, dict(sound="paper", toughness=0.75)),
-    ("CanA", "can_red", (0.4, 2 * S, -5.4), 0, dict(sound="metal", anchor=LOOSE, voxel=0.24)), ("CanB", "can_green", (-1.8, 2 * S, -5.6), 0, dict(sound="metal", anchor=LOOSE, voxel=0.24)), ("JamA", "jam_big", (-2.4, 2 * S, 5.2), 0, dict(sound="glass", anchor=LOOSE, loot="lime")),
-    ("JamB", "jam_big", (4.6, 2 * S + 5.2, -5.2), 0, dict(sound="glass", anchor=LOOSE)), ("KetchupB", "ketchup", (7.0, 2 * S + 5.2, -5.6), 0, dict(sound="paper")),
+    # (Nothing to climb on between the wall and the drawer: this is where he learns to leave the seed.)
+    ("JamB", "jam_big", (4.6, 2 * S + 6.0, -5.2), 0, dict(sound="glass", loot="lime")), ("KetchupB", "ketchup", (7.0, 2 * S + 6.0, -5.6), 0, dict(sound="paper")),
     ("StairTupper", "tupper", (13.6, 2 * S, 2.4), 90, dict(sound="paper", heavy=True, toughness=1.8)), ("StairTupperB", "tupper", (13.6, 2 * S + 2.4, 2.4), 90, dict(sound="paper", heavy=True, toughness=1.8)), ("StairTupperC", "tupper", (13.6, 2 * S + 4.8, 2.4), 90, dict(sound="paper", heavy=True, toughness=1.8)),
     ("JamC", "jam_big", (15.4, 2 * S + 0.9, -4.6), 0, dict(sound="glass")), ("PizzaB", "pizza", (14.6, 2 * S, -3.4), 0, dict(sound="paper", voxel=0.15)),
     # 3: dessert. Right to left: slippery butter, bouncing jelly.
-    ("ButterA", "butter", (3.8, 3 * S - 2.0, -1.8), 0, dict(sound="paper", surface="butter", toughness=1.6)), ("ButterB", "butter", (-2.2, 3 * S - 2.0, 1.8), 0, dict(sound="paper", surface="butter", toughness=1.6)),
+    ("ButterA", "butter_slide", (3.9, 3 * S - 1.5, -0.6), (4, 0, 13), dict(sound="paper", surface="butter", toughness=1.6)), ("ButterB", "butter_pat", (-4.0, 3 * S - 2.2, 1.0), (12, 0, 0), dict(sound="paper", surface="butter", toughness=1.6)),
     ("YogurtD", "yogurt", (10.0, 3 * S, -5.6), 0, dict(sound="paper", anchor=LOOSE)), ("JellyA", "jelly_yellow", (-10.0, 3 * S, 1.6), 0, dict(sound="plant", surface="jelly", toughness=2.0)), ("JellyB", "jelly_red", (-15.3, 3 * S, -1.4), 0, dict(sound="plant", surface="jelly", toughness=2.5)),
     ("Cake", "cake", (-10.6, 3 * S, -4.2), 200, dict(sound="paper", loot="lime", voxel=0.15)), ("JellyC", "jelly_green", (-16.2, 3 * S, 5.0), 0, dict(sound="plant", surface="jelly", toughness=2.5, voxel=0.13)),
     # 4: dinner. The parts of the bow are hidden here, see fridge_chapter.gd.
@@ -42,8 +42,12 @@ props = [
 L = ['[gd_scene load_steps=4 format=3]', '', '[ext_resource type="Script" path="res://scripts/level/fridge.gd" id="1"]', '[ext_resource type="Script" path="res://scripts/voxel/voxel_prop.gd" id="2"]',
      '[ext_resource type="PackedScene" path="res://scenes/fridge_light.tscn" id="3"]', '', '[node name="Fridge" type="Node3D"]', 'script = ExtResource("1")', '', '[node name="Light" parent="." instance=ExtResource("3")]', '']
 for name, model, p, yaw, o in props:
-    a = math.radians(yaw); c, s = round(math.cos(a), 5), round(math.sin(a), 5)
-    L += [f'[node name="{name}" type="Node3D" parent="."]', f'transform = Transform3D({c}, 0, {s}, 0, 1, 0, {-s}, 0, {c}, {round(p[0], 3)}, {round(p[1], 3)}, {round(p[2], 3)})',
+    # yaw, or (pitch, yaw, roll) for things that lie at an angle
+    ax, ay, az = [math.radians(v) for v in (yaw if isinstance(yaw, tuple) else (0, yaw, 0))]
+    cx, sx, cy, sy, cz, sz = math.cos(ax), math.sin(ax), math.cos(ay), math.sin(ay), math.cos(az), math.sin(az)
+    rows = [[cy * cz + sy * sx * sz, -cy * sz + sy * sx * cz, sy * cx], [cx * sz, cx * cz, -sx], [-sy * cz + cy * sx * sz, sy * sz + cy * sx * cz, cy * cx]]
+    basis = ", ".join(str(round(v, 5)) for row in rows for v in row)
+    L += [f'[node name="{name}" type="Node3D" parent="."]', f'transform = Transform3D({basis}, {round(p[0], 3)}, {round(p[1], 3)}, {round(p[2], 3)})',
           'script = ExtResource("2")', f'model = "res://assets/props/{model}.vox"', f'voxel_size = {o.get("voxel", 0.2)}']
     if o.get("anchor", 0): L.append(f'anchor = {o["anchor"]}')
     if o.get("toughness", 1.0) != 1.0: L.append(f'toughness = {o["toughness"]}')

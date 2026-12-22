@@ -6,11 +6,12 @@ const KEYS := {
 	"forward": [KEY_W, KEY_UP], "back": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT],
 	"jump": [KEY_SPACE], "slam": [KEY_CTRL, KEY_C, KEY_F], "dash": [KEY_SHIFT], "call": [KEY_E], "swap": [KEY_Q], "tool_seed": [KEY_1], "tool_bow": [KEY_2], "restart": [KEY_R],
 	"pause": [KEY_ESCAPE, KEY_P], "mute": [KEY_M], "help": [KEY_TAB, KEY_F1], "accept": [KEY_ENTER, KEY_SPACE],
+	"skip": [KEY_ENTER, KEY_KP_ENTER], "picture": [KEY_S],
 }
 ## use and alt do something else for each tool: seed = throw / slam, bow = take me there / come here.
 const MOUSE := {"use": MOUSE_BUTTON_LEFT, "alt": MOUSE_BUTTON_RIGHT}
 ## The mouse wheel also switches tools, see Avocado._unhandled_input().
-const PAD := {"swap": JOY_BUTTON_LEFT_SHOULDER, "jump": JOY_BUTTON_A, "slam": JOY_BUTTON_B, "dash": JOY_BUTTON_X, "call": JOY_BUTTON_Y, "pause": JOY_BUTTON_START, "accept": JOY_BUTTON_A, "help": JOY_BUTTON_BACK}
+const PAD := {"swap": JOY_BUTTON_LEFT_SHOULDER, "jump": JOY_BUTTON_A, "slam": JOY_BUTTON_B, "dash": JOY_BUTTON_X, "call": JOY_BUTTON_Y, "pause": JOY_BUTTON_START, "accept": JOY_BUTTON_A, "help": JOY_BUTTON_BACK, "skip": JOY_BUTTON_Y, "picture": JOY_BUTTON_X}
 const STICK := {"forward": [JOY_AXIS_LEFT_Y, -1.0], "back": [JOY_AXIS_LEFT_Y, 1.0], "left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0],
 	"look_up": [JOY_AXIS_RIGHT_Y, -1.0], "look_down": [JOY_AXIS_RIGHT_Y, 1.0], "look_left": [JOY_AXIS_RIGHT_X, -1.0], "look_right": [JOY_AXIS_RIGHT_X, 1.0],
 	"use": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "alt": [JOY_AXIS_TRIGGER_LEFT, 1.0]}

@@ -4,9 +4,10 @@ extends Node
 
 const DIR := "res://assets/audio/"
 const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow"]
-const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell"]  ## these follow the cat slider
+const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore"]  ## these follow the cat slider
 const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "pop", "door", "knife", "hum", "crinkle", "mumble", "power", "slide", "print", "register", "throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
-	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "music_sneak", "music_home", "music_fridge"]
+	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small",
+	"music_sneak", "music_home", "music_fridge", "music_cat"]
 
 var _streams := {}
 var _near: Array[AudioStreamPlayer3D] = []
@@ -125,9 +126,15 @@ func tune(n: String) -> void:
 		return
 	if _tune != n:
 		_tune = n
+		_music.pitch_scale = 1.0
 		_music.stop()
 		_music.stream = _looping(n)
 	music(true)
+
+
+## A little faster and higher every time the boss gets serious. 1 is normal.
+func hurry(how_much: float) -> void:
+	create_tween().tween_property(_music, "pitch_scale", how_much, 0.6)
 
 
 func music(on: bool) -> void:

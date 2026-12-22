@@ -7,6 +7,8 @@ signal _never
 
 enum Stage { OPENING, PLAY, WON, LEAVING, LOST, DONE }
 
+const SKIP_TIME := 0.9  ## how long the skip button has to be held
+
 static var retry := false  ## start in the action, without the opening
 static var checkpoint := 0  ## where to start again, chapters decide what the number means
 
@@ -23,7 +25,10 @@ var played := 0.0
 var number := 0  ## which chapter this is, set by the chapter itself
 var receipt: Receipt
 
-var _skip := false
+var _skip := false  ## the player held the skip button: every wait in this film ends right away
+var _armed := false  ## the skip button was pressed during this film, not before
+var _hold := 0.0
+var _line_left := 0.0  ## seconds until the last line has been on screen long enough
 var _shot: Tween
 var _told := {}
 var _slow := false
@@ -110,7 +115,7 @@ func _glide(from: Vector3, look: Vector3, seconds: float, fov := 50.0) -> void:
 		eye.camera.fov = lerpf(f, fov, k), 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
-## Waits, unless the player wants to get on with it.
+## Waits, unless the player skips the film.
 func _wait(seconds: float) -> void:
 	var left := seconds
 	while left > 0.0 and not _skip:
@@ -119,13 +124,43 @@ func _wait(seconds: float) -> void:
 			left -= get_process_delta_time()
 
 
-## Same, but nobody can hurry it.
-func _pause_for(seconds: float) -> void:
-	var left := seconds
-	while left > 0.0:
+## A line of text in a film. Follow it with _read() before showing the next one.
+func _say(text: String, who := "") -> void:
+	if who == "":
+		hud.say(text)
+	else:
+		hud.talk(who, text)
+	_line_left = Story.reading_time(text)
+
+
+## Waits until everybody had enough time to read the last line.
+func _read() -> void:
+	while _line_left > 0.0 and not _skip:
 		await _frame()
-		if not get_tree().paused:
-			left -= get_process_delta_time()
+
+
+func start_film() -> void:
+	_skip = false
+	_armed = false
+	_hold = 0.0
+	hud.cinema(true)
+
+
+## Films end when the skip button is held for a moment. Pressing anything just tells how.
+func _watch_skip(delta: float) -> void:
+	_line_left -= delta
+	if not hud.is_film():
+		_hold = 0.0
+		_armed = false
+	elif _armed and Input.is_action_pressed("skip"):
+		_hold += delta / SKIP_TIME
+		if _hold >= 1.0 and not _skip:
+			_skip = true
+			Sfx.play("ui")
+	else:
+		_armed = false
+		_hold = maxf(_hold - delta * 4.0, 0.0)
+	hud.skip_hold = 0.0 if _skip else _hold
 
 
 ## The next frame. If this scene was left in the meantime, whatever was waiting here just ends.
@@ -144,6 +179,7 @@ func _take_over(yaw: float, pitch := -0.2) -> void:
 	eye.pitch = pitch
 	eye.snap()
 	hud.cinema(false)
+	_skip = false
 	hero.controllable = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -162,6 +198,7 @@ func hit_stop(seconds: float) -> void:
 # --- losing, leaving, starting over -----------------------------------------------------
 
 func _process(delta: float) -> void:
+	_watch_skip(delta)
 	if hero.global_position.y < level.bounds.position.y - 4.0:  # should never happen, but nobody likes falling forever
 		hero.place(level.safe_place(hero.global_position), hero._facing)
 	if stage == Stage.PLAY:
@@ -196,7 +233,7 @@ func _show_receipt() -> void:
 	stage = Stage.DONE
 	receipt = Receipt.new()
 	add_child(receipt)
-	receipt.fill("%d  %s" % [number, Story.CHAPTERS[number - 1].name], Stats.now, Stats.journey())
+	receipt.fill("%d  %s" % [number, tr(Story.CHAPTERS[number - 1].name)], Stats.now, Stats.journey())
 
 
 func _clean_up() -> void:
@@ -271,11 +308,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action("mute"):
 		hud.hint("Music on" if Sfx.toggle_music() else "Music off", 1.2)
-	elif event.is_action("pause") and stage in [Stage.OPENING, Stage.PLAY, Stage.WON]:
+	elif event.is_action("pause") and stage in [Stage.OPENING, Stage.PLAY, Stage.WON, Stage.LEAVING]:
 		_pause(true)
-	elif stage == Stage.OPENING:
-		_skip = _skip or hud._note_time > 0.0  # twice, so nobody skips it by accident
-		hud.note(Story.SKIP)
+	elif hud.is_film() and stage != Stage.DONE:
+		hud.offer_skip()
+		if event.is_action("skip"):
+			_armed = true
 	elif event.is_action("help"):
 		hud.toggle_help(not hud._help)
 	elif event.is_action("restart") and stage in [Stage.PLAY, Stage.WON, Stage.LOST]:
@@ -283,7 +321,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action("accept") and stage == Stage.LOST:
 		_restart(true)
 	elif stage == Stage.DONE:
-		if receipt == null or not receipt.hurry():
+		if receipt == null:
+			_after_the_end()
+		elif event.is_action("picture") and receipt.is_done():
+			receipt.save_picture()
+		elif not receipt.hurry() and receipt.may_leave():
 			_after_the_end()
 
 

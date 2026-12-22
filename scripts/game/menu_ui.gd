@@ -41,6 +41,7 @@ func open(page: String) -> void:
 		"pause": _show_pause()
 		"chapters": _show_chapters()
 		"settings": _show_settings()
+		"name": _show_name()
 
 
 func close() -> void:
@@ -52,7 +53,7 @@ func close() -> void:
 
 ## Esc or B: one step back. Returns false when there is nowhere to go back to.
 func back() -> bool:
-	if _where in ["settings", "chapters"]:
+	if _where in ["settings", "chapters", "name"]:
 		open(home)
 		return true
 	return false
@@ -116,11 +117,51 @@ func _show_main() -> void:
 	var chapter := int(Save.read("progress", "chapter"))
 	if chapter > 0:
 		_button(list, "Continue", _say("continue"))
-	_button(list, "New game", _say("new"))
+	_button(list, "New game", func() -> void: open("name"))
 	_button(list, "Chapters", func() -> void: open("chapters"))
 	_button(list, "Settings", func() -> void: open("settings"))
 	_button(list, "Quit", _say("quit"))
 	_focus_first(list)
+
+
+## Every avocado gets a sticker. This one gets a name.
+func _show_name() -> void:
+	var list := _column(true, 460)
+	_title(list, "What is he called?", 52)
+	var preview := Control.new()
+	preview.custom_minimum_size = Vector2(330, 220)
+	list.add_child(preview)
+	var edit := LineEdit.new()
+	edit.max_length = Story.NAME_LENGTH
+	edit.placeholder_text = tr("write a name")
+	edit.text = str(Save.read("progress", "name"))
+	edit.context_menu_enabled = false
+	edit.select_all_on_focus = true
+	list.add_child(edit)
+	var shown := func() -> String: return edit.text.strip_edges() if edit.text.strip_edges() != "" else "Avocado"
+	preview.draw.connect(func() -> void: Sticker.paint(preview, shown.call(), str(Save.read("progress", "sticker")), Vector2(330, 220)))
+	edit.text_changed.connect(func(_t: String) -> void:
+		preview.queue_redraw()
+		Sfx.play("print", 0.5, randf_range(0.9, 1.1)))
+	var start := func() -> void:
+		Save.write("progress", "name", shown.call())
+		Sfx.play("peel")
+		picked.emit("new")
+	edit.text_submitted.connect(func(_t: String) -> void: start.call())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	list.add_child(row)
+	var go := _button(row, "Stick it on", start)
+	_button(row, "Surprise me", func() -> void:
+		var old := edit.text
+		while edit.text == old:
+			edit.text = Story.NAMES.pick_random()
+		preview.queue_redraw())
+	_button(row, "Back", back)
+	if Input.get_connected_joypads().is_empty():
+		edit.grab_focus.call_deferred()
+	else:
+		go.grab_focus.call_deferred()
 
 
 func _show_pause() -> void:
@@ -165,6 +206,8 @@ func _show_settings() -> void:
 	_slider(grid, "Stick speed", "controls", "stick", 0.2, 3.0)
 	_slider(grid, "Field of view", "video", "fov", 55.0, 95.0)
 	_slider(grid, "Screen shake", "video", "shake", 0.0, 1.0)
+	_slider(grid, "Time to read", "game", "reading", 0.7, 2.0)
+	_choice(grid, "Tips", "game", "tips", ["Bottom", "Corner"])
 	_toggle(grid, "Look upside down", "controls", "invert_y")
 	_toggle(grid, "Full screen", "video", "fullscreen")
 	_choice(grid, "Graphics", "video", "quality", QUALITY)
@@ -173,7 +216,7 @@ func _show_settings() -> void:
 	list.add_child(row)
 	_button(row, "Back", back)
 	_button(row, "Reset all", func() -> void:
-		for section in ["audio", "controls", "video"]:
+		for section in ["audio", "controls", "video", "game"]:
 			for key: String in Save.DEFAULTS[section]:
 				Save.write(section, key, Save.DEFAULTS[section][key])
 		open("settings"))

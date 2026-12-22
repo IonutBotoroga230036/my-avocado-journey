@@ -36,6 +36,7 @@ var _falling := false
 var _talk := 0
 var _ouch := 0.0
 var _eggs_wait := 0.0
+var _lime: Lime  ## the one he learns to eat
 
 
 func _setup() -> void:
@@ -103,7 +104,7 @@ func show_melon(on: bool) -> void:
 
 func _open() -> void:
 	stage = Stage.OPENING
-	_skip = false
+	start_film()
 	_film = FridgeOpening.new()
 	_film.game = self
 	add_child(_film)
@@ -137,11 +138,14 @@ func _meet_the_lemon() -> void:
 		elif i == 2:
 			_glide(a + Vector3(1.9, 1.2, -1.3), a + Vector3(0, 0.72, 0), 2.4, 38.0)
 		elif i == 4:
+			_camera(a + Vector3(2.6, 1.0, 1.7), a + Vector3(0, 0.8, 0), 36.0)
+			hero.model.set_mood(HeroModel.Mood.WORRIED, 3.0)
+		elif i == 5:
 			_camera(Vector3(6.0, 1.0, 5.6), Vector3(13.5, 9.0, -1.0), 58.0)
 		else:
 			_camera(LEMON_AT + Vector3(3.0, 1.3, 3.2), LEMON_AT + Vector3(0, 1.0, 0), 40.0)
-		hud.talk(Story.LEMON, Story.LEMON_HELLO[i])
-		await _wait(1.5 + (Story.LEMON_HELLO[i] as String).length() * 0.042)
+		_say(Story.LEMON_HELLO[i], Story.LEMON)
+		await _read()
 	hud.say("")
 
 
@@ -170,6 +174,9 @@ func _again() -> void:
 	_take_over(spot.yaw, -0.18)
 	fridge.follow(spot.at, 100.0)
 	hud.fighting = true
+	if checkpoint == 0:  # cut open since yesterday, and it shows
+		hero.start_with(62.0)
+		_lime = Lime.put(self, hero, Vector3(-5.9, 0.8, -1.4))
 	hud.reset_bars()
 	if spot.shelf > 4 or (spot.shelf == 4 and Save.read("progress", "bow")):
 		_give_bow(false)
@@ -235,7 +242,7 @@ func _shout(text: String) -> void:
 	_talk += 1
 	var mine := _talk
 	hud.talk(Story.LEMON, text)
-	await get_tree().create_timer(1.8 + text.length() * 0.05, false).timeout
+	await get_tree().create_timer(Story.reading_time(text) + 0.6, false).timeout
 	if mine == _talk and stage == Stage.PLAY:
 		hud.say("")
 
@@ -267,6 +274,7 @@ func _make_lessons() -> void:
 		return func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == shelf and (at.x - from) * way > 0.0
 	_lessons = [
 		{"text": Story.L_MOVE, "when": on.call(0, -99.0, 1.0), "done": func(_at: Vector3) -> bool: return float(Stats.now.get("walked", 0.0)) > 2.5},
+		{"text": Story.L_LIME, "when": on.call(0, -99.0, 1.0), "done": func(_at: Vector3) -> bool: return not is_instance_valid(_lime)},
 		{"text": Story.L_JUMP, "when": on.call(0, -9.0, 1.0), "done": func(at: Vector3) -> bool: return at.x > -4.4},
 		{"text": Story.L_CLIMB, "when": on.call(0, -3.4, 1.0), "done": func(at: Vector3) -> bool: return at.x > 1.0 and at.y > 2.0 or at.x > 2.2},
 		{"text": Story.L_UP, "point": Vector3(12.6, 10.4, 0.0), "label": "up", "when": on.call(0, 4.0, 1.0), "done": func(at: Vector3) -> bool: return at.y > 7.0},
@@ -374,7 +382,7 @@ func _give_bow(show_it: bool) -> void:
 	hero.controllable = false
 	hero.velocity = Vector3.ZERO
 	hud.fighting = false
-	hud.cinema(true)
+	start_film()
 	Stats.keep()
 	var at := hero.global_position
 	var front := hero.facing()
@@ -395,7 +403,8 @@ func _give_bow(show_it: bool) -> void:
 			var r := 1.5 * (1.0 - k * k)
 			pieces[i].global_position = at + Vector3(cos(a) * r, 1.0 + sin(k * PI) * 1.1, sin(a) * r)
 			pieces[i].rotation.y = a * 2.0, 0.0, 1.0, 1.5)
-	await _pause_for(1.5)
+	await _wait(1.5)
+	spin.kill()
 	for p in pieces:
 		p.queue_free()
 	hero.model.has_bow = true
@@ -407,7 +416,7 @@ func _give_bow(show_it: bool) -> void:
 	Debris.puff(at + Vector3.UP * 1.2, Color("ffd65c"), 26, 0.07, 4.5)
 	hud.set_slots({})
 	hud.name_card(Story.BOW, Story.BOW_LINE, 2.6, 0.80)
-	await _pause_for(2.5)
+	await _wait(2.5)
 	_take_over(eye.yaw, -0.1)
 	hud.fighting = true
 
@@ -422,7 +431,7 @@ func _roll() -> void:
 	hud.fighting = false
 	_end_lesson()
 	hud.set_slots({})
-	hud.cinema(true)
+	start_film()
 	Sfx.music(false)
 	if absf(hero.global_position.x - MELON_AT.x) < 3.6:  # out of the way
 		hero.place(Vector3(MELON_AT.x + 4.4, 50.05, -1.0), 0.0)
@@ -436,7 +445,7 @@ func _roll() -> void:
 		var z := lerpf(from.z, to.z, k)
 		_melon.rotation.x = (z - from.z) / 2.8
 		_melon.position.z = z, 0.0, 1.0, 1.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await _pause_for(1.35)
+	await _wait(1.35)
 	Sfx.play("crash", 1.1)
 	Sfx.play("door", 1.0, 0.7)
 	eye.shake(1.0)
@@ -447,7 +456,7 @@ func _roll() -> void:
 	burst.crumble.call_deferred()
 	Debris.puff(to, Color("ea4248"), 40, 0.2, 9.0, Vector3(0, 3, 6))
 	create_tween().tween_method(fridge.open_door, 0.0, 1.0, 2.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	await _pause_for(0.7)
+	await _wait(0.7)
 	# He walks to the edge and sees the light.
 	var edge := Vector3(-8.0, 50.02, 5.6)
 	hero.collision_mask = 0
@@ -463,21 +472,21 @@ func _roll() -> void:
 	_glide(edge + Vector3(1.0, 1.9, -5.2), edge + Vector3(0.3, 1.5, 4.0), 4.4, 52.0)
 	create_tween().tween_property(hero, "global_position", edge, 2.0)
 	Sfx.tune("music_home")
-	await _pause_for(2.0)
+	await _wait(2.0)
 	hero.model.move(0.0, true)
-	await _pause_for(2.4)
+	await _wait(2.4)
 	# Far below, someone sees it too.
 	await hud.fade(true, 0.35, Color(1.0, 0.97, 0.86))
 	fridge.daylight(0.55)
 	_camera(LEMON_AT + Vector3(3.6, 1.5, 4.0), LEMON_AT + Vector3(0, 0.95, 0), 38.0)
 	_glide(LEMON_AT + Vector3(2.9, 1.3, 3.3), LEMON_AT + Vector3(0, 0.95, 0), 5.0, 36.0)
 	hud.fade(false, 0.5)
-	await _pause_for(1.0)
-	hud.talk(Story.LEMON, Story.LEMON_LIGHT)
-	await _pause_for(2.9)
+	await _wait(1.0)
+	_say(Story.LEMON_LIGHT, Story.LEMON)
+	await _read()
 	_wake_lemon(false)
 	hud.say("")
-	await _pause_for(1.3)
+	await _wait(1.3)
 	await hud.fade(true, 1.2, Color(1.0, 0.97, 0.86))
 	hud.cinema(false)
 	Save.reached(2)

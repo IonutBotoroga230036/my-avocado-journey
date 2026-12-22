@@ -22,10 +22,18 @@ static func drop(parent: Node, target: Avocado, at: Vector3) -> Lime:
 	return l
 
 
+## One that stays where it is until he eats it.
+static func put(parent: Node, target: Avocado, at: Vector3) -> Lime:
+	var l := drop(parent, target, at)
+	l._speed = Vector3.ZERO
+	l._life = INF
+	return l
+
+
 func _ready() -> void:
 	add_to_group("limes")
 	_spin = MeshInstance3D.new()
-	(_spin as MeshInstance3D).mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/lime_slice.vox"), 0.075)
+	(_spin as MeshInstance3D).mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/lime_slice.vox"), 0.042)
 	(_spin as MeshInstance3D).material_override = VoxelBody.MATERIAL
 	add_child(_spin)
 	var light := OmniLight3D.new()

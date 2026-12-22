@@ -30,7 +30,9 @@ func _setup() -> void:
 	cat.perched.connect(func() -> void: _tell("perched", (Story.TAKE_BOW if hero.tool == Avocado.Tool.SEED else "") + Story.PERCHED, 7.0, 3))
 	cat.saw_string.connect(func() -> void: _tell("string", Story.STRING_BAIT, 2.5, 2))
 	cat.fell_for_it.connect(func() -> void: _tell("fell", Story.FELL_FOR_IT, 3.0, 2))
-	cat.phase_changed.connect(func(p: int) -> void: hud.hint(Story.PHASE_2 if p == 2 else Story.PHASE_3, 3.0))
+	cat.phase_changed.connect(func(p: int) -> void:
+		hud.hint(Story.PHASE_2 if p == 2 else Story.PHASE_3, 3.0)
+		Sfx.hurry(1.04 if p == 2 else 1.09))
 	Save.reached(2)
 
 
@@ -42,7 +44,7 @@ const BED := Kitchen.BED
 
 func _open() -> void:
 	stage = Stage.OPENING
-	_skip = false
+	start_film()
 	hero.place(DOORSTEP, PI)
 	cat.global_position = BED
 	cat.rotation.y = -0.95
@@ -53,18 +55,18 @@ func _open() -> void:
 	for i in 40:
 		cat.rig.step(0.05)
 	cat.reset_physics_interpolation()
-	hud.cinema(true)
 	hud.fade(false, 1.0)
 	_camera(DOORSTEP + Vector3(1.9, 0.6, 3.6), DOORSTEP + Vector3(0, 0.95, 0), 42.0)
 	_glide(DOORSTEP + Vector3(3.6, 1.6, 7.0), DOORSTEP + Vector3(0.2, 1.0, 0), 4.6, 46.0)
 	await _wait(0.9)
-	hud.say(Story.WORLD)
+	_say(Story.WORLD)
 	await _wait(2.7)
 	# What he sees.
 	if not _skip:
 		_camera(DOORSTEP + Vector3(0.6, 2.3, 0.3), DOORSTEP + Vector3(9.0, 2.0, 14.0), 62.0)
 		_glide(DOORSTEP + Vector3(1.0, 3.2, 1.6), DOORSTEP + Vector3(11.0, 3.4, 14.0), 3.4, 66.0)
 	await _wait(3.2)
+	await _read()
 	if not _skip:
 		hud.say("")
 		hero.model.squash(0.35)
@@ -170,7 +172,8 @@ func _again() -> void:
 	hud.toggle_help(true)
 	get_tree().create_timer(7.5).timeout.connect(hud.toggle_help.bind(false))
 	Sfx.purr(false)
-	Sfx.tune("music_sneak")
+	Sfx.tune("music_cat")
+	Sfx.hurry(1.0)
 
 
 func _process(delta: float) -> void:
@@ -216,7 +219,7 @@ func _lose_the_bow(door: Vector3) -> void:
 	eye.shake(0.3)
 	hero.model.has_bow = false
 	var bow := MeshInstance3D.new()
-	bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), 0.2 * HeroModel.UNIT)
+	bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), HeroModel.BOW_VOXEL)
 	bow.material_override = VoxelBody.MATERIAL
 	bow.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(bow)
@@ -226,12 +229,12 @@ func _lose_the_bow(door: Vector3) -> void:
 	fall.tween_method(func(k: float) -> void:
 		bow.global_position = from + Vector3(0.9 * k, 1.3 * sin(k * PI) - 1.0 * k * k, -1.1 * k), 0.0, 1.0, 0.6)
 	fall.tween_property(bow, "rotation", Vector3(-PI * 0.5, 2.4, 0.4), 0.6)
-	await _pause_for(0.55)
+	await _wait(0.55)
 	Sfx.play("twang", 0.9, 0.7)
 	hero.model.rotation.y = PI * 0.15  # he looks back at it
 	hero.model.set_mood(HeroModel.Mood.WORRIED, 1.8)
-	hud.say(Story.BOW_LOST)
-	await _pause_for(2.1)
+	_say(Story.BOW_LOST)
+	await _read()
 	hero.model.rotation.y = PI
 	hud.say("")
 	Save.write("progress", "bow", false)
@@ -244,7 +247,7 @@ func _leave() -> void:
 	hud.exit_point = Vector3.INF
 	hud.clear_hint()
 	hud.toggle_help(false)
-	hud.cinema(true)
+	start_film()
 	var door := kitchen.flap_place
 	_glide(door + Vector3(-3.8, 2.4, -6.4), door + Vector3(0, 1.3, 0), 1.0, 48.0)
 	hero._facing = PI
@@ -257,12 +260,12 @@ func _leave() -> void:
 	var t := create_tween()
 	t.tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z - 1.6), 0.7)
 	t.tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z - 0.5), 0.5)
-	await _pause_for(1.25)
+	await _wait(1.25)
 	if hero.model.has_bow:
 		await _lose_the_bow(door)
 	hero.model.move(2.4, true)
 	create_tween().tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z + 1.8), 1.3)
-	await _pause_for(0.6)
+	await _wait(0.6)
 	await hud.fade(true, 1.2, Color(1.0, 0.97, 0.86))
 	Save.reached(3)
 	Sfx.purr(false)

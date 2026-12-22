@@ -45,6 +45,8 @@ var _name_line := ""
 var _name_y := 0.30
 var _empty := 0.0
 var _note := ""
+var skip_hold := 0.0  ## 0..1 while the skip button is held
+var _skip_show := 0.0
 var _note_time := 0.0
 var _slots := {}
 var _slot_icons := {}
@@ -123,14 +125,14 @@ func blink(color: Color, seconds: float) -> void:
 
 
 func hint(text: String, seconds := 5.0) -> void:
-	_hint = _keys(text)
-	_hint_time = seconds
+	_hint = _keys(tr(text))
+	_hint_time = maxf(seconds, Story.reading_time(_hint) * 0.85)
 	_hint_in = 0.0
 
 
 func _keys(text: String) -> String:
 	var pad := not Input.get_connected_joypads().is_empty()
-	return text.format({"use": "RT" if pad else "left mouse", "alt": "LT" if pad else "right mouse", "call": "Y" if pad else "E", "swap": "LB" if pad else "Q", "slam": "B or LT" if pad else "Ctrl or right mouse",
+	return text.format({"name": Story.hero_name(), "skip": "Y" if pad else "Enter", "use": "RT" if pad else "left mouse", "alt": "LT" if pad else "right mouse", "call": "Y" if pad else "E", "swap": "LB" if pad else "Q", "slam": "B or LT" if pad else "Ctrl or right mouse",
 		"dash": "X" if pad else "Shift", "jump": "A" if pad else "Space", "move": "the left stick" if pad else "W A S D", "look": "the right stick" if pad else "the mouse"})
 
 
@@ -139,21 +141,31 @@ func clear_hint() -> void:
 
 
 func say(text: String) -> void:
-	_subtitle = _keys(text)
+	_subtitle = _keys(tr(text))
 	_letters = 0.0
 	if text == "":
 		_speaker = ""
 
 
+func is_film() -> bool:
+	return _want_bars > 0.5
+
+
+## Somebody pressed a key during a film: show how to skip it.
+func offer_skip() -> void:
+	_skip_show = 2.6
+
+
 func cinema(on: bool) -> void:
 	_want_bars = 1.0 if on else 0.0
+	_skip_show = 0.0
 	if not on:
 		_subtitle = ""
 
 
 ## Someone speaks: a name, a line, and a bit of mumbling.
 func talk(who: String, text: String) -> void:
-	_speaker = who
+	_speaker = tr(who)
 	say(text)
 
 
@@ -163,8 +175,8 @@ func boss_card(seconds: float) -> void:
 
 func name_card(title_text: String, line: String, seconds: float, height := 0.30) -> void:
 	_name_y = height
-	_name = title_text
-	_name_line = line
+	_name = tr(title_text)
+	_name_line = tr(line)
 	_name_card = seconds
 
 
@@ -180,13 +192,15 @@ func set_slots(list: Dictionary) -> void:
 func _icon_of(path: String) -> ImageTexture:
 	var g := VoxelGrid.load_vox(path)
 	var from_top := g.ny < 4
+	var from_side := g.nx < 4 and not from_top
 	var tall := g.nz if from_top else g.ny
-	var deep := g.ny if from_top else g.nz
-	var img := Image.create(g.nx, tall, false, Image.FORMAT_RGBA8)
+	var wide := g.nz if from_side else g.nx
+	var deep := g.ny if from_top else (g.nx if from_side else g.nz)
+	var img := Image.create(wide, tall, false, Image.FORMAT_RGBA8)
 	for y in tall:
-		for x in g.nx:
+		for x in wide:
 			for z in range(deep - 1, -1, -1):
-				var v := g.cells[g.index(x, z, y) if from_top else g.index(x, y, z)]
+				var v := g.cells[g.index(x, z, y) if from_top else (g.index(z, y, x) if from_side else g.index(x, y, z))]
 				if v != 0:
 					var c := g.palette[v].linear_to_srgb()
 					c.a = 1.0
@@ -233,6 +247,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	_hint_time -= delta
 	_note_time -= delta
+	_skip_show -= delta
 	_empty -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
 	_letters += delta * 34.0
@@ -280,6 +295,7 @@ func _draw_all() -> void:
 	if fighting and hero:
 		if hero.freshness < 30.0:
 			_edges(ROT, 0.35 + 0.15 * sin(_time * 5.0))
+		_draw_limes()
 		_draw_freshness(s)
 		_draw_seed_marker(s)
 		_draw_crosshair(s)
@@ -299,6 +315,8 @@ func _draw_all() -> void:
 		if _speaker != "":
 			_centered(_bold, s.y * 0.80 - 44, _speaker, 30, Color(1.0, 0.86, 0.35))
 		_centered(FONT, s.y * 0.80, _subtitle.left(int(_letters)), 34, PAPER)
+	if is_film() and (_skip_show > 0.0 or skip_hold > 0.0):
+		_draw_skip(s)
 	if _note_time > 0.0:
 		_text(FONT, Vector2(s.x - 430, s.y - 36), _note, 26, Color(PAPER, minf(_note_time * 2.0, 0.8)), HORIZONTAL_ALIGNMENT_RIGHT, 400)
 	if _name_card > 0.0:
@@ -313,6 +331,27 @@ func _draw_all() -> void:
 		_centered(FONT, s.y * 0.92, _title[2], 34, Color(SEED_COLOR, 0.65 + 0.35 * sin(_time * 3.5)))
 	if not _card.is_empty():
 		_draw_card(s)
+
+
+func _draw_skip(s: Vector2) -> void:
+	var a := 1.0 if skip_hold > 0.0 else clampf(_skip_show * 2.0, 0.0, 0.85)
+	var text := _keys(tr(Story.SKIP))
+	var r := Rect2(s.x - 276, s.y - 26, 240, 8)
+	_text(FONT, Vector2(s.x - 536, s.y - 38), text, 26, Color(PAPER, a), HORIZONTAL_ALIGNMENT_RIGHT, 500)
+	_paper.draw_rect(r, Color(PAPER, 0.25 * a))
+	_paper.draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(skip_hold, 0.0, 1.0), r.size.y)), Color(SEED_COLOR, a))
+
+
+## The names of the limes nearby, so nobody takes them for cucumber.
+func _draw_limes() -> void:
+	var cam := _paper.get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	for l: Node3D in get_tree().get_nodes_in_group("limes"):
+		var gap := l.global_position.distance_to(hero.global_position)
+		var at := l.global_position + Vector3.UP * 0.85
+		if gap < 15.0 and not cam.is_position_behind(at):
+			_text(_bold, cam.unproject_position(at) - Vector2(100, 4), tr(Story.LIME), 24, Color(0.80, 0.98, 0.42, clampf((15.0 - gap) * 0.4, 0.0, 1.0)), HORIZONTAL_ALIGNMENT_CENTER, 200)
 
 
 func _draw_slots(s: Vector2) -> void:
@@ -363,8 +402,14 @@ func _draw_freshness(s: Vector2) -> void:
 		_paper.draw_circle(seed_at, 12.5, Color(0.72, 0.33, 0.10))
 		_paper.draw_rect(Rect2(seed_at + Vector2(-7, -8), Vector2(6, 4)), Color(0.92, 0.55, 0.28))
 	var r := Rect2(at.x + 92, at.y - 34, minf(300.0, s.x * 0.24), 18)
-	_text(_bold, Vector2(r.position.x, r.position.y - 13), "FRESHNESS", 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(_bold, Vector2(r.position.x, r.position.y - 13), tr("FRESHNESS"), 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
 	_bar(r, fresh, _fresh_ghost, ROT.lerp(GREEN, clampf(fresh * 1.25, 0.0, 1.0)))
+	var best := hero.best_freshness / 100.0
+	if best < 1.0:  # the part of him that will never be fresh again
+		var gone := Rect2(r.position + Vector2(r.size.x * best, 0), Vector2(r.size.x * (1.0 - best), r.size.y))
+		_paper.draw_rect(gone, Color(0.20, 0.13, 0.08))
+		for x in range(4, int(gone.size.x), 9):
+			_paper.draw_line(gone.position + Vector2(x, gone.size.y), gone.position + Vector2(minf(x + 7.0, gone.size.x), 0), Color(0.36, 0.23, 0.13), 3)
 	if hero.can.bow:
 		_draw_tools(s)
 
@@ -513,6 +558,13 @@ func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
 
 func _draw_hint(s: Vector2) -> void:
 	var a := clampf(_hint_time * 2.5, 0.0, 1.0) * _hint_in
+	if int(Save.read("game", "tips")) == 1:  # in the corner, without a box
+		var room := minf(s.x * 0.30, 520.0)
+		var tall := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_LEFT, room, 28).y
+		var x := 34.0 - (1.0 - _hint_in) * 26.0
+		_paper.draw_rect(Rect2(x, 36, 6, tall + 6), Color(SEED_COLOR, a))
+		_text(_bold, Vector2(x + 22, 62), _hint, 28, Color(PAPER, a), HORIZONTAL_ALIGNMENT_LEFT, room, 9)
+		return
 	var wide := s.x * 0.43  # stays clear of the freshness bar
 	var size := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_CENTER, wide, 28)
 	# At the bottom, so it never covers a cat on a counter. Unless someone is talking there.
