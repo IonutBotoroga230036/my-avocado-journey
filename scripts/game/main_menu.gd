@@ -8,7 +8,7 @@ var _hud: Hud
 var _time := 0.0
 var _title: Array[String] = [Story.TITLE, "", ""]
 var _no_title: Array[String] = []
-const SPOT := Vector3(-18.2, 1.47, -13.2)
+const SPOT := Kitchen.DOORSTEP
 
 
 func _ready() -> void:

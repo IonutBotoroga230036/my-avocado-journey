@@ -29,9 +29,9 @@ enum State { WAIT, STALK, WIGGLE, POUNCE, LAND, SWIPE, HURT, DIZZY, TIRED, CHASE
 @export var tickle_cost := 2.0  ## seed while wide awake
 @export_group("Speed")
 @export var walk_speed := 3.6
-@export var chase_speed := 9.2
+@export var chase_speed := 10.4
 @export var carry_speed := 7.4
-@export var zoomies_speed := 12.5
+@export var zoomies_speed := 16.0
 @export_group("Timing")
 @export var think_time := 2.1
 @export var wiggle_time := 1.05
@@ -47,9 +47,8 @@ enum State { WAIT, STALK, WIGGLE, POUNCE, LAND, SWIPE, HURT, DIZZY, TIRED, CHASE
 @export var shock_damage := 9.0
 @export var missile_damage := 12.0
 
-const LAPS: Array[Vector3] = [Vector3(-11.2, 0, -7.7), Vector3(0, 0, -8.3), Vector3(12, 0, -7.7), Vector3(14.9, 0, 1.6), Vector3(12, 0, 11.8), Vector3(0, 0, 12.8), Vector3(-8.8, 0, 10.6), Vector3(-10.4, 0, 1.6)]
 ## Small things a cat enjoys pushing off a counter: model, voxel size, sound.
-const VICTIMS := [["mug", 0.17, "glass"], ["jar_jam", 0.17, "glass"], ["plates", 0.15, "glass"], ["can_red", 0.17, "metal"], ["jar_pasta", 0.18, "glass"], ["milk", 0.18, "paper"], ["vase", 0.16, "glass"], ["pot", 0.15, "metal"]]
+const VICTIMS := [["fine/mug", 0.11, "glass"], ["fine/jar_jam", 0.10, "glass"], ["fine/plates", 0.10, "glass"], ["fine/can_red", 0.11, "metal"], ["fine/jar_pasta", 0.11, "glass"], ["fine/milk", 0.11, "paper"], ["fine/vase", 0.09, "glass"], ["fine/pot", 0.09, "metal"]]
 
 var kitchen: Kitchen
 var hero: Avocado
@@ -345,16 +344,16 @@ func _body_gap(p: Vector3) -> float:
 
 func _nearest_lap() -> int:
 	var best := 0
-	for i in LAPS.size():
-		if _flat_gap(LAPS[i], global_position) < _flat_gap(LAPS[best], global_position):
+	for i in Kitchen.LAPS.size():
+		if _flat_gap(Kitchen.LAPS[i], global_position) < _flat_gap(Kitchen.LAPS[best], global_position):
 			best = i
 	return best
 
 
 func _far_corner() -> Vector3:
-	var best := LAPS[0]
+	var best := Kitchen.LAPS[0]
 	var score := -INF
-	for p in LAPS:
+	for p in Kitchen.LAPS:
 		var s := _flat_gap(p, hero.global_position) + randf() * 5.0 - (6.0 if _flat_gap(p, global_position) < 3.0 else 0.0)
 		if s > score:
 			score = s
@@ -407,7 +406,7 @@ func hit_by_slam(at: Vector3) -> void:
 
 ## A lamp, a shelf, half a table... if it is big enough it counts.
 func hit_by_falling(what: VoxelBody) -> void:
-	if _fall_wait > 0.0 or what.count < 260 or what.global_position.y < 2.2 or state in [State.SLEEP, State.WAIT, State.POUNCE, State.CLIMB, State.PERCH, State.FALL]:
+	if _fall_wait > 0.0 or what.volume() < 3.6 or what.global_position.y < 2.2 or state in [State.SLEEP, State.WAIT, State.POUNCE, State.CLIMB, State.PERCH, State.FALL]:
 		return
 	_fall_wait = 1.5
 	get_tree().call_group("camera_shaker", "shake", 0.5)
@@ -524,7 +523,7 @@ func _stalk(delta: float) -> void:
 	if _goal_wait <= 0.0:
 		_goal_wait = 0.8
 		_goal = kitchen.nearest_walkable(spot)
-	var pace := walk_speed * (1.0 + 0.18 * (phase - 1)) * (1.5 if gap > 10.0 else 1.0)
+	var pace := walk_speed * (1.0 + 0.18 * (phase - 1)) * lerpf(1.0, 2.7, clampf((gap - 9.0) / 9.0, 0.0, 1.0))
 	if _run_to(_goal, pace, delta) < 1.0:
 		_goal_wait = 0.0
 	_think -= delta
@@ -647,7 +646,7 @@ func _hits_something_solid() -> bool:
 	var hit := VoxelBody.blast(get_tree(), at, 1.45, forward() * 9.0, false, 5.0)
 	var edge := kitchen.bounds.end
 	var wall := absf(at.x) > edge.x - 0.5 or absf(at.z) > edge.z - 0.5
-	if not wall and int(hit.heavy) < 14:
+	if not wall and float(hit.heavy) < 0.19:
 		return false
 	var contact := Vector3(clampf(at.x, -edge.x, edge.x), clampf(at.y, 0.8, 8.0), clampf(at.z, -edge.z, edge.z))
 	VoxelBody.blast(get_tree(), contact, 2.5, forward() * 11.0, true, 9.0)
@@ -823,12 +822,12 @@ func _zoomies(delta: float) -> void:
 		rig.height = 1.6
 		rig.wiggle = 0.8
 		rig.jaw = 1.0
-		_turn(LAPS[_lap] - global_position, 5.0, delta)
+		_turn(Kitchen.LAPS[_lap] - global_position, 5.0, delta)
 		return
-	var to := LAPS[_lap] - global_position
+	var to := Kitchen.LAPS[_lap] - global_position
 	to.y = 0.0
 	if to.length() < 2.6:
-		_lap = posmod(_lap + _lap_dir, LAPS.size())
+		_lap = posmod(_lap + _lap_dir, Kitchen.LAPS.size())
 	_turn(to, 6.5, delta)
 	_speed = lerpf(_speed, zoomies_speed, 1.0 - exp(-4.0 * delta))
 	_move(forward() * _speed * delta)
@@ -1027,7 +1026,7 @@ func _find_victim() -> VoxelBody:
 			break
 	rig.swipe_side = 1.0 if (global_transform.affine_inverse() * spot).x > 0.0 else -1.0
 	for b in VoxelBody.loose_ones():
-		if b.count < 900 and not b.missile and b.global_position.distance_to(spot + Vector3.UP * 0.5) < 2.2:
+		if b.volume() < 7.0 and not b.missile and b.global_position.distance_to(spot + Vector3.UP * 0.5) < 2.2:
 			return b
 	var pick: Array = VICTIMS.pick_random()
 	return kitchen.make(pick[0], spot + Vector3.UP * 0.05, pick[1], VoxelBody.Anchor.LOOSE, pick[2], randf() * TAU)

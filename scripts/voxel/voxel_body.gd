@@ -38,7 +38,11 @@ var count := 0
 var start_count := 0
 var chunk := 16
 var skip_faces := 0  ## see VoxelMesher.build
+var flat_side := -1  ## walls and floors only: the direction they are seen from
+var picture: ImageTexture  ## and what that side looks like
 var boxes := PackedInt32Array()  ## current collision boxes, in voxels
+
+var casts_shadow := true  ## off for furniture the sun never reaches, that saves a lot of work
 
 ## 1 = the part between the camera and the avocado is invisible. See camera_rig.gd.
 var hidden := 0.0:
@@ -49,11 +53,17 @@ var hidden := 0.0:
 		for mi: MeshInstance3D in _meshes.values():
 			mi.set_instance_shader_parameter("hide", hidden)
 
+const FLAT := Vector3i(-1, -1, -1)
+
 var _anchors := PackedInt32Array()
 var _meshes := {}
+var _parts := {}  ## see VoxelJob.parts
+var _flat := {}  ## chunks of a wall that are still untouched
 var _dirty := {}
 var _job: VoxelJob
 var _task := -1
+var _check_pieces := false  ## something broke, look for parts that should fall
+var _flat_material: ShaderMaterial
 var _removed_meanwhile := PackedInt32Array()
 var _shapes: Array[Shape3D] = []
 var _fall_speed := 0.0  ## how fast it was moving just before touching something
@@ -91,12 +101,16 @@ func setup(voxels: VoxelGrid, voxel_size: float, how: Anchor, pivot := Vector3(0
 			var box := BoxShape3D.new()
 			box.size = Vector3(_dims) * voxel
 			_set_shapes([box], [Transform3D(Basis.IDENTITY, origin + box.size * 0.5)])
-	for z in ceili(float(_dims.z) / chunk):
-		for y in ceili(float(_dims.y) / chunk):
-			for x in ceili(float(_dims.x) / chunk):
-				_dirty[Vector3i(x, y, z)] = true
+			for z in ceili(float(_dims.z) / chunk):
+				for y in ceili(float(_dims.y) / chunk):
+					for x in ceili(float(_dims.x) / chunk):
+						_dirty[Vector3i(x, y, z)] = true
 	add_to_group(GROUP)
-	_start_job(false)
+	if flat_side >= 0 and picture:
+		_flat_material = ShaderMaterial.new()
+		_flat_material.shader = preload("res://shaders/flat_voxels.gdshader")
+		_flat_material.set_shader_parameter("colors", picture)
+	_start_job(false, true)
 
 
 func _exit_tree() -> void:
@@ -114,7 +128,7 @@ func _ready() -> void:
 
 func _register_loose() -> void:
 	_loose.append(self)
-	if start_count > 90:
+	if volume() > 1.25:
 		contact_monitor = true
 		max_contacts_reported = 2
 		if not body_entered.is_connected(_on_touched):
@@ -146,13 +160,20 @@ func finish_job() -> void:
 	_task = -1
 	_apply(_job)
 	_job = null
-	if not _dirty.is_empty() and not is_queued_for_deletion():
-		_start_job(anchor != Anchor.ROOM)
+	if is_queued_for_deletion():
+		return
+	if not _dirty.is_empty():
+		_start_job(false, false)
+	elif _check_pieces:
+		_check_pieces = false
+		_start_job(true, true)
 	elif anchor != Anchor.LOOSE:
 		set_physics_process(false)
 
 
-func _start_job(split: bool) -> void:
+## First the crater, which has to show up at once. Then, in a second go, everything that
+## takes longer: what falls down now, and the new collision boxes.
+func _start_job(split: bool, solid: bool) -> void:
 	_job = VoxelJob.new()
 	_job.cells = grid.cells.duplicate()
 	_job.dims = _dims
@@ -162,12 +183,16 @@ func _start_job(split: bool) -> void:
 	_job.noise_offset = grid.noise_offset
 	_job.chunk = chunk
 	_job.dirty = _dirty
+	_job.in_one = anchor != Anchor.ROOM
+	_job.parts = _parts
 	_job.anchors = _anchors
 	_job.anchored = anchor != Anchor.LOOSE
 	_job.check_topple = anchor == Anchor.FLOOR
 	_job.split = split
-	_job.want_boxes = anchor != Anchor.ROOM
+	_job.want_boxes = solid and anchor != Anchor.ROOM
 	_job.skip_faces = skip_faces
+	_job.flat_side = flat_side if picture else -1
+	_job.min_piece = clampi(int(0.22 / pow(voxel, 3.0)), 12, 200)
 	_job.box_limit = 32 if anchor == Anchor.LOOSE else 160
 	_dirty = {}
 	_removed_meanwhile = PackedInt32Array()
@@ -176,8 +201,11 @@ func _start_job(split: bool) -> void:
 
 
 func _apply(job: VoxelJob) -> void:
-	for key: Vector3i in job.meshes:
-		_show_chunk(key, job.meshes[key])
+	if job.in_one:
+		if not job.dirty.is_empty():
+			_show_chunk(Vector3i.ZERO, job.mesh)
+	else:
+		_show_room(job)
 	if job.want_boxes:
 		_apply_boxes(job.boxes)
 	if not job.split:
@@ -196,7 +224,7 @@ func _apply(job: VoxelJob) -> void:
 		return
 	if anchor == Anchor.LOOSE:
 		_update_mass()
-		if count < 20:
+		if volume() < 0.28:
 			crumble()
 
 
@@ -208,7 +236,6 @@ func _drop(piece: Dictionary) -> void:
 	b.origin = piece.origin
 	b.anchor = Anchor.LOOSE
 	b._dims = Vector3i(g.nx, g.ny, g.nz)
-	b.chunk = 256  # small enough to always rebuild in one go
 	b.count = piece.count
 	b.start_count = b.count
 	b.kind = kind
@@ -228,6 +255,17 @@ func _drop(piece: Dictionary) -> void:
 	b.reset_physics_interpolation()
 
 
+## Walls and floors: what is untouched is one mesh, every damaged chunk has its own.
+func _show_room(job: VoxelJob) -> void:
+	var changed := not job.flat.is_empty()
+	for key: Vector3i in job.meshes:
+		_show_chunk(key, job.meshes[key])
+		changed = _flat.erase(key) or changed
+	_flat.merge(job.flat, true)
+	if changed:
+		_show_chunk(FLAT, VoxelMesher.join(_flat.values()))
+
+
 func _show_chunk(key: Vector3i, arrays: Array) -> void:
 	var mi: MeshInstance3D = _meshes.get(key)
 	if arrays.is_empty():
@@ -238,7 +276,7 @@ func _show_chunk(key: Vector3i, arrays: Array) -> void:
 	if mi == null:
 		mi = MeshInstance3D.new()
 		mi.material_override = MATERIAL if anchor == Anchor.ROOM and not see_through else PROP_MATERIAL
-		if anchor == Anchor.ROOM:
+		if anchor == Anchor.ROOM or not casts_shadow:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 		_meshes[key] = mi
@@ -247,6 +285,8 @@ func _show_chunk(key: Vector3i, arrays: Array) -> void:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mi.mesh = mesh
+	if key == FLAT:
+		mi.material_override = _flat_material
 
 
 func _apply_boxes(list: PackedInt32Array) -> void:
@@ -284,8 +324,13 @@ func _collect_anchors(from: Vector3i, to: Vector3i) -> void:
 					_anchors.append(i)
 
 
+## How much of it there is, whatever the size of its voxels. An avocado is about 1.
+func volume() -> float:
+	return count * voxel * voxel * voxel
+
+
 func _update_mass() -> void:
-	mass = clampf(count * pow(voxel, 3.0) * 1.1, 0.15, 60.0)
+	mass = clampf(volume() * 1.1, 0.15, 60.0)
 
 
 ## True when there is no voxel at this place any more.
@@ -355,7 +400,7 @@ func carve(center: Vector3, radius: float, push := Vector3.ZERO, max_debris := 6
 				i += 1
 	if hit.is_empty():
 		return 0
-	_spray(hit, push, max_debris)
+	_spray(hit, push, max_debris if voxel > 0.2 else max_debris * 3 / 2)
 	for i in hit:
 		grid.cells[i] = 0
 	if _task >= 0:
@@ -374,11 +419,12 @@ func carve(center: Vector3, radius: float, push := Vector3.ZERO, max_debris := 6
 		sleeping = false
 		if push != Vector3.ZERO:
 			apply_impulse(push * minf(mass, 6.0) * 0.5, center - global_position)
-		if count < 20 or count < start_count * 0.12:
+		if volume() < 0.28 or count < start_count * 0.12:
 			crumble()
 			return hit.size()
+	_check_pieces = anchor != Anchor.ROOM
 	if _task < 0:
-		_start_job(anchor != Anchor.ROOM)
+		_start_job(false, false)
 	return hit.size()
 
 
@@ -467,13 +513,13 @@ func _on_touched(other: Node) -> void:
 	carve(at, clampf(_fall_speed * 0.07, 0.4, 0.9), Vector3.UP * 2.0, 24)
 
 
-## Bites into everything near a point. Returns {count, heavy}: voxels destroyed in total
-## and in solid furniture.
+## Bites into everything near a point. Returns {count, heavy}: voxels destroyed in total,
+## and how much of solid furniture (as a volume).
 static func blast(tree: SceneTree, center: Vector3, radius: float, push: Vector3, include_room := true, knock := 0.0) -> Dictionary:
 	var total := 0
-	var solid := 0
+	var solid := 0.0
 	var loudest: VoxelBody = null
-	var most := 0
+	var most := 0.0
 	for b: VoxelBody in tree.get_nodes_in_group(GROUP):
 		if b.anchor == Anchor.ROOM and not include_room:
 			continue
@@ -482,9 +528,9 @@ static func blast(tree: SceneTree, center: Vector3, radius: float, push: Vector3
 		var n := b.carve(center, radius, push)
 		total += n
 		if b.heavy or b.anchor == Anchor.ROOM:
-			solid += n
-		if n > most:
-			most = n
+			solid += n * pow(b.voxel, 3.0)
+		if n * pow(b.voxel, 3.0) > most:
+			most = n * pow(b.voxel, 3.0)
 			loudest = b
 	if knock > 0.0:
 		for b: VoxelBody in _loose.duplicate():
@@ -495,7 +541,7 @@ static func blast(tree: SceneTree, center: Vector3, radius: float, push: Vector3
 					b.sleeping = false
 					b.apply_central_impulse((away.normalized() + Vector3.UP * 0.6) * knock * b.mass * (1.0 - away.length() / reach))
 	if loudest:
-		Sfx.play_at(loudest.kind, center, clampf(most / 220.0, 0.35, 1.0))
+		Sfx.play_at(loudest.kind, center, clampf(most / 3.0, 0.35, 1.0))
 	return {"count": total, "heavy": solid}
 
 

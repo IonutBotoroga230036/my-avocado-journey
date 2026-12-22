@@ -104,7 +104,7 @@ func _ready() -> void:
 	for y in pip.ny + 1:
 		stiff.append(_weights_at(3.1))
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, VoxelMesher.build(pip.cells, dims, pip.palette, Vector3i.ZERO, dims, SEED_VOXEL, SEED_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, stiff))
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, VoxelMesher.build_skinned(pip.cells, dims, pip.palette, Vector3i.ZERO, dims, SEED_VOXEL, SEED_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, stiff))
 	belly_seed.mesh = mesh
 	belly_seed.material_override = VoxelBody.MATERIAL
 	overhead_seed = MeshInstance3D.new()
@@ -172,7 +172,7 @@ func _weights_at(height: float) -> Array:
 
 func _build_body() -> Array:
 	var dims := Vector3i(_grid.nx, _grid.ny, _grid.nz)
-	return VoxelMesher.build(_grid.cells.duplicate(), dims, _grid.palette, Vector3i.ZERO, dims, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, _weights)
+	return VoxelMesher.build_skinned(_grid.cells.duplicate(), dims, _grid.palette, Vector3i.ZERO, dims, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, _weights)
 
 
 func _show_body(arrays: Array) -> void:

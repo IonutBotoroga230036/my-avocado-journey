@@ -18,6 +18,7 @@ signal equipped(tool: Tool)
 enum Tool { SEED, BOW }
 
 @export_group("With the seed")
+@export var push_limit := 5.0  ## heavier things hardly move when he walks into them
 @export var heavy_speed := 6.4
 @export var heavy_jump := 9.2
 @export_group("Without the seed")
@@ -600,7 +601,7 @@ func _push_things(delta: float) -> void:
 			var push := -hit.get_normal()
 			push.y = minf(push.y, 0.0) * 0.2
 			var force := (44.0 if has_seed else 30.0) * (2.2 if _dash_left > 0.0 else 1.0)
-			other.apply_impulse(push * force * delta * minf(other.mass, 5.0), hit.get_position() - other.global_position)
+			other.apply_impulse(push * force * delta * minf(other.mass, push_limit), hit.get_position() - other.global_position)
 
 
 func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:

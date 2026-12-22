@@ -40,7 +40,7 @@ Falling puts you back at the last spot. Continue in the menu takes you to the sh
 
 ## Chapter 2: The Kitchen
 
-The seed rolls off, and the cat wakes up.
+The seed rolls off, and the cat wakes up. For somebody who is 1.7 units tall this room is 90 long, 71 wide and 28 high. The clock on the wall shows the real time.
 
 - **With the seed** you are slow, but you can throw and slam. **Without it** you are fast and can double jump. Call it with E and it finds its way back from any floor.
 - When the cat crouches and wiggles, a **!** appears and a red ring marks where it will land. That is your cue to dash.
@@ -69,8 +69,10 @@ At the end of each chapter you get a receipt with everything you did.
 | How many toothpicks, how fast the string pulls | The numbers at the top of `scripts/player/bow.gd` |
 | How tough or fast the cat is, and its **coat** | Open `scenes/chapter_2.tscn`, click **Cat** |
 | Where food and furniture stand | Open `scenes/fridge.tscn` or `scenes/kitchen.tscn` and drag it around |
+| How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
 | Shelves, holes and light of the fridge | The lists at the top of `scripts/level/fridge.gd` |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free) |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine` |
+| The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
 | Keys | `scripts/game/controls.gd` |
 | Default volume and other settings | `scripts/game/save.gd` |
@@ -86,11 +88,14 @@ scripts/level/   the rooms and pickups
 scripts/game/    story text, game flow, menus, HUD, sound, saving, statistics, receipt
 assets/hero/     your original 2023 avocado, converted from avocado.blend
 tools/           Python scripts that generated the assets
+docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list
 ```
 
 `game.gd` is what all chapters share. A new chapter is a script that extends `Game` plus a scene, and one line in `Story.CHAPTERS`.
 
 Settings, progress and statistics are stored in `user://save.cfg` (Project > Open User Data Folder).
+
+**How it stays fast:** neighbouring voxels that look the same are drawn as one bigger face, a whole piece of furniture is one draw call, and a wall nobody has hit yet is a single picture. Only what breaks turns into real voxels. The kitchen has about 3.5 million of them and needs fewer than 200 draw calls.
 
 `tools/build_kitchen_scene.py` and `tools/build_fridge_scene.py` overwrite `kitchen.tscn` and `fridge.tscn`. Do not run them after you have moved things by hand.
 

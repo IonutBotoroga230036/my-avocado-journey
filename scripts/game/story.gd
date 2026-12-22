@@ -130,7 +130,7 @@ const THANKS := "Thank you. No refunds on broken cups."
 const ANY_KEY := "press any key"
 # Name, line, what it is about, and how much of it per minute is a lot. The last one is for everybody else.
 const TITLES := [
-	["THE WRECKING HALF", "Nothing was left standing.", "voxels", 15000],
+	["THE WRECKING HALF", "Nothing was left standing.", "voxels", 30000],
 	["THE PITCHER", "Throws first, thinks later.", "throws", 8.0],
 	["THE MOUNTAINEER", "Rarely seen on the ground.", "climbs", 5.0],
 	["THE TRAPEZE ARTIST", "Lives on a string.", "strings", 9.0],

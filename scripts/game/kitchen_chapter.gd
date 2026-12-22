@@ -15,6 +15,7 @@ func _setup() -> void:
 	cat.seed_body = seed_body
 	hud.cat = cat
 	hero.model.has_bow = true
+	hero.push_limit = 14.0  # he can move a full milk carton, but not a chair
 	hero.seed_lost.connect(func() -> void: _tell("lost", Story.LOST, 5.0, 2))
 	hero.slammed.connect(func() -> void: cat.hit_by_slam(hero.global_position))
 	hero.freshness_changed.connect(func(v: float) -> void:
@@ -35,8 +36,8 @@ func _setup() -> void:
 
 # --- opening ---------------------------------------------------------------------------
 
-const DOORSTEP := Vector3(-18.2, 1.47, -13.2)
-const BED := Vector3(-16.6, 0.88, 13.2)
+const DOORSTEP := Kitchen.DOORSTEP
+const BED := Kitchen.BED
 
 
 func _open() -> void:
@@ -61,8 +62,8 @@ func _open() -> void:
 	await _wait(2.7)
 	# What he sees.
 	if not _skip:
-		_camera(DOORSTEP + Vector3(0.9, 2.1, -2.2), DOORSTEP + Vector3(9.0, 1.6, 14.0), 62.0)
-		_glide(DOORSTEP + Vector3(0.9, 2.6, -1.0), DOORSTEP + Vector3(9.5, 2.4, 14.0), 3.4, 66.0)
+		_camera(DOORSTEP + Vector3(0.6, 2.3, 0.3), DOORSTEP + Vector3(9.0, 2.0, 14.0), 62.0)
+		_glide(DOORSTEP + Vector3(1.0, 3.2, 1.6), DOORSTEP + Vector3(11.0, 3.4, 14.0), 3.4, 66.0)
 	await _wait(3.2)
 	if not _skip:
 		hud.say("")
@@ -84,8 +85,8 @@ func _roll_away() -> void:
 	seed_body.carrier = null
 	seed_body.visible = true
 	var path := Curve3D.new()
-	for p: Array in [[Vector3(-18.2, 2.5, -12.5), Vector3(0, 1.0, 1.2)], [Vector3(-17.3, 0.3, -9.8), Vector3(0.4, -0.5, 1.0)], [Vector3(-15.9, 1.15, -7.6), Vector3(0.9, 0, 1.0)],
-			[Vector3(-14.2, 0.3, -5.2), Vector3(1.0, -0.2, 1.6)], [Vector3(-11.0, 0.3, 1.0), Vector3(0.3, 0, 3.0)], [Vector3(-11.3, 0.3, 6.4), Vector3(-0.4, 0, 1.4)], [Vector3(-12.1, 0.3, 9.3), Vector3(-0.3, 0, 0.5)]]:
+	for p: Array in [[Vector3(-36.0, 2.9, -29.2), Vector3(0, 1.0, 1.4)], [Vector3(-34.9, 0.3, -25.4), Vector3(0.5, -0.6, 1.4)], [Vector3(-33.0, 1.5, -22.0), Vector3(1.0, 0, 1.4)],
+			[Vector3(-30.6, 0.3, -18.4), Vector3(1.2, -0.2, 2.2)], [Vector3(-27.0, 0.3, -9.0), Vector3(0.4, 0, 4.4)], [Vector3(-26.6, 0.3, 0.0), Vector3(-0.3, 0, 2.2)], [Vector3(-27.6, 0.3, 5.0), Vector3(-0.4, 0, 0.8)]]:
 		path.add_point(p[0], -(p[1] as Vector3), p[1])
 	var length := path.get_baked_length()
 	var t := 0.0
@@ -95,7 +96,7 @@ func _roll_away() -> void:
 		await get_tree().physics_frame
 		if not is_inside_tree():
 			await _never
-		t = minf(t + get_physics_process_delta_time() / 3.6, 1.0)
+		t = minf(t + get_physics_process_delta_time() / 4.4, 1.0)
 		var before := seed_body.global_position
 		seed_body.global_position = path.sample_baked((1.0 - pow(1.0 - t, 1.7)) * length)
 		var moved := seed_body.global_position - before
@@ -117,8 +118,13 @@ func _roll_away() -> void:
 
 func _cat_wakes() -> void:
 	hud.say("")
-	_camera(Vector3(-9.6, 1.0, 6.6), Vector3(-14.4, 1.9, 11.4), 44.0)
-	await _wait(1.0)
+	# First the picture on the wall, then down to the real one.
+	_camera(BED + Vector3(11.0, 2.4, -6.4), Kitchen.PORTRAIT, 40.0)
+	await _wait(1.7)
+	if _skip:
+		return
+	_glide(BED + Vector3(8.0, 4.6, -5.6), BED + Vector3(0.2, 0.9, -0.2), 1.0, 44.0)
+	await _wait(1.6)
 	if _skip:
 		return
 	cat.rig.look_at_point = seed_body.global_position
@@ -129,7 +135,7 @@ func _cat_wakes() -> void:
 	cat.rig.curl = 0.0
 	cat.rig.height = 1.5
 	cat.rig.eyes_open = 1.0
-	_glide(Vector3(-10.4, 1.2, 7.6), Vector3(-14.2, 3.1, 11.4), 1.5, 42.0)
+	_glide(BED + Vector3(7.0, 2.6, -4.8), BED + Vector3(0.6, 2.7, -0.4), 1.4, 40.0)
 	await _wait(0.9)
 	cat.rig.pupils = 1.0
 	cat.rig.head_tilt = 0.4
@@ -144,17 +150,17 @@ func _cat_wakes() -> void:
 func _again() -> void:
 	stage = Stage.PLAY
 	hud.card([], 0.0)
-	hero.place(Vector3(-15.4, 0.05, -7.4), PI * 1.083)
+	hero.place(Kitchen.START, PI * 1.04)
 	hero.has_seed = false
 	hero.model.has_seed = false
 	hero.model.panic = true
-	cat.global_position = Vector3(-11.2, 0.0, 8.4)
+	cat.global_position = Kitchen.CAT_START
 	cat.rotation.y = -0.9
 	cat.rig.curl = 0.0
 	cat.rig.look_at_point = Vector3.INF
 	cat.reset_physics_interpolation()
 	cat.start_fight()
-	_take_over(PI * 1.083)
+	_take_over(PI * 1.04)
 	hud.fighting = true
 	hud.reset_bars()
 	hud.hint(Story.GET_SEED, 3.0)

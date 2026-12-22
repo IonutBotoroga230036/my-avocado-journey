@@ -126,9 +126,9 @@ func _clear_view(from: Vector3, to: Vector3, delta: float) -> void:
 		var dir := from.direction_to(to)
 		var spots: Array[Vector3] = [from, from + dir * reach * 0.33, from + dir * reach * 0.66, from + dir * reach]
 		var bodies := get_tree().get_nodes_in_group(VoxelBody.GROUP).filter(func(b: VoxelBody) -> bool:
-			return (b.anchor != VoxelBody.Anchor.ROOM or b.see_through) and b.count > 300)
+			return (b.anchor != VoxelBody.Anchor.ROOM or b.see_through) and b.volume() > 3.0)
 		var blocked := bodies.any(func(b: VoxelBody) -> bool:
-			return b.count > 1500 and spots.any(func(p: Vector3) -> bool: return b.near(p, 0.35)))
+			return b.volume() > 18.0 and spots.any(func(p: Vector3) -> bool: return b.near(p, 0.35)))
 		for b: VoxelBody in bodies:
 			var gone := blocked and (b.near(spots[0], 4.0) or b.near(spots[1], 3.2) or b.near(spots[2], 1.8) or b.near(spots[3], 0.4))
 			if gone or b.hidden > 0.0:

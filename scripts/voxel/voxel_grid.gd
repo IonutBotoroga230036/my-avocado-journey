@@ -85,8 +85,25 @@ static func make_palette(colors: Dictionary) -> PackedColorArray:
 
 ## Loads a MagicaVoxel file. The result is cached, call duplicate_grid() before editing it.
 static func load_vox(path: String) -> VoxelGrid:
-	if _cache.has(path):
-		return _cache[path]
+	if not _cache.has(path):
+		_cache[path] = _read(path)
+	return _cache[path]
+
+
+## Loads several files at once, one per processor core.
+static func load_many(paths: Array) -> void:
+	paths = paths.filter(func(p: String) -> bool: return not _cache.has(p))
+	if paths.is_empty():
+		return
+	var grids := []
+	grids.resize(paths.size())
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(func(i: int) -> void:
+		grids[i] = _read(paths[i]), paths.size(), -1, true))
+	for i in paths.size():
+		_cache[paths[i]] = grids[i]
+
+
+static func _read(path: String) -> VoxelGrid:
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null:
 		push_error("Cannot open voxel model %s" % path)
@@ -123,5 +140,4 @@ static func load_vox(path: String) -> VoxelGrid:
 	var depth := size.y
 	for i in range(0, xyzi.size(), 4):
 		g.cells[g.index(xyzi[i], xyzi[i + 2], depth - 1 - xyzi[i + 1])] = xyzi[i + 3]
-	_cache[path] = g
 	return g
