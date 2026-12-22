@@ -1,11 +1,12 @@
 @tool
 class_name Kitchen
-extends Node3D
-## The arena. Builds the room itself (floor and walls with craters), swaps every VoxelProp
-## for a destructible body, and keeps a small map of where the cat can walk.
+extends Level
+## The arena. Builds the room itself (floor and walls with craters) and everything that
+## belongs to it: window, garden, lamp, cat flap.
 
-const V := 0.15
-const NX := 188  ## room size in voxels: 28.2 x 12 x 22.2 units
+const V := 0.24  ## size of one voxel
+const S := V / 0.15  ## how much bigger than the first version of this room
+const NX := 188  ## room size in voxels: 45 x 19 x 35 units
 const NY := 80
 const NZ := 148
 const WIDTH := NX * V
@@ -35,16 +36,17 @@ const COLORS := {
 	BRICK: Color8(186, 100, 76), MORTAR: Color8(206, 190, 170), SPLASH: Color8(238, 242, 240), SPLASH_LINE: Color8(176, 206, 204),
 	DEEP: Color8(74, 62, 56), BACKING: Color8(112, 66, 54)}
 
-signal loot_dropped(what: String, at: Vector3)
-
-var bodies: Array[VoxelBody] = []
-var walk := AStarGrid2D.new()
-
-var _walk_dirty := false
-var _walk_wait := 0.0
+## Where the cat likes to sit and push things down from. Tops of counters, table and sideboard.
+## Name, middle of the top, and how far from the middle it may sit.
+const PERCHES := [
+	["CounterDrawers", Vector3(-10.1, 8.64, -14.2), Vector3(1.6, 0, 1.0)],
+	["Oven", Vector3(7.2, 8.64, -14.2), Vector3(1.6, 0, 1.0)],
+	["CounterSink", Vector3(-1.4, 8.64, -14.2), Vector3(3.0, 0, 1.0)],
+	["Table", Vector3(1.3, 7.2, 1.6), Vector3(4.6, 0, 2.2)]]
 
 
 func _ready() -> void:
+	bounds = AABB(Vector3(-WIDTH * 0.5, 0, -DEPTH * 0.5), Vector3(WIDTH, HEIGHT, DEPTH))
 	if Engine.is_editor_hint():
 		_editor_preview()
 		return
@@ -56,29 +58,28 @@ func _ready() -> void:
 	_add_room_part(_wall_west_east(pal, true), Vector3(WIDTH * 0.5 + 1.5 * V, 0, 0), 1 << 0)
 	_add_blocker(Vector3(0, HEIGHT + 1.0, 0), Vector3(WIDTH + 4, 2, DEPTH + 4))
 	_add_ceiling_and_garden()
-	for prop: VoxelProp in find_children("*", "VoxelProp", true, false):
-		var b := prop.build()
-		prop.queue_free()
-		prop.name = prop.name + "Marker"
-		bodies.append(b)
-		add_child(b)
-		b.damaged.connect(_on_damaged)
-		if b.name == "Lamp":
-			_lamp = b
-			_lamp_light = OmniLight3D.new()
-			_lamp_light.light_color = Color(1.0, 0.82, 0.55)
-			_lamp_light.light_energy = 1.6
-			_lamp_light.omni_range = 9.0
-			_lamp_light.position.y = -4.6
-			b.add_child(_lamp_light)
-	# Everything was meshed in parallel, now collect the results before the first frame.
-	for b in bodies:
-		b.finish_job()
-	Debris.bounds = AABB(Vector3(-WIDTH * 0.5, 0, -DEPTH * 0.5), Vector3(WIDTH, 60, DEPTH))
-	walk.region = Rect2i(-13, -10, 27, 21)
-	walk.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	walk.update()
-	refresh_walk_map()
+	build_props()
+	_lamp = body("Lamp")
+	if _lamp:
+		_lamp_light = OmniLight3D.new()
+		_lamp_light.light_color = Color(1.0, 0.82, 0.55)
+		_lamp_light.light_energy = 1.8
+		_lamp_light.omni_range = 9.0 * S
+		_lamp_light.position.y = -4.6 * S
+		_lamp.add_child(_lamp_light)
+	finish_building()
+	start_walk_map()
+
+
+func _on_damaged(b: VoxelBody, lost: int) -> void:
+	super(b, lost)
+	if b == _lamp and _lamp_light and b.count < b.start_count - 6:
+		_lamp_light.queue_free()
+		_lamp_light = null
+
+
+func safe_place(near: Vector3) -> Vector3:
+	return nearest_walkable(near) + Vector3.UP
 
 
 func _add_room_part(g: VoxelGrid, at: Vector3, skip: int) -> void:
@@ -88,19 +89,18 @@ func _add_room_part(g: VoxelGrid, at: Vector3, skip: int) -> void:
 	b.skip_faces = skip
 	b.setup(g, V, VoxelBody.Anchor.ROOM)
 	b.position = at
-	bodies.append(b)
-	add_child(b)
+	add_body(b)
 
 
 func _add_blocker(at: Vector3, size: Vector3) -> void:
-	var body := StaticBody3D.new()
+	var block := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
 	(shape.shape as BoxShape3D).size = size
-	body.collision_layer = 1
-	body.add_child(shape)
-	body.position = at
-	add_child(body)
+	block.collision_layer = 1
+	block.add_child(shape)
+	block.position = at
+	add_child(block)
 
 
 func _add_ceiling_and_garden() -> void:
@@ -114,14 +114,14 @@ func _add_ceiling_and_garden() -> void:
 	_shadow_box(Vector3(0, HEIGHT + 1.0, 0), Vector3(WIDTH + 6, 1, DEPTH + 6))
 	_shadow_box(Vector3(x, y0 * 0.5, 0), Vector3(0.4, y0, DEPTH + 6))
 	_shadow_box(Vector3(x, (y1 + HEIGHT + 1) * 0.5, 0), Vector3(0.4, HEIGHT + 1 - y1, DEPTH + 6))
-	_shadow_box(Vector3(x, HEIGHT * 0.5, z0 - 4), Vector3(0.4, HEIGHT + 2, 8))
-	_shadow_box(Vector3(x, HEIGHT * 0.5, z1 + 4), Vector3(0.4, HEIGHT + 2, 8))
-	_shadow_box(Vector3(x, (y0 + y1) * 0.5, 0), Vector3(0.3, 0.22, DEPTH))
+	_shadow_box(Vector3(x, HEIGHT * 0.5, z0 - 7), Vector3(0.4, HEIGHT + 2, 14))
+	_shadow_box(Vector3(x, HEIGHT * 0.5, z1 + 7), Vector3(0.4, HEIGHT + 2, 14))
+	_shadow_box(Vector3(x, (y0 + y1) * 0.5, 0), Vector3(0.3, 0.36, DEPTH))
 	for i in range(1, 4):
-		_shadow_box(Vector3(x, (y0 + y1) * 0.5, z0 + i * 22.5 * V), Vector3(0.3, y1 - y0, 0.3))
+		_shadow_box(Vector3(x, (y0 + y1) * 0.5, z0 + i * 22.5 * V), Vector3(0.3, y1 - y0, 0.48))
 	# A bit of garden behind the window and the cat flap.
-	var tree := VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/plant.vox"), 0.42)
-	for at: Vector3 in [Vector3(27, 6, -9), Vector3(31, 8, 3), Vector3(26, 5, 12)]:
+	var tree := VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/plant.vox"), 0.42 * S)
+	for at: Vector3 in [Vector3(27, 6, -9) * S, Vector3(31, 8, 3) * S, Vector3(26, 5, 12) * S]:
 		var mi := MeshInstance3D.new()
 		mi.mesh = tree
 		mi.material_override = VoxelBody.MATERIAL
@@ -129,10 +129,10 @@ func _add_ceiling_and_garden() -> void:
 		mi.position = at
 		mi.rotation.y = at.z
 		add_child(mi)
-	_flat_box(Vector3(30, -1, 0), Vector3(30, 1, 60), Color8(140, 190, 96), false)
-	_flat_box(Vector3(46, 14, 0), Vector3(0.2, 60, 110), Color8(176, 220, 246), true)
+	_flat_box(Vector3(30, -1, 0) * S, Vector3(30, 1, 60) * S, Color8(140, 190, 96), false)
+	_flat_box(Vector3(46, 14, 0) * S, Vector3(0.2, 60, 110) * S, Color8(176, 220, 246), true)
 	var fx := (FLAP.position.x + FLAP.size.x * 0.5) * V - WIDTH * 0.5
-	garden_glow = _flat_box(Vector3(fx, 1.8, DEPTH * 0.5 + 1.4), Vector3(5.4, 4.4, 0.1), Color(1.0, 0.95, 0.78), true)
+	garden_glow = _flat_box(Vector3(fx, 1.8 * S, DEPTH * 0.5 + 1.4 * S), Vector3(5.4 * S, 4.4 * S, 0.1), Color(1.0, 0.95, 0.78), true)
 	flap_place = Vector3(fx, 0, DEPTH * 0.5)
 	flap = Node3D.new()
 	flap.position = Vector3(fx, FLAP.size.y * V, DEPTH * 0.5 + 0.1)
@@ -160,12 +160,12 @@ var _lamp_light: OmniLight3D
 
 ## Swings open with a gust of wind that clears whatever landed in front of it.
 func open_flap() -> void:
-	VoxelBody.blast(get_tree(), flap_place + Vector3(0, 1.0, -1.6), 2.3, Vector3(0, 3, -9), false, 9.0)
+	VoxelBody.blast(get_tree(), flap_place + Vector3(0, 1.4, -2.4), 3.4, Vector3(0, 3, -9), false, 9.0)
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.93, 0.7)
 	light.light_energy = 0.0
-	light.omni_range = 9.0
-	light.position = flap_place + Vector3(0, 1.8, -0.6)
+	light.omni_range = 9.0 * S
+	light.position = flap_place + Vector3(0, 1.8, -0.6) * S
 	add_child(light)
 	var t := create_tween().set_parallel()
 	t.tween_property(flap, "rotation:x", -1.9, 1.1).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -275,91 +275,3 @@ func _editor_preview() -> void:
 		mi.mesh = mesh
 		mi.position = part[0]
 		add_child(mi, false, Node.INTERNAL_MODE_BACK)
-
-
-# --- where can the cat walk? --------------------------------------------------
-
-func _on_damaged(b: VoxelBody, _lost: int) -> void:
-	_walk_dirty = true
-	if b.loot != "" and b.count < b.start_count * 0.8:
-		loot_dropped.emit(b.loot, b.global_position + Vector3.UP * 0.8)
-		b.loot = ""
-	if b == _lamp and _lamp_light and b.count < b.start_count - 6:
-		_lamp_light.queue_free()
-		_lamp_light = null
-
-
-func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint():
-		return
-	_walk_wait -= delta
-	if _walk_dirty and _walk_wait <= 0.0:
-		_walk_dirty = false
-		_walk_wait = 0.6
-		refresh_walk_map()
-
-
-func refresh_walk_map() -> void:
-	const FAT := 1.15  # half the width of a cat
-	walk.fill_solid_region(walk.region, false)
-	for cell in [walk.region.position, walk.region.end]:
-		pass
-	bodies = bodies.filter(func(b: Variant) -> bool: return is_instance_valid(b) and not (b as Node).is_queued_for_deletion())
-	for b in bodies:
-		if b.anchor != VoxelBody.Anchor.FLOOR:
-			continue
-		for i in range(0, b.boxes.size(), 6):
-			var lo := b.origin + Vector3(b.boxes[i], b.boxes[i + 1], b.boxes[i + 2]) * b.voxel
-			var box := b.global_transform * AABB(lo, Vector3(b.boxes[i + 3], b.boxes[i + 4], b.boxes[i + 5]) * b.voxel)
-			if box.end.y < 0.8 or box.position.y > 4.4:
-				continue
-			for z in range(ceili(box.position.z - FAT), floori(box.end.z + FAT) + 1):
-				for x in range(ceili(box.position.x - FAT), floori(box.end.x + FAT) + 1):
-					if walk.is_in_boundsv(Vector2i(x, z)):
-						walk.set_point_solid(Vector2i(x, z), true)
-
-
-func is_walkable(at: Vector3) -> bool:
-	var c := Vector2i(roundi(at.x), roundi(at.z))
-	return walk.is_in_boundsv(c) and not walk.is_point_solid(c)
-
-
-func nearest_walkable(at: Vector3) -> Vector3:
-	var c := Vector2i(clampi(roundi(at.x), walk.region.position.x, walk.region.end.x - 1), clampi(roundi(at.z), walk.region.position.y, walk.region.end.y - 1))
-	for r in 12:
-		var best := Vector2i.MAX
-		for z in range(c.y - r, c.y + r + 1):
-			for x in range(c.x - r, c.x + r + 1):
-				var p := Vector2i(x, z)
-				if maxi(absi(x - c.x), absi(z - c.y)) == r and walk.is_in_boundsv(p) and not walk.is_point_solid(p):
-					if best == Vector2i.MAX or Vector2(p).distance_to(Vector2(at.x, at.z)) < Vector2(best).distance_to(Vector2(at.x, at.z)):
-						best = p
-		if best != Vector2i.MAX:
-			return Vector3(best.x, 0, best.y)
-	return Vector3(at.x, 0, at.z)
-
-
-## Next corner on the way from one point to another, around the furniture.
-func way_to(from: Vector3, to: Vector3) -> Vector3:
-	var a := nearest_walkable(from)
-	var b := nearest_walkable(to)
-	var path := walk.get_id_path(Vector2i(roundi(a.x), roundi(a.z)), Vector2i(roundi(b.x), roundi(b.z)), true)
-	if path.size() < 2:
-		return Vector3(to.x, 0, to.z) if path.size() == 1 else b
-	# Skip ahead to the farthest corner that can be reached in a straight line.
-	var pick := path[1]
-	for i in range(mini(path.size() - 1, 9), 0, -1):
-		if _clear_line(Vector2(from.x, from.z), Vector2(path[i])):
-			pick = path[i]
-			break
-	return Vector3(pick.x, 0, pick.y)
-
-
-func _clear_line(a: Vector2, b: Vector2) -> bool:
-	var steps := ceili(a.distance_to(b) / 0.5)
-	for i in range(1, steps + 1):
-		var p := a.lerp(b, float(i) / steps)
-		var c := Vector2i(roundi(p.x), roundi(p.y))
-		if not walk.is_in_boundsv(c) or walk.is_point_solid(c):
-			return false
-	return true

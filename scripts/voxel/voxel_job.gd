@@ -3,7 +3,7 @@ extends RefCounted
 ## One rebuild of a VoxelBody, done on a worker thread so the game never stutters.
 ## Everything it needs is copied in, everything it finds is stored here.
 
-const MIN_PIECE := 26  ## smaller loose bits become debris instead of a falling object
+const MIN_PIECE := 16  ## smaller loose bits become debris instead of a falling object
 
 var cells: PackedByteArray
 var dims: Vector3i

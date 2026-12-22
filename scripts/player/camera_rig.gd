@@ -7,6 +7,7 @@ extends Node3D
 ## the cat.
 
 @export var target: Node3D
+var level: Level
 @export_range(2.0, 12.0) var distance := 7.0
 @export_range(0.5, 4.0) var height := 2.3
 @export_range(0.0005, 0.01) var mouse_speed := 0.0023
@@ -17,6 +18,7 @@ var active := true
 var yaw := 0.0
 var pitch := -0.22
 var zoom := 0.0  ## 0..1 while charging a throw
+var floor_y := 0.0  ## the camera never dips below this
 var rush := 0.0  ## 0..1 widens the view while running light
 var camera: Camera3D
 
@@ -40,13 +42,13 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and active:
-		var m := (event as InputEventMouseMotion).screen_relative * mouse_speed * lerpf(1.0, 0.65, zoom)
+		var m := (event as InputEventMouseMotion).screen_relative * mouse_speed * float(Save.read("controls", "mouse")) * lerpf(1.0, 0.65, zoom)
 		yaw -= m.x
-		pitch = clampf(pitch - m.y * (-1.0 if invert_y else 1.0), -1.25, 0.65)
+		pitch = clampf(pitch - m.y * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, 0.65)
 
 
 func shake(amount: float) -> void:
-	_trauma = minf(_trauma + amount, 1.0)
+	_trauma = minf(_trauma + amount * float(Save.read("video", "shake")), 1.0)
 
 
 func snap() -> void:
@@ -61,11 +63,11 @@ func forward() -> Vector3:
 
 
 ## What the crosshair points at.
-func aim_point(ignore: Array[RID]) -> Vector3:
+func aim_point(ignore: Array[RID], mask := 0b1011) -> Vector3:
 	var from := camera.global_position
 	var dir := -camera.global_basis.z
 	var start := from + dir * maxf(_length - 0.6, 0.5)
-	var ray := PhysicsRayQueryParameters3D.create(start, from + dir * 60.0, 0b1011, ignore)
+	var ray := PhysicsRayQueryParameters3D.create(start, from + dir * 60.0, mask, ignore)
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	return hit.position if hit else from + dir * 40.0
 
@@ -82,8 +84,9 @@ func _process(delta: float) -> void:
 	if target == null:
 		return
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	stick *= float(Save.read("controls", "stick"))
 	yaw -= stick.x * stick_speed * delta * lerpf(1.0, 0.6, zoom)
-	pitch = clampf(pitch - stick.y * stick_speed * 0.75 * delta * (-1.0 if invert_y else 1.0), -1.25, 0.65)
+	pitch = clampf(pitch - stick.y * stick_speed * 0.75 * delta * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, 0.65)
 
 	var want := target.get_global_transform_interpolated().origin + Vector3.UP * height
 	_pivot.x = want.x
@@ -95,14 +98,15 @@ func _process(delta: float) -> void:
 	var reach := lerpf(distance, distance * 0.68, zoom)
 	_length = lerpf(_length, reach, 1.0 - exp(-9.0 * delta))
 	var at := _pivot + back * _length + side
-	at.y = minf(at.y, Kitchen.HEIGHT - 0.4)
-	at.y = maxf(at.y, 0.25)
+	if level:
+		at.y = minf(at.y, level.ceiling_at(want) - 0.4)
+	at.y = maxf(at.y, floor_y + 0.25)
 	camera.global_transform = Transform3D(look, at)
 	camera.rotation += tremble
 	var chest := want - Vector3.UP * (height - 1.0)
 	RenderingServer.global_shader_parameter_set("view_target", chest)
 	_clear_view(at, chest, delta)
-	camera.fov = lerpf(camera.fov, 68.0 - 14.0 * zoom + 6.0 * rush, 1.0 - exp(-10.0 * delta))
+	camera.fov = lerpf(camera.fov, float(Save.read("video", "fov")) - 14.0 * zoom + 6.0 * rush, 1.0 - exp(-10.0 * delta))
 
 
 ## If something big stands between the camera and the avocado, it fades out together with
@@ -115,7 +119,7 @@ func _clear_view(from: Vector3, to: Vector3, delta: float) -> void:
 		var dir := from.direction_to(to)
 		var spots: Array[Vector3] = [from, from + dir * reach * 0.33, from + dir * reach * 0.66, from + dir * reach]
 		var bodies := get_tree().get_nodes_in_group(VoxelBody.GROUP).filter(func(b: VoxelBody) -> bool:
-			return b.anchor != VoxelBody.Anchor.ROOM and b.count > 300)
+			return (b.anchor != VoxelBody.Anchor.ROOM or b.see_through) and b.count > 300)
 		var blocked := bodies.any(func(b: VoxelBody) -> bool:
 			return b.count > 1500 and spots.any(func(p: Vector3) -> bool: return b.near(p, 0.35)))
 		for b: VoxelBody in bodies:

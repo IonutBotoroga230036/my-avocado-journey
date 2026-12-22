@@ -32,7 +32,7 @@ col("GLASS", 40, 196, 224, 226); col("JAM", 41, 176, 40, 62); col("PASTA", 42, 2
 col("CUSH", 45, 214, 98, 90); col("CUSH2", 46, 234, 146, 128); col("ROPE", 47, 208, 188, 148); col("ROPE2", 48, 184, 162, 122)
 col("PINK", 49, 240, 168, 178); col("CHEESE", 50, 246, 206, 92); col("BREAD", 51, 214, 158, 88); col("BREAD2", 52, 186, 126, 62)
 col("NAVY", 53, 44, 62, 96); col("BRASS", 54, 206, 168, 92); col("KIBBLE", 55, 150, 98, 60); col("WATER", 56, 128, 196, 226)
-col("PURPLE", 57, 130, 88, 160)
+col("PURPLE", 57, 130, 88, 160); col("BONE", 58, 244, 232, 206); col("BONE2", 59, 224, 208, 176)
 col("LAMP", 240, 255, 216, 150); col("FLED", 241, 226, 246, 255); col("CLOCK", 242, 120, 255, 170)
 
 
@@ -398,9 +398,43 @@ def small():
     save("flap", g)
 
 
+def version_two():
+    """The bow, the toothpick, and more furniture to climb on."""
+    g = grid(7, 9, 1)  # wishbone with a rubber band, drawn flat
+    for y, row in enumerate(["...B...", "..BBB..", "..B.B..", ".B...B.", ".B...B.", ".B...B.", "B.....B", "B.....B", "RRRRRRR"]):
+        for x, ch in enumerate(row):
+            if ch == "B": g[x, 8 - y, 0] = BONE if (x + y) % 3 else BONE2
+            if ch == "R": g[x, 8 - y, 0] = RED
+    save("bow", g)
+    g = grid(5, 5, 18)  # toothpick with a paper flag, pointing to -z
+    box(g, 2, 2, 0, 3, 3, 18, OAK); g[2, 2, 0:2] = OAK3
+    box(g, 2, 3, 13, 3, 5, 18, RED); box(g, 2, 4, 13, 3, 5, 18, WHITE)
+    save("arrow", g)
+    g = grid(16, 19, 16)
+    for x in (1, 12):
+        for z in (1, 12): box(g, x, 0, z, x + 3, 16, z + 3, OAK3)
+    box(g, 2, 7, 2, 14, 9, 4, OAK2); box(g, 2, 7, 12, 14, 9, 14, OAK2)
+    cyl(g, 8, 8, 7.9, 16, 19, OAK); grain(g, OAK, OAK2, 0, 0.35, 6); save("stool", g)
+    g = grid(14, 10, 11)
+    for y0, y1, c, inset in ((0, 4, NAVY, 0), (4, 7, RED, 1), (7, 10, TEAL, 0)):
+        box(g, inset, y0, inset, 14 - inset, y1, 11 - inset, c); box(g, inset + 1, y0 + 1, 11 - inset - 1, 14 - inset, y1 - 1, 11 - inset, CREAM); box(g, 14 - inset - 1, y0 + 1, inset + 1, 14 - inset, y1 - 1, 11 - inset, CREAM)
+    save("books", g)
+    g = grid(24, 12, 16)
+    box(g, 0, 0, 0, 24, 1, 16, OAK2)
+    for y in (1, 5, 9):
+        for x0, z0, x1, z1 in ((0, 0, 24, 1), (0, 15, 24, 16), (0, 0, 1, 16), (23, 0, 24, 16)): box(g, x0, y, z0, x1, y + 3, z1, OAK)
+    for x in (0, 22):
+        for z in (0, 14): box(g, x, 0, z, x + 2, 12, z + 2, OAK3)
+    for x, z, c in ((5, 5, RED), (11, 4, YELLOW), (17, 6, RED), (7, 11, LEAF3), (14, 11, RED), (19, 11, YELLOW)): ellipsoid(g, x, 4, z, 3.1, 3, 3.1, c)
+    grain(g, OAK, OAK2, 0, 0.3, 6); save("crate", g)
+    g = grid(12, 12, 12); ellipsoid(g, 6, 6, 6, 5.9, 5.9, 5.9, PINK)
+    idx = np.argwhere(g > 0); a = np.sin(idx[:, 0] * 1.3 + idx[:, 1] * 0.9) + np.sin(idx[:, 2] * 1.4 - idx[:, 1] * 1.1); g[tuple(idx[a > 0.6].T)] = CUSH2; g[tuple(idx[a < -0.9].T)] = CUSH; save("yarn", g)
+
+
 fridge()
 for k in ("drawers", "oven", "sink"):
     counter(k)
 faucet(); table(); chair(); wall_shelf(); lamp(); pantry(); sideboard()
 cardboard("box_big", 22, 18, 20); cardboard("box_mid", 16, 13, 15); cardboard("box_open", 20, 14, 18, True)
 paper_bag(); plant(); bin_(); cat_bed(); cat_bowl(); scratcher(); small()
+version_two()

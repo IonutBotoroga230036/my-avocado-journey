@@ -19,8 +19,8 @@ const PIVOT := {
 	set(value):
 		model = value
 		_preview()
-## Size of one voxel. 0.15 for furniture, 0.1 for small things.
-@export_range(0.05, 0.3, 0.01) var voxel_size := 0.15:
+## Size of one voxel. 0.24 for furniture, 0.16 for small things.
+@export_range(0.05, 0.5, 0.001) var voxel_size := 0.24:
 	set(value):
 		voxel_size = value
 		_preview()

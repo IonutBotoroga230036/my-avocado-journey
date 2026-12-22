@@ -9,6 +9,9 @@ signal seed_found
 signal thrown
 signal slammed
 signal healed
+signal climbed
+signal dashed
+signal jumped
 signal browned  ## game over
 
 @export_group("With the seed")
@@ -25,6 +28,9 @@ signal browned  ## game over
 @export_group("Slam")
 @export var slam_speed := 34.0
 @export var slam_radius := 1.75
+@export_group("Climbing")
+@export var arm_reach := 2.0  ## how high above his feet he can grab an edge
+@export var climb_time := 0.3
 @export_group("Throw")
 @export var slowest_throw := 17.0
 @export var fastest_throw := 35.0
@@ -34,6 +40,9 @@ signal browned  ## game over
 @export var bite_every := 13.0  ## one missing chunk per this much freshness
 @export var lime_power := 26.0
 
+## What he has learned so far. Chapter 1 hands these out one by one.
+var can := {"dash": true, "throw": true, "slam": true, "call": true, "string": true, "swap": true, "climb": true, "double": true}
+var bow: Bow
 var seed_body: Seed
 var camera_rig: CameraRig
 var model: HeroModel
@@ -60,6 +69,14 @@ var _fall := 0.0
 var _facing := 0.0
 var _gone := false
 var _step := 0.0
+var _climb := 0.0  ## seconds left of pulling himself up
+var _climb_whole := 0.3
+var _climb_from := Vector3.ZERO
+var _climb_to := Vector3.ZERO
+var _no_climb := 0.0
+var _reach_for := Vector3.ZERO  ## keeps trying to grab an edge in this direction...
+var _reach_time := 0.0  ## ...for this long
+var _under := ""  ## what he stands on: "", "jelly", "butter"
 var _arc: MeshInstance3D
 
 
@@ -81,7 +98,24 @@ func _ready() -> void:
 	_facing = rotation.y
 	rotation.y = 0.0
 	model.rotation.y = _facing
+	bow = Bow.new()
+	bow.hero = self
+	add_child(bow)
 	_make_arc()
+
+
+func facing() -> Vector3:
+	return _look_dir()
+
+
+func place(at: Vector3, yaw: float) -> void:
+	global_position = at
+	_facing = yaw
+	model.rotation.y = yaw
+	velocity = Vector3.ZERO
+	_climb = 0.0
+	bow.let_go(false)
+	reset_physics_interpolation()
 
 
 # --- seed ---------------------------------------------------------------------
@@ -96,6 +130,7 @@ func lose_seed(fling: Vector3) -> void:
 	model.has_seed = false
 	model.panic = true
 	seed_body.pop(model.belly_position(), fling)
+	Stats.add("lost")
 	seed_lost.emit()
 
 
@@ -122,6 +157,7 @@ func _throw() -> void:
 	model.squash(-0.25)
 	seed_body.launch(_throw_from(), _throw_velocity(power), power)
 	Sfx.play("throw", 0.8, 0.85 + power * 0.35)
+	Stats.add("throws")
 	thrown.emit()
 
 
@@ -153,6 +189,8 @@ func take_hit(from: Vector3, cost: float, knock := 9.0) -> bool:
 		return false
 	_safe = 1.25
 	_stun = 0.32
+	_climb = 0.0
+	bow.let_go(false)
 	_slam = 0
 	_dash_left = 0.0
 	from.y = 0
@@ -162,6 +200,7 @@ func take_hit(from: Vector3, cost: float, knock := 9.0) -> bool:
 	model.flash()
 	model.squash(0.4)
 	Sfx.play("hurt")
+	Stats.add("hurt")
 	get_tree().call_group("camera_shaker", "shake", 0.55)
 	if has_seed:
 		# The seed flies up and to the side: close enough to grab, if you are quick.
@@ -174,6 +213,7 @@ func take_hit(from: Vector3, cost: float, knock := 9.0) -> bool:
 func heal(amount: float) -> void:
 	_change_freshness(amount, Vector3.ZERO)
 	Sfx.play("heal")
+	Stats.add("limes")
 	Debris.puff(global_position + Vector3.UP, Color("a8d850"), 14, 0.08, 3.0, Vector3.UP * 3)
 	model.squash(-0.2)
 	healed.emit()
@@ -191,9 +231,17 @@ func _change_freshness(by: float, from: Vector3) -> void:
 	freshness_changed.emit(freshness)
 	if freshness <= 0.0 and not _gone:
 		_gone = true
+		Stats.add("browned")
 		controllable = false
 		model.set_mood(HeroModel.Mood.HURT, 99.0)
 		browned.emit()
+
+
+## After a zip: hop, and grab whatever edge is there.
+func hop_up(dir: Vector3) -> void:
+	velocity = Vector3(velocity.x * 0.5, 9.5, velocity.z * 0.5)
+	_reach_for = dir
+	_reach_time = 0.6
 
 
 func shove(by: Vector3) -> void:
@@ -210,24 +258,39 @@ func _physics_process(delta: float) -> void:
 	_dash_wait -= delta
 	_jump_wish -= delta
 	_coyote = 0.1 if on_floor else _coyote - delta
+	_no_climb -= delta
+	_reach_time -= delta
 	if on_floor:
 		_jumps = 0
+	if _climb > 0.0:
+		_keep_climbing(delta)
+		_after_move(delta, Vector3.ZERO, Vector3.ZERO)
+		_look_after_seed(delta)
+		return
+	bow.step(delta)
 	var wish := Vector3.ZERO
 	if controllable and _stun <= 0.0:
 		var stick := Input.get_vector("left", "right", "forward", "back")
 		wish = Vector3(stick.x, 0, stick.y).rotated(Vector3.UP, camera_rig.yaw)
 		_read_buttons(delta, wish, on_floor)
 		_change_freshness(-browning * delta, Vector3.ZERO)
-	elif _gone:
-		wish = Vector3.ZERO
+	if _reach_time > 0.0 and wish == Vector3.ZERO:
+		wish = _reach_for * 0.7
 
 	var top := heavy_speed if has_seed else light_speed
 	if charging:
 		top *= 0.55
 	var grip := 11.0 if on_floor else 4.5
+	if on_floor and _under == "butter":
+		grip = 0.9
+		top *= 1.7
 	if _stun > 0.0:
 		grip = 1.2
-	var flat := Vector3(velocity.x, 0, velocity.z).lerp(wish * top, 1.0 - exp(-grip * delta))
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	if bow.is_hanging():
+		flat += wish * 13.0 * delta  # swing
+	else:
+		flat = flat.lerp(wish * top, 1.0 - exp(-grip * delta))
 	if _dash_left > 0.0:
 		_dash_left -= delta
 		flat = _dash_dir * dash_speed
@@ -239,24 +302,51 @@ func _physics_process(delta: float) -> void:
 	_fall = velocity.y
 	move_and_slide()
 	_push_things(delta)
+	_feel_the_floor()
+	if can.climb and _no_climb <= 0.0 and not is_on_floor() and velocity.y < 3.5 and wish.length() > 0.3 and _slam == 0 and not bow.is_hanging():
+		try_climb(wish.normalized())
+	elif _reach_time > 0.0 and not is_on_floor():
+		try_climb(_reach_for)
 	_after_move(delta, wish, flat)
 	_look_after_seed(delta)
 	_was_on_floor = is_on_floor()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not (controllable and can.string and can.swap):
+		return
+	if event.is_action_pressed("swap"):
+		bow.swap()
+	elif event is InputEventMouseButton and event.is_pressed():
+		match (event as InputEventMouseButton).button_index:
+			MOUSE_BUTTON_WHEEL_UP: bow.swap(false)
+			MOUSE_BUTTON_WHEEL_DOWN: bow.swap(true)
+
+
 func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 	if Input.is_action_just_pressed("jump"):
 		_jump_wish = 0.12
-	if _jump_wish > 0.0 and _slam == 0:
+	if _jump_wish > 0.0 and bow.is_hanging():
+		# Jumping off the string keeps the swing and adds a hop.
+		bow.let_go()
+		velocity = velocity * 1.08 + Vector3.UP * 5.5
+		_jump_wish = 0.0
+		_jumps = 1
+		_no_climb = 0.15
+		Sfx.play("jump", 0.7)
+	elif _jump_wish > 0.0 and _slam == 0:
 		if _coyote > 0.0:
 			velocity.y = heavy_jump if has_seed else light_jump
 			_coyote = 0.0
 			_jump_wish = 0.0
 			_jumps = 1
+			Stats.add("jumps")
+			jumped.emit()
 			model.squash(-0.3)
 			Sfx.play("jump", 0.7, 0.85 if has_seed else 1.1)
-		elif not has_seed and _jumps < 2:
+		elif not has_seed and _jumps < 2 and can.double:
 			velocity.y = second_jump
+			Stats.add("jumps")
 			_jump_wish = 0.0
 			_jumps = 2
 			model.squash(-0.35)
@@ -265,17 +355,27 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 	if Input.is_action_just_released("jump") and velocity.y > 3.0 and _slam == 0:
 		velocity.y *= 0.5
 
-	if Input.is_action_just_pressed("dash") and _dash_wait <= 0.0 and _slam == 0:
+	if can.string:
+		if Input.is_action_just_pressed("string") and not bow.is_busy() and _slam == 0:
+			bow.fire()
+		elif bow.is_busy() and bow.state != Bow.State.FLYING and not Input.is_action_pressed("string"):
+			bow.let_go()
+
+	if can.dash and Input.is_action_just_pressed("dash") and _dash_wait <= 0.0 and _slam == 0:
+		bow.let_go()
 		_dash_dir = wish.normalized() if wish.length() > 0.2 else _look_dir()
 		_dash_left = dash_time
 		_dash_wait = dash_wait
 		_safe = maxf(_safe, dash_time + 0.1)
 		velocity.y = maxf(velocity.y, 1.5)
 		model.squash(0.22)
+		Stats.add("dashes")
+		dashed.emit()
 		Sfx.play("dash")
 		Debris.puff(global_position + Vector3.UP * 0.3, Color("efe9dc"), 8, 0.08, 1.6, -_dash_dir * 3)
 
-	if Input.is_action_just_pressed("slam") and has_seed and _slam == 0:
+	if can.slam and Input.is_action_just_pressed("slam") and has_seed and _slam == 0:
+		bow.let_go()
 		_slam = 1
 		_slam_time = 0.0
 		charging = false
@@ -284,7 +384,7 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 		velocity.y = 8.6 if on_floor else maxf(velocity.y, 3.5)
 		Sfx.play("jump", 0.6, 1.3)
 
-	if has_seed and _slam == 0:
+	if has_seed and _slam == 0 and can.throw:
 		if Input.is_action_just_pressed("throw"):
 			charging = true
 			charge = 0.0
@@ -323,6 +423,13 @@ func _land_slam() -> void:
 	_slam = 0
 	_safe = maxf(_safe, 0.25)
 	velocity = Vector3.UP * 5.0
+	Stats.add("slams")
+	_feel_the_floor()
+	if _under == "jelly":  # nothing breaks, everything bounces
+		velocity = Vector3.UP * 21.0
+		_boing(1.6)
+		slammed.emit()
+		return
 	model.squash(0.45)
 	model.set_mood(HeroModel.Mood.EFFORT, 0.3)
 	Sfx.play_at("slam", global_position)
@@ -330,6 +437,118 @@ func _land_slam() -> void:
 	VoxelBody.blast(get_tree(), global_position + Vector3.DOWN * 0.1, slam_radius, Vector3.UP * 6.0, true, 6.0)
 	Debris.puff(global_position + Vector3.UP * 0.2, Color("d8cfc0"), 16, 0.1, 5.0)
 	slammed.emit()
+
+
+## Butter slides, jelly bounces.
+func _feel_the_floor() -> void:
+	if not is_on_floor():
+		return
+	_under = ""
+	for i in get_slide_collision_count():
+		var hit := get_slide_collision(i)
+		var b := hit.get_collider() as VoxelBody
+		if b and hit.get_normal().y > 0.6 and b.surface != "":
+			_under = b.surface
+	if _under == "jelly" and _slam == 0:
+		velocity.y = maxf(11.5, minf(-_fall * 0.95, 19.0))
+		_jumps = 1
+		_boing(1.0)
+
+
+func _boing(strength: float) -> void:
+	model.squash(-0.4)
+	Sfx.play_at("boing", global_position, 0.7 * strength, 1.1 / strength)
+	for i in get_slide_collision_count():
+		var b := get_slide_collision(i).get_collider() as VoxelBody
+		if b and b.surface == "jelly":
+			b.wobble(strength)
+
+
+## Grabs the edge in front of him if there is one within reach and room to stand on it.
+func try_climb(dir: Vector3) -> bool:
+	if dir.length() < 0.5 or not can.climb:
+		return false
+	for ahead: float in [0.6, 0.85]:
+		var over := global_position + dir * ahead
+		var stand := _top_at(over + Vector3.UP * (arm_reach + 0.1), over + Vector3.UP * 0.35, dir)
+		if stand != Vector3.INF:
+			return climb_to(stand, dir)
+	return false
+
+
+## The closest place to stand above a point on a wall. INF when there is none.
+func ledge_above(at: Vector3, into: Vector3, up := 3.0) -> Vector3:
+	for deep: float in [0.3, 0.6, 0.9]:
+		var over := at + into * deep
+		var stand := _top_at(over + Vector3.UP * up, over + Vector3.DOWN * 0.2, into)
+		if stand != Vector3.INF:
+			return stand
+	return Vector3.INF
+
+
+## Nothing in a straight line up from here.
+func is_free_above(at: Vector3, up: float) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(at + Vector3.DOWN * 0.3, at + Vector3.UP * up, collision_mask, [get_rid()])
+	ray.hit_from_inside = true
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+## Looks down from one point to the other for something flat with enough room above it.
+func _top_at(from: Vector3, to: Vector3, dir: Vector3) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var ray := PhysicsRayQueryParameters3D.create(from, to, collision_mask, [get_rid()])
+	ray.hit_from_inside = true
+	var top := space.intersect_ray(ray)
+	if top.is_empty() or (top.normal as Vector3).y < 0.65:
+		return Vector3.INF
+	var b := top.collider as VoxelBody
+	if b and b.anchor == VoxelBody.Anchor.LOOSE and b.mass < 1.5:
+		return Vector3.INF  # too small to hold him
+	var stand: Vector3 = top.position + dir * 0.12
+	var head := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = 0.3
+	head.shape = ball
+	head.collision_mask = collision_mask
+	head.exclude = [get_rid()]
+	for up: float in [0.42, 1.25]:
+		head.transform.origin = stand + Vector3.UP * up
+		if not space.intersect_shape(head, 1).is_empty():
+			return Vector3.INF
+	return stand + Vector3.UP * 0.03
+
+
+func climb_to(stand: Vector3, dir: Vector3) -> bool:
+	if not can.climb:
+		return false
+	_climb_from = global_position
+	_climb_to = stand
+	_climb_whole = clampf(climb_time * _climb_from.distance_to(stand) / 2.0, climb_time, climb_time * 2.2)
+	_climb = _climb_whole
+	velocity = Vector3.ZERO
+	_dash_left = 0.0
+	_reach_time = 0.0
+	_facing = atan2(-dir.x, -dir.z)
+	Sfx.play_at("climb", global_position, 0.7, 0.85 if has_seed else 1.1)
+	return true
+
+
+func _keep_climbing(delta: float) -> void:
+	_climb -= delta
+	var k := clampf(1.0 - _climb / _climb_whole, 0.0, 1.0)
+	# Up first, then over the edge.
+	var p := _climb_from.lerp(_climb_to, smoothstep(0.45, 1.0, k))
+	p.y = lerpf(_climb_from.y, _climb_to.y, smoothstep(0.0, 0.72, k))
+	global_position = p
+	if _climb <= 0.0:
+		_climb = 0.0
+		_no_climb = 0.12
+		_coyote = 0.12
+		_jumps = 0
+		velocity = _look_dir() * 2.5
+		model.squash(0.2)
+		Stats.add("climbs")
+		climbed.emit()
 
 
 func _push_things(delta: float) -> void:
@@ -357,8 +576,14 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 	model.rotation.y = _facing
 	model.rotation.x = lerpf(model.rotation.x, (-0.28 if _dash_left > 0.0 else -0.012 * flat.length()) if not _gone else -1.45, 1.0 - exp(-12.0 * delta))
 	model.pose.tuck = move_toward(model.pose.tuck, 1.0 if _slam > 0 else 0.0, delta * 9.0)
-	model.move(flat.length(), is_on_floor() or _slam > 0)
+	model.hanging = bow.is_hanging() or _climb > 0.12
+	model.move(flat.length(), is_on_floor() or _slam > 0 or _climb > 0.0)
 	model.visible = true if _safe < 0.12 or _stun > 0.0 or _dash_left > -0.12 else fmod(_safe, 0.16) > 0.05
+	if is_on_floor() and controllable:
+		Stats.add("walked", flat.length() * delta / HeroModel.HEIGHT)
+		Stats.best("highest", global_position.y / HeroModel.HEIGHT)
+	if not has_seed and controllable:
+		Stats.add("apart", delta)
 	if is_on_floor() and flat.length() > 3.0:
 		_step -= flat.length() * delta
 		if _step <= 0.0:
@@ -382,11 +607,12 @@ func _look_after_seed(delta: float) -> void:
 			return
 		if gap < 3.0 and seed_body.since_thrown > 0.6:  # it wants to come home
 			seed_body.apply_central_force((middle - seed_body.global_position).normalized() * 34.0)
-	if Input.is_action_pressed("call") and seed_body.is_loose() and seed_body.since_thrown > 0.4 and velocity.length() < 3.0:
+	if can.call and Input.is_action_pressed("call") and seed_body.is_loose() and seed_body.since_thrown > 0.4 and velocity.length() < 3.0:
 		call_progress = minf(call_progress + delta / 0.8, 1.0)
 		if call_progress >= 1.0:
 			call_progress = 0.0
 			seed_body.hop_to(self)
+			Stats.add("called")
 			Sfx.play("call")
 	else:
 		call_progress = 0.0

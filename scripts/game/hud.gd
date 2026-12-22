@@ -17,7 +17,7 @@ var exit_point := Vector3.INF
 
 var fighting := false  ## bars, crosshair and markers
 var _paper: Control
-var _bold: FontVariation
+var _bold: Font
 var _icon: ImageTexture
 var _energy := 1.0
 var _energy_ghost := 1.0
@@ -28,6 +28,8 @@ var _hint_time := 0.0
 var _hint_in := 0.0
 var _subtitle := ""
 var _letters := 0.0
+var _speaker := ""
+var _mumble := 0.0
 var _bars := 0.0
 var _want_bars := 0.0
 var _boss_in := 0.0
@@ -38,6 +40,7 @@ var _card_in := 0.0
 var _card_dark := 0.0
 var _name_card := 0.0
 var _help := false
+var _mode_time := 0.0  ## shows which way the string pulls, right after switching
 var _time := 0.0
 var _fade: ColorRect
 
@@ -45,9 +48,7 @@ var _fade: ColorRect
 func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_bold = FontVariation.new()
-	_bold.base_font = FONT
-	_bold.variation_opentype = {"wght": 700}
+	_bold = Ui.bold()
 	_fade = ColorRect.new()
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.color = Color(0.09, 0.11, 0.08, 1.0)
@@ -112,7 +113,8 @@ func hint(text: String, seconds := 5.0) -> void:
 
 func _keys(text: String) -> String:
 	var pad := not Input.get_connected_joypads().is_empty()
-	return text.format({"throw": "RT" if pad else "left mouse", "call": "Y" if pad else "E"})
+	return text.format({"throw": "RT" if pad else "left mouse", "call": "Y" if pad else "E", "string": "LT" if pad else "right mouse", "swap": "LB" if pad else "Q", "slam": "B" if pad else "Ctrl",
+		"dash": "X" if pad else "Shift", "jump": "A" if pad else "Space", "move": "the left stick" if pad else "W A S D", "look": "the right stick" if pad else "the mouse"})
 
 
 func clear_hint() -> void:
@@ -120,14 +122,22 @@ func clear_hint() -> void:
 
 
 func say(text: String) -> void:
-	_subtitle = text
+	_subtitle = _keys(text)
 	_letters = 0.0
+	if text == "":
+		_speaker = ""
 
 
 func cinema(on: bool) -> void:
 	_want_bars = 1.0 if on else 0.0
 	if not on:
 		_subtitle = ""
+
+
+## Someone speaks: a name, a line, and a bit of mumbling.
+func talk(who: String, text: String) -> void:
+	_speaker = who
+	say(text)
 
 
 func boss_card(seconds: float) -> void:
@@ -144,6 +154,10 @@ func card(lines: Array[String], dark := 0.55, on_light := false) -> void:
 	_card_in = 0.0
 	_card_dark = dark
 	_card_light = on_light
+
+
+func show_mode() -> void:
+	_mode_time = 1.4
 
 
 func toggle_help(on: bool) -> void:
@@ -165,10 +179,15 @@ func reset_bars() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_hint_time -= delta
+	_mode_time -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
 	_letters += delta * 34.0
+	_mumble -= delta
+	if _speaker != "" and _letters < _subtitle.length() and _mumble <= 0.0:
+		_mumble = randf_range(0.10, 0.16)
+		Sfx.play("mumble", 0.6, randf_range(1.05, 1.45))
 	_bars = lerpf(_bars, _want_bars, 1.0 - exp(-7.0 * delta))
-	_boss_in = lerpf(_boss_in, 1.0 if fighting and cat.energy > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
+	_boss_in = lerpf(_boss_in, 1.0 if fighting and cat and cat.energy > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
 	_card_in = minf(_card_in + delta * 1.6, 1.0)
 	_name_card -= delta
 	_flash = maxf(_flash - delta * 1.8, 0.0)
@@ -204,7 +223,7 @@ func _draw_all() -> void:
 	var s := _paper.size
 	if _flash > 0.0:
 		_edges(DANGER, _flash * 0.55)
-	if fighting:
+	if fighting and hero:
 		if hero.freshness < 30.0:
 			_edges(ROT, 0.35 + 0.15 * sin(_time * 5.0))
 		_draw_freshness(s)
@@ -221,6 +240,8 @@ func _draw_all() -> void:
 		_paper.draw_rect(Rect2(0, 0, s.x, h), Color(0.04, 0.04, 0.04))
 		_paper.draw_rect(Rect2(0, s.y - h, s.x, h), Color(0.04, 0.04, 0.04))
 	if _subtitle != "":
+		if _speaker != "":
+			_centered(_bold, s.y * 0.80 - 44, _speaker, 30, Color(1.0, 0.86, 0.35))
 		_centered(FONT, s.y * 0.80, _subtitle.left(int(_letters)), 34, PAPER)
 	if _name_card > 0.0:
 		var a := clampf(_name_card * 3.0, 0.0, 1.0)
@@ -275,6 +296,7 @@ func _draw_freshness(s: Vector2) -> void:
 
 func _draw_crosshair(s: Vector2) -> void:
 	var c := s * 0.5
+	_draw_string_sight(c)
 	if hero.call_progress > 0.0:
 		_paper.draw_arc(c, 34, -PI / 2, -PI / 2 + TAU * hero.call_progress, 40, SEED_COLOR, 7)
 	if not hero.has_seed:
@@ -288,10 +310,47 @@ func _draw_crosshair(s: Vector2) -> void:
 	_paper.draw_circle(c, 3.0, PAPER)
 
 
+## Four corners around the crosshair tell what the bow would do.
+func _draw_string_sight(c: Vector2) -> void:
+	if not hero.can.string:
+		return
+	var bow := hero.bow
+	if _mode_time > 0.0:
+		var words := Story.COME_HERE if bow.pulling else Story.TAKE_ME
+		_text(_bold, c + Vector2(-200, 76), words, 26, Color(Color(0.45, 0.78, 1.0) if bow.pulling else Color(0.62, 0.88, 0.36), minf(_mode_time * 3.0, 1.0)), HORIZONTAL_ALIGNMENT_CENTER, 400)
+	if bow.target == "" or bow.is_busy():
+		return
+	# Something in between? Then the corners move to what he would really hit.
+	var cam := _paper.get_viewport().get_camera_3d()
+	if cam and not cam.is_position_behind(bow.target_at):
+		var p := cam.unproject_position(bow.target_at)
+		if p.distance_to(c) > 26.0:
+			c = p
+	var blue := Color(0.45, 0.78, 1.0)
+	var color: Color = {"go": Color(0.62, 0.88, 0.36), "pull": blue, "rip": blue, "cat": SEED_COLOR, "seed": SEED_COLOR, "metal": DANGER}[bow.target]
+	if bow.target == "metal":
+		for d: Vector2 in [Vector2(1, 1), Vector2(1, -1)]:
+			_paper.draw_line(c - d * 10, c + d * 10, Color(INK, 0.8), 8)
+			_paper.draw_line(c - d * 10, c + d * 10, color, 4)
+		return
+	var r := 17.0
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		var p := c + corner * r
+		for leg: Vector2 in [Vector2(-corner.x, 0), Vector2(0, -corner.y)]:
+			_paper.draw_line(p - leg * 1.5, p + leg * 9.0, Color(INK, 0.75), 8)
+			_paper.draw_line(p, p + leg * 8.0, color, 4)
+	# A little arrow: up is "take me there", down is "come here".
+	if bow.target in ["go", "pull", "rip"]:
+		var away := -1.0 if bow.target == "go" else 1.0
+		var tip := c + Vector2(0, (32.0 + sin(_time * 8.0) * 2.5) * away)
+		for pair: Array in [[Color(INK, 0.75), 9], [color, 4]]:
+			_paper.draw_polyline([tip + Vector2(-8, -7 * away), tip, tip + Vector2(8, -7 * away)], pair[0], pair[1])
+
+
 func _draw_seed_marker(s: Vector2) -> void:
 	if hero.has_seed:
 		return
-	var stolen := seed_body.state == Seed.State.STOLEN
+	var stolen := seed_body.state == Seed.State.STOLEN and cat != null
 	var at := cat.rig.tail_tip.global_position if stolen else seed_body.global_position
 	_marker(s, at + Vector3.UP * 0.7, DANGER if stolen else SEED_COLOR, "grab the tail!" if stolen else "seed")
 
@@ -326,17 +385,20 @@ func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
 
 func _draw_hint(s: Vector2) -> void:
 	var a := clampf(_hint_time * 2.5, 0.0, 1.0) * _hint_in
-	var size := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_CENTER, s.x * 0.6, 28)
-	var box := Rect2(s.x * 0.5 - size.x * 0.5 - 24, 106.0 - (1.0 - _hint_in) * 14.0, size.x + 48, size.y + 22)
+	var wide := s.x * 0.43  # stays clear of the freshness bar
+	var size := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_CENTER, wide, 28)
+	# At the bottom, so it never covers a cat on a counter. Unless someone is talking there.
+	var y := 106.0 - (1.0 - _hint_in) * 14.0 if _subtitle != "" else s.y - size.y - 62.0 + (1.0 - _hint_in) * 14.0
+	var box := Rect2(s.x * 0.5 - size.x * 0.5 - 24, y, size.x + 48, size.y + 22)
 	_paper.draw_rect(box.grow(4), Color(INK, 0.9 * a))
 	_paper.draw_rect(box, Color(PAPER, 0.95 * a))
-	_text(_bold, Vector2(s.x * 0.5 - s.x * 0.3, box.position.y + 37), _hint, 28, Color(INK, a), HORIZONTAL_ALIGNMENT_CENTER, s.x * 0.6, 0)
+	_text(_bold, Vector2(s.x * 0.5 - wide * 0.5, box.position.y + 37), _hint, 28, Color(INK, a), HORIZONTAL_ALIGNMENT_CENTER, wide, 0)
 
 
 func _draw_help(s: Vector2) -> void:
 	var pad := not Input.get_connected_joypads().is_empty()
 	var rows := [["Move", "Left stick" if pad else "W A S D"], ["Jump", "A" if pad else "Space"], ["Dash", "X" if pad else "Shift"],
-		["Throw seed (hold)", "RT" if pad else "Left mouse"], ["Slam (with seed)", "B" if pad else "Right mouse"], ["Call seed (hold)", "Y" if pad else "E"],
+		["Throw seed (hold)", "RT" if pad else "Left mouse"], ["String (hold to fly)", "LT" if pad else "Right mouse"], ["String: go / pull", "LB" if pad else "Q / wheel"], ["Slam (with seed)", "B" if pad else "Ctrl"], ["Call seed (hold)", "Y" if pad else "E"],
 		["Pause / restart", "Start" if pad else "Esc / R"], ["Music", "" if pad else "M"], ["This list", "Back" if pad else "Tab"]]
 	var w := 400.0
 	var step := 31.0

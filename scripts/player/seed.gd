@@ -15,6 +15,7 @@ const MODEL := "res://assets/hero/avocado_seed.vox"
 @export var biggest_crater := 1.65
 
 var state := State.HELD
+var level: Level
 var carrier: Node3D  ## the cat's mouth while stolen
 var since_thrown := 0.0
 var charge := 0.0
@@ -167,8 +168,9 @@ func _physics_process(delta: float) -> void:
 				if _ghost <= 0.0:
 					collision_mask = 0b1011
 			var p := global_position
-			if p.y < -1.0 or absf(p.x) > Kitchen.WIDTH * 0.5 + 0.5 or absf(p.z) > Kitchen.DEPTH * 0.5 + 0.5 or p.y > Kitchen.HEIGHT + 0.5:
-				_release(Vector3(clampf(p.x, -11, 11), 2.0, clampf(p.z, -7, 9)), Vector3.ZERO)
+			if level and not level.bounds.grow(0.6).has_point(p):
+				var inside := level.bounds.grow(-2.0)
+				_release(p.clamp(inside.position, inside.end), Vector3.ZERO)
 	if state == State.FREE or (state == State.STOLEN and carrier):
 		_draw_ring()
 	else:

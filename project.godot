@@ -12,7 +12,7 @@ config_version=5
 
 config/name="My Avocado Journey"
 config/description="An avocado half, a seed, and a very interested cat."
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0.09, 0.11, 0.08, 1)
@@ -21,7 +21,9 @@ config/icon="res://icon.png"
 
 [autoload]
 
+Save="*res://scripts/game/save.gd"
 Sfx="*res://scripts/game/sfx.gd"
+Stats="*res://scripts/game/stats.gd"
 Debris="*res://scripts/voxel/debris.gd"
 
 [debug]
@@ -44,19 +46,19 @@ window/stretch/aspect="expand"
 3d_physics/layer_5="seed"
 3d_physics/layer_6="pickups"
 
+[physics]
+
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=24.0
+common/physics_interpolation=true
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+
 [shader_globals]
 
 view_target={
 "type": "vec3",
 "value": Vector3(0, -1000, 0)
 }
-
-[physics]
-
-3d/physics_engine="Jolt Physics"
-common/physics_interpolation=true
-3d/default_gravity=24.0
-
-[rendering]
-
-anti_aliasing/quality/msaa_3d=2

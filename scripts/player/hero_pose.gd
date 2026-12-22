@@ -4,6 +4,7 @@ extends SkeletonModifier3D
 
 var panic := 0.0  ## arms in the air, flailing
 var carry := 0.0  ## both arms up, holding the seed overhead
+var shoot := 0.0  ## one arm forward, holding the bow
 var tuck := 0.0  ## arms and legs pulled in, for the ground pound
 
 var _time := 0.0
@@ -30,6 +31,11 @@ func _process_modification_with_delta(delta: float) -> void:
 			_raise(sk, s, side * deg_to_rad(66.0 + wave * 20.0), -0.35 * side * wave, panic)
 		if carry > 0.01:
 			_raise(sk, s, side * deg_to_rad(108.0), 0.25 * side, carry)
+		if shoot > 0.01 and s == 0:
+			var arm := sk.get_bone_global_pose(_upper[s])
+			var rest := sk.get_bone_global_rest(_upper[s]).basis.orthonormalized()
+			arm.basis = arm.basis.orthonormalized().slerp(Basis(Vector3.UP, -PI * 0.5) * rest, shoot)
+			sk.set_bone_global_pose(_upper[s], arm)
 		if tuck > 0.01:
 			_raise(sk, s, side * deg_to_rad(20.0), 0.9 * side, tuck)
 			_bend(sk, _thigh[s], -1.5, tuck)

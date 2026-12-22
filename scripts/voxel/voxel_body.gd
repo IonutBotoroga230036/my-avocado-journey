@@ -4,6 +4,8 @@ extends RigidBody3D
 ## when its support is gone; loose props are normal rigid bodies from the start.
 
 signal damaged(body: VoxelBody, lost: int)
+signal yanked  ## pulled by the string
+signal burst(at: Vector3)  ## a thrown object hit something
 
 enum Anchor { FLOOR, CEILING, BACK, LOOSE, ROOM }
 
@@ -26,6 +28,10 @@ var toughness := 1.0  ## 2 = craters half as wide
 var heavy := false  ## solid enough to knock a cat silly
 var kind := "wood"  ## picks the breaking sound
 var loot := ""  ## what falls out when it breaks
+var surface := ""  ## "jelly" bounces, "butter" slides
+var ruined := false  ## already counted as broken
+var missile := false  ## thrown by the cat: bursts on impact
+var see_through := false  ## room parts that may fade when they block the view
 var count := 0
 var start_count := 0
 var chunk := 16
@@ -52,6 +58,7 @@ var _fall_speed := 0.0  ## how fast it was moving just before touching something
 var _drop_speed := 0.0  ## same, straight down only
 var _chip_wait := 0.0
 var _dims: Vector3i
+var _wobble: Tween
 
 
 ## Call before adding to the scene. `pivot` is the point of the model that sits on the node:
@@ -228,7 +235,7 @@ func _show_chunk(key: Vector3i, arrays: Array) -> void:
 		return
 	if mi == null:
 		mi = MeshInstance3D.new()
-		mi.material_override = MATERIAL if anchor == Anchor.ROOM else PROP_MATERIAL
+		mi.material_override = MATERIAL if anchor == Anchor.ROOM and not see_through else PROP_MATERIAL
 		if anchor == Anchor.ROOM:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
@@ -277,6 +284,31 @@ func _collect_anchors(from: Vector3i, to: Vector3i) -> void:
 
 func _update_mass() -> void:
 	mass = clampf(count * pow(voxel, 3.0) * 1.1, 0.15, 60.0)
+
+
+## True when there is no voxel at this place any more.
+func is_empty_at(at: Vector3) -> bool:
+	if grid == null:
+		return true
+	var p := Vector3i(((global_transform.affine_inverse() * at - origin) / voxel).floor())
+	for d: Vector3i in [Vector3i.ZERO, Vector3i.UP, Vector3i.DOWN, Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.BACK]:
+		var q := p + d
+		if q.x >= 0 and q.y >= 0 and q.z >= 0 and q.x < _dims.x and q.y < _dims.y and q.z < _dims.z and grid.cells[grid.index(q.x, q.y, q.z)] != 0:
+			return false
+	return true
+
+
+## Jelly.
+func wobble(strength := 1.0) -> void:
+	if _wobble:
+		_wobble.kill()
+	_wobble = create_tween()
+	var foot := origin.y
+	_wobble.tween_method(func(t: float) -> void:
+		var s := sin(t * 21.0) * exp(-t * 4.0) * 0.28 * strength
+		for mi: MeshInstance3D in _meshes.values():
+			mi.scale = Vector3(1.0 + s * 0.5, 1.0 - s, 1.0 + s * 0.5)
+			mi.position.y = foot * s, 0.0, 1.2, 1.2)
 
 
 ## True when a ball touches this object's bounding box.
@@ -378,7 +410,44 @@ func _spray(indices: PackedInt32Array, push: Vector3, limit: int) -> void:
 		Debris.add(xf * (origin + p * voxel), push, grid.palette[v], voxel)
 
 
+## Pulled by the string. Small things fly, big things get dragged and tip over.
+func yank(to: Vector3) -> void:
+	var way := to - global_position
+	var ease_of := clampf(11.0 / mass, 0.38, 1.0)
+	sleeping = false
+	linear_velocity = (way.normalized() * clampf(way.length() * 2.2, 6.0, 17.0) + Vector3.UP * 4.5) * ease_of
+	if ease_of < 1.0:
+		angular_velocity += Vector3.UP.cross(way.normalized()) * 2.2
+	yanked.emit()
+
+
+## Turns it into something that bursts on the next thing it hits.
+func arm() -> void:
+	missile = true
+	contact_monitor = true
+	max_contacts_reported = 2
+	if not body_entered.is_connected(_on_touched):
+		body_entered.connect(_on_touched)
+
+
+func explode() -> void:
+	if not missile or is_queued_for_deletion():
+		return
+	missile = false
+	Sfx.play_at(kind, global_position, 1.0)
+	burst.emit(global_position)
+	crumble.call_deferred()
+
+
+static func loose_ones() -> Array[VoxelBody]:
+	return _loose
+
+
 func _on_touched(other: Node) -> void:
+	if missile:
+		if not other is Cat and linear_velocity.length() > 2.0:
+			explode()
+		return
 	if _drop_speed > 6.0 and other.has_method("hit_by_falling"):
 		other.hit_by_falling(self)
 	# Heavy falls chip pieces off, so a dropped table doesn't land like a toy brick.
@@ -426,6 +495,13 @@ static func blast(tree: SceneTree, center: Vector3, radius: float, push: Vector3
 	if loudest:
 		Sfx.play_at(loudest.kind, center, clampf(most / 220.0, 0.35, 1.0))
 	return {"count": total, "heavy": solid}
+
+
+## How many voxels were destroyed since the last time someone asked.
+static func take_total() -> int:
+	var n := destroyed_total
+	destroyed_total = 0
+	return n
 
 
 static func forget_everything() -> void:

@@ -36,6 +36,12 @@ var has_seed := true:
 		has_seed = value
 		_update_seed()
 var panic := false
+var hanging := false  ## both arms up, on the string or on a ledge
+var has_bow := false:
+	set(value):
+		has_bow = value
+		if _bow:
+			_bow.visible = value
 
 var _skeleton: Skeleton3D
 var _anim: AnimationPlayer
@@ -55,6 +61,8 @@ var _blink := 2.0
 var _mood := Mood.HAPPY
 var _mood_time := 0.0
 var _rig: Node3D
+var _bow: MeshInstance3D
+var _shot := 0.0
 
 
 func _ready() -> void:
@@ -101,6 +109,14 @@ func _ready() -> void:
 	add_child(overhead_seed)
 	pose = HeroPose.new()
 	_skeleton.add_child(pose)
+	_bow = MeshInstance3D.new()
+	_bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), 0.2)
+	_bow.material_override = VoxelBody.MATERIAL
+	_bow.visible = has_bow
+	var back := BoneAttachment3D.new()
+	back.bone_name = "Spine2"
+	_skeleton.add_child(back)
+	back.add_child(_bow)
 	_update_seed()
 	_anim.play("Idle")
 
@@ -248,6 +264,11 @@ func squash(amount: float) -> void:
 	_squash_speed = 0.0
 
 
+## Takes the bow from his back for a moment.
+func shoot() -> void:
+	_shot = 0.32
+
+
 func set_mood(mood: Mood, seconds := 0.0) -> void:
 	_mood = mood
 	_mood_time = seconds
@@ -264,8 +285,13 @@ func _process(delta: float) -> void:
 	_squash += _squash_speed * delta
 	var s := clampf(_squash, -0.45, 0.45)
 	_rig.scale = Vector3(1.0 + s * 0.6, 1.0 - s, 1.0 + s * 0.6) * UNIT
-	pose.panic = move_toward(pose.panic, 1.0 if panic and charge <= 0.0 else 0.0, delta * 7.0)
-	pose.carry = move_toward(pose.carry, 1.0 if has_seed and charge > 0.0 else 0.0, delta * 12.0)
+	_shot -= delta
+	pose.shoot = move_toward(pose.shoot, 1.0 if _shot > 0.0 else 0.0, delta * 14.0)
+	pose.panic = move_toward(pose.panic, 1.0 if panic and charge <= 0.0 and not hanging and _shot <= 0.0 else 0.0, delta * 7.0)
+	pose.carry = move_toward(pose.carry, 1.0 if (has_seed and charge > 0.0) or (hanging and _shot <= 0.0) else 0.0, delta * 12.0)
+	# On his back most of the time, in his hand while shooting.
+	_bow.position = Vector3(0.0, 0.05, -1.28).lerp(Vector3(0.75, 0.2, 2.1), pose.shoot)
+	_bow.rotation = Vector3(0.0, 0.0, 0.6).lerp(Vector3(0.0, PI * 0.5, 0.0), pose.shoot)
 	overhead_seed.position = Vector3(0, lerpf(HEIGHT * 0.75, HEIGHT + 0.34, pose.carry), -0.05)
 	overhead_seed.rotation += Vector3(delta * 5.0 * charge, delta * 2.0, 0)
 	_animate_face(delta)

@@ -131,4 +131,82 @@ for b, ch in chords.items():
 for beat, m in ((12, 77), (12.66, 76), (13, 74), (13.66, 72), (28, 74), (28.66, 73), (29, 72), (29.66, 69), (30.66, 67)): put(vibe(m, 1.2), beat, .12)
 tail = music[N:N + SR * 3].copy(); music = music[:N]; music[:len(tail)] += tail  # wrap the tail so the loop is seamless
 save("music_sneak", music, .7, True)
+# =====================================================================================
+# Version 0.2: the bow, the fridge, Mom, and two more tunes
+# =====================================================================================
+def string_pluck(f, sec, damp=.496, bright=3000):
+    n = int(SR * sec); p = max(2, int(SR / f)); exc = np.zeros(n); exc[:p] = lp(rng.uniform(-1, 1, p), bright)
+    return lfilter([1], np.concatenate(([1], np.zeros(p - 1), [-damp, -damp])), exc) * env(n, .001, sec * .8, 3)
+def room(x, sec=1.4, wet=.25, bright=4200):
+    n = int(SR * sec); ir = lp(rng.normal(0, 1, n), bright) * np.exp(-np.arange(n) / SR * 5.0 / sec); ir[:int(.012 * SR)] = 0
+    size = len(x) + n; y = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)
+    y *= wet * np.max(np.abs(x)) / (np.max(np.abs(y)) + 1e-9); y[:len(x)] += x; return y
+
+save("twang", mix((string_pluck(196, .5) * 1.3, 0), (string_pluck(294, .35) * .7, .004), (bp(noise(.12), 1800, 6000) * env(int(SR * .12), .001, .06) * .5, 0)), .6)
+save("stick", mix((crack(500, 2800, .02) * 1.6, 0), (sweep(240, 90, .1, .5) * env(int(SR * .1), .001, .06), 0), (string_pluck(520, .18) * .3, .01)), .6)
+save("tink", mix((ping(2900, .25, ((1, 1), (1.47, .6), (2.1, .4)), .35), 0), (crack(3000, 9000, .008), 0)), .45)
+z = bp(noise(.5), 700, 2600); x = t(.5); save("zip", z * (.55 + .45 * np.abs(np.sin(2 * np.pi * 22 * x))) + .12 * np.sin(2 * np.pi * 210 * x), .5, True)
+save("climb", mix((crack(300, 1600, .035), 0), (sweep(200, 420, .14, .8) * env(int(SR * .14), .01, .1) * .5, .03), (crack(400, 2000, .03) * .7, .13)), .45)
+b = sweep(130, 420, .16, .6); c_ = sweep(420, 180, .34, .7); w_ = np.concatenate((b, c_)); save("boing", w_ * (1 + .35 * np.sin(2 * np.pi * 17 * np.arange(len(w_)) / SR)) * env(len(w_), .004, .36), .6)
+save("splat", mix((lp(noise(.3), 1500) * env(int(SR * .3), .001, .12) * 1.6, 0), (bp(noise(.25), 300, 1300) * env(int(SR * .25), .02, .15), .03), (sweep(320, 80, .12) * env(int(SR * .12), .001, .08), 0)), .6)
+save("pop", mix((sweep(300, 1100, .06, .6) * env(int(SR * .06), .001, .05), 0), (crack(900, 5000, .01) * .6, .045)), .6)
+save("door", mix((sweep(90, 45, .35) * env(int(SR * .35), .004, .25) * 1.4, .28), (bp(noise(.4), 200, 900) * env(int(SR * .4), .05, .2) * .8, 0), (crack(150, 1200, .07) * 1.2, .28), (ping(620, .3, ((1, 1), (1.6, .5)), .4) * .12, .3)), .75)
+save("knife", mix((ping(3300, .5, ((1, 1), (1.31, .7), (1.77, .5), (2.6, .3)), .9) * .5, 0), (bp(noise(.18), 3000, 11000) * np.linspace(0, 1, int(SR * .18)) ** 2, 0), (crack(250, 2200, .06) * 2.2, .19), (sweep(160, 60, .14) * env(int(SR * .14), .001, .1) * 1.5, .19)), .7)
+save("crinkle", mix(*[(crack(1200, 9000, .006) * rng.uniform(.2, 1), rng.random() * .55) for _ in range(70)]), .5)
+save("slide", bp(noise(.45), 500, 2200) * np.sin(np.linspace(0, np.pi, int(SR * .45))), .35)
+save("power", mix(*[(ping(f, .7, ((1, 1), (2, .4), (3, .2)), 1.0), i * .055) for i, f in enumerate((440, 554, 659, 880, 1109, 1319))]), .55)
+def mumble(p, sec=.13):
+    v = voice(sec, [(0, 210 * p), (.5, 240 * p), (1, 195 * p)], [([(0, 420), (.5, 620), (1, 480)], 110, 1), ([(0, 1100), (1, 1300)], 160, .5)], .04, .01, 6)
+    return v * np.sin(np.linspace(0, np.pi, len(v))) ** .7
+save("mumble", mumble(1.0), .45)
+
+# Mom's song. Sixteen bars of three. She hums it, the menu plays it, and one day the tree will.
+SONG = [(69, 2), (74, 1), (73, 1), (71, 1), (69, 1), (66, 2), (69, 1), (67, 3), (67, 2), (71, 1), (69, 1), (66, 1), (64, 1), (62, 2), (64, 1), (66, 3),
+        (69, 2), (74, 1), (76, 1), (74, 1), (71, 1), (73, 2), (69, 1), (71, 3), (71, 1), (73, 1), (74, 1), (69, 2), (66, 1), (64, 2), (61, 1), (62, 3)]
+CHORDS = [(50, 57, 62, 66), (47, 54, 59, 62), (54, 57, 62), (43, 55, 59, 62), (40, 55, 59, 64), (45, 52, 57, 61), (47, 54, 59, 62), (50, 57, 62, 66),
+          (50, 57, 62, 66), (43, 55, 59, 62), (45, 52, 57, 61), (47, 54, 59, 62), (43, 55, 59, 62), (45, 54, 57, 62), (45, 55, 57, 61), (50, 57, 62, 66)]
+bt = 60 / 92
+def humming(notes):
+    total = sum(d for _, d in notes) * bt; n = int(SR * total); pitch = np.zeros(n); amp = np.zeros(n); at = 0
+    for m, d in notes:
+        k = int(SR * d * bt); pitch[at:at + k] = midi(m - 12); e = np.interp(np.linspace(0, 1, k), [0, .12, .75, 1], [.25, 1, .85, .3]); amp[at:at + k] = e[:len(amp[at:at + k])]; at += k
+    pitch[at:] = pitch[at - 1]
+    pitch = np.convolve(np.pad(pitch, 900, "edge"), np.ones(1801) / 1801, "valid")[:n]  # slide between the notes
+    x = np.arange(n) / SR; ph = np.cumsum(pitch * (1 + .008 * np.sin(2 * np.pi * 5.1 * x))) / SR
+    tone = np.sin(2 * np.pi * ph) + .32 * np.sin(4 * np.pi * ph) + .10 * np.sin(6 * np.pi * ph) + .03 * lp(rng.normal(0, 1, n), 900)
+    return lp(tone * amp, 1500)
+save("hum", room(humming(SONG[:8]), 1.0, .18, 2500), .5)
+
+def felt(m, sec=2.6, g=1.0):
+    x = t(sec); f = midi(m); y = sum(a * np.sin(2 * np.pi * f * k * (1 + .0004 * k * k) * x) * np.exp(-x * (1.1 + k * .9)) for k, a in ((1, 1), (2, .38), (3, .16), (4, .07), (5, .03)))
+    return lp(y * env(len(x), .012, sec * 1.2, 2.2), 2600) * g
+N2 = int(SR * bt * 48); home = np.zeros(N2 + SR * 4)
+def put2(x, beat, g=1.0):
+    i = int((beat * bt + rng.normal(0, .006)) * SR); i = max(i, 0); home[i:i + len(x)] += x[:len(home) - i] * g
+beat = 0
+for m, d in SONG:
+    put2(felt(m, 2.8), beat, .62); put2(ping(midi(m + 12), 1.4, ((1, 1), (3.9, .18)), 1.5), beat, .10); beat += d
+for bar, ch in enumerate(CHORDS):
+    put2(felt(ch[0] - (12 if ch[0] > 48 else 0), 3.2), bar * 3, .5)
+    for i, m in enumerate(ch[1:]): put2(felt(m, 2.2), bar * 3 + (1 if i < 2 else 2), .2); put2(felt(m, 2.0), bar * 3 + 2, .14)
+tail2 = home[N2:].copy(); home = home[:N2]; home[:len(tail2)] += tail2; wet = room(home, 1.8, .3, 3000); home2 = wet[:N2]; home2[:len(wet) - N2] += wet[N2:]
+save("music_home", home2, .7, True)
+
+# The fridge: cold, curious, a little unsure of itself
+BP = 60 / 104; bars3 = 8; N3 = int(SR * BP * 4 * bars3); cold = np.zeros(N3 + SR * 4)
+def put3(x, beat, g=1.0):
+    i = int(beat * BP * SR); cold[i:i + len(x)] += x[:len(cold) - i] * g
+walk = [(38, 45, 50, 45), (38, 45, 53, 45), (36, 43, 48, 43), (34, 41, 46, 41), (38, 45, 50, 45), (41, 48, 53, 48), (43, 50, 46, 50), (45, 40, 45, 49)]
+for b_, notes in enumerate(walk):
+    for i, m in enumerate(notes): put3(string_pluck(midi(m), .5, .492, 1400), b_ * 4 + i, .8 if i == 0 else .5); put3(string_pluck(midi(m + 12), .3, .488, 2200), b_ * 4 + i + .5, .22)
+for beat, m in ((0, 74), (1.5, 77), (2.5, 76), (4, 72), (5.5, 74), (8, 70), (9, 72), (10.5, 67), (12, 69), (16, 74), (17.5, 77), (18.5, 81), (20, 79), (21.5, 77), (22.5, 72), (24, 74), (25, 70), (26.5, 67), (28, 69), (29.5, 73), (30.5, 76)):
+    put3(ping(midi(m), 1.6, ((1, 1), (2.75, .22), (5.4, .06)), 1.3), beat, .20)
+for i in range(32): put3(brush(.05, 6000, 12000), i + .5, .06)
+tail3 = cold[N3:].copy(); cold = cold[:N3]; cold[:len(tail3)] += tail3; wet = room(cold, 2.2, .4, 5200); cold2 = wet[:N3]; cold2[:len(wet) - N3] += wet[N3:]
+xh = np.arange(N3) / SR; k50 = round(N3 / SR * 50) / (N3 / SR); cold2 += .035 * np.sin(2 * np.pi * k50 * xh) + .02 * np.sin(4 * np.pi * k50 * xh)
+save("music_fridge", cold2, .65, True)
 print(len(os.listdir(OUT)), "files", sum(os.path.getsize(f"{OUT}/{f}") for f in os.listdir(OUT)) // 1024, "KB")
+
+# --- the receipt at the end
+save("print", mix(*[(bp(noise(.016), 900, 4200) * env(int(SR * .016), .001, .012), i * .021) for i in range(5)], (bp(noise(.11), 300, 900) * .35, 0)), .32)
+save("register", mix((crack(400, 3000, .03) * 1.4, 0), (ping(2093, .9, ((1, 1), (2.01, .6), (3.02, .3)), 1.6), .07), (ping(2637, 1.1, ((1, 1), (2.01, .6), (3.02, .3)), 1.8), .15), (bp(noise(.16), 200, 1200) * env(int(SR * .16), .01, .1), .02)), .5)

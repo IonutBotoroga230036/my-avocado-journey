@@ -1,0 +1,238 @@
+class_name MenuUi
+extends CanvasLayer
+## Main menu, pause menu, chapter list and settings. One panel, several pages.
+
+signal turned(page: String)
+signal picked(what: String)  ## "new", "continue", "resume", "restart", "menu", "quit" or "chapter:2"
+
+const QUALITY := ["Low", "Medium", "High"]
+
+var home := "main"  ## page that Back returns to: "main" or "pause"
+var _root: Control
+var _page: Control
+var _where := ""
+
+
+func _ready() -> void:
+	layer = 20
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.theme = Ui.theme()
+	add_child(_root)
+	visible = false
+
+
+func is_open() -> bool:
+	return visible
+
+
+func open(page: String) -> void:
+	if page in ["main", "pause"]:
+		home = page
+	visible = true
+	_where = page
+	turned.emit(page)
+	if _page:
+		_page.queue_free()
+	_page = null
+	match page:
+		"main": _show_main()
+		"pause": _show_pause()
+		"chapters": _show_chapters()
+		"settings": _show_settings()
+
+
+func close() -> void:
+	visible = false
+	if _page:
+		_page.queue_free()
+		_page = null
+
+
+## Esc or B: one step back. Returns false when there is nowhere to go back to.
+func back() -> bool:
+	if _where in ["settings", "chapters"]:
+		open(home)
+		return true
+	return false
+
+
+func _column(at_left: bool, width: float) -> VBoxContainer:
+	var holder := MarginContainer.new()
+	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.add_theme_constant_override("margin_left", 96)
+	holder.add_theme_constant_override("margin_right", 96)
+	holder.add_theme_constant_override("margin_bottom", 70)
+	holder.add_theme_constant_override("margin_top", 60)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(holder)
+	_page = holder
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = width
+	list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if at_left else Control.SIZE_SHRINK_CENTER
+	list.size_flags_vertical = Control.SIZE_SHRINK_END if at_left else Control.SIZE_SHRINK_CENTER
+	list.add_theme_constant_override("separation", 12)
+	holder.add_child(list)
+	return list
+
+
+func _button(parent: Node, text: String, what: Callable, enabled := true) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.disabled = not enabled
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.pressed.connect(func() -> void:
+		Sfx.play("ui")
+		what.call())
+	b.focus_entered.connect(func() -> void: Sfx.play("ui", 0.25, 1.4))
+	b.mouse_entered.connect(b.grab_focus)
+	parent.add_child(b)
+	return b
+
+
+func _title(parent: Node, text: String, size := 64) -> void:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override("font", Ui.bold())
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_constant_override("outline_size", 18)
+	parent.add_child(l)
+
+
+func _say(what: String) -> Callable:
+	return func() -> void: picked.emit(what)
+
+
+func _focus_first(parent: Node) -> void:
+	for c in parent.find_children("*", "BaseButton", true, false):
+		if not (c as BaseButton).disabled:
+			(c as BaseButton).grab_focus.call_deferred()
+			return
+
+
+func _show_main() -> void:
+	var list := _column(true, 380)
+	var chapter := int(Save.read("progress", "chapter"))
+	if chapter > 0:
+		_button(list, "Continue", _say("continue"))
+	_button(list, "New game", _say("new"))
+	_button(list, "Chapters", func() -> void: open("chapters"))
+	_button(list, "Settings", func() -> void: open("settings"))
+	_button(list, "Quit", _say("quit"))
+	_focus_first(list)
+
+
+func _show_pause() -> void:
+	var list := _column(false, 420)
+	_title(list, "Paused")
+	_button(list, "Keep going", _say("resume"))
+	_button(list, "Restart from here", _say("restart"))
+	_button(list, "Settings", func() -> void: open("settings"))
+	_button(list, "Main menu", _say("menu"))
+	_focus_first(list)
+
+
+func _show_chapters() -> void:
+	var list := _column(true, 520)
+	_title(list, "Chapters", 52)
+	# In test builds every chapter is open.
+	var reached := 99 if OS.is_debug_build() else int(Save.read("progress", "unlocked"))
+	for i in Story.CHAPTERS.size():
+		var open_now: bool = i == 0 or reached > i or (reached >= i + 1)
+		var ready_now: bool = Story.CHAPTERS[i].scene != ""
+		var text: String = "%d  %s" % [i + 1, Story.CHAPTERS[i].name] if ready_now else "%d  %s  (not built yet)" % [i + 1, Story.CHAPTERS[i].name]
+		_button(list, text, _say("chapter:%d" % (i + 1)), open_now and ready_now)
+	_button(list, "Back", back)
+	_focus_first(list)
+
+
+func _show_settings() -> void:
+	var list := _column(false, 820)
+	_title(list, "Settings", 52)
+	var panel := PanelContainer.new()
+	list.add_child(panel)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 26)
+	grid.add_theme_constant_override("v_separation", 9)
+	panel.add_child(grid)
+	_slider(grid, "Everything", "audio", "master", 0.0, 1.0)
+	_slider(grid, "Music", "audio", "music", 0.0, 1.0)
+	_slider(grid, "Effects", "audio", "effects", 0.0, 1.0, "wood")
+	_slider(grid, "The cat", "audio", "cat", 0.0, 1.0, "meow")
+	_slider(grid, "Mouse speed", "controls", "mouse", 0.2, 3.0)
+	_slider(grid, "Stick speed", "controls", "stick", 0.2, 3.0)
+	_slider(grid, "Field of view", "video", "fov", 55.0, 95.0)
+	_slider(grid, "Screen shake", "video", "shake", 0.0, 1.0)
+	_toggle(grid, "Look upside down", "controls", "invert_y")
+	_toggle(grid, "Full screen", "video", "fullscreen")
+	_choice(grid, "Graphics", "video", "quality", QUALITY)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	list.add_child(row)
+	_button(row, "Back", back)
+	_button(row, "Reset all", func() -> void:
+		for section in ["audio", "controls", "video"]:
+			for key: String in Save.DEFAULTS[section]:
+				Save.write(section, key, Save.DEFAULTS[section][key])
+		open("settings"))
+	_focus_first(row)
+
+
+func _name(grid: Node, text: String) -> void:
+	var l := Label.new()
+	l.text = text
+	l.custom_minimum_size.x = 230
+	grid.add_child(l)
+
+
+func _slider(grid: Node, text: String, section: String, key: String, low: float, high: float, sample := "") -> void:
+	_name(grid, text)
+	var s := HSlider.new()
+	s.min_value = low
+	s.max_value = high
+	s.step = 1.0 if high > 10.0 else 0.05
+	s.value = float(Save.read(section, key))
+	s.custom_minimum_size = Vector2(380, 34)
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	grid.add_child(s)
+	var number := Label.new()
+	number.custom_minimum_size.x = 80
+	grid.add_child(number)
+	var show_value := func(v: float) -> void:
+		number.text = str(roundi(v)) if high > 10.0 else "%d%%" % roundi(v * 100.0)
+	show_value.call(s.value)
+	s.value_changed.connect(func(v: float) -> void:
+		show_value.call(v)
+		Save.write(section, key, v)
+		if sample != "":  # let him hear what he is changing
+			Sfx.play(sample, 0.8))
+
+
+func _toggle(grid: Node, text: String, section: String, key: String) -> void:
+	_choice(grid, text, section, key, ["Off", "On"])
+
+
+## A button that steps through a few options.
+func _choice(grid: Node, text: String, section: String, key: String, options: Array) -> void:
+	_name(grid, text)
+	var b := Button.new()
+	var is_switch := DEFAULTS_BOOL.has(key)
+	b.text = options[int(Save.read(section, key))]
+	b.custom_minimum_size.x = 200
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.mouse_entered.connect(b.grab_focus)
+	b.pressed.connect(func() -> void:
+		var next := (int(Save.read(section, key)) + 1) % options.size()
+		if is_switch:
+			Save.write(section, key, next == 1)
+		else:
+			Save.write(section, key, next)
+		b.text = options[next]
+		Sfx.play("ui"))
+	grid.add_child(b)
+	grid.add_child(Control.new())
+
+
+const DEFAULTS_BOOL := ["invert_y", "fullscreen"]

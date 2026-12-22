@@ -3,6 +3,7 @@ running this again would throw your changes away."""
 import math, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else "../scenes/kitchen.tscn"
 FLOOR, CEILING, BACK, LOOSE = 0, 1, 2, 3
+SCALE = 1.6  # the whole kitchen grew by this much in version 0.2, the cat did not
 T = 4.5   # table top
 C = 5.4   # counter top
 S = 8.98  # shelf top
@@ -64,6 +65,13 @@ props = [
     # groceries on the floor
     ("CanFloorA", "can_red", (-9.8, 0, 3.1), 0, dict(anchor=LOOSE, voxel=0.12, sound="metal")),
     ("CanFloorB", "can_blue", (-9.2, 0, -0.4), 30, dict(anchor=LOOSE, voxel=0.12, sound="metal")),
+    # things to climb on and play with
+    ("Stool", "stool", (-3.4, 0, -5.4), 8, dict(anchor=LOOSE)),
+    ("Books", "books", (9.6, 0, -5.6), -12, dict(anchor=LOOSE, sound="paper")),
+    ("BooksB", "books", (9.8, 1.5, -5.7), 14, dict(anchor=LOOSE, sound="paper")),
+    ("Crate", "crate", (-7.6, 0, 9.6), 6, dict(anchor=LOOSE, loot="lime")),
+    ("CrateB", "crate", (7.6, 0, 2.4), 80, dict(anchor=LOOSE)),
+    ("Yarn", "yarn", (-5.6, 0, 6.2), 0, dict(anchor=LOOSE, sound="paper")),
     ("MilkFloor", "milk", (-10.2, 0, 0.2), 10, dict(anchor=LOOSE, voxel=0.13, sound="paper")),
 ]
 SOUNDS = ["wood", "metal", "glass", "paper", "plant", "stone"]
@@ -76,9 +84,9 @@ L = ['[gd_scene load_steps=4 format=3]', '',
 for name, model, p, yaw, o in props:
     a = math.radians(yaw); c, s = round(math.cos(a), 5), round(math.sin(a), 5)
     L += [f'[node name="{name}" type="Node3D" parent="."]',
-          f'transform = Transform3D({c}, 0, {s}, 0, 1, 0, {-s}, 0, {c}, {p[0]}, {p[1]}, {p[2]})',
+          f'transform = Transform3D({c}, 0, {s}, 0, 1, 0, {-s}, 0, {c}, {round(p[0] * SCALE, 3)}, {round(p[1] * SCALE, 3)}, {round(p[2] * SCALE, 3)})',
           'script = ExtResource("2")', f'model = "res://assets/props/{model}.vox"']
-    if o.get("voxel", 0.15) != 0.15: L.append(f'voxel_size = {o["voxel"]}')
+    L.append(f'voxel_size = {round(o.get("voxel", 0.15) * SCALE, 3)}')
     if o.get("anchor", 0): L.append(f'anchor = {o["anchor"]}')
     if o.get("toughness", 1.0) != 1.0: L.append(f'toughness = {o["toughness"]}')
     if o.get("heavy"): L.append('heavy = true')

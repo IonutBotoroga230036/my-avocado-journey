@@ -3,6 +3,7 @@ extends Node3D
 ## A slice of lime. Touch it to feel fresh again.
 
 var hero: Avocado
+var inside := AABB(Vector3(-13.4, 0.3, -10.4), Vector3(26.8, 30, 20.8))
 var _speed := Vector3.ZERO
 var _life := 40.0
 var _time := randf() * 6.0
@@ -12,6 +13,8 @@ var _spin: Node3D
 static func drop(parent: Node, target: Avocado, at: Vector3) -> Lime:
 	var l := Lime.new()
 	l.hero = target
+	if target.seed_body and target.seed_body.level:
+		l.inside = target.seed_body.level.bounds.grow(-0.7)
 	l._speed = Vector3(randf_range(-2.5, 2.5), 7.0, randf_range(-2.5, 2.5))
 	parent.add_child(l)
 	l.global_position = at
@@ -53,8 +56,7 @@ func _physics_process(delta: float) -> void:
 	if hit and _speed.y <= 0.0:
 		next.y = hit.position.y + 0.6
 		_speed = Vector3.ZERO
-	next.x = clampf(next.x, -13.4, 13.4)
-	next.z = clampf(next.z, -10.4, 10.4)
+	next = next.clamp(inside.position, inside.end)
 	global_position = next
 	if _life < 0.0:
 		queue_free()
