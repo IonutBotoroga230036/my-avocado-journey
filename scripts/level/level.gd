@@ -28,6 +28,11 @@ func ceiling_at(_at: Vector3) -> float:
 	return bounds.end.y
 
 
+## True where steps make no sound.
+func is_soft(_at: Vector3) -> bool:
+	return false
+
+
 ## Where to put someone who fell out of the world.
 func safe_place(_near: Vector3) -> Vector3:
 	return Vector3.UP
@@ -47,6 +52,56 @@ func make(model: String, at: Vector3, size: float, how := VoxelBody.Anchor.LOOSE
 	b.setup(VoxelGrid.load_vox("res://assets/props/%s.vox" % model).duplicate_grid(), size, how, VoxelProp.PIVOT[how])
 	b.transform = Transform3D(Basis(Vector3.UP, yaw), at)
 	return add_body(b)
+
+
+# --- building blocks ----------------------------------------------------------------
+
+## `side` is the direction this part is seen from, see VoxelMesher.N.
+func _add_room_part(made: Array, at: Vector3, side: int, polish := {}) -> void:
+	var b := VoxelBody.new()
+	b.kind = "stone"
+	b.toughness = 1.25
+	b.skip_faces = 1 << (side ^ 1)
+	b.flat_side = side
+	b.picture = made[1]
+	b.polish = polish
+	b.setup(made[0], 0.15, VoxelBody.Anchor.ROOM)
+	b.position = at
+	add_body(b)
+
+
+func _add_blocker(at: Vector3, size: Vector3) -> void:
+	var block := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = size
+	block.collision_layer = 1
+	block.add_child(shape)
+	block.position = at
+	add_child(block)
+
+
+func _flat_box(at: Vector3, size: Vector3, color: Color, unshaded: bool) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = 1.0
+	if unshaded:
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mesh.material = mat
+	mi.mesh = mesh
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position = at
+	add_child(mi)
+	return mi
+
+
+func _shadow_box(at: Vector3, size: Vector3) -> MeshInstance3D:
+	var mi := _flat_box(at, size, Color.BLACK, false)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	return mi
 
 
 ## Swaps every VoxelProp for the real thing.

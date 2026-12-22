@@ -50,9 +50,13 @@ var swipe := -1.0  ## 0..1 while striking with a front paw, -1 otherwise
 var swipe_side := 1.0
 var curl := 0.0  ## asleep
 var bend := 0.0  ## spine bends sideways while turning
+var sprawl := 0.0  ## asleep in the sun, flat on its side
+var wink := 0.0  ## 1 = only one eye opens
+var listen_to := Vector3.INF  ## the ears turn there, even while it sleeps
 
 var mouth: Node3D  ## the seed hangs here when stolen
 var tail_tip: Node3D
+var tag: Node3D  ## hangs on the collar and opens the cat flap
 var head: Node3D
 
 var _spine: Node3D
@@ -87,6 +91,13 @@ func _ready() -> void:
 	_collar = _part(_chest, "collar", Vector3(0, 0.62, -1.62), pal)
 	_collar.rotation.x = -0.75
 	_bell = _part(_collar, "bell", Vector3(0, -0.12, -0.78), pal)
+	var plate := MeshInstance3D.new()
+	plate.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/fine/tag.vox"), 0.05, Vector3(-7.5, -17.0, -2.0) * 0.05)
+	plate.material_override = load("res://shaders/metal_material.tres")
+	tag = _joint(_collar, Vector3(0.0, -0.14, -0.84))
+	plate.rotation.y = PI
+	tag.add_child(plate)
+	_parts.append(plate)
 	head = _part(_chest, "head", Vector3(0, 0.78, -1.72), pal)
 	_jaw = _part(head, "jaw", Vector3(0, -0.14, -0.95), pal)
 	mouth = _joint(head, Vector3(0, -0.42, -1.95))
@@ -155,17 +166,18 @@ func _ease(key: String, target: float, rate: float, delta: float) -> float:
 
 func _solve(delta: float) -> void:
 	var c := _ease("curl", curl, 3.0, delta)
+	var sp := _ease("sprawl", sprawl, 3.2, delta)
 	var h := _ease("height", height, 11.0, delta)
 	var lp := _ease("leap", leap, 14.0, delta)
 	var dz := _ease("dizzy", dizzy, 6.0, delta)
 	var running := clampf(speed / 9.0, 0.0, 1.0)
 	var period := lerpf(0.78, 0.40, running)
 	_phase = fposmod(_phase + delta / period * clampf(speed / 0.6, 0.0, 1.0), 1.0)
-	var breathe := sin(_time * (1.7 if c > 0.5 else 3.0)) * lerpf(0.02, 0.05, c)
+	var breathe := sin(_time * (1.7 if c > 0.5 else 3.0)) * lerpf(0.02, 0.05, maxf(c, sp))
 	var bob := absf(sin(_phase * TAU)) * 0.10 * clampf(speed / 3.0, 0.0, 1.0)
 
 	_spine.position = Vector3(sin(_time * 24.0) * 0.05 * wiggle, h + breathe + bob, 0)
-	_spine.rotation = Vector3(_ease("pitch", pitch, 12.0, delta), 0, _ease("roll", roll + sin(_time * 5.0) * 0.07 * dz, 10.0, delta))
+	_spine.rotation = Vector3(_ease("pitch", pitch, 12.0, delta), 0, _ease("roll", roll + sin(_time * 5.0) * 0.07 * dz, 10.0, delta) + 1.42 * sp)
 	var b := _ease("bend", bend, 7.0, delta)
 	_chest.rotation = Vector3(sin(_phase * TAU) * 0.10 * running - 0.10 * c, b * 0.5 + 0.55 * c, 0)
 	_hips.rotation = Vector3(-sin(_phase * TAU) * 0.14 * running + 0.16 * dz, -b * 0.5 - 0.55 * c + sin(_time * 24.0) * 0.17 * wiggle, sin(_time * 24.0) * 0.06 * wiggle)
@@ -173,10 +185,17 @@ func _solve(delta: float) -> void:
 	_turn_head(delta, c, dz)
 	_collar.rotation.x = -0.75 + sin(_phase * TAU * 2.0) * 0.06 * running
 	_bell.rotation.x = sin(_time * 9.0) * 0.3 * clampf(speed, 0.0, 1.0)
+	tag.rotation = Vector3(0.75 + sin(_time * 7.6) * 0.35 * clampf(speed, 0.0, 1.0), 0, 0)
 	for i in 2:
 		var s := -1.0 if i == 0 else 1.0
 		var back := _ease("ears", ears_back, 14.0, delta)
+		var heard := 0.0
+		if listen_to != Vector3.INF:
+			var to := head.global_transform.affine_inverse() * listen_to
+			heard = clampf(atan2(-to.x, -to.z), -1.3, 1.3)
+		heard = _ease("ear%d" % i, heard + (0.25 * sin(_time * 23.0) if listen_to != Vector3.INF and fposmod(_time, 1.1) < 0.16 else 0.0), 12.0, delta)
 		_ears[i].rotation = Vector3(back * 1.0, -s * back * 0.7, -0.22 * s - s * back * 0.35 + (0.08 * sin(_time * 7.0 + i * 2.0) if randf() < 0.02 else 0.0))
+		_ears[i].rotation.y += heard
 		var p := _ease("pupil", pupils, 16.0, delta)
 		var which := 3 if dz > 0.5 else (0 if p < 0.25 else (1 if p < 0.7 else 2))
 		for k in 4:
@@ -184,13 +203,13 @@ func _solve(delta: float) -> void:
 		if which == 3:
 			_pupils[i][3].rotation.z = _time * 5.0 * s
 		var blink := 1.0 if fposmod(_time, 4.3) < 0.12 else 0.0
-		var open := clampf(_ease("eyes", eyes_open, 14.0, delta) - blink, 0.0, 1.0)
+		var open := clampf(_ease("eyes", eyes_open, 14.0, delta) - blink, 0.0, 1.0) * (1.0 - wink if i == 0 else 1.0)
 		_lids[i].scale = Vector3(1.0, maxf(1.0 - open, 0.02), 1.0)
 		_lids[i].position.y = 0.46 + 0.35 * open
 		_lids[i].visible = open < 0.95
 	_jaw.rotation.x = -_ease("jaw", jaw, 18.0, delta) * 0.75
 	for leg in _legs:
-		_place_leg(leg, c, lp)
+		_place_leg(leg, c, lp, sp)
 	_swing_tail(delta, c, dz)
 
 
@@ -208,7 +227,7 @@ func _turn_head(delta: float, c: float, dz: float) -> void:
 	head.position = Vector3(0, 0.78 - drop * 0.55 - 0.5 * c, -1.72 - drop * 0.15 + 0.15 * c)
 
 
-func _place_leg(leg: Dictionary, c: float, lp: float) -> void:
+func _place_leg(leg: Dictionary, c: float, lp: float, sp: float) -> void:
 	var up: Node3D = leg.up
 	var low: Node3D = leg.low
 	var front: bool = leg.front
@@ -230,6 +249,10 @@ func _place_leg(leg: Dictionary, c: float, lp: float) -> void:
 		foot = foot.lerp(air, lp)
 	if c > 0.01:
 		foot = foot.lerp(Vector3(leg.at.x * 0.9, 0.0, leg.at.z + (-0.75 if front else 0.35)), c)
+	if sp > 0.01:  # stretched out sideways, one paw on top of the other
+		var flat := hip + Vector3(1.55 if front else 1.45, 0.0, -0.75 if front else 0.55)
+		flat.y = maxf(hip.y - 0.42, 0.25)
+		foot = foot.lerp(flat, sp)
 	if swipe >= 0.0 and front and side == swipe_side:
 		# Paw goes up and back, then sweeps across in front.
 		var lift := smoothstep(0.0, 0.45, swipe)
@@ -242,7 +265,8 @@ func _place_leg(leg: Dictionary, c: float, lp: float) -> void:
 	var to := foot - hip
 	var length := clampf(to.length(), 0.35, UP_LEN + LOW_LEN - 0.02)
 	var y := -to.normalized()
-	var x := (Vector3.RIGHT - y * y.dot(Vector3.RIGHT)).normalized()
+	var right := Vector3.RIGHT.rotated(Vector3.BACK, 1.42 * sp)
+	var x := (right - y * y.dot(right)).normalized()
 	var aim := Basis(x, y, x.cross(y))
 	var a := acos(clampf((UP_LEN * UP_LEN + length * length - LOW_LEN * LOW_LEN) / (2.0 * UP_LEN * length), -1.0, 1.0))
 	var k := acos(clampf((UP_LEN * UP_LEN + LOW_LEN * LOW_LEN - length * length) / (2.0 * UP_LEN * LOW_LEN), -1.0, 1.0))

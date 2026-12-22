@@ -65,3 +65,20 @@ def small_voice(notes):
     return np.concatenate(y)
 song = [(69, 2), (74, 1), (73, 1), (71, 1), (69, 1), (66, 2), (69, 1), (67, 3)]  # the song Mom hums, see build_audio.py
 out("hum_small", room(small_voice([(m + 12, d * .42) for m, d in song]), .5, .12), .35)
+
+# --- 0.6: a kitchen that sleeps, and what wakes it up
+x = t(4.0); motor = sum(a * np.sin(2 * np.pi * f * x + p) for f, a, p in ((50, 1, 0), (100, .7, 1), (150, .28, 2), (200, .16, .5), (300, .06, 1)))
+out("fridge_hum", motor * (1 + .10 * np.sin(2 * np.pi * 2.5 * x)) + lp(noise(4.0), 300) * .35, .5, True)
+def toy(f0, f1, d): y = sweep(f0, f1, d, .7); return np.tanh((y + .35 * np.sin(2 * np.arcsin(np.clip(y, -1, 1)) * 1.5)) * 1.8) * np.minimum(1, np.arange(len(y)) / 300) * env(len(y), .005, d * 1.6, 2)
+out("squeak", mix((toy(900, 2100, .16), 0), (toy(1900, 1100, .20) * .8, .19)), .6)
+out("beep", mix(*[(np.sin(2 * np.pi * f * t(.09)) * env(int(SR * .09), .004, .3, 2), i * .13) for i, f in enumerate((1180, 1580, 2100))]), .4)
+yx = t(1.5); f = 420 + 330 * np.sin(np.pi * np.clip(yx / 1.2, 0, 1)) ** .7; ph = 2 * np.pi * np.cumsum(f * (1 + .01 * np.sin(2 * np.pi * 7 * yx))) / SR
+out("yawn", bp(sum(np.sin(k * ph) / k for k in range(1, 9)), 350, 2600) * np.sin(np.pi * np.clip(yx / 1.5, 0, 1)) ** .6 + lp(noise(1.5), 1400) * .12 * np.sin(np.pi * yx / 1.5), .45)
+out("tick", mix((burst(1800, 7000, .02, .008), 0), (ping(1900, .05, ((1, 1),), .1) * .4, 0)), .35)
+def bird(f, n, up): return mix(*[(np.sin(2 * np.pi * np.cumsum(f * (1 + up * np.sin(np.pi * np.linspace(0, 1, int(SR * .07))) + rng.uniform(-.03, .03))) / SR) * np.sin(np.pi * np.linspace(0, 1, int(SR * .07))) ** .8, i * rng.uniform(.10, .13)) for i in range(n)])
+morning = np.zeros(int(SR * 14))
+for at, f, n, up, g in ((.4, 3300, 5, .16, .5), (2.1, 4200, 3, -.2, .35), (3.4, 2900, 7, .10, .45), (5.6, 3700, 4, .22, .5), (7.0, 4500, 6, -.12, .25), (8.4, 3300, 5, .16, .5), (10.2, 2600, 3, .3, .4), (11.5, 4100, 5, .15, .3)): b = bird(f, n, up); i = int(at * SR); morning[i:i + len(b)] += b * g
+out("birds", room(morning, .8, .3, 6000)[:len(morning)] + lp(noise(14.0), 700) * .015, .35, True)
+rr = noise(.7); grains = (rng.uniform(0, 1, len(rr)) < .02) * rng.uniform(.4, 1, len(rr))
+out("rip", bp(rr, 900, 6500) * (.35 + 5 * lp(grains, 260)) * np.linspace(.4, 1, len(rr)) * env(len(rr), .01, 1.4, 1.5), .6)
+out("whoosh", bp(noise(.5), 250, 1900) * np.sin(np.pi * np.linspace(0, 1, int(SR * .5))) ** 2, .5)

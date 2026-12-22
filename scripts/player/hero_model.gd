@@ -41,6 +41,7 @@ var has_seed := true:
 var panic := false
 var slip := 0.0  ## no grip: arms flailing
 var hanging := false  ## both arms up, on the string or on a ledge
+var disguised := false  ## legs, arms and face away: nothing to see here, just fruit
 var has_bow := false:
 	set(value):
 		has_bow = value
@@ -74,6 +75,7 @@ var _loaded: MeshInstance3D  ## the toothpick on the string
 var _hand: BoneAttachment3D
 var loaded := true
 var _shot := 0.0
+var _hide := 0.0
 var _sticker: MeshInstance3D
 
 
@@ -362,6 +364,7 @@ func _process(delta: float) -> void:
 		left -= step
 	var s := clampf(_squash, -0.45, 0.45)
 	_rig.scale = Vector3(1.0 + s * 0.6, 1.0 - s, 1.0 + s * 0.6) * UNIT
+	_pretend(delta)
 	_rig.position.y = -(1.0 - pose.legs) * LEG
 	_shot -= delta
 	# With the bow in hand the arm is always half raised, and goes all the way up for a shot.
@@ -378,6 +381,22 @@ func _process(delta: float) -> void:
 	overhead_seed.position = Vector3(0, lerpf(HEIGHT * 0.75, HEIGHT + 0.34, pose.carry), -0.05)
 	overhead_seed.rotation += Vector3(delta * 5.0 * charge, delta * 2.0, 0)
 	_animate_face(delta)
+
+
+## Pulls everything in that an ordinary avocado does not have, and pops it out again.
+func _pretend(delta: float) -> void:
+	if not disguised and _hide <= 0.0:
+		return
+	var before := _hide
+	_hide = move_toward(_hide, 1.0 if disguised else 0.0, delta * 8.0)
+	pose.legs = 1.0 - _hide
+	pose.arms = Vector2.ONE * (1.0 - _hide)
+	if (before < 0.5) != (_hide < 0.5):
+		var out := _hide < 0.5
+		show_face(2 if out else 0, out)
+		_bow.visible = out and has_bow and not bow_in_hand
+		_bow_held.visible = out and has_bow and bow_in_hand
+		squash(-0.18 if out else 0.3)
 
 
 func _animate_face(delta: float) -> void:

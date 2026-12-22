@@ -21,6 +21,7 @@ enum Tool { SEED, BOW }
 @export var push_limit := 5.0  ## heavier things hardly move when he walks into them
 @export var heavy_speed := 6.4
 @export var heavy_jump := 9.2
+@export var tiptoe_speed := 2.7
 @export_group("Without the seed")
 @export var light_speed := 9.4
 @export var light_jump := 10.6
@@ -47,7 +48,7 @@ enum Tool { SEED, BOW }
 @export var lime_power := 26.0
 
 ## What he has learned so far. Chapter 1 hands these out one by one.
-var can := {"dash": true, "throw": true, "slam": true, "call": true, "bow": true, "climb": true, "double": true}
+var can := {"dash": true, "throw": true, "slam": true, "call": true, "bow": true, "climb": true, "double": true, "tiptoe": false}
 var bow: Bow
 var tool := Tool.SEED  ## what he holds. One at a time.
 var seed_body: Seed
@@ -61,6 +62,8 @@ var charge := 0.0
 var charging := false
 var call_progress := 0.0
 var aim := Vector3.ZERO
+var tiptoe := false  ## no sound at all, but slow
+var pretend := false  ## somebody is looking: he is just an avocado now
 
 var _dash_left := 0.0
 var _dash_wait := 0.0
@@ -85,7 +88,8 @@ var _no_climb := 0.0
 var _drawing := 0.0  ## seconds until the new tool is ready
 var _reach_for := Vector3.ZERO  ## keeps trying to grab an edge in this direction...
 var _reach_time := 0.0  ## ...for this long
-var _under := ""  ## what he stands on: "", "jelly", "butter"
+var _under := ""  ## what he stands on: "", "jelly", "butter", "soft", "crisps"
+var _squeak := 0.0
 var _slip := 0.0  ## 1 = arms flailing on butter
 var _arc: MeshInstance3D
 
@@ -247,6 +251,17 @@ func _change_freshness(by: float, from: Vector3) -> void:
 		browned.emit()
 
 
+## Not quite gone yet.
+func revive(amount: float) -> void:
+	_gone = false
+	_stun = 0.0
+	_safe = 1.5
+	freshness = 0.0
+	_change_freshness(amount, Vector3.ZERO)
+	model.rotation = Vector3.ZERO
+	model.set_mood(HeroModel.Mood.HAPPY)
+
+
 ## Sets it without taking a bite out of him.
 func start_with(amount: float) -> void:
 	freshness = minf(amount, best_freshness)
@@ -277,6 +292,8 @@ func _physics_process(delta: float) -> void:
 	_no_climb -= delta
 	_drawing -= delta
 	_reach_time -= delta
+	_squeak -= delta
+	tiptoe = can.tiptoe and controllable and on_floor and Input.is_action_pressed("slam")
 	if on_floor:
 		_jumps = 0
 	if _climb > 0.0:
@@ -297,6 +314,8 @@ func _physics_process(delta: float) -> void:
 	var top := heavy_speed if has_seed else light_speed
 	if charging:
 		top *= 0.55
+	if tiptoe:
+		top = tiptoe_speed
 	var grip := 11.0 if on_floor else 4.5
 	var on_butter := on_floor and _under == "butter"
 	floor_stop_on_slope = not on_butter
@@ -487,6 +506,11 @@ func _land_slam() -> void:
 	slammed.emit()
 
 
+## Rugs, towels, slippers: nobody hears him there.
+func is_on_something_soft() -> bool:
+	return _under == "soft" or (seed_body.level != null and seed_body.level.is_soft(global_position))
+
+
 ## Butter slides, jelly bounces.
 func _feel_the_floor() -> void:
 	if not is_on_floor():
@@ -498,6 +522,10 @@ func _feel_the_floor() -> void:
 		if b and hit.get_normal().y > 0.6 and b.surface != "":
 			_under = b.surface
 			b.stepped_on.emit()
+			if _under == "squeak" and _squeak <= 0.0:
+				_squeak = 0.8
+				b.wobble(0.8)
+				Sfx.play_at("squeak", b.global_position)
 	if _under == "jelly" and _slam == 0:
 		velocity.y = maxf(11.5, minf(-_fall * 0.95, 19.0))
 		_jumps = 1
@@ -614,6 +642,9 @@ func _push_things(delta: float) -> void:
 		var hit := get_slide_collision(i)
 		var other := hit.get_collider() as RigidBody3D
 		if other and not other.freeze:
+			if other is VoxelBody and (other as VoxelBody).surface == "squeak" and _squeak <= 0.0:
+				_squeak = 0.8
+				Sfx.play_at("squeak", other.global_position, 0.7)
 			var push := -hit.get_normal()
 			push.y = minf(push.y, 0.0) * 0.2
 			var force := (44.0 if has_seed else 30.0) * (2.2 if _dash_left > 0.0 else 1.0)
@@ -624,7 +655,10 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 	if is_on_floor() and not _was_on_floor:
 		if _fall < -6.0:
 			model.squash(clampf(-_fall * 0.022, 0.1, 0.4))
-			Sfx.play("land", clampf(-_fall / 20.0, 0.2, 0.8))
+			if is_on_something_soft():
+				Sfx.play("land", 0.1, 0.6)
+			else:
+				Sfx.play("land", clampf(-_fall / 20.0, 0.2, 0.8))
 			Debris.puff(global_position + Vector3.UP * 0.1, Color("e6dfd0"), 5, 0.06, 2.0)
 	if charging:
 		var d := aim - global_position
@@ -634,6 +668,7 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 	model.rotation.y = _facing
 	model.rotation.x = lerpf(model.rotation.x, (-0.28 if _dash_left > 0.0 else -0.012 * flat.length()) if not _gone else -1.45, 1.0 - exp(-12.0 * delta))
 	model.slip = _slip
+	model.disguised = pretend and is_on_floor() and wish.length() < 0.1 and flat.length() < 0.8
 	model.loaded = bow.left >= 1.0
 	model.pose.tuck = move_toward(model.pose.tuck, 1.0 if _slam > 0 else 0.0, delta * 9.0)
 	model.hanging = bow.is_hanging() or _climb > 0.12
@@ -644,11 +679,16 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 		Stats.best("highest", global_position.y / HeroModel.HEIGHT)
 	if not has_seed and controllable:
 		Stats.add("apart", delta)
-	if is_on_floor() and flat.length() > 3.0:
+	if is_on_floor() and (flat.length() > 3.0 or (_under == "crisps" and flat.length() > 0.5)):
 		_step -= flat.length() * delta
 		if _step <= 0.0:
 			_step = 2.1
-			Sfx.play_at("land", global_position, 0.13, 1.5 if not has_seed else 1.1)
+			if _under == "crisps":
+				_step = 1.0
+				Sfx.play_at("crunch", global_position, 0.35 if tiptoe else 0.9)
+				Debris.puff(global_position + Vector3.UP * 0.1, Color("f6ce60"), 3, 0.06, 1.5)
+			elif not is_on_something_soft():
+				Sfx.play_at("land", global_position, 0.13, 1.5 if not has_seed else 1.1)
 	if camera_rig:
 		camera_rig.zoom = move_toward(camera_rig.zoom, 1.0 if charging else 0.0, delta * 6.0)
 		camera_rig.rush = move_toward(camera_rig.rush, 1.0 if not has_seed and flat.length() > 7.0 else 0.0, delta * 3.0)

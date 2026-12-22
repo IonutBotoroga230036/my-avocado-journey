@@ -35,8 +35,8 @@ const PIVOT := {
 @export var heavy := false
 @export_enum("wood", "metal", "glass", "paper", "plant", "stone") var sound := "wood"
 @export_enum("none", "lime") var loot := "none"
-## jelly bounces, butter slides, eggs crack under his feet.
-@export_enum("none", "jelly", "butter", "egg") var surface := "none"
+## jelly bounces, butter slides, eggs crack under his feet, soft things swallow every sound.
+@export_enum("none", "jelly", "butter", "egg", "soft", "crisps", "squeak") var surface := "none"
 
 
 func _ready() -> void:

@@ -14,6 +14,7 @@ enum Anchor { FLOOR, CEILING, BACK, LOOSE, ROOM }
 const GROUP := &"voxels"
 const MATERIAL := preload("res://shaders/voxel_material.tres")
 const PROP_MATERIAL := preload("res://shaders/prop_material.tres")  ## same look, but never blocks the view
+const SHINY := {"metal": preload("res://shaders/metal_material.tres"), "glass": preload("res://shaders/glass_material.tres")}
 const MAX_LOOSE := 70
 const LAYER_ROOM := 1
 const LAYER_PROPS := 2
@@ -40,6 +41,7 @@ var chunk := 16
 var skip_faces := 0  ## see VoxelMesher.build
 var flat_side := -1  ## walls and floors only: the direction they are seen from
 var picture: ImageTexture  ## and what that side looks like
+var polish := {}  ## room parts only: shader settings that make this one different, like a shiny floor
 var boxes := PackedInt32Array()  ## current collision boxes, in voxels
 
 var casts_shadow := true  ## off for furniture the sun never reaches, that saves a lot of work
@@ -64,6 +66,7 @@ var _job: VoxelJob
 var _task := -1
 var _check_pieces := false  ## something broke, look for parts that should fall
 var _flat_material: ShaderMaterial
+var _own_material: ShaderMaterial
 var _removed_meanwhile := PackedInt32Array()
 var _shapes: Array[Shape3D] = []
 var _fall_speed := 0.0  ## how fast it was moving just before touching something
@@ -110,6 +113,13 @@ func setup(voxels: VoxelGrid, voxel_size: float, how: Anchor, pivot := Vector3(0
 		_flat_material = ShaderMaterial.new()
 		_flat_material.shader = preload("res://shaders/flat_voxels.gdshader")
 		_flat_material.set_shader_parameter("colors", picture)
+		_flat_material.set_shader_parameter("along_u", Vector3(VoxelMesher.U[flat_side]))
+		_flat_material.set_shader_parameter("along_v", Vector3(VoxelMesher.V[flat_side]))
+	if not polish.is_empty():
+		_own_material = MATERIAL.duplicate()
+		for key: String in polish:
+			_own_material.set_shader_parameter(key, polish[key])
+			_flat_material.set_shader_parameter(key, polish[key])
 	_start_job(false, true)
 
 
@@ -266,6 +276,12 @@ func _show_room(job: VoxelJob) -> void:
 		_show_chunk(FLAT, VoxelMesher.join(_flat.values()))
 
 
+func _material() -> Material:
+	if anchor == Anchor.ROOM and not see_through:
+		return _own_material if _own_material else MATERIAL
+	return SHINY.get(kind, PROP_MATERIAL)
+
+
 func _show_chunk(key: Vector3i, arrays: Array) -> void:
 	var mi: MeshInstance3D = _meshes.get(key)
 	if arrays.is_empty():
@@ -275,7 +291,7 @@ func _show_chunk(key: Vector3i, arrays: Array) -> void:
 		return
 	if mi == null:
 		mi = MeshInstance3D.new()
-		mi.material_override = MATERIAL if anchor == Anchor.ROOM and not see_through else PROP_MATERIAL
+		mi.material_override = _material()
 		if anchor == Anchor.ROOM or not casts_shadow:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)

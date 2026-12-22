@@ -17,8 +17,9 @@ signal fell_asleep
 signal perched  ## it went up on the counter
 signal saw_string
 signal fell_for_it  ## and jumped after it
+signal settled  ## it found a warmer place to sleep
 
-enum State { WAIT, STALK, WIGGLE, POUNCE, LAND, SWIPE, HURT, DIZZY, TIRED, CHASE, BAT, CARRY, ZOOMIES, CLIMB, PERCH, FALL, SLEEP }
+enum State { WAIT, STALK, WIGGLE, POUNCE, LAND, SWIPE, HURT, DIZZY, TIRED, CHASE, BAT, CARRY, ZOOMIES, CLIMB, PERCH, FALL, SLEEP, STROLL }
 
 @export var coat := CatRig.Coat.TUXEDO
 @export_group("Energy")
@@ -189,6 +190,22 @@ func nose() -> Vector3:
 
 func is_vulnerable() -> bool:
 	return state == State.DIZZY or state == State.TIRED
+
+
+## Slept a little. It never falls back into an earlier mood.
+func rest(gain: float) -> void:
+	energy = minf(energy + gain, energy_max * [1.0, 0.66, 0.33][phase - 1])
+	energy_changed.emit(energy)
+	rig.jaw = 0.0
+	_patience = 2.0
+	_go(State.STALK)
+	_think = 2.5
+
+
+## Eyes shut, half asleep, to a warmer place. There it falls over.
+func stroll(to: Vector3) -> void:
+	_go(State.STROLL)
+	_goal = to
 
 
 ## The cat already has the seed in its mouth: the fight opens with a chase.
@@ -474,6 +491,7 @@ func _physics_process(delta: float) -> void:
 		State.PERCH: _sit_and_push(delta)
 		State.FALL: _tumble()
 		State.SLEEP: _sleep(delta)
+		State.STROLL: _stroll(delta)
 	_watch_missiles()
 	if state not in [State.POUNCE, State.WAIT, State.CLIMB, State.PERCH, State.FALL]:
 		global_position.y = move_toward(global_position.y, 0.0, delta * 14.0)
@@ -489,7 +507,7 @@ func _physics_process(delta: float) -> void:
 		if _bell < 0.0:
 			_bell = 3.4
 			Sfx.play_at("bell", global_position + Vector3.UP * 2, 0.35)
-	if state != State.WAIT and state != State.POUNCE:
+	if state not in [State.WAIT, State.POUNCE, State.STROLL]:
 		_make_room()
 
 
@@ -838,6 +856,21 @@ func _zoomies(delta: float) -> void:
 		hero.take_hit(global_position - hero.global_position, swipe_damage, 12.0)
 	if _t > 5.2:
 		_go(State.TIRED)
+
+
+func _stroll(delta: float) -> void:
+	rig.curl = 0.0
+	rig.sprawl = 0.0
+	rig.eyes_open = 0.0
+	rig.head_drop = 0.3
+	rig.tail_lift = 0.35
+	rig.height = 2.0
+	rig.look_at_point = Vector3.INF
+	if _run_to(_goal, 3.4, delta) > 0.7:
+		return
+	_speed = 0.0
+	state = State.WAIT
+	settled.emit()
 
 
 func _sleep(delta: float) -> void:

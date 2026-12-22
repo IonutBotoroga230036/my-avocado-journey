@@ -14,6 +14,8 @@ const CHAPTERS := [
 ]
 
 const SKIP := "hold {skip} to skip"
+const MONTHS := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+const DAYS := ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
 
 ## How long a line stays on screen: slow readers first. The player can change it in the settings.
@@ -77,9 +79,37 @@ const BOW := "THE WISHBONE BOW"
 const BOW_LINE := "makes one wish come true: up"
 const FELL := ["Oops.", "Again.", "Gravity.", "That was the short way down."]
 
-# Chapter 2, opening scene.
+# Chapter 2, opening scene. Old Lemon has watched this kitchen for ninety days.
 const WORLD := "It was a lot bigger than the fridge."
+const LEMON_KITCHEN := [
+	"See that little door over there, kid? That is the garden.",
+	"It only opens for the cat. The trick is the tag on its collar.",
+	"And it sleeps on it. All day. I have watched.",
+	"But cats follow the sun. Open the curtain and it will move.",
+	"And tiptoe. It hears everything. I once dropped a pip."]
 const OOPS := "Ah."
+
+# Sneaking.
+const TASK_CURTAIN := "Open the curtain"
+const TASK_TAG := "Take the tag from its collar"
+const TASK_FLAP := "Get out through the cat flap"
+const TASK_FIND_TAG := "Pick up the tag"
+const HUM := "brrrrr"
+const S_NOISE := "Every sound wakes it up a bit more. Keep an eye on its ears."
+const S_SOFT := "Soft things swallow the noise: towels, laundry, rugs."
+const S_TIPTOE := "Hold {slam_key} to tiptoe. No sound at all."
+const S_HUM := "The fridge is humming. As long as it does, the cat hears nothing. Run!"
+const S_EYE := "Don't move! You are just an avocado."
+const S_EYE_AGAIN := "Don't move!"
+const S_CORD := "Jump and grab the cord."
+const S_BED := "It sleeps on the tag. First it has to move."
+const S_TAG := "Hold {call} to take the tag. Slowly."
+const S_SEED_FIRST := "Not without your seed. Stand still and hold {call}."
+const SUNNY := "Cats follow the sun."
+const THE_TAG := "There. The tag."
+const GOT_TAG := "Got it."
+const TAG_FELL := "Its tag came off! Take it, the cat flap listens to it."
+const NEED_TAG := "Locked. It only listens to the tag."
 const BOSS_NAME := "THE CAT"
 const BOSS_LINE := "has not been fed for eleven minutes"
 
@@ -101,11 +131,25 @@ const FRESH := "You are turning brown. Smash boxes and bags to find lime."
 const PHASE_2 := "It wants a better view."
 const PHASE_3 := "Zoomies. Oh no."
 const ASLEEP := "Shhh."
-const LEAVE := "The cat flap is open. Take your seed outside."
+const LEAVE := "The cat flap knows the tag. Take your seed outside."
 const NEED_SEED := "Not without your seed."
 
 const NO_TOOTHPICKS := "No toothpicks left. They grow back while you stand on the ground."
-const BOW_LOST := "It did not fit through the cat flap."
+const GIFT := [
+	"He could have gone. The way was free.",
+	"But eleven minutes without breakfast is a long time.",
+	"He kept the seed. He left the string."]
+
+# Under the sideboard, where the cat keeps what it is done with.
+const RAISIN := "Raisin"
+const RAISIN_SAYS := [
+	["Oh. A new one. It brings them all here.", "Don't take it personally. It gets bored, and then it forgets.", "There is a lime behind the yellow brick. And mind the paw."],
+	["Back already?", "It had a nap in the meantime. Just so you know."],
+	["I was a grape once. I had plans.", "You still have a seed. Go."],
+	["The sock has been here longer than me. We don't talk.", "You know the way."],
+	["Every time you come back, you are a little older.", "It suits you. Go."]]
+const TASK_STASH := "Find the way out"
+const PICKED_UP := "It got bored of him."
 
 # Endings.
 const BROWN := "YOU WENT BROWN"

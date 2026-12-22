@@ -1,5 +1,5 @@
 extends Node3D
-## The title screen: the kitchen, the open fridge, and someone waiting inside.
+## The title screen: a quiet morning. He is on the table, the cat is in the sun.
 
 @onready var eye: Camera3D = $Camera
 
@@ -8,7 +8,10 @@ var _hud: Hud
 var _time := 0.0
 var _title: Array[String] = [Story.TITLE, "", ""]
 var _no_title: Array[String] = []
-const SPOT := Kitchen.DOORSTEP
+const SPOT := Vector3(19.2, 9.02, 3.5)
+
+var _cat: CatRig
+var _blur := CameraAttributesPractical.new()
 
 
 func _ready() -> void:
@@ -18,8 +21,26 @@ func _ready() -> void:
 	var hero := HeroModel.new()
 	add_child(hero)
 	hero.position = SPOT
-	hero.rotation.y = PI
+	hero.rotation.y = -PI * 0.5 - 0.45
 	hero.has_bow = Save.read("progress", "bow")
+	hero.move(0.0, true)
+	for in_the_way in ["ChairC", "MilkTable"]:
+		($Kitchen as Kitchen).body(in_the_way).queue_free()
+	_cat = CatRig.new()
+	add_child(_cat)
+	_cat.position = Kitchen.SUNSPOT
+	_cat.sprawl = 1.0
+	_cat.height = 0.95
+	_cat.eyes_open = 0.0
+	_cat.tail_speed = 0.5
+	for i in 60:
+		_cat.step(0.05)
+	if int(Save.read("video", "quality")) > 0:
+		_blur.dof_blur_far_enabled = true
+		_blur.dof_blur_far_distance = 12.0
+		_blur.dof_blur_far_transition = 40.0
+		_blur.dof_blur_amount = 0.05
+		eye.attributes = _blur
 	_hud = Hud.new()
 	add_child(_hud)
 	_hud.title(_title)
@@ -30,13 +51,15 @@ func _ready() -> void:
 	_menu.picked.connect(_pick)
 	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page == "settings" else _title))
 	Sfx.tune("music_home")
+	Sfx.ambience("birds", self, Vector3(46, 16, 2), 0.5, 16.0)
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	var sway := Vector3(sin(_time * 0.21) * 0.5, sin(_time * 0.17) * 0.15, 0)
-	RenderingServer.global_shader_parameter_set("view_target", eye.global_position + Vector3.UP * 0.01)
-	eye.look_at_from_position(SPOT + Vector3(-1.9, 1.05, 6.2) + sway, SPOT + Vector3(-1.75, 1.35, 0))
+	_cat.step(delta)
+	var sway := Vector3(0, sin(_time * 0.17) * 0.12, sin(_time * 0.21) * 0.4)
+	RenderingServer.global_shader_parameter_set("view_target", Vector3(0, -1000, 0))
+	eye.look_at_from_position(SPOT + Vector3(5.2, 1.75, 1.9) + sway, SPOT + Vector3(-8.0, -0.6, 1.3))
 
 
 func _pick(what: String) -> void:

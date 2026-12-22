@@ -13,10 +13,14 @@ const DANGER := Color(0.95, 0.30, 0.22)
 var hero: Avocado
 var seed_body: Seed
 var cat: Cat
+var sneak: Sneak  ## when somebody is asleep: how loud is it in here?
 var exit_point := Vector3.INF  ## an arrow points here
 var exit_label := "outside"
 
 var fighting := false  ## bars, crosshair and markers
+var boss_awake := false  ## its bar at the top
+var hold := 0.0  ## 0..1 while a button is held to do something
+var task := ""  ## what he is trying to do right now
 var _paper: Control
 var _bold: Font
 var _icon: ImageTexture
@@ -52,6 +56,10 @@ var _slots := {}
 var _slot_icons := {}
 var _tool_size := [96.0, 66.0]
 var _bow_icon: ImageTexture
+var _faces := {}  ## the cat on the noise meter: asleep, peeking, awake
+var _sneak_in := 0.0
+var _task_in := 0.0
+var _task_was := ""
 var _help := false
 var _time := 0.0
 var _fade: ColorRect
@@ -72,6 +80,8 @@ func _ready() -> void:
 	add_child(_fade)
 	add_child(_paper)
 	_icon = _make_icon()
+	_paper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_draw_faces()
 
 
 ## A tiny portrait, taken straight from the avocado's own voxels.
@@ -132,7 +142,7 @@ func hint(text: String, seconds := 5.0) -> void:
 
 func _keys(text: String) -> String:
 	var pad := not Input.get_connected_joypads().is_empty()
-	return text.format({"name": Story.hero_name(), "skip": "Y" if pad else "Enter", "use": "RT" if pad else "left mouse", "alt": "LT" if pad else "right mouse", "call": "Y" if pad else "E", "swap": "LB" if pad else "Q", "slam": "B or LT" if pad else "Ctrl or right mouse",
+	return text.format({"name": Story.hero_name(), "skip": "Y" if pad else "Enter", "use": "RT" if pad else "left mouse", "alt": "LT" if pad else "right mouse", "call": "Y" if pad else "E", "swap": "LB" if pad else "Q", "slam": "B or LT" if pad else "Ctrl or right mouse", "slam_key": "B" if pad else "Ctrl",
 		"dash": "X" if pad else "Shift", "jump": "A" if pad else "Space", "move": "the left stick" if pad else "W A S D", "look": "the right stick" if pad else "the mouse"})
 
 
@@ -256,7 +266,12 @@ func _process(delta: float) -> void:
 		_mumble = randf_range(0.10, 0.16)
 		Sfx.play("mumble", 0.6, randf_range(1.05, 1.45))
 	_bars = lerpf(_bars, _want_bars, 1.0 - exp(-7.0 * delta))
-	_boss_in = lerpf(_boss_in, 1.0 if fighting and cat and cat.energy > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
+	_boss_in = lerpf(_boss_in, 1.0 if fighting and boss_awake and cat and cat.energy > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
+	_sneak_in = lerpf(_sneak_in, 1.0 if fighting and sneak and sneak.state != Sneak.State.OFF else 0.0, 1.0 - exp(-7.0 * delta))
+	if task != _task_was:
+		_task_was = task
+		_task_in = 0.0
+	_task_in = minf(_task_in + delta * 1.5, 1.0)
 	_card_in = minf(_card_in + delta * 1.6, 1.0)
 	_name_card -= delta
 	_flash = maxf(_flash - delta * 1.8, 0.0)
@@ -303,6 +318,10 @@ func _draw_all() -> void:
 		_marker(s, exit_point, Color(1.0, 0.92, 0.55), exit_label)
 	if _boss_in > 0.02:
 		_draw_boss(s)
+	if _sneak_in > 0.02:
+		_draw_sneak(s)
+	if fighting and task != "":
+		_draw_task(s)
 	if not _slots.is_empty():
 		_draw_slots(s)
 	if _hint_time > 0.0:
@@ -414,6 +433,85 @@ func _draw_freshness(s: Vector2) -> void:
 		_draw_tools(s)
 
 
+# --- the noise meter ------------------------------------------------------------------
+
+const FACE := [
+	".k...........k.",
+	"kkk.........kkk",
+	"kpkk.......kkpk",
+	"kkkkkkkkkkkkkkk",
+	"kkkkkkkwkkkkkkk",
+	"kkkkkkkwkkkkkkk",
+	"kEEEEkwwwkFFFFk",
+	"kEEEEkwwwkFFFFk",
+	"kEEEEwwpwwFFFFk",
+	"kkkkwwwbwwwkkkk",
+	".kkkwwbwbwwkkk.",
+	"..kkkwwwwwkkk..",
+	"....kkkkkkk....",
+]
+const EYE_SHUT := ["....", "k..k", ".kk."]
+const EYE_OPEN := ["gggg", "gkkg", "gggg"]
+
+
+## Small pictures of the cat, drawn from letters.
+func _draw_faces() -> void:
+	var paint := {"k": Color("34343f"), "w": Color("f6f3ec"), "p": Color("eda3ae"), "b": Color("1e1c22"), "g": Color("a8e05a")}
+	for mood: Array in [["asleep", EYE_SHUT, EYE_SHUT], ["peeking", EYE_SHUT, EYE_OPEN], ["awake", EYE_OPEN, EYE_OPEN]]:
+		var img := Image.create(FACE[0].length(), FACE.size() - 3, false, Image.FORMAT_RGBA8)
+		for y in range(3, FACE.size()):
+			var row: String = FACE[y]
+			for x in row.length():
+				var c := row[x]
+				if c == ".":
+					continue
+				if c in "EF":
+					var eye: Array = mood[1] if c == "E" else mood[2]
+					var dot: String = eye[y - 6][x - 1 if c == "E" else x - 10]
+					img.set_pixel(x, y - 3, Color("7d7d8c") if dot == "k" and eye == EYE_SHUT else (paint["k"] if dot == "." else (paint["b"] if dot == "k" else paint["g"])))
+				else:
+					img.set_pixel(x, y - 3, paint[c])
+		_faces[mood[0]] = ImageTexture.create_from_image(img)
+
+
+func _draw_sneak(s: Vector2) -> void:
+	var peeking := sneak.eye_open > 0.5
+	var u := 5.0  # one pixel of the cat
+	var at := Vector2(s.x * 0.5 - 37.5, lerpf(-120.0, 40.0, _sneak_in))
+	if peeking:
+		at += Vector2(sin(_time * 47.0), cos(_time * 39.0)) * 1.6
+	# The ears stand up with the noise.
+	for side: float in [-1.0, 1.0]:
+		var foot := at + Vector2(37.5 + side * 25.0, 4.0)
+		var tall := lerpf(6.0, 24.0, sneak.ears) + (3.0 * sin(_time * 31.0) if sneak.ears > 0.5 else 0.0)
+		var lean := side * lerpf(15.0, 3.0, sneak.ears)
+		_paper.draw_colored_polygon([foot + Vector2(-13, 3), foot + Vector2(lean, -tall - 6), foot + Vector2(13, 3)], INK)
+		_paper.draw_colored_polygon([foot + Vector2(-9, 2), foot + Vector2(lean, -tall), foot + Vector2(9, 2)], Color("34343f"))
+		_paper.draw_colored_polygon([foot + Vector2(-4, 2), foot + Vector2(lean * 0.8, -tall * 0.6), foot + Vector2(4, 2)], Color("eda3ae"))
+	var face: ImageTexture = _faces["peeking" if peeking else "asleep"]
+	_paper.draw_texture_rect(face, Rect2(at, face.get_size() * u), false)
+	var r := Rect2(s.x * 0.5 - 90.0, at.y + 62.0, 180.0, 11.0)
+	var loud := sneak.noise
+	_paper.draw_rect(r.grow(4), INK)
+	_paper.draw_rect(r, Color(0.24, 0.22, 0.20))
+	_paper.draw_rect(Rect2(r.position, Vector2(r.size.x * loud, r.size.y)), GREEN.lerp(SEED_COLOR, clampf(loud * 1.6, 0.0, 1.0)).lerp(DANGER, clampf(loud * 3.0 - 2.0, 0.0, 1.0)))
+	_paper.draw_rect(Rect2(r.position.x + r.size.x * Sneak.PEEK_AT - 1.5, r.position.y, 3, r.size.y), INK)
+	if sneak.humming:
+		_text(_bold, Vector2(r.end.x + 20.0 + sin(_time * 40.0) * 1.2, r.end.y + 2.0), tr(Story.HUM), 24, Color(0.62, 0.86, 1.0), HORIZONTAL_ALIGNMENT_LEFT)
+	elif not peeking and loud < 0.3:
+		var z := fposmod(_time * 0.6, 1.0)
+		_text(_bold, at + Vector2(82.0 + z * 14.0, 10.0 - z * 26.0), "z", 24, Color(PAPER, sin(z * PI)), HORIZONTAL_ALIGNMENT_LEFT, -1, 6)
+
+
+## What to do, small and out of the way.
+func _draw_task(s: Vector2) -> void:
+	var a := smoothstep(0.0, 1.0, _task_in)
+	var top := 40.0 if int(Save.read("game", "tips")) == 0 else s.y * 0.30
+	_paper.draw_rect(Rect2(34, top, 14, 14), Color(INK, 0.9 * a))
+	_paper.draw_rect(Rect2(37, top + 3, 8, 8), Color(SEED_COLOR, a))
+	_text(FONT, Vector2(60, top + 15), tr(task), 26, Color(PAPER, 0.92 * a), HORIZONTAL_ALIGNMENT_LEFT, s.x * 0.3)
+
+
 ## One little stick for every toothpick, filling up while he stands on the ground.
 func _draw_toothpicks(at: Vector2) -> void:
 	var bow := hero.bow
@@ -478,8 +576,10 @@ func _draw_crosshair(s: Vector2) -> void:
 
 
 func _draw_call(c: Vector2) -> void:
-	if hero.call_progress > 0.0:
-		_paper.draw_arc(c, 34, -PI / 2, -PI / 2 + TAU * hero.call_progress, 40, SEED_COLOR, 7)
+	var share := maxf(hero.call_progress, hold)
+	if share > 0.0:
+		_paper.draw_arc(c, 34, 0, TAU, 40, Color(INK, 0.5), 11)
+		_paper.draw_arc(c, 34, -PI / 2, -PI / 2 + TAU * share, 40, SEED_COLOR, 7)
 
 
 ## Four corners show what a toothpick would hit. The arrow up is "take me there", the one

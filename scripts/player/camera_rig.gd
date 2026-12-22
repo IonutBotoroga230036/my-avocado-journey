@@ -85,7 +85,7 @@ func _process(delta: float) -> void:
 	if not active:  # a cutscene moves the camera
 		camera.rotation += tremble * delta * 30.0
 		# Nothing fades out in a film.
-		RenderingServer.global_shader_parameter_set("view_target", camera.global_position + Vector3.UP * 0.01)
+		RenderingServer.global_shader_parameter_set("view_target", Vector3(0, -1000, 0))
 		return
 	if target == null:
 		return

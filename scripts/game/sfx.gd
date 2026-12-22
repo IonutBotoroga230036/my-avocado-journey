@@ -2,11 +2,13 @@ extends Node
 ## Plays every sound. Autoload: Sfx.play("ui"), Sfx.play_at("wood", position).
 ## Files live in assets/audio. "wood_0.wav", "wood_1.wav"... are variations of "wood".
 
+signal heard(what: String, at: Vector3, volume: float)  ## someone in this kitchen has very good ears. INF: wherever the avocado is
+
 const DIR := "res://assets/audio/"
 const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow"]
-const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore"]  ## these follow the cat slider
+const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore", "yawn"]  ## these follow the cat slider
 const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "pop", "door", "knife", "hum", "crinkle", "mumble", "power", "slide", "print", "register", "throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
-	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small",
+	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small", "fridge_hum", "squeak", "beep", "yawn", "tick", "birds", "rip", "whoosh",
 	"music_sneak", "music_home", "music_fridge", "music_cat"]
 
 var _streams := {}
@@ -87,6 +89,7 @@ func play_at(n: String, at: Vector3, volume := 1.0, pitch := 1.0) -> void:
 	var s := _pick(n)
 	if s == null:
 		return
+	heard.emit(n, at, volume)
 	for p in _near:
 		if not p.playing:
 			p.stream = s
@@ -102,6 +105,7 @@ func play(n: String, volume := 1.0, pitch := 1.0) -> void:
 	var s := _pick(n)
 	if s == null:
 		return
+	heard.emit(n, Vector3.INF, volume)
 	for p in _flat:
 		if not p.playing:
 			p.stream = s
@@ -117,6 +121,19 @@ func reel(on: bool, pitch := 1.0) -> void:
 	_reel.pitch_scale = pitch
 	if on != _reel.playing:
 		_reel.playing = on
+
+
+## A sound that goes on and on, attached to a place. Turn it up or down with its volume_db.
+func ambience(n: String, parent: Node, at: Vector3, volume: float, reach := 14.0) -> AudioStreamPlayer3D:
+	var p := AudioStreamPlayer3D.new()
+	p.stream = _looping(n)
+	p.bus = "Cat" if n in CAT else "Effects"
+	p.unit_size = reach
+	p.volume_db = linear_to_db(volume)
+	parent.add_child(p)
+	p.global_position = at
+	p.play(randf() * p.stream.get_length())
+	return p
 
 
 ## Switches to another tune, or stops with "".

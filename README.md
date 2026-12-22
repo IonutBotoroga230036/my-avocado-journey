@@ -6,7 +6,9 @@ A story-driven game in which everything is made of voxels and everything can be 
 
 ![The fridge](docs/fridge.png)
 
-![The kitchen](docs/screenshot.png)
+![The kitchen, early in the morning](docs/sneaking.png)
+
+![The kitchen, a bit later](docs/screenshot.png)
 
 ## Play it
 
@@ -27,7 +29,8 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Seed: slam | Right mouse, Ctrl | LT, B |
 | Bow: take me there, hold to fly | Left mouse | RT |
 | Bow: come here | Right mouse | LT |
-| Call the seed, hold while standing still | E | Y |
+| Tiptoe (while sneaking) | Ctrl | B |
+| Call the seed or take something, hold | E | Y |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
 
 Hold Enter (or Y) to skip a scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
@@ -42,7 +45,16 @@ Falling puts you back at the last spot. Continue in the menu takes you to the sh
 
 ## Chapter 2: The Kitchen
 
-The seed rolls off, and the cat wakes up. For somebody who is 1.7 units tall this room is 90 long, 71 wide and 28 high. The clock on the wall shows the real time.
+He steps out of the fridge at the very top. The curtains are closed, the cat is asleep, and the only way out is a cat flap that opens for nobody but the cat. For somebody who is 1.7 units tall this room is 78 long, 63 wide and 28 high. The clock and the calendar on the wall are right, by the way.
+
+**First he sneaks.**
+
+- The cat hears every sound that you hear. The meter with the cat's face shows how much more it takes. Steps are quiet, falling off things is not, glass is terrible.
+- **Tiptoe** makes no sound at all. Towels, laundry and rugs swallow the noise. While the **fridge hums** the cat hears nothing: run.
+- One eye opens? **Stand still.** He pulls in his legs and is just an avocado.
+- Open the curtain and the cat moves into the sun. Then take the tag from its collar.
+
+**Then they fight**, one way or another.
 
 - **With the seed** you are slow, but you can throw and slam. **Without it** you are fast and can double jump. Call it with E and it finds its way back from any floor.
 - When the cat crouches and wiggles, a **!** appears and a red ring marks where it will land. That is your cue to dash.
@@ -50,6 +62,7 @@ The seed rolls off, and the cat wakes up. For somebody who is 1.7 units tall thi
 - Twice it jumps on a counter and pushes things onto you. Leave some string dangling in front of something solid and it comes down headfirst.
 - If it steals the seed, run it down and touch its **tail**.
 - **Freshness** is your health. Hits take real chunks out of you. Smash boxes, bags and the fruit bowl to find lime.
+- Going brown is not the end. The cat gets bored and carries you to the place where it keeps lost things. Find the way out.
 - You can shoot down the lamp, or rip two legs out from under the table.
 
 ## The wishbone bow
@@ -72,8 +85,11 @@ At the end of each chapter you get a receipt with everything you did.
 | How tough or fast the cat is, and its **coat** | Open `scenes/chapter_2.tscn`, click **Cat** |
 | Where food and furniture stand | Open `scenes/fridge.tscn` or `scenes/kitchen.tscn` and drag it around |
 | How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
+| How well the cat hears, and how loud everything is | The list at the top of `scripts/game/sneak.gd` |
+| The light in the kitchen, dark and sunny | `scenes/kitchen_light.tscn`, and `MOODS` in `scripts/level/kitchen.gd` |
 | Shelves, holes and light of the fridge | The lists at the top of `scripts/level/fridge.gd` |
 | Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine` |
+| The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
 | Keys | `scripts/game/controls.gd` |
@@ -97,7 +113,7 @@ docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what 
 
 Settings, progress and statistics are stored in `user://save.cfg` (Project > Open User Data Folder).
 
-**How it stays fast:** neighbouring voxels that look the same are drawn as one bigger face, a whole piece of furniture is one draw call, and a wall nobody has hit yet is a single picture. Only what breaks turns into real voxels. The kitchen has about 3.5 million of them and needs fewer than 200 draw calls.
+**How it stays fast:** neighbouring voxels that look the same are drawn as one bigger face, a whole piece of furniture is one draw call, and a wall nobody has hit yet is a single picture. Only what breaks turns into real voxels. The kitchen has about 4 million of them and needs about 200 draw calls.
 
 `tools/build_kitchen_scene.py` and `tools/build_fridge_scene.py` overwrite `kitchen.tscn` and `fridge.tscn`. Do not run them after you have moved things by hand.
 
