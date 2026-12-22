@@ -13,17 +13,19 @@ var level: Level
 @export_range(0.0005, 0.01) var mouse_speed := 0.0023
 @export_range(0.5, 8.0) var stick_speed := 3.0
 @export var invert_y := false
+@export_range(0.3, 1.4) var highest_look := 1.1  ## how far up he can look, in radians
 
 var active := true
 var yaw := 0.0
 var pitch := -0.22
 var zoom := 0.0  ## 0..1 while charging a throw
-var floor_y := 0.0  ## the camera never dips below this
 var rush := 0.0  ## 0..1 widens the view while running light
 var camera: Camera3D
 
 var _pivot := Vector3.ZERO
 var _length := 6.0
+var _low := 0.0  ## the camera stays between these two heights
+var _high := 100.0
 var _trauma := 0.0
 var _time := 0.0
 var _look_wait := 0
@@ -44,7 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and active:
 		var m := (event as InputEventMouseMotion).screen_relative * mouse_speed * float(Save.read("controls", "mouse")) * lerpf(1.0, 0.65, zoom)
 		yaw -= m.x
-		pitch = clampf(pitch - m.y * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, 0.65)
+		pitch = clampf(pitch - m.y * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, highest_look)
 
 
 func shake(amount: float) -> void:
@@ -55,6 +57,9 @@ func snap() -> void:
 	if target:
 		_pivot = target.global_position + Vector3.UP * height
 	_length = distance
+	if level and target:
+		_low = level.floor_at(_pivot)
+		_high = level.ceiling_at(_pivot)
 
 
 ## Flat direction the camera looks in.
@@ -79,14 +84,15 @@ func _process(delta: float) -> void:
 	var tremble := Vector3(sin(_time * 61.0) + sin(_time * 37.0), sin(_time * 53.0) + sin(_time * 41.0), sin(_time * 47.0)) * 0.022 * jolt
 	if not active:  # a cutscene moves the camera
 		camera.rotation += tremble * delta * 30.0
-		RenderingServer.global_shader_parameter_set("view_target", Vector3(0, -1000, 0))
+		# Nothing fades out in a film.
+		RenderingServer.global_shader_parameter_set("view_target", camera.global_position + Vector3.UP * 0.01)
 		return
 	if target == null:
 		return
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	stick *= float(Save.read("controls", "stick"))
 	yaw -= stick.x * stick_speed * delta * lerpf(1.0, 0.6, zoom)
-	pitch = clampf(pitch - stick.y * stick_speed * 0.75 * delta * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, 0.65)
+	pitch = clampf(pitch - stick.y * stick_speed * 0.75 * delta * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, highest_look)
 
 	var want := target.get_global_transform_interpolated().origin + Vector3.UP * height
 	_pivot.x = want.x
@@ -99,8 +105,9 @@ func _process(delta: float) -> void:
 	_length = lerpf(_length, reach, 1.0 - exp(-9.0 * delta))
 	var at := _pivot + back * _length + side
 	if level:
-		at.y = minf(at.y, level.ceiling_at(want) - 0.4)
-	at.y = maxf(at.y, floor_y + 0.25)
+		_low = lerpf(_low, level.floor_at(want), 1.0 - exp(-9.0 * delta))
+		_high = lerpf(_high, level.ceiling_at(want), 1.0 - exp(-9.0 * delta))
+		at.y = clampf(at.y, _low + 0.25, maxf(_high - 0.4, _low + 0.3))
 	camera.global_transform = Transform3D(look, at)
 	camera.rotation += tremble
 	var chest := want - Vector3.UP * (height - 1.0)

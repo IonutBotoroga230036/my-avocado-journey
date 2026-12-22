@@ -11,6 +11,7 @@ const SEED := "res://assets/hero/avocado_seed.vox"
 const SHADER := preload("res://shaders/hero.gdshader")
 const HEIGHT := 1.7
 const UNIT := HEIGHT / 5.128  ## Blender units to game units
+const LEG := 0.58  ## how much of that is legs
 # From assets/hero/hero.json, written by tools/build_hero.py
 const ARMATURE_HEIGHT := 1.85155
 const BODY_ORIGIN := Vector3(-1.13592, 1.79995, -1.05663)
@@ -40,8 +41,11 @@ var hanging := false  ## both arms up, on the string or on a ledge
 var has_bow := false:
 	set(value):
 		has_bow = value
-		if _bow:
-			_bow.visible = value
+		_show_bow()
+var bow_in_hand := false:  ## or on his back
+	set(value):
+		bow_in_hand = value
+		_show_bow()
 
 var _skeleton: Skeleton3D
 var _anim: AnimationPlayer
@@ -62,6 +66,7 @@ var _mood := Mood.HAPPY
 var _mood_time := 0.0
 var _rig: Node3D
 var _bow: MeshInstance3D
+var _bow_held: MeshInstance3D
 var _shot := 0.0
 
 
@@ -112,13 +117,28 @@ func _ready() -> void:
 	_bow = MeshInstance3D.new()
 	_bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), 0.2)
 	_bow.material_override = VoxelBody.MATERIAL
-	_bow.visible = has_bow
 	var back := BoneAttachment3D.new()
 	back.bone_name = "Spine2"
 	_skeleton.add_child(back)
 	back.add_child(_bow)
+	_bow_held = MeshInstance3D.new()
+	_bow_held.mesh = _bow.mesh
+	_bow_held.material_override = VoxelBody.MATERIAL
+	var hand := BoneAttachment3D.new()
+	hand.bone_name = "Hand.L"
+	_skeleton.add_child(hand)
+	hand.add_child(_bow_held)
+	_bow_held.rotation = Vector3(0.0, 0.0, -PI * 0.5)
+	_bow_held.position = Vector3(-0.75, 0.12, 0.0)
+	_show_bow()
 	_update_seed()
 	_anim.play("Idle")
+
+
+func _show_bow() -> void:
+	if _bow_held:
+		_bow.visible = has_bow and not bow_in_hand
+		_bow_held.visible = has_bow and bow_in_hand
 
 
 func _exit_tree() -> void:
@@ -212,6 +232,23 @@ func heal(bites: int) -> void:
 	_rebuild()
 
 
+## Before he wakes up he is just half an avocado.
+func undress() -> void:
+	pose.arms = Vector2.ZERO
+	pose.legs = 0.0
+	show_face(0, false)
+
+
+func show_face(eyes: int, mouth: bool) -> void:
+	for i in _eyes.size():
+		_eyes[i].visible = i < eyes
+	_mouth.visible = mouth
+
+
+func is_dressed() -> bool:
+	return pose.legs >= 1.0
+
+
 func bites_taken() -> int:
 	return _bitten.size()
 
@@ -264,7 +301,7 @@ func squash(amount: float) -> void:
 	_squash_speed = 0.0
 
 
-## Takes the bow from his back for a moment.
+## Arm forward for a moment.
 func shoot() -> void:
 	_shot = 0.32
 
@@ -281,17 +318,21 @@ func _process(delta: float) -> void:
 		_show_body(_result)
 		if _stale:
 			_rebuild()
-	_squash_speed += (-_squash * 420.0 - _squash_speed * 22.0) * delta
-	_squash += _squash_speed * delta
+	var left := minf(delta, 0.2)
+	while left > 0.0:  # small steps, or the spring explodes when the game stutters
+		var step := minf(left, 1.0 / 90.0)
+		_squash_speed += (-_squash * 420.0 - _squash_speed * 22.0) * step
+		_squash += _squash_speed * step
+		left -= step
 	var s := clampf(_squash, -0.45, 0.45)
 	_rig.scale = Vector3(1.0 + s * 0.6, 1.0 - s, 1.0 + s * 0.6) * UNIT
+	_rig.position.y = -(1.0 - pose.legs) * LEG
 	_shot -= delta
 	pose.shoot = move_toward(pose.shoot, 1.0 if _shot > 0.0 else 0.0, delta * 14.0)
 	pose.panic = move_toward(pose.panic, 1.0 if panic and charge <= 0.0 and not hanging and _shot <= 0.0 else 0.0, delta * 7.0)
 	pose.carry = move_toward(pose.carry, 1.0 if (has_seed and charge > 0.0) or (hanging and _shot <= 0.0) else 0.0, delta * 12.0)
-	# On his back most of the time, in his hand while shooting.
-	_bow.position = Vector3(0.0, 0.05, -1.28).lerp(Vector3(0.75, 0.2, 2.1), pose.shoot)
-	_bow.rotation = Vector3(0.0, 0.0, 0.6).lerp(Vector3(0.0, PI * 0.5, 0.0), pose.shoot)
+	_bow.position = Vector3(0.0, 0.05, -1.28)
+	_bow.rotation = Vector3(0.0, 0.0, 0.6)
 	overhead_seed.position = Vector3(0, lerpf(HEIGHT * 0.75, HEIGHT + 0.34, pose.carry), -0.05)
 	overhead_seed.rotation += Vector3(delta * 5.0 * charge, delta * 2.0, 0)
 	_animate_face(delta)

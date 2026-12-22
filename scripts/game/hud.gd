@@ -13,7 +13,8 @@ const DANGER := Color(0.95, 0.30, 0.22)
 var hero: Avocado
 var seed_body: Seed
 var cat: Cat
-var exit_point := Vector3.INF
+var exit_point := Vector3.INF  ## an arrow points here
+var exit_label := "outside"
 
 var fighting := false  ## bars, crosshair and markers
 var _paper: Control
@@ -39,8 +40,17 @@ var _title: Array[String] = []
 var _card_in := 0.0
 var _card_dark := 0.0
 var _name_card := 0.0
+var _name := ""
+var _name_line := ""
+var _name_y := 0.30
+var _empty := 0.0
+var _note := ""
+var _note_time := 0.0
+var _slots := {}
+var _slot_icons := {}
+var _tool_size := [96.0, 66.0]
+var _bow_icon: ImageTexture
 var _help := false
-var _mode_time := 0.0  ## shows which way the string pulls, right after switching
 var _time := 0.0
 var _fade: ColorRect
 
@@ -105,6 +115,13 @@ func fade(to_dark: bool, seconds: float, color := Color(0.09, 0.11, 0.08)) -> vo
 	await t.finished
 
 
+## One bright frame.
+func blink(color: Color, seconds: float) -> void:
+	_fade.color = color
+	var t := create_tween()
+	t.tween_property(_fade, "color:a", 0.0, seconds)
+
+
 func hint(text: String, seconds := 5.0) -> void:
 	_hint = _keys(text)
 	_hint_time = seconds
@@ -113,7 +130,7 @@ func hint(text: String, seconds := 5.0) -> void:
 
 func _keys(text: String) -> String:
 	var pad := not Input.get_connected_joypads().is_empty()
-	return text.format({"throw": "RT" if pad else "left mouse", "call": "Y" if pad else "E", "string": "LT" if pad else "right mouse", "swap": "LB" if pad else "Q", "slam": "B" if pad else "Ctrl",
+	return text.format({"use": "RT" if pad else "left mouse", "alt": "LT" if pad else "right mouse", "call": "Y" if pad else "E", "swap": "LB" if pad else "Q", "slam": "B or LT" if pad else "Ctrl or right mouse",
 		"dash": "X" if pad else "Shift", "jump": "A" if pad else "Space", "move": "the left stick" if pad else "W A S D", "look": "the right stick" if pad else "the mouse"})
 
 
@@ -141,7 +158,41 @@ func talk(who: String, text: String) -> void:
 
 
 func boss_card(seconds: float) -> void:
+	name_card(Story.BOSS_NAME, Story.BOSS_LINE, seconds)
+
+
+func name_card(title_text: String, line: String, seconds: float, height := 0.30) -> void:
+	_name_y = height
+	_name = title_text
+	_name_line = line
 	_name_card = seconds
+
+
+## A row of things to find: {"part_twine": false, ...}. Dark until found.
+func set_slots(list: Dictionary) -> void:
+	_slots = list
+	for model: String in list:
+		if not _slot_icons.has(model):
+			_slot_icons[model] = _icon_of("res://assets/props/%s.vox" % model)
+
+
+## The front of a voxel model as a small picture.
+func _icon_of(path: String) -> ImageTexture:
+	var g := VoxelGrid.load_vox(path)
+	var from_top := g.ny < 4
+	var tall := g.nz if from_top else g.ny
+	var deep := g.ny if from_top else g.nz
+	var img := Image.create(g.nx, tall, false, Image.FORMAT_RGBA8)
+	for y in tall:
+		for x in g.nx:
+			for z in range(deep - 1, -1, -1):
+				var v := g.cells[g.index(x, z, y) if from_top else g.index(x, y, z)]
+				if v != 0:
+					var c := g.palette[v].linear_to_srgb()
+					c.a = 1.0
+					img.set_pixel(x, y if from_top else tall - 1 - y, c)
+					break
+	return ImageTexture.create_from_image(img)
 
 
 ## Title at the top, last line at the bottom, room for a face in between.
@@ -156,8 +207,10 @@ func card(lines: Array[String], dark := 0.55, on_light := false) -> void:
 	_card_light = on_light
 
 
-func show_mode() -> void:
-	_mode_time = 1.4
+## A small line in the corner.
+func note(text: String, seconds := 2.5) -> void:
+	_note = text
+	_note_time = seconds
 
 
 func toggle_help(on: bool) -> void:
@@ -179,7 +232,8 @@ func reset_bars() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_hint_time -= delta
-	_mode_time -= delta
+	_note_time -= delta
+	_empty -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
 	_letters += delta * 34.0
 	_mumble -= delta
@@ -230,9 +284,11 @@ func _draw_all() -> void:
 		_draw_seed_marker(s)
 		_draw_crosshair(s)
 	if exit_point != Vector3.INF:
-		_marker(s, exit_point, Color(1.0, 0.92, 0.55), "outside")
+		_marker(s, exit_point, Color(1.0, 0.92, 0.55), exit_label)
 	if _boss_in > 0.02:
 		_draw_boss(s)
+	if not _slots.is_empty():
+		_draw_slots(s)
 	if _hint_time > 0.0:
 		_draw_hint(s)
 	if _bars > 0.01:
@@ -243,10 +299,12 @@ func _draw_all() -> void:
 		if _speaker != "":
 			_centered(_bold, s.y * 0.80 - 44, _speaker, 30, Color(1.0, 0.86, 0.35))
 		_centered(FONT, s.y * 0.80, _subtitle.left(int(_letters)), 34, PAPER)
+	if _note_time > 0.0:
+		_text(FONT, Vector2(s.x - 430, s.y - 36), _note, 26, Color(PAPER, minf(_note_time * 2.0, 0.8)), HORIZONTAL_ALIGNMENT_RIGHT, 400)
 	if _name_card > 0.0:
 		var a := clampf(_name_card * 3.0, 0.0, 1.0)
-		_centered(_bold, s.y * 0.30, Story.BOSS_NAME, 110, Color(PAPER, a), 22)
-		_centered(FONT, s.y * 0.30 + 52, Story.BOSS_LINE, 34, Color(SEED_COLOR, a))
+		_centered(_bold, s.y * _name_y, _name, 110, Color(PAPER, a), 22)
+		_centered(FONT, s.y * _name_y + 52, _name_line, 34, Color(SEED_COLOR, a))
 	if _help:
 		_draw_help(s)
 	if not _title.is_empty():
@@ -255,6 +313,21 @@ func _draw_all() -> void:
 		_centered(FONT, s.y * 0.92, _title[2], 34, Color(SEED_COLOR, 0.65 + 0.35 * sin(_time * 3.5)))
 	if not _card.is_empty():
 		_draw_card(s)
+
+
+func _draw_slots(s: Vector2) -> void:
+	var size := 84.0
+	var x := s.x * 0.5 - _slots.size() * (size + 14.0) * 0.5
+	for model: String in _slots:
+		var found: bool = _slots[model]
+		var r := Rect2(x, 28, size, size)
+		_paper.draw_rect(r.grow(4), INK)
+		_paper.draw_rect(r, PAPER if found else Color(0.30, 0.28, 0.27))
+		var icon: ImageTexture = _slot_icons[model]
+		var fit := minf((size - 20.0) / icon.get_width(), (size - 20.0) / icon.get_height())
+		var dims := icon.get_size() * fit
+		_paper.draw_texture_rect(icon, Rect2(r.get_center() - dims * 0.5, dims), false, Color.WHITE if found else Color(0.12, 0.11, 0.11, 0.9))
+		x += size + 14.0
 
 
 func _edges(color: Color, strength: float) -> void:
@@ -292,13 +365,62 @@ func _draw_freshness(s: Vector2) -> void:
 	var r := Rect2(at.x + 92, at.y - 34, minf(300.0, s.x * 0.24), 18)
 	_text(_bold, Vector2(r.position.x, r.position.y - 13), "FRESHNESS", 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
 	_bar(r, fresh, _fresh_ghost, ROT.lerp(GREEN, clampf(fresh * 1.25, 0.0, 1.0)))
+	if hero.can.bow:
+		_draw_tools(s)
+
+
+## One little stick for every toothpick, filling up while he stands on the ground.
+func _draw_toothpicks(at: Vector2) -> void:
+	var bow := hero.bow
+	for i in bow.toothpicks:
+		var from := at + Vector2(i * 22.0 + (randf_range(-3, 3) if _empty > 0.0 else 0.0), 0)
+		var to := from + Vector2(13, -30)
+		var full := clampf(bow.left - i, 0.0, 1.0)
+		_paper.draw_line(from, to, INK, 11)
+		_paper.draw_line(from.lerp(to, 0.04), from.lerp(to, 0.96), DANGER if _empty > 0.0 else Color(0.36, 0.32, 0.29), 5)
+		if full > 0.0:
+			_paper.draw_line(from.lerp(to, 0.04), from.lerp(to, 0.04 + 0.92 * full), Color(0.93, 0.76, 0.50) if full >= 1.0 else Color(0.66, 0.54, 0.38), 5)
+
+
+func no_toothpicks() -> void:
+	_empty = 0.45
+
+
+## The two things he can hold, the one in his hand is bigger.
+func _draw_tools(s: Vector2) -> void:
+	var pad := not Input.get_connected_joypads().is_empty()
+	var right := s.x - 34.0
+	for i: int in [1, 0]:
+		var active: bool = hero.tool == i
+		_tool_size[i] = lerpf(_tool_size[i], 96.0 if active else 66.0, 0.25)
+		var size: float = _tool_size[i]
+		var r := Rect2(right - size, s.y - 34.0 - size, size, size)
+		_paper.draw_rect(r.grow(5), SEED_COLOR if active else INK)
+		_paper.draw_rect(r, PAPER if active else Color(PAPER, 0.55))
+		var c := r.get_center()
+		if i == 0:
+			var k := size / 96.0
+			var here := hero.has_seed
+			_paper.draw_circle(c, 27 * k, Color(0.42, 0.18, 0.05, 1.0 if here else 0.35))
+			if here:
+				_paper.draw_circle(c, 22 * k, Color(0.72, 0.33, 0.10))
+				_paper.draw_rect(Rect2(c + Vector2(-12, -14) * k, Vector2(10, 7) * k), Color(0.92, 0.55, 0.28))
+		else:
+			if _bow_icon == null:
+				_bow_icon = _icon_of("res://assets/props/bow.vox")
+			var dims := _bow_icon.get_size() * (size - 26.0) / _bow_icon.get_height()
+			_paper.draw_texture_rect(_bow_icon, Rect2(c - dims * 0.5, dims), false, Color(1, 1, 1, 1.0 if active else 0.6))
+			_draw_toothpicks(Vector2(r.get_center().x - hero.bow.toothpicks * 11.0 + 5.0, r.position.y - 16.0))
+		right = r.position.x - 22.0
+	_text(_bold, Vector2(right - 70.0, s.y - 52.0), "LB" if pad else "Q", 28, Color(PAPER, 0.9), HORIZONTAL_ALIGNMENT_RIGHT, 70)
 
 
 func _draw_crosshair(s: Vector2) -> void:
 	var c := s * 0.5
-	_draw_string_sight(c)
-	if hero.call_progress > 0.0:
-		_paper.draw_arc(c, 34, -PI / 2, -PI / 2 + TAU * hero.call_progress, 40, SEED_COLOR, 7)
+	if hero.tool == Avocado.Tool.BOW:
+		_draw_string_sight(c)
+		return
+	_draw_call(c)
 	if not hero.has_seed:
 		_paper.draw_circle(c, 2.5, Color(PAPER, 0.35))
 		return
@@ -310,14 +432,18 @@ func _draw_crosshair(s: Vector2) -> void:
 	_paper.draw_circle(c, 3.0, PAPER)
 
 
-## Four corners around the crosshair tell what the bow would do.
+func _draw_call(c: Vector2) -> void:
+	if hero.call_progress > 0.0:
+		_paper.draw_arc(c, 34, -PI / 2, -PI / 2 + TAU * hero.call_progress, 40, SEED_COLOR, 7)
+
+
+## Four corners show what a toothpick would hit. The arrow up is "take me there", the one
+## down is "come here".
 func _draw_string_sight(c: Vector2) -> void:
-	if not hero.can.string:
-		return
 	var bow := hero.bow
-	if _mode_time > 0.0:
-		var words := Story.COME_HERE if bow.pulling else Story.TAKE_ME
-		_text(_bold, c + Vector2(-200, 76), words, 26, Color(Color(0.45, 0.78, 1.0) if bow.pulling else Color(0.62, 0.88, 0.36), minf(_mode_time * 3.0, 1.0)), HORIZONTAL_ALIGNMENT_CENTER, 400)
+	_draw_call(c)
+	_paper.draw_circle(c, 4.0, Color(INK, 0.7))
+	_paper.draw_circle(c, 2.5, PAPER)
 	if bow.target == "" or bow.is_busy():
 		return
 	# Something in between? Then the corners move to what he would really hit.
@@ -326,24 +452,26 @@ func _draw_string_sight(c: Vector2) -> void:
 		var p := cam.unproject_position(bow.target_at)
 		if p.distance_to(c) > 26.0:
 			c = p
-	var blue := Color(0.45, 0.78, 1.0)
-	var color: Color = {"go": Color(0.62, 0.88, 0.36), "pull": blue, "rip": blue, "cat": SEED_COLOR, "seed": SEED_COLOR, "metal": DANGER}[bow.target]
+	var empty := bow.left < 1.0
+	var grey := Color(0.55, 0.53, 0.50)
 	if bow.target == "metal":
 		for d: Vector2 in [Vector2(1, 1), Vector2(1, -1)]:
 			_paper.draw_line(c - d * 10, c + d * 10, Color(INK, 0.8), 8)
-			_paper.draw_line(c - d * 10, c + d * 10, color, 4)
+			_paper.draw_line(c - d * 10, c + d * 10, DANGER, 4)
 		return
+	var color := grey if empty else (SEED_COLOR if bow.target in ["cat", "seed"] else PAPER)
 	var r := 17.0
 	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 		var p := c + corner * r
 		for leg: Vector2 in [Vector2(-corner.x, 0), Vector2(0, -corner.y)]:
 			_paper.draw_line(p - leg * 1.5, p + leg * 9.0, Color(INK, 0.75), 8)
 			_paper.draw_line(p, p + leg * 8.0, color, 4)
-	# A little arrow: up is "take me there", down is "come here".
-	if bow.target in ["go", "pull", "rip"]:
-		var away := -1.0 if bow.target == "go" else 1.0
+	for arrow: Array in [[bow.target == "go", -1.0, Color(0.62, 0.88, 0.36)], [bow.target_pull in ["pull", "rip"], 1.0, Color(0.45, 0.78, 1.0)]]:
+		if not arrow[0]:
+			continue
+		var away: float = arrow[1]
 		var tip := c + Vector2(0, (32.0 + sin(_time * 8.0) * 2.5) * away)
-		for pair: Array in [[Color(INK, 0.75), 9], [color, 4]]:
+		for pair: Array in [[Color(INK, 0.75), 9], [grey if empty else arrow[2], 4]]:
 			_paper.draw_polyline([tip + Vector2(-8, -7 * away), tip, tip + Vector2(8, -7 * away)], pair[0], pair[1])
 
 
@@ -398,7 +526,8 @@ func _draw_hint(s: Vector2) -> void:
 func _draw_help(s: Vector2) -> void:
 	var pad := not Input.get_connected_joypads().is_empty()
 	var rows := [["Move", "Left stick" if pad else "W A S D"], ["Jump", "A" if pad else "Space"], ["Dash", "X" if pad else "Shift"],
-		["Throw seed (hold)", "RT" if pad else "Left mouse"], ["String (hold to fly)", "LT" if pad else "Right mouse"], ["String: go / pull", "LB" if pad else "Q / wheel"], ["Slam (with seed)", "B" if pad else "Ctrl"], ["Call seed (hold)", "Y" if pad else "E"],
+		["Seed: throw (hold)", "RT" if pad else "Left mouse"], ["Seed: slam", "LT / B" if pad else "Right mouse"], ["Call seed (hold)", "Y" if pad else "E"],
+		["Bow: take me there", "RT" if pad else "Left mouse"], ["Bow: come here", "LT" if pad else "Right mouse"], ["Seed or bow", "LB" if pad else "Q / wheel"],
 		["Pause / restart", "Start" if pad else "Esc / R"], ["Music", "" if pad else "M"], ["This list", "Back" if pad else "Tab"]]
 	var w := 400.0
 	var step := 31.0

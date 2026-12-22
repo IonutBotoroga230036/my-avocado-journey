@@ -19,6 +19,12 @@ func begin(number: int) -> void:
 	now = {}
 
 
+## Goes on counting where he stopped last time.
+func resume(number: int) -> void:
+	chapter = number
+	now = Save.all_stats().get(number, {})
+
+
 func add(what: String, amount := 1.0) -> void:
 	now[what] = float(now.get(what, 0.0)) + amount
 

@@ -6,8 +6,11 @@ var panic := 0.0  ## arms in the air, flailing
 var carry := 0.0  ## both arms up, holding the seed overhead
 var shoot := 0.0  ## one arm forward, holding the bow
 var tuck := 0.0  ## arms and legs pulled in, for the ground pound
+var arms := Vector2.ONE  ## how far each arm has grown, left and right
+var legs := 1.0
 
 var _time := 0.0
+var _grown := true
 var _upper := PackedInt32Array()
 var _lower := PackedInt32Array()
 var _thigh := PackedInt32Array()
@@ -40,6 +43,12 @@ func _process_modification_with_delta(delta: float) -> void:
 			_raise(sk, s, side * deg_to_rad(20.0), 0.9 * side, tuck)
 			_bend(sk, _thigh[s], -1.5, tuck)
 			_bend(sk, _shin[s], 1.9, tuck)
+	if _grown and arms == Vector2.ONE and legs == 1.0:
+		return
+	_grown = arms == Vector2.ONE and legs == 1.0
+	for s in 2:
+		sk.set_bone_pose_scale(_upper[s], Vector3.ONE * maxf(arms[s], 0.002))
+		sk.set_bone_pose_scale(_thigh[s], Vector3.ONE * maxf(legs, 0.002))
 
 
 ## Points an arm up from its rest pose (straight out to the side).

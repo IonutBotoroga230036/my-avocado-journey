@@ -27,7 +27,7 @@ bool blocks_view(vec2 pixel, vec3 eye) {
 	vec3 to = world - eye;
 	float along = dot(to, axis);
 	float cone = smoothstep(0.86, 0.94, along / max(length(to), 0.001)) * see_through;
-	float close = smoothstep(5.0, 3.2, length(to)) * see_through;  // right in front of the lens
+	float close = smoothstep(4.2, 3.0, length(to)) * see_through;  // right in front of the lens
 	float hole = max(max(cone, close), hide) * smoothstep(reach - 0.8, reach - 1.6, along);
 	float dither = fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));
 	return hole > dither;

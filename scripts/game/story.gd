@@ -6,12 +6,58 @@ extends RefCounted
 
 const TITLE := "MY AVOCADO JOURNEY"
 const CHAPTERS := [
-	{"name": "The Fridge", "scene": ""},
+	{"name": "The Fridge", "scene": "res://scenes/chapter_1.tscn"},
 	{"name": "The Kitchen", "scene": "res://scenes/chapter_2.tscn"},
 	{"name": "The Counter", "scene": ""},
 	{"name": "The Garden", "scene": ""},
 	{"name": "Soil", "scene": ""},
 ]
+
+const SKIP := "press again to skip"
+
+# Chapter 1, opening scene.
+const OPENING_1 := "Tuesday. Mom came home from the store."
+const OPENING_2 := "It was cold in there. It was fine."
+const OPENING_3 := "Wednesday. Breakfast."
+const OPENING_4 := "One half became toast."
+
+# The one who has been in there the longest.
+const LEMON := "Old Lemon"
+const LEMON_HELLO := [
+	"Took you long enough.",
+	"Don't look so shocked. Everybody grows legs in here, if you wait long enough.",
+	"That hole in your belly? That is not a wound, kid. That is a tree.",
+	"It needs soil, water and light. There is none of that in here.",
+	"The door only opens from the very top. I never made it up there.",
+	"Go. Before Mom gets hungry again."]
+const LEMON_OUCH := "Ow! I am ninety days old. Have some respect."
+## What he shouts after you, from further and further away. One line per shelf.
+const LEMON_BELOW := ["", "You are up! Mind the eggs. They hold a grudge.", "Those boxes have been there since Easter!", "...don't eat... the butter...", "", ""]
+const LEMON_LIGHT := "So that is what morning looks like."
+
+# Lessons in the fridge. They stay on screen until you have done it.
+const L_MOVE := "Walk with {move}, look around with {look}."
+const L_JUMP := "Jump with {jump}."
+const L_CLIMB := "Too high to jump over? Jump against it and he pulls himself up."
+const L_UP := "There is a hole in the shelf above. Climb!"
+const L_DASH := "Too far for a jump. Jump, then dash with {dash}."
+const L_EGGS := "Walking on eggs. Keep moving, they crack."
+const L_THROW := "Leftovers in the way. Hold {use} to aim, let go to throw your seed."
+const L_FETCH := "Now go and get it back!"
+const L_LIGHT := "The seed is heavy. Throw it up there first. Without it you can jump twice."
+const L_CALL := "Stand still and hold {call}. Your seed always finds you."
+const L_BUTTER := "Butter. There are no brakes."
+const L_JELLY := "Jelly! Jump on it. Press {slam} in the air and it throws you twice as high."
+const L_PARTS := "Too high, even for jelly. But everything you need for a bow is on this shelf."
+const L_FLY := "Aim at the edge of the shelf above, hold {use} and fly."
+const L_ACROSS := "Aim at the other side and hold {use}. Or swing on a salami."
+const L_PICKS := "You carry two toothpicks. Stand still for a moment and they grow back."
+const L_WEDGE := "One bit of cheese holds that melon. With {alt} the string brings things to you."
+const PARTS := {"part_wishbone": "Wishbone", "part_band": "Rubber band", "part_twine": "Kitchen string", "part_picks": "Toothpicks"}
+const NO_WISHBONE := "There is something hard in that chicken. Throw your seed at it!"
+const BOW := "THE WISHBONE BOW"
+const BOW_LINE := "makes one wish come true: up"
+const FELL := ["Oops.", "Again.", "Gravity.", "That was the short way down."]
 
 # Chapter 2, opening scene.
 const WORLD := "It was a lot bigger than the fridge."
@@ -22,13 +68,15 @@ const BOSS_LINE := "has not been fed for eleven minutes"
 # Hints during the fight.
 const GET_SEED := "Get your seed back!"
 const BAIT := "It is going to pounce. Stand in front of something solid, then dash!"
-const DIZZY := "It is seeing stars! Hold {throw} and throw the seed at its head."
+const DIZZY := "It is seeing stars! Hold {use} and throw the seed at its head."
+const TAKE_SEED := "Take your seed with {swap}. "
+const TAKE_BOW := "Take your bow with {swap}. "
 const TIRED := "It ran out of breath! Now!"
 const STOLEN := "It stole your seed! Run it down and grab its tail."
 const DROPPED := "It dropped the seed!"
 const LOST := "Your seed! You are fast and light without it. Grab it!"
 const CALL := "Seed out of reach? Stand still and hold {call}."
-const PERCHED := "Too high to reach! But cats love string. Tap {string} and leave some dangling in front of something solid."
+const PERCHED := "Too high to reach! But cats love string. Tap {use} and leave some dangling in front of something solid."
 const STRING_BAIT := "It saw the string. Look at those eyes."
 const FELL_FOR_IT := "Headfirst. Every single time."
 const FRESH := "You are turning brown. Smash boxes and bags to find lime."
@@ -38,9 +86,8 @@ const ASLEEP := "Shhh."
 const LEAVE := "The cat flap is open. Take your seed outside."
 const NEED_SEED := "Not without your seed."
 
-const SWITCH := " ({swap} switches the string to \"take me there\".)"
-const TAKE_ME := "take me there"
-const COME_HERE := "come here"
+const NO_TOOTHPICKS := "No toothpicks left. They grow back while you stand on the ground."
+const BOW_LOST := "It did not fit through the cat flap."
 
 # Endings.
 const BROWN := "YOU WENT BROWN"
@@ -71,6 +118,8 @@ const RECEIPT := [
 	["hurt", "Times you got hurt"],
 	["limes", "Limes eaten"],
 	["browned", "Times gone brown"],
+	["eggs", "Eggs stepped on"],
+	["falls", "Falls"],
 	["ruined", "Household items ruined"],
 ]
 const TOTAL := "VOXELS BROKEN"

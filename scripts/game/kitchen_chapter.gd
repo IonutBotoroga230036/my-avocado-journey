@@ -22,11 +22,11 @@ func _setup() -> void:
 			_tell("fresh", Story.FRESH, 6.0))
 	cat.fell_asleep.connect(_win)
 	cat.pounce_coming.connect(func() -> void: _tell("bait", Story.BAIT, 3.4, 3))
-	cat.got_dizzy.connect(func() -> void: _tell("dizzy", Story.DIZZY, 4.0, 3))
+	cat.got_dizzy.connect(func() -> void: _tell("dizzy", (Story.TAKE_SEED if hero.tool == Avocado.Tool.BOW else "") + Story.DIZZY, 4.0, 3))
 	cat.got_tired.connect(func() -> void: _tell("tired", Story.TIRED, 3.0, 2))
 	cat.stole_seed.connect(func() -> void: _tell("stolen", Story.STOLEN, 5.0, 3))
 	cat.dropped_seed.connect(func() -> void: _tell("dropped", Story.DROPPED, 2.5, 3))
-	cat.perched.connect(func() -> void: _tell("perched", Story.PERCHED + (Story.SWITCH if hero.bow.pulling else ""), 7.0, 3))
+	cat.perched.connect(func() -> void: _tell("perched", (Story.TAKE_BOW if hero.tool == Avocado.Tool.SEED else "") + Story.PERCHED, 7.0, 3))
 	cat.saw_string.connect(func() -> void: _tell("string", Story.STRING_BAIT, 2.5, 2))
 	cat.fell_for_it.connect(func() -> void: _tell("fell", Story.FELL_FOR_IT, 3.0, 2))
 	cat.phase_changed.connect(func(p: int) -> void: hud.hint(Story.PHASE_2 if p == 2 else Story.PHASE_3, 3.0))
@@ -93,6 +93,8 @@ func _roll_away() -> void:
 	_camera(DOORSTEP + Vector3(4.4, 0.4, 7.2), DOORSTEP + Vector3(0.6, 0.6, 1.0), 50.0)
 	while t < 1.0 and not _skip:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			await _never
 		t = minf(t + get_physics_process_delta_time() / 3.6, 1.0)
 		var before := seed_body.global_position
 		seed_body.global_position = path.sample_baked((1.0 - pow(1.0 - t, 1.7)) * length)
@@ -200,6 +202,35 @@ func _win() -> void:
 	hud.hint(Story.LEAVE, 6.0)
 
 
+## Every chapter gives him a toy and takes it away again.
+func _lose_the_bow(door: Vector3) -> void:
+	hero.model.move(0.0, true)
+	hero.model.squash(0.35)
+	Sfx.play_at("stick", door + Vector3.UP, 1.0, 0.7)
+	eye.shake(0.3)
+	hero.model.has_bow = false
+	var bow := MeshInstance3D.new()
+	bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), 0.2 * HeroModel.UNIT)
+	bow.material_override = VoxelBody.MATERIAL
+	bow.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(bow)
+	var from := door + Vector3(0.0, 1.1, -0.9)
+	bow.global_position = from
+	var fall := create_tween().set_parallel()
+	fall.tween_method(func(k: float) -> void:
+		bow.global_position = from + Vector3(0.9 * k, 1.3 * sin(k * PI) - 1.0 * k * k, -1.1 * k), 0.0, 1.0, 0.6)
+	fall.tween_property(bow, "rotation", Vector3(-PI * 0.5, 2.4, 0.4), 0.6)
+	await _pause_for(0.55)
+	Sfx.play("twang", 0.9, 0.7)
+	hero.model.rotation.y = PI * 0.15  # he looks back at it
+	hero.model.set_mood(HeroModel.Mood.WORRIED, 1.8)
+	hud.say(Story.BOW_LOST)
+	await _pause_for(2.1)
+	hero.model.rotation.y = PI
+	hud.say("")
+	Save.write("progress", "bow", false)
+
+
 func _leave() -> void:
 	stage = Stage.LEAVING
 	hero.controllable = false
@@ -219,8 +250,13 @@ func _leave() -> void:
 	hero.model.rotation.y = PI
 	var t := create_tween()
 	t.tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z - 1.6), 0.7)
-	t.tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z + 1.6), 1.6)
-	await get_tree().create_timer(1.5).timeout
+	t.tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z - 0.5), 0.5)
+	await _pause_for(1.25)
+	if hero.model.has_bow:
+		await _lose_the_bow(door)
+	hero.model.move(2.4, true)
+	create_tween().tween_property(hero, "global_position", Vector3(door.x, 0.02, door.z + 1.8), 1.3)
+	await _pause_for(0.6)
 	await hud.fade(true, 1.2, Color(1.0, 0.97, 0.86))
 	Save.reached(3)
 	Sfx.purr(false)

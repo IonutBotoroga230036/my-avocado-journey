@@ -35,6 +35,8 @@ const PIVOT := {
 @export var heavy := false
 @export_enum("wood", "metal", "glass", "paper", "plant", "stone") var sound := "wood"
 @export_enum("none", "lime") var loot := "none"
+## jelly bounces, butter slides, eggs crack under his feet.
+@export_enum("none", "jelly", "butter", "egg") var surface := "none"
 
 
 func _ready() -> void:
@@ -65,6 +67,7 @@ func build() -> VoxelBody:
 	b.heavy = heavy
 	b.kind = sound
 	b.loot = "" if loot == "none" else loot
+	b.surface = "" if surface == "none" else surface
 	b.setup(VoxelGrid.load_vox(model).duplicate_grid(), voxel_size, anchor, PIVOT[anchor])
 	b.transform = global_transform.orthonormalized()
 	return b

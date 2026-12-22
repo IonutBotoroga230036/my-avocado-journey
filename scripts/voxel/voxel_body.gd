@@ -5,6 +5,8 @@ extends RigidBody3D
 
 signal damaged(body: VoxelBody, lost: int)
 signal yanked  ## pulled by the string
+@warning_ignore("unused_signal")
+signal stepped_on  ## the avocado stands on it, sent by avocado.gd
 signal burst(at: Vector3)  ## a thrown object hit something
 
 enum Anchor { FLOOR, CEILING, BACK, LOOSE, ROOM }

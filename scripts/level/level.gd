@@ -5,6 +5,7 @@ extends Node3D
 ## and (for places with a cat) a map of where one can walk.
 
 signal loot_dropped(what: String, at: Vector3)
+signal damaged_anything(b: VoxelBody)
 
 const CAT_HEIGHT := 4.6
 
@@ -17,7 +18,12 @@ var _walk_wait := 0.0
 var _walks := false
 
 
-## The camera stays below this.
+## The camera stays above this...
+func floor_at(_at: Vector3) -> float:
+	return bounds.position.y
+
+
+## ...and below this.
 func ceiling_at(_at: Vector3) -> float:
 	return bounds.end.y
 
@@ -83,6 +89,7 @@ func start_walk_map() -> void:
 
 func _on_damaged(b: VoxelBody, _lost: int) -> void:
 	_walk_dirty = true
+	damaged_anything.emit(b)
 	if not b.ruined and b.anchor != VoxelBody.Anchor.ROOM and b.count < b.start_count * 0.75:
 		b.ruined = true
 		Stats.add("ruined")

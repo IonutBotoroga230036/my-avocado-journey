@@ -431,10 +431,11 @@ def version_two():
     idx = np.argwhere(g > 0); a = np.sin(idx[:, 0] * 1.3 + idx[:, 1] * 0.9) + np.sin(idx[:, 2] * 1.4 - idx[:, 1] * 1.1); g[tuple(idx[a > 0.6].T)] = CUSH2; g[tuple(idx[a < -0.9].T)] = CUSH; save("yarn", g)
 
 
-fridge()
-for k in ("drawers", "oven", "sink"):
-    counter(k)
-faucet(); table(); chair(); wall_shelf(); lamp(); pantry(); sideboard()
-cardboard("box_big", 22, 18, 20); cardboard("box_mid", 16, 13, 15); cardboard("box_open", 20, 14, 18, True)
-paper_bag(); plant(); bin_(); cat_bed(); cat_bowl(); scratcher(); small()
-version_two()
+if __name__ == "__main__":
+    fridge()
+    for k in ("drawers", "oven", "sink"):
+        counter(k)
+    faucet(); table(); chair(); wall_shelf(); lamp(); pantry(); sideboard()
+    cardboard("box_big", 22, 18, 20); cardboard("box_mid", 16, 13, 15); cardboard("box_open", 20, 14, 18, True)
+    paper_bag(); plant(); bin_(); cat_bed(); cat_bowl(); scratcher(); small()
+    version_two()

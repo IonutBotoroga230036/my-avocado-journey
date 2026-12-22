@@ -3,6 +3,8 @@ extends Node3D
 ## What all chapters share: the actors, camera shots, hints, pausing, losing and starting over.
 ## A chapter extends this and fills in _open(), _again() and whatever happens in between.
 
+signal _never
+
 enum Stage { OPENING, PLAY, WON, LEAVING, LOST, DONE }
 
 static var retry := false  ## start in the action, without the opening
@@ -45,7 +47,9 @@ func _ready() -> void:
 	level.loot_dropped.connect(func(_what: String, at: Vector3) -> void: Lime.drop.call_deferred(self, hero, at))
 	hero.browned.connect(_lose)
 	hero.seed_lost.connect(hud.hurt_flash)
-	hero.bow.swapped.connect(func(_pulling: bool) -> void: hud.show_mode())
+	hero.bow.empty.connect(func() -> void:
+		hud.no_toothpicks()
+		_tell("empty", Story.NO_TOOTHPICKS, 4.0, 2))
 	_setup()
 	if Stats.chapter != number:  # started straight from the editor
 		Stats.begin(number)
@@ -100,7 +104,7 @@ func _glide(from: Vector3, look: Vector3, seconds: float, fov := 50.0) -> void:
 	var a := eye.camera.global_transform
 	var b := Transform3D(Basis.IDENTITY, from).looking_at(look)
 	var f := eye.camera.fov
-	_shot = create_tween()
+	_shot = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_shot.tween_method(func(k: float) -> void:
 		eye.camera.global_transform = a.interpolate_with(b, k)
 		eye.camera.fov = lerpf(f, fov, k), 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -110,8 +114,25 @@ func _glide(from: Vector3, look: Vector3, seconds: float, fov := 50.0) -> void:
 func _wait(seconds: float) -> void:
 	var left := seconds
 	while left > 0.0 and not _skip:
-		await get_tree().process_frame
-		left -= get_process_delta_time()
+		await _frame()
+		if not get_tree().paused:
+			left -= get_process_delta_time()
+
+
+## Same, but nobody can hurry it.
+func _pause_for(seconds: float) -> void:
+	var left := seconds
+	while left > 0.0:
+		await _frame()
+		if not get_tree().paused:
+			left -= get_process_delta_time()
+
+
+## The next frame. If this scene was left in the meantime, whatever was waiting here just ends.
+func _frame() -> void:
+	await get_tree().process_frame
+	if not is_inside_tree():
+		await _never
 
 
 ## Hands the camera back to the player.
@@ -195,10 +216,14 @@ func _restart(skip_opening: bool) -> void:
 	get_tree().reload_current_scene()
 
 
-static func start_chapter(tree: SceneTree, which: int) -> void:
-	retry = false
-	checkpoint = 0
-	Stats.begin(which)
+## `from` is a checkpoint: Continue in the menu starts there, without the opening.
+static func start_chapter(tree: SceneTree, which: int, from := 0) -> void:
+	retry = from > 0
+	checkpoint = from
+	if from > 0:
+		Stats.resume(which)
+	else:
+		Stats.begin(which)
 	tree.change_scene_to_file(Story.CHAPTERS[which - 1].scene)
 
 
@@ -249,7 +274,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action("pause") and stage in [Stage.OPENING, Stage.PLAY, Stage.WON]:
 		_pause(true)
 	elif stage == Stage.OPENING:
-		_skip = true
+		_skip = _skip or hud._note_time > 0.0  # twice, so nobody skips it by accident
+		hud.note(Story.SKIP)
 	elif event.is_action("help"):
 		hud.toggle_help(not hud._help)
 	elif event.is_action("restart") and stage in [Stage.PLAY, Stage.WON, Stage.LOST]:

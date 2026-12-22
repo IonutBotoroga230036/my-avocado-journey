@@ -2,7 +2,7 @@ class_name Bow
 extends Node3D
 ## The wishbone bow. It shoots a toothpick with kitchen twine on it.
 ##
-## Two ways to use it, the player switches between them:
+## Two buttons, two directions:
 ##   take me there  he flies to whatever he hits
 ##   come here      it comes to him; from anything fixed it rips out a chunk
 ## Toothpicks do not stick in metal or glass furniture.
@@ -11,7 +11,7 @@ extends Node3D
 ## more than any cat can resist.
 
 signal hooked(what: Node, kind: String)
-signal swapped(pulling: bool)
+signal empty  ## he wanted to shoot, but has no toothpicks
 
 enum State { IDLE, FLYING, HOOKED, PULLING }
 
@@ -19,17 +19,24 @@ const MASK := 0b11011  # room, props, cat, seed
 
 @export var reach := 28.0
 @export var arrow_speed := 120.0
-@export var reel_speed := 16.5
+@export var reel_speed := 11.0
+@export var reel_start := 0.45  ## seconds until it pulls at full speed
+@export_group("Limits")
+@export var toothpicks := 2  ## shots before he needs solid ground again
+@export var grow_back := 1.8  ## seconds of standing to get one back
+@export var hold_time := 3.0  ## how long a toothpick in a ceiling carries him
 @export var rip_size := 0.85  ## radius of the chunk that "come here" pulls out
 
 var hero: Avocado
 var state := State.IDLE
+var left := 2.0  ## toothpicks he has right now
 var pulling := false  ## false: take me there, true: come here
 var kind := ""  ## what is on the other end: "go", "pull", "rip", "cat", "seed", "metal"
 var anchor := Vector3.ZERO
 var length := 0.0
 var target_at := Vector3.ZERO  ## where exactly the toothpick would land
-var target := ""  ## what the crosshair is on, "" when nothing is in reach, "metal" when it would bounce off
+var target := ""  ## what "take me there" would do right now, "" when nothing is in reach, "metal" when it bounces off
+var target_pull := ""  ## the same for "come here"
 
 var _body: Node3D
 var _local := Vector3.ZERO
@@ -60,6 +67,7 @@ func _ready() -> void:
 	_twine.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_twine.material_override = twine_material()
 	add_child(_twine)
+	left = toothpicks
 
 
 static func twine_material() -> StandardMaterial3D:
@@ -104,39 +112,35 @@ func look() -> Dictionary:
 		if rest.is_empty():
 			return {}
 		hit = {"position": rest.point, "normal": rest.normal, "collider": instance_from_id(rest.collider_id)}
-	hit["kind"] = _kind_of(hit.collider)
 	return hit
 
 
-func _kind_of(what: Object) -> String:
+func _kind_of(what: Object, pull: bool) -> String:
 	if what is Seed:
 		return "seed"
 	if what is Cat:
 		return "cat"
 	var b := what as VoxelBody
 	if b == null:
-		return "go" if not pulling else "metal"
+		return "metal" if pull else "go"
 	if b.anchor == VoxelBody.Anchor.LOOSE and not b.freeze:
-		return "pull" if pulling else "go"
+		return "pull" if pull else "go"
 	if b.kind in ["metal", "glass"]:
 		return "metal"
-	return "rip" if pulling else "go"
-
-
-func swap(to_pulling := not pulling) -> void:
-	if to_pulling == pulling:
-		return
-	pulling = to_pulling
-	_look = 3  # look again right away
-	Sfx.play("stick", 0.5, 1.5 if pulling else 1.2)
-	swapped.emit(pulling)
+	return "rip" if pull else "go"
 
 
 func hand() -> Vector3:
 	return hero.global_position + Vector3.UP * 1.15 + hero.facing() * 0.45
 
 
-func fire() -> void:
+func fire(pull: bool) -> void:
+	if left < 1.0:
+		empty.emit()
+		Sfx.play("tink", 0.5, 0.7)
+		return
+	left -= 1.0
+	pulling = pull
 	var hit := look()
 	_tip = hand()
 	_time = 0.0
@@ -151,7 +155,7 @@ func fire() -> void:
 		_body = null
 		anchor = hand() + hand().direction_to(hero.camera_rig.aim_point([hero.get_rid()], MASK)) * reach
 		return
-	kind = hit.kind
+	kind = _kind_of(hit.collider, pull)
 	_body = hit.collider as Node3D
 	_normal = hit.normal
 	anchor = hit.position
@@ -173,9 +177,12 @@ func step(delta: float) -> void:
 	_look += 1
 	if _look % 4 == 0 and state == State.IDLE:
 		var seen := look()
-		target = "" if seen.is_empty() else seen.kind
+		target = "" if seen.is_empty() else _kind_of(seen.collider, false)
+		target_pull = "" if seen.is_empty() else _kind_of(seen.collider, true)
 		target_at = Vector3.ZERO if seen.is_empty() else seen.position
 	if state == State.IDLE:
+		if hero.is_on_floor():
+			left = minf(left + delta / grow_back, toothpicks)
 		return
 	if kind != "miss":
 		if not is_instance_valid(_body) or _body.is_queued_for_deletion():
@@ -253,16 +260,24 @@ func _pull(delta: float) -> void:
 	if _body is VoxelBody and (_body as VoxelBody).is_empty_at(anchor - _normal * 0.1):
 		let_go(false)  # someone shot away the bit it was stuck in
 		return
-	length = maxf(length - reel_speed * delta, _shortest)
+	var speed := reel_speed * lerpf(0.3, 1.0, smoothstep(0.0, reel_start, _time))
+	length = maxf(length - speed * delta, _shortest)
 	var dir := to / maxf(gap, 0.01)
 	if gap > length:
-		var need := minf((gap - length) / delta, reel_speed * 1.2)
+		var need := minf((gap - length) / delta, speed * 1.15)
 		var now := hero.velocity.dot(dir)
 		if now < need:
 			hero.velocity += dir * (need - now)
+	if not _hangs:  # a straight flight instead of a sagging one
+		var along := dir * hero.velocity.dot(dir)
+		hero.velocity = along + (hero.velocity - along) * exp(-9.0 * delta)
 	Sfx.reel(length > _shortest)
-	if _hangs:
-		return  # swing, jump off or let go
+	if _hangs:  # swing, jump off or let go. A toothpick does not hold forever.
+		if _time > hold_time:
+			Sfx.play_at("stick", anchor, 0.9, 0.7)
+			Debris.puff(anchor, Color("e8dcc0"), 6, 0.06, 2.0)
+			let_go(false)
+		return
 	_stuck = 0.0 if gap < _closest - delta * 2.0 else _stuck + delta
 	_closest = minf(_closest, gap)
 	if gap > 1.6 and _stuck < 0.2:
@@ -292,6 +307,8 @@ func _process(_delta: float) -> void:
 	_arrow.global_position = end - along * 0.25
 	_arrow.look_at(end + along, Vector3.UP if absf(along.y) < 0.95 else Vector3.RIGHT)
 	var slack := 0.10 if state == State.FLYING else (0.03 if gap_open() else 0.0)
+	if state == State.HOOKED and _hangs and _time > hold_time - 1.0:
+		end += Vector3(sin(_time * 70.0), 0, cos(_time * 61.0)) * 0.05  # about to slip
 	draw_twine(im, from, end - along * 0.5, slack * from.distance_to(end), get_viewport().get_camera_3d())
 
 

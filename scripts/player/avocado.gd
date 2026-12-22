@@ -13,6 +13,9 @@ signal climbed
 signal dashed
 signal jumped
 signal browned  ## game over
+signal equipped(tool: Tool)
+
+enum Tool { SEED, BOW }
 
 @export_group("With the seed")
 @export var heavy_speed := 6.4
@@ -41,8 +44,9 @@ signal browned  ## game over
 @export var lime_power := 26.0
 
 ## What he has learned so far. Chapter 1 hands these out one by one.
-var can := {"dash": true, "throw": true, "slam": true, "call": true, "string": true, "swap": true, "climb": true, "double": true}
+var can := {"dash": true, "throw": true, "slam": true, "call": true, "bow": true, "climb": true, "double": true}
 var bow: Bow
+var tool := Tool.SEED  ## what he holds. One at a time.
 var seed_body: Seed
 var camera_rig: CameraRig
 var model: HeroModel
@@ -74,6 +78,7 @@ var _climb_whole := 0.3
 var _climb_from := Vector3.ZERO
 var _climb_to := Vector3.ZERO
 var _no_climb := 0.0
+var _drawing := 0.0  ## seconds until the new tool is ready
 var _reach_for := Vector3.ZERO  ## keeps trying to grab an edge in this direction...
 var _reach_time := 0.0  ## ...for this long
 var _under := ""  ## what he stands on: "", "jelly", "butter"
@@ -259,6 +264,7 @@ func _physics_process(delta: float) -> void:
 	_jump_wish -= delta
 	_coyote = 0.1 if on_floor else _coyote - delta
 	_no_climb -= delta
+	_drawing -= delta
 	_reach_time -= delta
 	if on_floor:
 		_jumps = 0
@@ -288,7 +294,7 @@ func _physics_process(delta: float) -> void:
 		grip = 1.2
 	var flat := Vector3(velocity.x, 0, velocity.z)
 	if bow.is_hanging():
-		flat += wish * 13.0 * delta  # swing
+		flat = (flat + wish * 8.0 * delta).limit_length(maxf(9.5, flat.length() - 6.0 * delta))  # swing
 	else:
 		flat = flat.lerp(wish * top, 1.0 - exp(-grip * delta))
 	if _dash_left > 0.0:
@@ -301,6 +307,8 @@ func _physics_process(delta: float) -> void:
 	_fall_down(delta, on_floor)
 	_fall = velocity.y
 	move_and_slide()
+	if on_floor and wish.length() > 0.3 and is_on_wall() and _slam == 0:
+		_step_up(wish.normalized())
 	_push_things(delta)
 	_feel_the_floor()
 	if can.climb and _no_climb <= 0.0 and not is_on_floor() and velocity.y < 3.5 and wish.length() > 0.3 and _slam == 0 and not bow.is_hanging():
@@ -313,14 +321,32 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not (controllable and can.string and can.swap):
+	if not (controllable and can.bow):
 		return
 	if event.is_action_pressed("swap"):
-		bow.swap()
-	elif event is InputEventMouseButton and event.is_pressed():
-		match (event as InputEventMouseButton).button_index:
-			MOUSE_BUTTON_WHEEL_UP: bow.swap(false)
-			MOUSE_BUTTON_WHEEL_DOWN: bow.swap(true)
+		equip(Tool.BOW if tool == Tool.SEED else Tool.SEED)
+	elif event.is_action_pressed("tool_seed"):
+		equip(Tool.SEED)
+	elif event.is_action_pressed("tool_bow"):
+		equip(Tool.BOW)
+	elif event is InputEventMouseButton and event.is_pressed() and _drawing <= 0.0:
+		if (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			equip(Tool.BOW if tool == Tool.SEED else Tool.SEED)
+
+
+func equip(what: Tool) -> void:
+	if what == tool or (what == Tool.BOW and not can.bow):
+		return
+	tool = what
+	_drawing = 0.2
+	charging = false
+	charge = 0.0
+	model.charge = 0.0
+	bow.let_go()
+	model.bow_in_hand = tool == Tool.BOW
+	model.squash(-0.1)
+	Sfx.play("stick", 0.5, 1.5 if tool == Tool.BOW else 1.2)
+	equipped.emit(tool)
 
 
 func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
@@ -329,7 +355,7 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 	if _jump_wish > 0.0 and bow.is_hanging():
 		# Jumping off the string keeps the swing and adds a hop.
 		bow.let_go()
-		velocity = velocity * 1.08 + Vector3.UP * 5.5
+		velocity = velocity * 0.95 + Vector3.UP * 5.0
 		_jump_wish = 0.0
 		_jumps = 1
 		_no_climb = 0.15
@@ -355,10 +381,13 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 	if Input.is_action_just_released("jump") and velocity.y > 3.0 and _slam == 0:
 		velocity.y *= 0.5
 
-	if can.string:
-		if Input.is_action_just_pressed("string") and not bow.is_busy() and _slam == 0:
-			bow.fire()
-		elif bow.is_busy() and bow.state != Bow.State.FLYING and not Input.is_action_pressed("string"):
+	if tool == Tool.BOW and _drawing <= 0.0:
+		if not bow.is_busy() and _slam == 0:
+			if Input.is_action_just_pressed("use"):
+				bow.fire(false)
+			elif Input.is_action_just_pressed("alt"):
+				bow.fire(true)
+		elif bow.is_busy() and bow.state != Bow.State.FLYING and not Input.is_action_pressed("alt" if bow.pulling else "use"):
 			bow.let_go()
 
 	if can.dash and Input.is_action_just_pressed("dash") and _dash_wait <= 0.0 and _slam == 0:
@@ -374,7 +403,9 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 		Sfx.play("dash")
 		Debris.puff(global_position + Vector3.UP * 0.3, Color("efe9dc"), 8, 0.08, 1.6, -_dash_dir * 3)
 
-	if can.slam and Input.is_action_just_pressed("slam") and has_seed and _slam == 0:
+	var wants_slam := Input.is_action_just_pressed("slam") or (tool == Tool.SEED and _drawing <= 0.0 and Input.is_action_just_pressed("alt"))
+	if can.slam and wants_slam and has_seed and _slam == 0:
+		equip(Tool.SEED)
 		bow.let_go()
 		_slam = 1
 		_slam_time = 0.0
@@ -384,15 +415,15 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 		velocity.y = 8.6 if on_floor else maxf(velocity.y, 3.5)
 		Sfx.play("jump", 0.6, 1.3)
 
-	if has_seed and _slam == 0 and can.throw:
-		if Input.is_action_just_pressed("throw"):
+	if has_seed and _slam == 0 and can.throw and tool == Tool.SEED and _drawing <= 0.0:
+		if Input.is_action_just_pressed("use"):
 			charging = true
 			charge = 0.0
 		if charging:
 			charge = minf(charge + delta / charge_time, 1.0)
 			model.charge = maxf(charge, 0.01)
 			aim = camera_rig.aim_point([get_rid(), seed_body.get_rid()])
-			if not Input.is_action_pressed("throw"):
+			if not Input.is_action_pressed("use"):
 				_throw()
 
 
@@ -449,6 +480,7 @@ func _feel_the_floor() -> void:
 		var b := hit.get_collider() as VoxelBody
 		if b and hit.get_normal().y > 0.6 and b.surface != "":
 			_under = b.surface
+			b.stepped_on.emit()
 	if _under == "jelly" and _slam == 0:
 		velocity.y = maxf(11.5, minf(-_fall * 0.95, 19.0))
 		_jumps = 1
@@ -462,6 +494,15 @@ func _boing(strength: float) -> void:
 		var b := get_slide_collision(i).get_collider() as VoxelBody
 		if b and b.surface == "jelly":
 			b.wobble(strength)
+
+
+## Walks over anything lower than his knees.
+func _step_up(dir: Vector3) -> void:
+	var over := global_position + dir * 0.5
+	var stand := _top_at(over + Vector3.UP * 0.62, over + Vector3.UP * 0.04, dir)
+	if stand != Vector3.INF:
+		global_position.y = stand.y
+		global_position += dir * 0.06
 
 
 ## Grabs the edge in front of him if there is one within reach and room to stand on it.

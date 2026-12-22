@@ -15,7 +15,6 @@ func _ready() -> void:
 	Controls.setup()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	RenderingServer.global_shader_parameter_set("view_target", Vector3(0, -1000, 0))
 	var hero := HeroModel.new()
 	add_child(hero)
 	hero.position = SPOT
@@ -36,6 +35,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	var sway := Vector3(sin(_time * 0.21) * 0.5, sin(_time * 0.17) * 0.15, 0)
+	RenderingServer.global_shader_parameter_set("view_target", eye.global_position + Vector3.UP * 0.01)
 	eye.look_at_from_position(SPOT + Vector3(-1.9, 1.05, 6.2) + sway, SPOT + Vector3(-1.75, 1.35, 0))
 
 
@@ -57,7 +57,7 @@ func _pick(what: String) -> void:
 	await _hud.fade(true, 0.5)
 	VoxelBody.forget_everything()
 	Debris.clear()
-	Game.start_chapter(get_tree(), number)
+	Game.start_chapter(get_tree(), number, int(Save.read("progress", "checkpoint")) if what == "continue" else 0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
