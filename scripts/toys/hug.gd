@@ -79,6 +79,11 @@ func _part() -> void:
 	changed.emit(false)
 
 
+## A rolling head is nothing for sensitive stomachs.
+func from_outside() -> bool:
+	return ball.rolling
+
+
 ## Close to the other half is close enough.
 func better_aim(aim: Vector3) -> Vector3:
 	if not other.visible:

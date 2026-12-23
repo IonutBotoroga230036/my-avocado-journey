@@ -58,7 +58,7 @@ func _draw_all() -> void:
 		var line := Prompt.cut(keys[i])
 		Prompt.draw(_paper, line, Vector2(34.0 - (1.0 - a) * 20.0, y), 0.78, a, 0.0, Ui.PAPER.lerp(Ui.ORANGE, clampf(1.6 - _new, 0.0, 1.0)))
 		y += 52.0
-	Prompt.draw(_paper, Prompt.cut("{restart} Again   {pause} Other rooms"), Vector2(34, y + 6.0), 0.46, 0.75)
+	Prompt.draw(_paper, Prompt.cut("{restart} Again   {pause} Other rooms   {view} Through his eyes"), Vector2(34, y + 6.0), 0.46, 0.75)
 	# Numbers, top right.
 	y = 58.0
 	for n: Array in numbers:

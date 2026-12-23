@@ -45,6 +45,11 @@ var has_seed := true:
 var panic := false
 var slip := 0.0  ## no grip: arms flailing
 var hanging := false  ## both arms up, on the string or on a ledge
+var from_inside := false:  ## he looks through his own eyes: no face, no arms, only their shadows
+	set(value):
+		if from_inside != value:
+			from_inside = value
+			_show_face_or_not()
 var disguised := false  ## legs, arms and face away: nothing to see here, just fruit
 var has_bow := false:
 	set(value):
@@ -197,6 +202,18 @@ func wear(look: String) -> void:
 		_hat.position = _hat_place.origin - _hat_place.basis.y.normalized() * float(HAT_DROP.get(hat, 0.0))
 		var g := VoxelGrid.load_vox("res://assets/props/hats/%s.vox" % hat)
 		_hat.mesh = VoxelMesher.whole_mesh(g, HAT_VOXEL / UNIT, Vector3(-g.nx * 0.5, 0, -(19.5 if hat == "headband" else g.nz * 0.5)) * HAT_VOXEL / UNIT)
+
+
+## Everything that would be in front of his own eyes. The shadow on the floor keeps all of it.
+func _show_face_or_not() -> void:
+	var how := GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if from_inside else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	for mesh: MeshInstance3D in [_mouth, _hat, _bow] + _eyes + _skeleton.find_children("*Arm*", "MeshInstance3D", true, false):
+		mesh.cast_shadow = how
+	for mesh: MeshInstance3D in _bow_held.find_children("*", "MeshInstance3D", true, false):
+		mesh.cast_shadow = how
+	overhead_seed.cast_shadow = how
+	_sticker.visible = not from_inside
+	_material.set_shader_parameter("near_cut", 0.62 if from_inside else 0.0)
 
 
 func _show_bow() -> void:

@@ -110,6 +110,11 @@ func buttons(_delta: float, _wish: Vector3, _on_floor: bool) -> bool:
 	return state != State.OUT
 
 
+## He sees the flight with his own eyes, but not the landing.
+func from_outside() -> bool:
+	return state == State.FLYING and _bounces > 0
+
+
 func moves_him(delta: float, wish: Vector3) -> bool:
 	match state:
 		State.INSIDE:
@@ -314,7 +319,7 @@ func _draw_dots() -> void:
 		var q := p + v * t + Vector3.DOWN * 0.5 * G * t * t
 		if q.y < 0.2:
 			break
-		var r := 0.13 * (1.0 - i / 40.0)
+		var r := 0.13 * (1.0 - i / 40.0) * clampf(q.distance_to(cam.global_position) / 6.0, 0.0, 1.0)
 		var x := cam.global_basis.x * r
 		var y := cam.global_basis.y * r
 		var c := Color(1.0, lerpf(0.92, 0.5, power), lerpf(0.75, 0.2, power), 0.95 * (1.0 - i / 28.0))

@@ -9,7 +9,7 @@ const KEYS := {
 	"forward": [KEY_W, KEY_UP], "back": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT],
 	"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "slam": [KEY_CTRL, KEY_C, KEY_F],
 	"use": [LEFT], "alt": [RIGHT],  # these two do something else for each tool, see avocado.gd
-	"call": [KEY_E], "swap": [KEY_Q], "tool_seed": [KEY_1], "tool_bow": [KEY_2],
+	"call": [KEY_E], "swap": [KEY_Q], "view": [KEY_V], "tool_seed": [KEY_1], "tool_bow": [KEY_2],
 	"look_up": [], "look_down": [], "look_left": [], "look_right": [],
 	"skip": [KEY_ENTER, KEY_KP_ENTER], "restart": [KEY_R], "help": [KEY_TAB, KEY_F1], "mute": [KEY_M],
 	"pause": [KEY_ESCAPE, KEY_P], "accept": [KEY_ENTER, KEY_SPACE], "picture": [KEY_S],
@@ -17,7 +17,7 @@ const KEYS := {
 ## What he can change, and how it is called in the list.
 const LIST := [
 	["forward", "Walk forward"], ["back", "Walk back"], ["left", "Walk left"], ["right", "Walk right"], ["jump", "Jump"], ["dash", "Dash"], ["slam", "Slam, tiptoe"], ["call", "Call the seed"], ["swap", "Seed or bow"],
-	["use", "Throw, fly there"], ["alt", "Slam, pull it here"], ["look_up", "Look up"], ["look_down", "Look down"], ["look_left", "Look left"], ["look_right", "Look right"], ["skip", "Next line"], ["restart", "Start over"], ["mute", "Music on or off"]]
+	["use", "Throw, fly there"], ["alt", "Slam, pull it here"], ["look_up", "Look up"], ["look_down", "Look down"], ["look_left", "Look left"], ["look_right", "Look right"], ["view", "Through his eyes"], ["skip", "Next line"], ["restart", "Start over"], ["mute", "Music on or off"]]
 ## Everything without a mouse: one hand walks, the other one looks around. Enter throws.
 const ONE_KEYBOARD := {
 	"forward": [KEY_UP], "back": [KEY_DOWN], "left": [KEY_LEFT], "right": [KEY_RIGHT],
@@ -26,7 +26,7 @@ const ONE_KEYBOARD := {
 ## These only count on one screen each, so they may share a key with something else.
 const QUIET := ["accept", "picture"]
 ## The mouse wheel also switches tools, see Avocado._unhandled_input().
-const PAD := {"swap": JOY_BUTTON_LEFT_SHOULDER, "jump": JOY_BUTTON_A, "slam": JOY_BUTTON_B, "dash": JOY_BUTTON_X, "call": JOY_BUTTON_Y, "pause": JOY_BUTTON_START, "accept": JOY_BUTTON_A, "help": JOY_BUTTON_BACK, "skip": JOY_BUTTON_Y, "picture": JOY_BUTTON_X}
+const PAD := {"swap": JOY_BUTTON_LEFT_SHOULDER, "jump": JOY_BUTTON_A, "slam": JOY_BUTTON_B, "dash": JOY_BUTTON_X, "call": JOY_BUTTON_Y, "pause": JOY_BUTTON_START, "accept": JOY_BUTTON_A, "help": JOY_BUTTON_BACK, "skip": JOY_BUTTON_Y, "picture": JOY_BUTTON_X, "view": JOY_BUTTON_RIGHT_STICK}
 const STICK := {"forward": [JOY_AXIS_LEFT_Y, -1.0], "back": [JOY_AXIS_LEFT_Y, 1.0], "left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0],
 	"look_up": [JOY_AXIS_RIGHT_Y, -1.0], "look_down": [JOY_AXIS_RIGHT_Y, 1.0], "look_left": [JOY_AXIS_RIGHT_X, -1.0], "look_right": [JOY_AXIS_RIGHT_X, 1.0],
 	"use": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "alt": [JOY_AXIS_TRIGGER_LEFT, 1.0]}

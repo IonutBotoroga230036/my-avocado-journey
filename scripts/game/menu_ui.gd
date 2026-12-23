@@ -369,30 +369,38 @@ func _show_settings() -> void:
 	var out := _button(row, "Back", back)
 	var panel := PanelContainer.new()
 	list.add_child(panel)
+	var both := VBoxContainer.new()
+	both.add_theme_constant_override("separation", 16)
+	panel.add_child(both)
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 26)
 	grid.add_theme_constant_override("v_separation", 9)
-	panel.add_child(grid)
-	_name(grid, "Language")
-	var speak := _button(grid, Ui.LANGUAGES[Ui.language()], func() -> void: open("language"))
-	speak.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	speak.custom_minimum_size.x = 200
-	speak.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	grid.add_child(Control.new())
+	both.add_child(grid)
 	_slider(grid, "Everything", "audio", "master", 0.0, 1.0)
 	_slider(grid, "Music", "audio", "music", 0.0, 1.0)
 	_slider(grid, "Effects", "audio", "effects", 0.0, 1.0, "wood")
 	_slider(grid, "The cat", "audio", "cat", 0.0, 1.0, "meow")
 	_slider(grid, "Mouse speed", "controls", "mouse", 0.2, 3.0)
 	_slider(grid, "Stick speed", "controls", "stick", 0.2, 3.0)
-	_slider(grid, "Field of view", "video", "fov", 55.0, 95.0)
+	_slider(grid, "Field of view", "video", "fov", 40.0, 95.0)
 	_slider(grid, "Screen shake", "video", "shake", 0.0, 1.0)
 	_slider(grid, "Time to read", "game", "reading", 0.7, 2.0)
+	grid = GridContainer.new()  # and everything that is just a button, two next to each other
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 22)
+	grid.add_theme_constant_override("v_separation", 9)
+	both.add_child(grid)
+	_name(grid, "Language")
+	var speak := _button(grid, Ui.LANGUAGES[Ui.language()], func() -> void: open("language"))
+	speak.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	speak.custom_minimum_size.x = 200
+	speak.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_choice(grid, "Camera", "video", "view", ["Behind him", "Through his eyes"])
+	_choice(grid, "Graphics", "video", "quality", QUALITY)
+	_toggle(grid, "Full screen", "video", "fullscreen")
 	_choice(grid, "Tips", "game", "tips", ["Bottom", "Corner"])
 	_toggle(grid, "Look upside down", "controls", "invert_y")
-	_toggle(grid, "Full screen", "video", "fullscreen")
-	_choice(grid, "Graphics", "video", "quality", QUALITY)
 	out.grab_focus.call_deferred()
 
 
@@ -544,7 +552,6 @@ func _choice(grid: Node, text: String, section: String, key: String, options: Ar
 		b.text = options[next]
 		Sfx.play("ui"))
 	grid.add_child(b)
-	grid.add_child(Control.new())
 
 
 const DEFAULTS_BOOL := ["invert_y", "fullscreen"]

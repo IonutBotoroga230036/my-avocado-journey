@@ -1355,6 +1355,10 @@ msgid "Tips"
 msgstr "Sfaturi"
 
 #. menu_ui.gd
+msgid "Camera"
+msgstr "Camera"
+
+#. menu_ui.gd
 msgid "Look upside down"
 msgstr "Privire inversată"
 
@@ -1413,6 +1417,14 @@ msgstr "Jos"
 #. menu_ui.gd
 msgid "Corner"
 msgstr "Colț"
+
+#. menu_ui.gd
+msgid "Behind him"
+msgstr "Din spatele lui"
+
+#. menu_ui.gd
+msgid "Through his eyes"
+msgstr "Prin ochii lui"
 
 #. menu_ui.gd
 msgid "Off"

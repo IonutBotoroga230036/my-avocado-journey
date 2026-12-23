@@ -35,9 +35,12 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Bow: come here | Right mouse | LT |
 | Tiptoe (while sneaking) | Ctrl | B |
 | Call the seed or take something, hold | E | Y |
+| Through his eyes, and back | V | Press the right stick |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
 
 Every key can be changed: Settings > Keys. There is also a ready-made set for playing without a mouse: arrows to walk, W A S D to look around, Enter to throw. The tips on screen always show the keys that are set.
+
+**V** switches between looking at him from behind and looking through his eyes, at any time and in every room. Then he also sees his own arms. Two things are always shown from behind, because they would make you seasick: rolling, and tumbling after a crash. The field of view starts at 55 and goes down to 40: Settings > Field of view.
 
 Talking goes on with Space (or A), and with Enter (or Y) while you play. Hold Enter (or Y) to skip a whole scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
 
@@ -125,6 +128,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, and every later ch
 | The opening film: who stands where, camera, timing | `scripts/game/opening_film.gd`, one function per scene. Run `scenes/opening.tscn` with F6 to watch it |
 | Mom: her clothes, her face, how she walks | `scripts/level/mom.gd` (`CLOTHES` at the top), her shapes in `tools/build_mom.py` |
 | How she holds things | `GRIPS` in `scripts/game/opening_film.gd`: where the fingers point and where the palm looks |
+| What he sees through his own eyes | `scripts/player/hands.gd` for his arms, `EYES`, `NOSE` and `WIDER` at the top of `scripts/player/camera_rig.gd` for the rest |
 | Speed, jumps, climbing, throw power | Open a chapter scene, click **Avocado**, look at the Inspector |
 | How many toothpicks, how fast the string pulls | The numbers at the top of `scripts/player/bow.gd` |
 | The new toys: how fast, how far, how long | The numbers at the top of each script in `scripts/toys` |

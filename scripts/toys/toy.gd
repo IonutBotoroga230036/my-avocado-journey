@@ -69,6 +69,16 @@ func better_aim(aim: Vector3) -> Vector3:
 	return aim
 
 
+## True while this only works when he is seen from the outside: he rolls, he tumbles.
+func from_outside() -> bool:
+	return false
+
+
+## Moves his eyes away from what he sticks to.
+func eyes_aside() -> Vector3:
+	return Vector3.ZERO
+
+
 ## True when there is no room for the seed.
 func fills_belly() -> bool:
 	return false

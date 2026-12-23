@@ -235,8 +235,12 @@ func _crash(b: VoxelBody, hit: Dictionary, way: Vector3, half: float) -> void:
 
 func _aimed_at() -> Dictionary:
 	var eye := hero.camera_rig.camera
-	var ray := PhysicsRayQueryParameters3D.create(eye.global_position - eye.global_basis.z * 5.0, eye.global_position - eye.global_basis.z * 60.0, 0b11, [hero.get_rid()])
+	var ray := PhysicsRayQueryParameters3D.create(hero.camera_rig.look_from(2.0), eye.global_position - eye.global_basis.z * 60.0, 0b11, [hero.get_rid()])
 	return hero.get_world_3d().direct_space_state.intersect_ray(ray)
+
+
+func eyes_aside() -> Vector3:
+	return _wall * 0.42
 
 
 func moves_him(delta: float, wish: Vector3) -> bool:

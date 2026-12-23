@@ -15,7 +15,7 @@ const GAP := 14.0
 ## he picked, see controls.gd.
 const LOOKS := {
 	"move": "stick:L", "look": "stick:R", "jump": "round:A", "dash": "round:X", "call": "round:Y", "swap": "key:LB", "slam": "round:B", "use": "key:RT", "alt": "key:LT",
-	"skip": "round:Y", "restart": "round:A", "help": "key:Back", "pause": "key:Start", "mute": "", "picture": "round:X"}
+	"skip": "round:Y", "restart": "round:A", "help": "key:Back", "pause": "key:Start", "mute": "", "picture": "round:X", "view": "stick:R"}
 const ROUND := {"A": Color(0.36, 0.70, 0.32), "B": Color(0.86, 0.32, 0.28), "X": Color(0.28, 0.54, 0.88), "Y": Color(0.93, 0.72, 0.22)}
 
 const ARROWS := {"Up": Vector2.UP, "Down": Vector2.DOWN, "Left": Vector2.LEFT, "Right": Vector2.RIGHT}

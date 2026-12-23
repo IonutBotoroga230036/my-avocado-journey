@@ -867,7 +867,7 @@ func _draw_hint(s: Vector2) -> void:
 
 func _draw_help(s: Vector2) -> void:
 	var rows := [["Walk", "{move}"], ["Jump", "{jump}"], ["Dash", "{dash}"], ["Seed: throw", "{use}"], ["Seed: slam", "{alt}"], ["Call the seed", "{call}"],
-		["Bow: fly there", "{use}"], ["Bow: pull it here", "{alt}"], ["Seed or bow", "{swap}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["This list", "{help}"]]
+		["Bow: fly there", "{use}"], ["Bow: pull it here", "{alt}"], ["Seed or bow", "{swap}"], ["Through his eyes", "{view}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["This list", "{help}"]]
 	var w := 380.0
 	var step := 40.0
 	var box := Rect2(s.x - w - 34, s.y * 0.76 - rows.size() * step - 24, w, rows.size() * step + 24)

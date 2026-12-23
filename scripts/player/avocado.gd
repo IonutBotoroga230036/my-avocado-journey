@@ -186,6 +186,8 @@ func _throw() -> void:
 
 
 func _throw_from() -> Vector3:
+	if camera_rig and camera_rig.is_inside():
+		return camera_rig.camera.global_transform * Vector3(0.22, -0.16, -0.20)
 	return global_position + Vector3.UP * (HeroModel.HEIGHT + 0.30) + _look_dir() * 0.25
 
 
@@ -691,7 +693,9 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 			else:
 				Sfx.play("land", clampf(-_fall / 20.0, 0.2, 0.8))
 			Debris.puff(global_position + Vector3.UP * 0.1, Color("e6dfd0"), 5, 0.06, 2.0)
-	if charging:
+	if camera_rig and camera_rig.is_inside() and _climb <= 0.0:
+		_facing = camera_rig.yaw
+	elif charging:
 		var d := aim - global_position
 		_facing = lerp_angle(_facing, atan2(-d.x, -d.z), 1.0 - exp(-22.0 * delta))
 	elif wish.length() > 0.1:
@@ -778,7 +782,7 @@ func _draw_arc() -> void:
 	for i in 22:
 		var t := (i + 1) * 0.045
 		var q := p + v * t + Vector3.DOWN * 12.0 * t * t
-		var r := 0.075 * (1.0 - i / 30.0)
+		var r := 0.075 * (1.0 - i / 30.0) * clampf(q.distance_to(cam.global_position) / 3.5, 0.0, 1.0)
 		var x := cam.global_basis.x * r
 		var y := cam.global_basis.y * r
 		var c := Color(1.0, lerpf(0.95, 0.55, charge), lerpf(0.8, 0.2, charge), 0.9 * (1.0 - i / 24.0))

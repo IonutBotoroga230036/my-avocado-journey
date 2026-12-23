@@ -5,9 +5,13 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform float edge : hint_range(0.0, 1.0) = 0.13;
 uniform float brown : hint_range(0.0, 1.0) = 0.0;
+uniform float near_cut = 0.0; // he looks through his own eyes: nothing closer than this
 instance uniform float flash : hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
+	if (near_cut > 0.0 && dot(VERTEX, VERTEX) < near_cut * near_cut) {
+		discard;
+	}
 	vec2 e = abs(UV - 0.5) * 2.0;
 	float detail = clamp(1.15 - (fwidth(UV.x) + fwidth(UV.y)) * 1.7, 0.0, 1.0);
 	float line = smoothstep(0.80, 1.0, max(e.x, e.y)) * detail;

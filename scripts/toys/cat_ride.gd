@@ -202,7 +202,7 @@ func _aim() -> Dictionary:
 			var soon := prey.global_position + prey_speed * clampf(gap / 34.0, 0.15, 0.6)
 			return {"at": soon, "prey": true}
 	var space := cat.get_world_3d().direct_space_state
-	var ray := PhysicsRayQueryParameters3D.create(from + look * 9.0, from + look * 70.0, 0b11, [cat.get_rid(), hero.get_rid()])
+	var ray := PhysicsRayQueryParameters3D.create(hero.camera_rig.look_from(4.0), from + look * 70.0, 0b11, [cat.get_rid(), hero.get_rid()])
 	var hit := space.intersect_ray(ray)
 	var at: Vector3 = hit.position if hit else from + look * 40.0
 	var flat := at - cat.global_position
@@ -393,7 +393,7 @@ func _process(_delta: float) -> void:
 		return
 	var im: ImmediateMesh = _twine.mesh
 	im.clear_surfaces()
-	var hand := hero.model._bow_held.global_position + Vector3.UP * 0.35
+	var hand := hero.bow.string_from(hero.model._bow_held.global_position + Vector3.UP * 0.35)
 	var end := _yarn.get_global_transform_interpolated().origin
 	Bow.draw_twine(im, hand, end + Vector3.UP * 0.4, 0.03 * hand.distance_to(end), hero.camera_rig.camera, 0.05)
 	var aim := _aim() if state == State.RUN and hero.controllable else {}

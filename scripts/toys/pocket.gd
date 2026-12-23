@@ -133,5 +133,9 @@ func buttons(delta: float, wish: Vector3, on_floor: bool) -> bool:
 	return inside != null and inside.buttons(delta, wish, on_floor)
 
 
+func eyes_aside() -> Vector3:
+	return inside.eyes_aside() if inside else Vector3.ZERO
+
+
 func moves_him(delta: float, wish: Vector3) -> bool:
 	return inside != null and inside.moves_him(delta, wish)

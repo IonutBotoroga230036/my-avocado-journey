@@ -115,6 +115,11 @@ func moves_him(_delta: float, _wish: Vector3) -> bool:
 	return false
 
 
+## See Toy.eyes_aside().
+func eyes_aside() -> Vector3:
+	return Vector3.ZERO
+
+
 ## 0..1 for the bar at the bottom, -1 when there is nothing to show.
 func meter() -> float:
 	return -1.0

@@ -1355,6 +1355,10 @@ msgid "Tips"
 msgstr "Consejos"
 
 #. menu_ui.gd
+msgid "Camera"
+msgstr "Cámara"
+
+#. menu_ui.gd
 msgid "Look upside down"
 msgstr "Invertir la vista"
 
@@ -1413,6 +1417,14 @@ msgstr "Abajo"
 #. menu_ui.gd
 msgid "Corner"
 msgstr "Esquina"
+
+#. menu_ui.gd
+msgid "Behind him"
+msgstr "Detrás de él"
+
+#. menu_ui.gd
+msgid "Through his eyes"
+msgstr "A través de sus ojos"
 
 #. menu_ui.gd
 msgid "Off"

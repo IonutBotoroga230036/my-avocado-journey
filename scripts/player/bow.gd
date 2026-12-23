@@ -134,6 +134,12 @@ func hand() -> Vector3:
 	return hero.global_position + Vector3.UP * 1.15 + hero.facing() * 0.45
 
 
+## Where the string starts on screen. Through his own eyes that is the bow in front of him.
+func string_from(otherwise: Vector3) -> Vector3:
+	var eye := hero.camera_rig
+	return eye.hands.bow_point() if eye.is_inside() and eye.hands.holds_bow() else otherwise
+
+
 func fire(pull: bool) -> void:
 	if left < 1.0:
 		empty.emit()
@@ -300,7 +306,7 @@ func _process(_delta: float) -> void:
 	if state == State.IDLE:
 		return
 	var end := _tip if state == State.FLYING else anchor
-	var from := hero.get_global_transform_interpolated().origin + Vector3.UP * 1.25 + hero.facing() * 0.5
+	var from := string_from(hero.get_global_transform_interpolated().origin + Vector3.UP * 1.25 + hero.facing() * 0.5)
 	var along := from.direction_to(end)
 	if along.length() < 0.5:
 		return
@@ -326,7 +332,8 @@ static func draw_twine(im: ImmediateMesh, from: Vector3, to: Vector3, sag: float
 	for i in range(1, steps + 1):
 		var k := float(i) / steps
 		var p := from.lerp(to, k) + Vector3.DOWN * sag * 4.0 * k * (1.0 - k)
-		var side := (p - last).cross(cam.global_position - p).normalized() * width
+		var near := clampf(p.distance_to(cam.global_position) / 2.5, 0.05, 1.0)  # right in front of his eyes it is thin
+		var side := (p - last).cross(cam.global_position - p).normalized() * width * near
 		im.surface_set_color(Color(0.80, 0.13, 0.12) if i % 2 == 0 else Color(0.97, 0.94, 0.86))
 		for corner: Vector3 in [last - side, last + side, p + side, last - side, p + side, p - side]:
 			im.surface_add_vertex(corner)
