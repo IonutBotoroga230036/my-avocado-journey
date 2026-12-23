@@ -274,6 +274,10 @@ msgstr "Kern"
 msgid "grab the tail!"
 msgstr "pack den Schwanz!"
 
+#. story.gd MARK_STRING
+msgid "string here"
+msgstr "Schnur hierher"
+
 #. story.gd LIME
 msgid "lime"
 msgstr "Limette"
@@ -671,8 +675,8 @@ msgid "Now! {swap} Seed at its head"
 msgstr "Jetzt! {swap} Den Kern an ihren Kopf"
 
 #. story.gd PERCHED_SEED
-msgid "{swap} Bow! Lure it down"
-msgstr "{swap} Der Bogen! Lock sie herunter"
+msgid "{swap} Take your bow"
+msgstr "{swap} Nimm den Bogen"
 
 #. story.gd TIRED
 msgid "It is tired. Now!"
@@ -691,12 +695,12 @@ msgid "Get your seed!"
 msgstr "Hol deinen Kern!"
 
 #. story.gd PERCHED
-msgid "{use} Lure it down with the string"
-msgstr "{use} Lock sie mit der Schnur herunter"
+msgid "Tap {use} String on the floor"
+msgstr "Tippe {use} Schnur auf den Boden"
 
 #. story.gd STRING_BAIT
-msgid "It saw the string!"
-msgstr "Sie hat die Schnur gesehen!"
+msgid "It saw the string! Step back"
+msgstr "Sie hat die Schnur gesehen! Zurück"
 
 #. story.gd FELL_FOR_IT
 msgid "Headfirst. Every time."
@@ -705,6 +709,14 @@ msgstr "Kopfüber. Jedes Mal."
 #. story.gd FRESH
 msgid "Going brown! Find lime"
 msgstr "Du wirst braun! Such Limetten"
+
+#. story.gd STRING_LESSON
+msgid "Too high up for a seed."
+msgstr "Zu hoch oben für einen Kern."
+
+#. story.gd STRING_LESSON
+msgid "But no cat can say no to string."
+msgstr "Aber keine Katze kann zu einer Schnur Nein sagen."
 
 #. story.gd PHASE_2
 msgid "It wants a better view."
@@ -1295,6 +1307,14 @@ msgid "Main menu"
 msgstr "Hauptmenü"
 
 #. menu_ui.gd
+msgid "Keys"
+msgstr "Tasten"
+
+#. menu_ui.gd
+msgid "Reset all"
+msgstr "Alles zurücksetzen"
+
+#. menu_ui.gd
 msgid "Everything"
 msgstr "Alles"
 
@@ -1347,8 +1367,8 @@ msgid "Graphics"
 msgstr "Grafik"
 
 #. menu_ui.gd
-msgid "Reset all"
-msgstr "Alles zurücksetzen"
+msgid "Camera follows him"
+msgstr "Kamera folgt ihm"
 
 #. menu_ui.gd
 msgid "Restart from here"
@@ -1361,6 +1381,18 @@ msgstr "schreib einen Namen"
 #. menu_ui.gd
 msgid "not built yet"
 msgstr "noch nicht gebaut"
+
+#. menu_ui.gd
+msgid "Mouse and keyboard"
+msgstr "Maus und Tastatur"
+
+#. menu_ui.gd
+msgid "Only the keyboard"
+msgstr "Nur Tastatur"
+
+#. menu_ui.gd
+msgid "press a key"
+msgstr "Taste drücken"
 
 #. menu_ui.gd
 msgid "Low"
@@ -1402,17 +1434,77 @@ msgstr "hier"
 msgid "so far"
 msgstr "bisher"
 
-#. hud.gd list of keys
-msgid "Walk"
-msgstr "Laufen"
+#. controls.gd, list of keys
+msgid "Walk forward"
+msgstr "Vorwärts laufen"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
+msgid "Walk back"
+msgstr "Rückwärts laufen"
+
+#. controls.gd, list of keys
+msgid "Walk left"
+msgstr "Nach links laufen"
+
+#. controls.gd, list of keys
+msgid "Walk right"
+msgstr "Nach rechts laufen"
+
+#. controls.gd, list of keys
 msgid "Jump"
 msgstr "Springen"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
 msgid "Dash"
 msgstr "Sprint"
+
+#. controls.gd, list of keys
+msgid "Slam, tiptoe"
+msgstr "Stampfen, schleichen"
+
+#. controls.gd, list of keys
+msgid "Call the seed"
+msgstr "Kern rufen"
+
+#. controls.gd, list of keys
+msgid "Seed or bow"
+msgstr "Kern oder Bogen"
+
+#. controls.gd, list of keys
+msgid "Throw, fly there"
+msgstr "Werfen, hinfliegen"
+
+#. controls.gd, list of keys
+msgid "Slam, pull it here"
+msgstr "Stampfen, herziehen"
+
+#. controls.gd, list of keys
+msgid "Look up"
+msgstr "Nach oben schauen"
+
+#. controls.gd, list of keys
+msgid "Look down"
+msgstr "Nach unten schauen"
+
+#. controls.gd, list of keys
+msgid "Look left"
+msgstr "Nach links schauen"
+
+#. controls.gd, list of keys
+msgid "Look right"
+msgstr "Nach rechts schauen"
+
+#. controls.gd, list of keys
+msgid "Next line"
+msgstr "Nächste Zeile"
+
+#. controls.gd, list of keys
+msgid "Music on or off"
+msgstr "Musik an oder aus"
+
+#. hud.gd list of keys
+msgid "Walk"
+msgstr "Laufen"
 
 #. hud.gd list of keys
 msgid "Seed: throw"
@@ -1423,20 +1515,12 @@ msgid "Seed: slam"
 msgstr "Kern: stampfen"
 
 #. hud.gd list of keys
-msgid "Call the seed"
-msgstr "Kern rufen"
-
-#. hud.gd list of keys
 msgid "Bow: fly there"
 msgstr "Bogen: hinfliegen"
 
 #. hud.gd list of keys
 msgid "Bow: pull it here"
 msgstr "Bogen: herziehen"
-
-#. hud.gd list of keys
-msgid "Seed or bow"
-msgstr "Kern oder Bogen"
 
 #. hud.gd list of keys
 msgid "Pause"

@@ -472,6 +472,82 @@ func cat_wakes() -> void:
 	await game._wait(2.3)
 
 
+# --- what no cat can resist -------------------------------------------------------------
+
+## It sits on the counter and nothing can reach it. Nothing but a bit of string.
+func string_lesson() -> void:
+	var hero := game.hero
+	var cat := game.cat
+	var rig := cat.rig
+	game.start_film()
+	cat.state = Cat.State.WAIT
+	rig.swipe = -1.0
+	rig.wiggle = 0.0
+	rig.head_drop = 0.0
+	rig.height = 1.8
+	rig.pitch = 0.32
+	rig.pupils = 0.0
+	rig.eyes_open = 0.62
+	rig.look_at_point = hero.global_position + Vector3.UP
+	var head := rig.head.global_position
+	var ahead := cat.forward()
+	var low := _free_view(head, 10.0, -5.5, atan2(ahead.x, ahead.z) + 0.35)
+	_shot(low, head + Vector3.UP * 0.2, 46.0)
+	game._glide(low.lerp(head, 0.22), head, 3.2, 42.0)
+	await _line(Story.STRING_LESSON[0])
+	if game._skip: return
+	# He has something on his back that he has not thought of for a while.
+	var to := cat.global_position - hero.global_position
+	hero.model.rotation.y = atan2(-to.x, -to.z)
+	hero.model.panic = false
+	hero.model.move(0.0, true)
+	var chest := hero.global_position + Vector3.UP * 1.0
+	_shot(_free_view(chest, 3.7, 0.5, atan2(to.x, to.z) + 0.5), chest + Vector3.UP * 0.15, 40.0)
+	await game._wait(0.35)
+	if game._skip:
+		hero.equip(Avocado.Tool.BOW)
+		return
+	hero.equip(Avocado.Tool.BOW)
+	hero.model.squash(-0.25)
+	Sfx.play("twang", 0.7)
+	await game._wait(1.0)
+	if game._skip: return
+	# Somebody lets a bit of string dance in front of its nose.
+	head = rig.head.global_position
+	var side := ahead.cross(Vector3.UP)
+	_shot(head + ahead * 6.2 + side * 2.2 + Vector3.UP * 0.5, head + ahead * 0.8 + Vector3.DOWN * 0.1, 40.0)
+	var twine := MeshInstance3D.new()
+	twine.mesh = ImmediateMesh.new()
+	twine.material_override = Bow.twine_material()
+	twine.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	game.add_child(twine)
+	game._say(Story.STRING_LESSON[1])
+	cat.show_symbol("heart", 1.4, 1.2)
+	Sfx.play_at("chirp", head, 0.8, 1.2)
+	rig.eyes_open = 1.0
+	rig.ears_back = 0.0
+	rig.tail_speed = 6.0
+	var t := 0.0
+	game.hud.next_key = "jump"
+	while (t < 2.4 or game._line_left > 0.0) and not game._skip:
+		t += game.get_process_delta_time()
+		var end := head + ahead * 2.9 + side * sin(t * 2.6) * 1.35 + Vector3.UP * (-0.35 + 0.3 * sin(t * 5.2))
+		var im: ImmediateMesh = twine.mesh
+		im.clear_surfaces()
+		Bow.draw_twine(im, head + ahead * 2.9 + side * sin(t * 2.6 + 0.5) * 0.7 + Vector3.UP * 4.2, end, 0.0, game.eye.camera, 0.05)
+		rig.look_at_point = end
+		rig.pupils = 1.0
+		rig.head_tilt = 0.3 * sin(t * 2.6 - 0.5)
+		rig.wiggle = smoothstep(0.8, 1.6, t)
+		await game._frame()
+		if t > 1.0 and game._line_left <= 0.0:
+			break
+	game.hud.next_key = ""
+	twine.queue_free()
+	rig.wiggle = 0.0
+	rig.head_tilt = 0.0
+
+
 # --- losing is a place ---------------------------------------------------------------
 
 ## The cat picks up what is left of him and takes it to its secret place.

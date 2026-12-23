@@ -78,7 +78,12 @@ out("tick", mix((burst(1800, 7000, .02, .008), 0), (ping(1900, .05, ((1, 1),), .
 def bird(f, n, up): return mix(*[(np.sin(2 * np.pi * np.cumsum(f * (1 + up * np.sin(np.pi * np.linspace(0, 1, int(SR * .07))) + rng.uniform(-.03, .03))) / SR) * np.sin(np.pi * np.linspace(0, 1, int(SR * .07))) ** .8, i * rng.uniform(.10, .13)) for i in range(n)])
 morning = np.zeros(int(SR * 14))
 for at, f, n, up, g in ((.4, 3300, 5, .16, .5), (2.1, 4200, 3, -.2, .35), (3.4, 2900, 7, .10, .45), (5.6, 3700, 4, .22, .5), (7.0, 4500, 6, -.12, .25), (8.4, 3300, 5, .16, .5), (10.2, 2600, 3, .3, .4), (11.5, 4100, 5, .15, .3)): b = bird(f, n, up); i = int(at * SR); morning[i:i + len(b)] += b * g
-out("birds", room(morning, .8, .3, 6000)[:len(morning)] + lp(noise(14.0), 700) * .015, .35, True)
+def echo(x, *taps):  # a garden, not a bathroom: a few soft repeats, without the hiss of a reverb
+    y = x.copy()
+    for sec, g in taps: i = int(sec * SR); y[i:] += x[:-i] * g
+    return y
+rng.normal(0, 1, int(SR * .8)); noise(14.0)  # keeps every sound after this one exactly as it was
+out("birds", lp(echo(morning, (.12, .20), (.26, .09), (.41, .04)), 5600), .30, True)
 rr = noise(.7); grains = (rng.uniform(0, 1, len(rr)) < .02) * rng.uniform(.4, 1, len(rr))
 out("rip", bp(rr, 900, 6500) * (.35 + 5 * lp(grains, 260)) * np.linspace(.4, 1, len(rr)) * env(len(rr), .01, 1.4, 1.5), .6)
 out("whoosh", bp(noise(.5), 250, 1900) * np.sin(np.pi * np.linspace(0, 1, int(SR * .5))) ** 2, .5)

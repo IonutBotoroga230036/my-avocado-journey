@@ -2,96 +2,128 @@
 
 **In one line:** you are half an avocado. Plant your seed before you turn brown.
 
+**One day. For an avocado that is a whole life.** The game starts at night in the fridge and ends the next night in the soil.
+
 **What it is really about:** letting go of what you love most, so that it can live. Everything before the last scene trains the player's hands for that one moment.
 
 Spoilers for the whole game below. What gets built when, with minutes and hours, is in `roadmap.xlsx`.
 
+![The new chapters](new_chapters.jpg)
+
 ## The rules
 
 1. **The seed is your weapon and the thing you must protect.** With it you are slow, strong and responsible. Without it you are fast, light and in a panic.
-2. **Every chapter gives you one toy and takes it away at the end.** So every hour plays differently, and nobody runs through the whole game with the bow.
-3. **Every boss wants the seed, for its own reason.** You beat it with the room, not by shooting until it stops. Nobody dies.
-4. **He never says a word.** Everybody else does.
-5. **Nobody reads while something is moving.** During play a hint is a few words and the key, drawn as a key, and it stays until he has done it. Longer sentences only when the hands are free: in films, and there a key brings the next line.
+2. **Every chapter is one strange fact about being half an avocado.** That fact is the new toy, and at the end of the chapter he loses it. So every chapter plays differently.
+3. **Everybody wants something.** The cat wants string, the vacuum wants dirt, the crow wants whatever shines, Mom is hungry. You win by using what they want, not by shooting until they stop. Nobody dies.
+4. **Something new every 5 to 8 minutes.** First safe, then dangerous, then with a twist, and the boss asks for all of it.
+5. **He never says a word.** Everybody else does.
+6. **Nobody reads while something is moving.** During play a hint is a few words and the key, drawn as a key, and it stays until he has done it. What is really new gets a short scene that stops everything.
+7. **No new keys.** Whatever toy he has sits on the same buttons as the bow did.
 
-## Three hours
+## The chapters
 
-| Part | Chapter | Toy | Boss | Minutes |
-|---|---|---|---|---|
-| 1 | The Fridge | The wishbone bow | | 28 |
-| 1 | The Kitchen | The bow, lost at the cat flap | The cat | 32 |
-| 2 | The Counter | The pocket | The blender | 60 |
-| 3 | The Garden | A cocktail umbrella | The crow | 50 |
-| 3 | The Soil | Nothing | | 10 |
+| | Chapter | When | He finds out | New toy | Boss | Minutes |
+|---|---|---|---|---|---|---|
+| 1 | The Fridge (done) | night | he has a seed | the bow | | 10 |
+| 2 | The Kitchen (done) | dawn | somebody wants it | the string | the cat | 10 |
+| 3 | The Counter | noon | he has a hole | the pocket | the blender | 30 |
+| 4 | The Other Half | afternoon | he is only half | rolling | the robot vacuum | 25 |
+| 5 | The Garden | evening | he is getting old | the cat as a horse, glue | the crow | 30 |
+| 6 | The Soil | night, rain | he is a tree | none | | 10 |
 
-The fridge took Ionuț 8 minutes and both chapters together 15, on the evening of 22 December. That was before the freezer, the shelves in the door, the sneaking and the place where the cat keeps lost things. The next time somebody plays it, write down the new times in `roadmap.xlsx`.
+The minutes are for somebody who plays for the first time. Chapters 1 and 2 took Ionuț 10 to 15 minutes on 23 December, when he already knew the way; he guesses 20 for a new player. The rest are estimates. Together that is about two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
 
-Three hours is a good length, but it should never drop below two: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
+### 1. The Fridge
 
-## The story
+Tuesday: Mom comes home, reads his name on the sticker and finds him not ripe yet. Wednesday: breakfast. The knife goes through the avocado, through the sticker, and through his name. "One half became toast", says the game, and that is what he believes. The half with the seed is for tomorrow. It wakes up in the cold, and an old lemon tells him that the hole in his belly is not a wound but a tree.
 
-**Fridge.** Tuesday: Mom comes home, reads his name on the sticker and finds him not ripe yet. Wednesday: breakfast. "One half became toast", says the game, and that is what he believes. The half with the seed is for tomorrow. It wakes up in the cold, and an old lemon tells him that the hole in his belly is not a wound but a tree.
+### 2. The Kitchen
 
-**Kitchen.** Very early, everybody is asleep. He steals the tag that opens the cat flap, and for two seconds everything is fine. Then he drops the seed, on the nose of the one who must not wake up. He is braver for the seed than for himself. When the cat sleeps again he takes the tag, leaves his bow next to its paw, and walks out. He sees the sky for two seconds. Then a hand picks him up.
+Very early, everybody is asleep. He steals the tag that opens the cat flap, and for two seconds everything is fine. Then he drops the seed, on the nose of the one who must not wake up. When the cat sleeps again he takes the tag, leaves his string next to its paw, and walks out.
 
-**Counter.** Mom puts him down next to a bowl. In it sits the other half, which did not become toast after all. For ten minutes he is whole. Then she starts making guacamole.
+### 3. The Counter: you are step six
 
-**Garden.** He is brown now, and lime no longer helps. The seed has a leaf. It needs soil more than it needs him.
+He sees the sky for two seconds. Then a hand picks him up. Mom is making guacamole, and the recipe hangs on the wall where the player can read it: onion, tomatoes, chili, lime, salt, **avocado**. Every step she ticks off opens the next place on the counter:
 
-**Soil.** He digs, puts it down, and lets go. Black screen. Years later there is a tree, a house and a sun, exactly like the drawing on the kitchen wall. One avocado opens its eyes. *My Avocado Journey 2.*
+- **Onion:** the knife comes down in a rhythm, and the fumes blur the picture.
+- **Tomatoes:** a flood, and a cherry tomato that looks just like the seed.
+- **Chili:** the stove. Fire, hot pans, steam that lifts you.
+- **Lime:** the last one in the game. From here on lime no longer helps.
+- **Salt:** a snowstorm.
 
-## Three ideas that nobody else has
+It feels like a race, but the recipe waits for slow players.
 
-### 1. The pocket (toy of part 2, and the superpowers)
-
-When the seed is out, there is a hole in his belly. Something else fits in there, and it changes what he can do.
+**The pocket.** When the seed is out, there is a hole in his belly. Something else fits in there, and it changes what he can do:
 
 | In the pocket | What he can do | The catch |
 |---|---|---|
 | Fridge magnet | Walk up anything made of metal, pull cutlery towards him | Cutlery arrives fast |
-| Chili | Dash through things on fire, jump like a rocket | He browns twice as fast |
+| Chili | Jump like a rocket, run through fire | He browns twice as fast |
+| Popcorn kernel | The highest jump in the game | It decides when |
 | Ice cube | Stops browning, slides, freezes water into a path | Melts after 20 seconds |
-| Popcorn kernel | The highest jump in the game | It decides when it pops |
-| Cherry tomato | Looks just like the seed, so enemies chase it | Only works once |
+| Cherry tomato | Looks just like the seed, so everybody chases it | Works once |
 
-To use a power he has to put the seed down and walk away from it. Something may find it while he is gone. So every power is a small rehearsal for the ending.
+To use a power he has to put the seed down and walk away from it, and the fruit flies want it. So every power is a small rehearsal for the ending.
 
-### 2. The other half
+**The blender** has three stages, like the cat:
 
-Two halves make a whole, and a whole avocado can **roll**. Rolling is fast, loud and armoured, the seed sits safely between them, and it is the most fun you have in the game.
+1. It is hungry and pulls in everything loose. Feed it what it can't chew: a spoon, an ice cube. It jams for a few seconds. Now hit its button with the seed, from the outside. One third of the bar, and the lid flies off.
+2. Without a lid it spits everything back. Feed it something worse, for example a chili, and hit the button again. The second third, and the glass cracks.
+3. Turbo. The counter is empty, nothing is left to throw, and the seed slides in. The blades stop dead, the motor burns out.
 
-Then the other half climbs back into the bowl, so that Mom stops looking for him. The player loses a friend, the best move and the safest place for the seed in the same second. The roll key keeps working afterwards: he holds out his hand, and nobody takes it.
+The seed comes out with a small **crack**. It stays for the rest of the game, and in the last scene the sprout comes out of exactly that crack.
 
-This is also the co-op mode for after release. Player two is the other half.
+Next to the blender stands a bowl, and in it sits the other half. The way out is the **toaster**: lever down, and it shoots both of them out of the kitchen.
 
-### 3. You win by letting go
+### 4. The Other Half
 
-- **The cat** teaches you to protect the seed.
-- **The blender** pulls in everything on the counter. You lose for as long as you protect the seed. You win when you throw it in, because it is the only thing in this kitchen that is harder than the blades.
-- **The crow** flies off with it, so you fight without the seed. You find your old string at the cat flap. Cats cannot resist string, and the cat has a score to settle with that crow.
-- **The soil** has no button. "Let go" means exactly that: the player takes their hands off the keys, and the game waits.
+If the player typed PABLO, he has been wearing PAB for two chapters. Now he meets LO, with a spoon hole in it. Side by side they spell the whole name.
+
+Together they are a whole avocado and can **roll**: a hug, with the seed safely between them. Fast, loud, through everything that breaks. Apart, they can pass the seed to each other: one holds the door, the other one goes. This is also the co-op mode for after release.
+
+Playroom, toy railway, book ramps, stairs. **The robot vacuum** follows dirt. So you break things on purpose, lay a trail of crumbs and lead it down the stairs, one flight per stage.
+
+At the end LO climbs back into the bowl, so that Mom stops looking for him. The roll key keeps working afterwards: he holds out his hand, and nobody takes it.
+
+### 5. The Garden
+
+Remember the string? The cat brings it back. He sits on its head and dangles the string in front of its nose, and it runs wherever the string goes. **You don't steer the cat, you steer the string.**
+
+He is old and soft now, so he can smear a bit of himself on things: **guacamole glue** sticks broken pieces together into a bridge. It costs freshness, turns brown and falls apart after 15 seconds. **Ants** march along any line of juice and eat through whatever is in the way.
+
+**The crow** steals the seed, because it shines. They hunt it together, up the tree, to a nest full of everything this family ever lost. Then it starts to rain, and at his size every drop is a bucket.
+
+### 6. The Soil
+
+He is brown and slow and has no toys left. On the compost heap he finds Popsicle's stick, with the joke still on it, and digs with it. Between the peels lies a piece of sticker: LO. That is where he puts the seed.
+
+There is no button for letting go. The player takes the hands off the keys, and the game waits.
+
+Black screen. Years later there is a tree, a house and a sun, exactly like the drawing on the kitchen wall. Somebody picks an avocado, squeezes it and says: "Hm. Not ripe yet." *My Avocado Journey 2.*
 
 ## Making people care about him
 
-- **His name.** Every avocado in a shop has a little sticker. The player writes a name on it in the first minute. It is on every receipt, and on the sign next to the tree.
+- **His name.** Every avocado in a shop has a little sticker. The player writes a name on it in the first minute, and half of it is on his back from then on. It is on every receipt, and on the sign next to the tree.
 - **When you do nothing, he does something.** He sits down, polishes the seed, shows it the view, hums the song Mom was humming.
-- **The seed grows, but only at the very end.** For three hours it is a stone. In the last scene it opens. Ionuț's decision, and a good one: the surprise belongs where it hurts.
+- **The seed grows, but only at the very end.** For two hours it is a stone. In the last scene it opens.
 - **He gets older.** The best freshness he can reach drops from 100 in the fridge to 90 in the kitchen, 75 on the counter and 60 in the garden. Scars stay.
 - **Mom is a person.** She hums, she yawns, she pats vegetables on the head. She is not the villain. She is just hungry.
 
 ## Made for streams
 
-In the game:
+- **Losing is a place.** When the cat wins, there is no "try again". It carries him to its secret stash under the sideboard, and he has to find the way out. Every chapter gets its own: inside the dust bag of the vacuum, in the crow's nest.
+- **One moment per chapter that people want to share:** the popcorn kernel, rolling through the toy town, riding the cat, letting go.
+- **The receipt.** One button saves it as a picture. The credits are one long receipt with everything the player broke in the whole game.
+- **Overripe mode.** One life, no lime, and a clock.
+- **Hidden stickers with hats.** A few more in every chapter.
 
-- **Losing is a place.** When the cat wins, there is no "try again". It carries him to its secret stash under the sideboard, full of everything that ever disappeared in this house, and he has to find the way out.
-- **The receipt.** One button saves it as a picture to share.
-- **Overripe mode.** One life, no lime, and a clock. For people who have finished the game.
-- **Hidden stickers with hats.** Fourteen reasons to look behind things.
+Parked for now: viewers in the chat vote what the cat pushes off the counter next, and the freshness bar that tells the joke everybody knows (not yet, not yet, not yet, EAT ME NOW, too late).
 
-Parked for now:
+## Also out there
 
-- **Chat is the cat's brain.** The streamer types in a channel name, and viewers vote what the cat pushes off the counter next.
-- **Ripe for five minutes.** The freshness bar tells the joke everybody knows: not yet, not yet, not yet, EAT ME NOW, too late.
+- [Tinykin](https://www.pcgamer.com/tinykin-review/): a tiny hero in a house.
+- [AvoCuddle](https://store.steampowered.com/app/1072610): a 2D platformer with an avocado who frees his soulmate. So the other half must never become "save the girlfriend". It is half of *him*, with half of his name.
+- [It Takes Two](https://www.techradar.com/news/josef-fares-it-take-two-handles-divorce-in-the-sweetest-way-possible): a new mechanic in almost every level, and it always fits the story.
 
 ## What I would leave out
 
@@ -100,12 +132,6 @@ Parked for now:
 
 ## Decided
 
-- Mom is a full character with a face (22 December).
-- The seed grows only in the last scene.
-- The text comes in several languages. English is the original.
-
-## Questions only you can answer
-
-1. Which three bosses did you imagine back then? The blender and the crow are my proposals.
-2. Does the other half survive? The version above says no.
-3. Pot or garden? You mentioned both. I chose the garden, because a pot means Mom found him.
+- 22 December: Mom is a full character with a face. The seed grows only in the last scene. The text comes in several languages, English is the original.
+- 23 December: the plan above. The cat was the only boss Ionuț had in mind; he also imagined a bird in the garden. He likes the three stages of the cat, so the blender gets three as well. The other half does not survive, but it becomes the soil. Garden, not pot. No new toy in the last chapter. The toaster is how chapter 3 ends.
+- Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin.

@@ -4,7 +4,7 @@ Half an avocado. One seed. A very interested cat.
 
 A story-driven game in which everything is made of voxels and everything can be broken.
 
-![Tuesday](docs/opening.png)
+![Wednesday, breakfast](docs/opening.png)
 
 ![The fridge](docs/fridge.png)
 
@@ -36,6 +36,8 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Tiptoe (while sneaking) | Ctrl | B |
 | Call the seed or take something, hold | E | Y |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
+
+Every key can be changed: Settings > Keys. There is also a ready-made set for playing without a mouse: arrows to walk, W A S D to look around, Enter to throw. The tips on screen always show the keys that are set.
 
 Talking goes on with Space (or A), and with Enter (or Y) while you play. Hold Enter (or Y) to skip a whole scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
 
@@ -71,7 +73,7 @@ He steps out of the fridge at the very top. The curtains are closed, the cat is 
 - **With the seed** you are slow, but you can throw and slam. **Without it** you are fast and can double jump. Call it with E and it finds its way back from any floor.
 - When the cat crouches and wiggles, a **!** appears and a red ring marks where it will land. That is your cue to dash.
 - A pouncing cat cannot stop. If it hits furniture or a wall it gets **dizzy**. That is when you throw the seed at its head or slam next to it.
-- Twice it jumps on a counter and pushes things onto you. Leave some string dangling in front of something solid and it comes down headfirst.
+- Twice it jumps on something high and pushes things onto you. The first time the game shows you what to do about it: leave a bit of string on the floor and it comes down headfirst.
 - If it steals the seed, run it down and touch its **tail**.
 - **Freshness** is your health. Hits take real chunks out of you. Smash boxes, bags and the fruit bowl to find lime.
 - Going brown is not the end. The cat gets bored and carries you to the place where it keeps lost things. Find the way out.
@@ -90,7 +92,7 @@ At the end of each chapter you get a receipt with everything you did.
 
 ## Hidden stickers
 
-There are 14 of them, and he starts with a plain one: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. The album in the main menu keeps them, and has a hint for every one that is still missing.
+There are 14 of them, and he starts with a plain one: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
 ## Overripe
 
@@ -106,6 +108,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, and every later ch
 | The texts in other languages | `assets/lang`, one `.po` file per language. Any text editor will do, [Poedit](https://poedit.net) is nicer. After changing English texts run `python tools/update_languages.py`: it adds what is new and lists what is missing. How to add a language is written at the top of that script |
 | The opening film: who stands where, camera, timing | `scripts/game/opening_film.gd`, one function per scene. Run `scenes/opening.tscn` with F6 to watch it |
 | Mom: her clothes, her face, how she walks | `scripts/level/mom.gd` (`CLOTHES` at the top), her shapes in `tools/build_mom.py` |
+| How she holds things | `GRIPS` in `scripts/game/opening_film.gd`: where the fingers point and where the palm looks |
 | Speed, jumps, climbing, throw power | Open a chapter scene, click **Avocado**, look at the Inspector |
 | How many toothpicks, how fast the string pulls | The numbers at the top of `scripts/player/bow.gd` |
 | How tough or fast the cat is, and its **coat** | Open `scenes/chapter_2.tscn`, click **Cat** |
@@ -121,7 +124,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, and every later ch
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
-| Keys | `scripts/game/controls.gd` |
+| Which key does what when the game is new | `KEYS` in `scripts/game/controls.gd` |
 | Default volume and other settings | `scripts/game/save.gd` |
 
 ## What is where

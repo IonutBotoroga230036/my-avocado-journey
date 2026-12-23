@@ -11,12 +11,14 @@ const ORANGE := Ui.ORANGE
 const EDGE := Color(0.66, 0.61, 0.52)  ## the side of a key
 const GAP := 14.0
 
-## What can stand between { and }: how it looks with a keyboard and a mouse, and on a controller.
+## What can stand between { and }, and how it looks on a controller. On a keyboard it is whatever
+## he picked, see controls.gd.
 const LOOKS := {
-	"move": ["keys:W A S D", "stick:L"], "look": ["mouse:", "stick:R"], "jump": ["key:Space", "round:A"], "dash": ["key:Shift", "round:X"],
-	"call": ["key:E", "round:Y"], "swap": ["key:Q", "key:LB"], "slam": ["key:Ctrl", "round:B"], "use": ["mouse:L", "key:RT"], "alt": ["mouse:R", "key:LT"],
-	"skip": ["key:Enter", "round:Y"], "restart": ["key:R", "round:A"], "help": ["key:Tab", "key:Back"], "pause": ["key:Esc", "key:Start"], "mute": ["key:M", ""], "picture": ["key:S", "round:X"]}
+	"move": "stick:L", "look": "stick:R", "jump": "round:A", "dash": "round:X", "call": "round:Y", "swap": "key:LB", "slam": "round:B", "use": "key:RT", "alt": "key:LT",
+	"skip": "round:Y", "restart": "round:A", "help": "key:Back", "pause": "key:Start", "mute": "", "picture": "round:X"}
 const ROUND := {"A": Color(0.36, 0.70, 0.32), "B": Color(0.86, 0.32, 0.28), "X": Color(0.28, 0.54, 0.88), "Y": Color(0.93, 0.72, 0.22)}
+
+const ARROWS := {"Up": Vector2.UP, "Down": Vector2.DOWN, "Left": Vector2.LEFT, "Right": Vector2.RIGHT}
 
 static var pad := false  ## the last thing he touched was a controller
 static var _known := {}
@@ -34,20 +36,33 @@ static func cut(text: String) -> Array:
 			break
 		if left.substr(0, from).strip_edges() != "":
 			out.append(left.substr(0, from).strip_edges())
-		var look: Array = LOOKS.get(left.substr(from + 1, to - from - 1), [])
-		if not look.is_empty() and look[1 if pad else 0] != "":
-			out.append([look[1 if pad else 0]])
+		var look := _look(left.substr(from + 1, to - from - 1))
+		if look != "":
+			out.append([look])
 		left = left.substr(to + 1)
 	return out.filter(func(p: Variant) -> bool: return p is Array or p != "")
+
+
+static func _look(what: String) -> String:
+	if pad or not LOOKS.has(what):
+		return LOOKS.get(what, "")
+	match what:
+		"move", "look":
+			var four := ["forward", "left", "back", "right"] if what == "move" else ["look_up", "look_left", "look_down", "look_right"]
+			var labels := four.map(func(action: String) -> String: return Controls.look_of(action).trim_prefix("key:"))
+			return "mouse:" if labels.has("") else "keys:" + ",".join(labels)
+	return Controls.look_of(what)
 
 
 static func _key_width(look: String, k: float) -> float:
 	var kind := look.get_slice(":", 0)
 	var label := look.get_slice(":", 1)
 	match kind:
-		"keys": return label.split(" ").size() * 50.0 * k - 6.0 * k
+		"keys": return label.split(",").size() * 50.0 * k - 6.0 * k
 		"mouse": return 42.0 * k
 		"round", "stick": return 54.0 * k
+	if ARROWS.has(label):
+		return 54.0 * k
 	return maxf(54.0 * k, Ui.BOLD.get_string_size(_printed(label), HORIZONTAL_ALIGNMENT_LEFT, -1, int(30 * k)).x + 30.0 * k)
 
 
@@ -81,7 +96,7 @@ static func _draw_key(c: Control, look: String, at: Vector2, k: float, a: float,
 	match kind:
 		"keys":
 			var x := at.x
-			for one in label.split(" "):
+			for one in label.split(","):
 				_cap(c, Rect2(x, at.y - 23.0 * k, 44.0 * k, 44.0 * k), one, 28.0 * k, a, push)
 				x += 50.0 * k
 		"mouse":
@@ -100,7 +115,9 @@ static func _draw_key(c: Control, look: String, at: Vector2, k: float, a: float,
 
 ## What is really printed on that key: on a French keyboard W A S D are Z Q S D.
 static func _printed(label: String) -> String:
-	if label.length() != 1 or pad or not OS.has_feature("pc") or DisplayServer.get_name() == "headless":
+	if pad:
+		return label
+	if label.length() != 1 or not OS.has_feature("pc") or DisplayServer.get_name() == "headless":
 		return Ui.words(label)
 	if not _known.has(label):
 		var key := DisplayServer.keyboard_get_label_from_physical(OS.find_keycode_from_string(label))
@@ -120,10 +137,17 @@ static func _cap(c: Control, r: Rect2, label: String, size: float, a: float, pus
 
 
 static func _letters(c: Control, r: Rect2, label: String, size: float, color: Color) -> void:
+	if ARROWS.has(label):
+		var way: Vector2 = ARROWS[label]
+		var m := r.get_center()
+		c.draw_colored_polygon([m + way * size * 0.42, m - way * size * 0.26 + way.orthogonal() * size * 0.40, m - way * size * 0.26 - way.orthogonal() * size * 0.40], color)
+		return
+	size = Ui.fit(Ui.BOLD, label, int(size), r.size.x - 6.0)
 	c.draw_string(Ui.BOLD, Vector2(r.position.x, r.get_center().y + size * 0.34), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, int(size), color)
 
 
-## `button` is L, R or nothing at all for just moving it.
+## `button` is L, R, M for the wheel, a number for the ones on the side, or nothing at all for
+## just moving it.
 static func _mouse(c: Control, r: Rect2, button: String, k: float, a: float, push: float) -> void:
 	var line := 4.0 * k
 	var cut_off := 6.0 * k
@@ -134,15 +158,17 @@ static func _mouse(c: Control, r: Rect2, button: String, k: float, a: float, pus
 		c.draw_rect(Rect2(b.position + Vector2(0, cut_off), b.size - Vector2(0, cut_off * 2.0)), tone)
 	var half := r.size.x * 0.5
 	var high := r.size.y * 0.42
-	if button != "":
+	if button in ["L", "R"]:
 		var x := r.position.x if button == "L" else r.position.x + half
 		var tone := Color(ORANGE.lerp(Color(1.0, 0.86, 0.45), push), a)
 		c.draw_rect(Rect2(x if button == "R" else x + cut_off, r.position.y, half - cut_off, high), tone)
 		c.draw_rect(Rect2(x, r.position.y + cut_off, half, high - cut_off), tone)
-	else:
+	elif button != "" and button != "M":
+		_letters(c, Rect2(r.position + Vector2(0, high), Vector2(r.size.x, r.size.y - high)), button, 24.0 * k, Color(INK, a))
+	elif button == "":
 		for side: float in [-1.0, 1.0]:
 			var tip := r.get_center() + Vector2(side * 15.0 * k, 10.0 * k)
 			c.draw_colored_polygon([tip, tip + Vector2(-side * 8, -7) * k, tip + Vector2(-side * 8, 7) * k], Color(ORANGE, a))
 	c.draw_rect(Rect2(r.position.x, r.position.y + high, r.size.x, line * 0.8), Color(INK, a))
 	c.draw_rect(Rect2(r.position.x + half - line * 0.4, r.position.y, line * 0.8, high), Color(INK, a))
-	c.draw_rect(Rect2(r.position.x + half - line, r.position.y + high * 0.28, line * 2.0, high * 0.45), Color(INK, a))
+	c.draw_rect(Rect2(r.position.x + half - line, r.position.y + high * 0.28, line * 2.0, high * 0.45), Color(INK if button != "M" else ORANGE, a))

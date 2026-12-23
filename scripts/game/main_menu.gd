@@ -54,9 +54,8 @@ func _ready() -> void:
 	_menu.dressed.connect(func(look: String) -> void:
 		_hero.wear(look)
 		_hero.squash(-0.25))
-	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers"] else _title))
+	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers", "keys"] else _title))
 	Sfx.tune("music_home")
-	Sfx.ambience("birds", self, Vector3(46, 16, 2), 0.5, 16.0)
 
 
 func _process(delta: float) -> void:

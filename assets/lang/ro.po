@@ -274,6 +274,10 @@ msgstr "sâmbure"
 msgid "grab the tail!"
 msgstr "prinde-o de coadă!"
 
+#. story.gd MARK_STRING
+msgid "string here"
+msgstr "sfoara aici"
+
 #. story.gd LIME
 msgid "lime"
 msgstr "lime"
@@ -671,8 +675,8 @@ msgid "Now! {swap} Seed at its head"
 msgstr "Acum! {swap} Sâmburele, în cap"
 
 #. story.gd PERCHED_SEED
-msgid "{swap} Bow! Lure it down"
-msgstr "{swap} Arcul! Ademenește-o jos"
+msgid "{swap} Take your bow"
+msgstr "{swap} Ia arcul"
 
 #. story.gd TIRED
 msgid "It is tired. Now!"
@@ -691,12 +695,12 @@ msgid "Get your seed!"
 msgstr "Ia-ți sâmburele!"
 
 #. story.gd PERCHED
-msgid "{use} Lure it down with the string"
-msgstr "{use} Ademenește-o jos cu sfoara"
+msgid "Tap {use} String on the floor"
+msgstr "Apasă scurt {use} Sfoară pe podea"
 
 #. story.gd STRING_BAIT
-msgid "It saw the string!"
-msgstr "A văzut sfoara!"
+msgid "It saw the string! Step back"
+msgstr "A văzut sfoara! Dă-te înapoi"
 
 #. story.gd FELL_FOR_IT
 msgid "Headfirst. Every time."
@@ -705,6 +709,14 @@ msgstr "Cu capul înainte. De fiecare dată."
 #. story.gd FRESH
 msgid "Going brown! Find lime"
 msgstr "Te înnegrești! Caută lime"
+
+#. story.gd STRING_LESSON
+msgid "Too high up for a seed."
+msgstr "Prea sus pentru un sâmbure."
+
+#. story.gd STRING_LESSON
+msgid "But no cat can say no to string."
+msgstr "Dar nicio pisică nu poate refuza o sfoară."
 
 #. story.gd PHASE_2
 msgid "It wants a better view."
@@ -1295,6 +1307,14 @@ msgid "Main menu"
 msgstr "Meniul principal"
 
 #. menu_ui.gd
+msgid "Keys"
+msgstr "Taste"
+
+#. menu_ui.gd
+msgid "Reset all"
+msgstr "Resetează tot"
+
+#. menu_ui.gd
 msgid "Everything"
 msgstr "Tot"
 
@@ -1347,8 +1367,8 @@ msgid "Graphics"
 msgstr "Grafică"
 
 #. menu_ui.gd
-msgid "Reset all"
-msgstr "Resetează tot"
+msgid "Camera follows him"
+msgstr "Camera îl urmează"
 
 #. menu_ui.gd
 msgid "Restart from here"
@@ -1361,6 +1381,18 @@ msgstr "scrie un nume"
 #. menu_ui.gd
 msgid "not built yet"
 msgstr "încă neconstruit"
+
+#. menu_ui.gd
+msgid "Mouse and keyboard"
+msgstr "Mouse și tastatură"
+
+#. menu_ui.gd
+msgid "Only the keyboard"
+msgstr "Doar tastatura"
+
+#. menu_ui.gd
+msgid "press a key"
+msgstr "apasă o tastă"
 
 #. menu_ui.gd
 msgid "Low"
@@ -1402,17 +1434,77 @@ msgstr "aici"
 msgid "so far"
 msgstr "până acum"
 
-#. hud.gd list of keys
-msgid "Walk"
-msgstr "Mergi"
+#. controls.gd, list of keys
+msgid "Walk forward"
+msgstr "Mergi înainte"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
+msgid "Walk back"
+msgstr "Mergi înapoi"
+
+#. controls.gd, list of keys
+msgid "Walk left"
+msgstr "Mergi la stânga"
+
+#. controls.gd, list of keys
+msgid "Walk right"
+msgstr "Mergi la dreapta"
+
+#. controls.gd, list of keys
 msgid "Jump"
 msgstr "Sari"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
 msgid "Dash"
 msgstr "Țâșnește"
+
+#. controls.gd, list of keys
+msgid "Slam, tiptoe"
+msgstr "Izbește, pe vârfuri"
+
+#. controls.gd, list of keys
+msgid "Call the seed"
+msgstr "Cheamă sâmburele"
+
+#. controls.gd, list of keys
+msgid "Seed or bow"
+msgstr "Sâmbure sau arc"
+
+#. controls.gd, list of keys
+msgid "Throw, fly there"
+msgstr "Aruncă, zboară acolo"
+
+#. controls.gd, list of keys
+msgid "Slam, pull it here"
+msgstr "Izbește, trage încoace"
+
+#. controls.gd, list of keys
+msgid "Look up"
+msgstr "Privește în sus"
+
+#. controls.gd, list of keys
+msgid "Look down"
+msgstr "Privește în jos"
+
+#. controls.gd, list of keys
+msgid "Look left"
+msgstr "Privește la stânga"
+
+#. controls.gd, list of keys
+msgid "Look right"
+msgstr "Privește la dreapta"
+
+#. controls.gd, list of keys
+msgid "Next line"
+msgstr "Replica următoare"
+
+#. controls.gd, list of keys
+msgid "Music on or off"
+msgstr "Muzică da sau nu"
+
+#. hud.gd list of keys
+msgid "Walk"
+msgstr "Mergi"
 
 #. hud.gd list of keys
 msgid "Seed: throw"
@@ -1423,20 +1515,12 @@ msgid "Seed: slam"
 msgstr "Sâmbure: izbește"
 
 #. hud.gd list of keys
-msgid "Call the seed"
-msgstr "Cheamă sâmburele"
-
-#. hud.gd list of keys
 msgid "Bow: fly there"
 msgstr "Arc: zboară acolo"
 
 #. hud.gd list of keys
 msgid "Bow: pull it here"
 msgstr "Arc: trage încoace"
-
-#. hud.gd list of keys
-msgid "Seed or bow"
-msgstr "Sâmbure sau arc"
 
 #. hud.gd list of keys
 msgid "Pause"

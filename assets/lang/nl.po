@@ -274,6 +274,10 @@ msgstr "pit"
 msgid "grab the tail!"
 msgstr "pak de staart!"
 
+#. story.gd MARK_STRING
+msgid "string here"
+msgstr "touw hier"
+
 #. story.gd LIME
 msgid "lime"
 msgstr "limoen"
@@ -671,8 +675,8 @@ msgid "Now! {swap} Seed at its head"
 msgstr "Nu! {swap} De pit, op haar kop"
 
 #. story.gd PERCHED_SEED
-msgid "{swap} Bow! Lure it down"
-msgstr "{swap} De boog! Lok haar omlaag"
+msgid "{swap} Take your bow"
+msgstr "{swap} Pak je boog"
 
 #. story.gd TIRED
 msgid "It is tired. Now!"
@@ -691,12 +695,12 @@ msgid "Get your seed!"
 msgstr "Pak je pit!"
 
 #. story.gd PERCHED
-msgid "{use} Lure it down with the string"
-msgstr "{use} Lok haar omlaag met het touw"
+msgid "Tap {use} String on the floor"
+msgstr "Tik {use} Touw op de vloer"
 
 #. story.gd STRING_BAIT
-msgid "It saw the string!"
-msgstr "Ze heeft het touw gezien!"
+msgid "It saw the string! Step back"
+msgstr "Ze heeft het touw gezien! Achteruit"
 
 #. story.gd FELL_FOR_IT
 msgid "Headfirst. Every time."
@@ -705,6 +709,14 @@ msgstr "Met haar kop vooruit. Elke keer."
 #. story.gd FRESH
 msgid "Going brown! Find lime"
 msgstr "Je wordt bruin! Zoek limoen"
+
+#. story.gd STRING_LESSON
+msgid "Too high up for a seed."
+msgstr "Te hoog voor een pit."
+
+#. story.gd STRING_LESSON
+msgid "But no cat can say no to string."
+msgstr "Maar geen enkele kat kan nee zeggen tegen touw."
 
 #. story.gd PHASE_2
 msgid "It wants a better view."
@@ -1295,6 +1307,14 @@ msgid "Main menu"
 msgstr "Hoofdmenu"
 
 #. menu_ui.gd
+msgid "Keys"
+msgstr "Toetsen"
+
+#. menu_ui.gd
+msgid "Reset all"
+msgstr "Alles resetten"
+
+#. menu_ui.gd
 msgid "Everything"
 msgstr "Alles"
 
@@ -1347,8 +1367,8 @@ msgid "Graphics"
 msgstr "Beeldkwaliteit"
 
 #. menu_ui.gd
-msgid "Reset all"
-msgstr "Alles resetten"
+msgid "Camera follows him"
+msgstr "Camera volgt hem"
 
 #. menu_ui.gd
 msgid "Restart from here"
@@ -1361,6 +1381,18 @@ msgstr "schrijf een naam"
 #. menu_ui.gd
 msgid "not built yet"
 msgstr "nog niet gebouwd"
+
+#. menu_ui.gd
+msgid "Mouse and keyboard"
+msgstr "Muis en toetsenbord"
+
+#. menu_ui.gd
+msgid "Only the keyboard"
+msgstr "Alleen toetsenbord"
+
+#. menu_ui.gd
+msgid "press a key"
+msgstr "druk op een toets"
 
 #. menu_ui.gd
 msgid "Low"
@@ -1402,17 +1434,77 @@ msgstr "hier"
 msgid "so far"
 msgstr "tot nu toe"
 
-#. hud.gd list of keys
-msgid "Walk"
-msgstr "Lopen"
+#. controls.gd, list of keys
+msgid "Walk forward"
+msgstr "Vooruit lopen"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
+msgid "Walk back"
+msgstr "Achteruit lopen"
+
+#. controls.gd, list of keys
+msgid "Walk left"
+msgstr "Naar links lopen"
+
+#. controls.gd, list of keys
+msgid "Walk right"
+msgstr "Naar rechts lopen"
+
+#. controls.gd, list of keys
 msgid "Jump"
 msgstr "Springen"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
 msgid "Dash"
 msgstr "Sprint"
+
+#. controls.gd, list of keys
+msgid "Slam, tiptoe"
+msgstr "Stampen, sluipen"
+
+#. controls.gd, list of keys
+msgid "Call the seed"
+msgstr "Roep de pit"
+
+#. controls.gd, list of keys
+msgid "Seed or bow"
+msgstr "Pit of boog"
+
+#. controls.gd, list of keys
+msgid "Throw, fly there"
+msgstr "Gooien, erheen vliegen"
+
+#. controls.gd, list of keys
+msgid "Slam, pull it here"
+msgstr "Stampen, hierheen trekken"
+
+#. controls.gd, list of keys
+msgid "Look up"
+msgstr "Omhoog kijken"
+
+#. controls.gd, list of keys
+msgid "Look down"
+msgstr "Omlaag kijken"
+
+#. controls.gd, list of keys
+msgid "Look left"
+msgstr "Links kijken"
+
+#. controls.gd, list of keys
+msgid "Look right"
+msgstr "Rechts kijken"
+
+#. controls.gd, list of keys
+msgid "Next line"
+msgstr "Volgende regel"
+
+#. controls.gd, list of keys
+msgid "Music on or off"
+msgstr "Muziek aan of uit"
+
+#. hud.gd list of keys
+msgid "Walk"
+msgstr "Lopen"
 
 #. hud.gd list of keys
 msgid "Seed: throw"
@@ -1423,20 +1515,12 @@ msgid "Seed: slam"
 msgstr "Pit: stampen"
 
 #. hud.gd list of keys
-msgid "Call the seed"
-msgstr "Roep de pit"
-
-#. hud.gd list of keys
 msgid "Bow: fly there"
 msgstr "Boog: vlieg erheen"
 
 #. hud.gd list of keys
 msgid "Bow: pull it here"
 msgstr "Boog: trek het hierheen"
-
-#. hud.gd list of keys
-msgid "Seed or bow"
-msgstr "Pit of boog"
 
 #. hud.gd list of keys
 msgid "Pause"

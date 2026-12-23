@@ -88,6 +88,14 @@ static func paint(c: Control, name: String, look: String, size: Vector2, at := V
 	c.draw_string(big, Vector2(0, size.y * 0.5 + 80 * k), below, HORIZONTAL_ALIGNMENT_CENTER, size.x, Ui.fit(big, below, int(30 * k), 196.0 * k), l[2])
 
 
+## The knife went right through his sticker, and through his name. This is the half that is left on
+## one of the two: at the edge, where it was cut. `material` needs the picture of a whole one.
+static func half(g: VoxelGrid, voxel: float, origin: Vector3, mine: bool, material: StandardMaterial3D) -> ArrayMesh:
+	material.uv1_scale = Vector3(0.5, 1, 1)
+	material.uv1_offset = Vector3(0.0 if mine else 0.5, 0, 0)
+	return patch(g, voxel, origin, Vector2(8.6 if mine else g.nx - 9.6, 21.0), Vector2(12.0, 15.5))
+
+
 ## A mesh that lies on the back of a voxel body like paper. `middle` and `size` in voxels.
 static func patch(g: VoxelGrid, voxel: float, origin: Vector3, middle: Vector2, size: Vector2) -> ArrayMesh:
 	var nx := 13

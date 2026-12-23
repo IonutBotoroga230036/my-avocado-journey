@@ -90,15 +90,23 @@ def hand_flat():
 @part
 def hand_hold():
     """Curved around something as big as an avocado. It sits in front of the palm."""
-    m = Model(20, 25, 18); m.box(1, 10, 0, 14, 21, 5, SKIN); m.box(3, 21, 0, 12, 25, 5, SKIN)
-    for i, (x, low) in enumerate(((1, 3), (4, 1), (8, 1), (11, 4))): m.box(x, low + 3, 0, x + 3, 12, 4, SKIN); m.box(x, low, 2, x + 3, low + 4, 7, SKIN); m.box(x, low, 6, x + 3, low + 3, 9, SKIN); m.box(x, low - 0, 8, x + 3, low + 1, 10, NAIL)
-    m.line((12, 17, 3), (15, 14, 9), 2.1, SKIN); m.line((15, 14, 9), (13, 9, 14), 1.9, SKIN); m.box(11, 7, 14, 14, 9, 16, NAIL); m.speckle(SKIN, SKIN2, .08); return m
+    m = Model(22, 29, 20); m.box(1, 14, 0, 14, 25, 5, SKIN); m.box(3, 25, 0, 12, 29, 5, SKIN)
+    for x, out, low in ((2.6, -.9, 1.6), (5.9, -.3, .2), (9.3, .3, .2), (12.5, .9, 1.8)):  # four fingers, three bones each
+        p = [(x, 15, 2.6), (x + out * .4, 10, 2.8), (x + out, 5.4 + low * .4, 5.2), (x + out * 1.2, 2.4 + low, 9.4)]
+        for i in range(3): m.line(p[i], p[i + 1], 1.75 - i * .12, SKIN)
+        m.line((p[3][0], p[3][1] - 1.3, p[3][2] - .6), (p[3][0], p[3][1] - 1.1, p[3][2] + .9), .9, NAIL)
+    for i, (q, r) in enumerate((((12.0, 22, 3), (17.0, 17.6, 7.0)), ((17.0, 17.6, 7.0), (16.4, 12.6, 12.6)))): m.line(q, r, 2.15 - i * .3, SKIN)
+    m.line((17.8, 12.6, 12.2), (17.6, 11.6, 13.4), 1.0, NAIL); m.speckle(SKIN, SKIN2, .08); return m
 @part
 def hand_fist():
     """Around a handle that points to +x."""
-    m = Model(16, 22, 15); m.box(1, 6, 1, 14, 18, 7, SKIN); m.box(3, 18, 1, 12, 22, 7, SKIN)
-    for i, x in enumerate((1, 4, 8, 11)): m.box(x, 4, 3, x + 3, 9, 12, SKIN); m.box(x, 6, 9, x + 3, 13, 13, SKIN); m.box(x, 12, 9, x + 3, 13, 14, NAIL)
-    m.line((12, 15, 7), (6, 14, 12), 1.9, SKIN); m.box(3, 13, 12, 5, 16, 14, NAIL); m.speckle(SKIN, SKIN2, .08); m.paint((np.isin(m.X.astype(int), (4, 7, 11))) & (m.Z > 8), SKIN2); return m
+    m = Model(17, 24, 17)
+    m.ball(7.5, 15, 4.4, 7.0, 8.6, 3.9, SKIN); m.box(2, 12, 1, 13, 19, 6, SKIN); m.box(3, 19, 1, 12, 24, 7, SKIN)
+    for x, y in ((2.4, 9.2), (5.8, 8.4), (9.3, 8.4), (12.6, 9.4)):  # knuckle, over the handle, and back to the palm
+        p = [(x, y, 2.9), (x, y - 3.6, 5.6), (x, y - 3.2, 10.4), (x, y + 1.6, 12.8), (x, y + 4.4, 11.2)]
+        for i in range(4): m.line(p[i], p[i + 1], 1.85 if i else 2.0, SKIN)
+        m.paint((np.abs(m.X - x - 1.72) < .5) & (m.Y < y + 1.5) & (m.X < 14), SKIN2)  # the line between two fingers
+    m.line((13.0, 17, 7), (13.2, 14.6, 12.4), 2.0, SKIN); m.line((13.2, 14.6, 12.4), (8.0, 14.4, 14.2), 1.8, SKIN); m.box(6, 14, 14, 9, 16, 16, NAIL); m.speckle(SKIN, SKIN2, .06); return m
 
 
 # ------------------------------------------------------------ the face. Small parts, so it can move

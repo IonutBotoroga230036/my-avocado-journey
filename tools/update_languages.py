@@ -51,10 +51,12 @@ def everything():
     for look, line in re.findall(r'^\t"(\w+)": (\{.*\}),$', s, re.M):
         for key in ("top", "bottom", "where"): add(re.search(r'"%s": "([^"]*)"' % key, line).group(1), "sticker.gd %s, %s" % (look, "hint" if key == "where" else key + " of the sticker, short!"))
     menu = open(os.path.join(ROOT, "scripts/game/menu_ui.gd"), encoding="utf-8").read()
-    for t in re.findall(r'(?:_button|_title|_slider|_toggle|_choice)\(\w+, "([^"]+)"', menu) + re.findall(r'"([^"]+)" if Game\.overripe else "([^"]+)"', menu) + re.findall(r'tr\("([^"]+)"\)', menu) + re.findall(r'\["([A-Z]\w+)", "([A-Z]\w+)"(?:, "([A-Z]\w+)")?\]', menu):
+    for t in re.findall(r'(?:_button|_title|_name|_slider|_toggle|_choice)\(\w+, "([^"]+)"', menu) + re.findall(r'"([^"]+)" if Game\.overripe else "([^"]+)"', menu) + re.findall(r'tr\("([^"]+)"\)', menu) + re.findall(r'\["([A-Z]\w+)", "([A-Z]\w+)"(?:, "([A-Z]\w+)")?\]', menu):
         for one in ([t] if isinstance(t, str) else t): add(one, "menu_ui.gd")
     for path in glob.glob(os.path.join(ROOT, "scripts/**/*.gd"), recursive=True):
         for t in re.findall(r'\btr\("([^"]+)"\)', open(path, encoding="utf-8").read()): add(t, os.path.basename(path))
+    keys = open(os.path.join(ROOT, "scripts/game/controls.gd"), encoding="utf-8").read(); keys = keys[keys.index("const LIST"):]; keys = keys[:keys.index("]]")]
+    for t in re.findall(r'\["\w+", "([^"]+)"', keys): add(t, "controls.gd, list of keys")
     hud = open(os.path.join(ROOT, "scripts/game/hud.gd"), encoding="utf-8").read(); rows = hud[hud.index("func _draw_help"):]; rows = rows[:rows.index("]]")]
     for t in re.findall(r'\["([^"]+)", "\{', rows): add(t, "hud.gd list of keys")
     return all

@@ -29,6 +29,8 @@ var _high := 100.0
 var _trauma := 0.0
 var _time := 0.0
 var _look_wait := 0
+var _turning := 0.0  ## how long he has been looking around with keys
+var _by_hand := 0.0  ## seconds since he moved the camera himself
 var _in_the_way := {}
 
 
@@ -46,7 +48,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and active:
 		var m := (event as InputEventMouseMotion).screen_relative * mouse_speed * float(Save.read("controls", "mouse")) * lerpf(1.0, 0.65, zoom)
 		yaw -= m.x
+		_by_hand = 0.0
 		pitch = clampf(pitch - m.y * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, highest_look)
+
+
+## Turns slowly until it looks where he walks. When he comes straight towards it, it waits.
+func _fall_in_behind(delta: float) -> void:
+	var body := target as CharacterBody3D
+	if body == null or zoom > 0.0:
+		return
+	var way := Vector2(body.velocity.x, body.velocity.z)
+	if way.length() < 1.5:
+		return
+	var off := wrapf(atan2(-way.x, -way.y) - yaw, -PI, PI)
+	if absf(off) < 2.5:
+		yaw += off * (1.0 - exp(-1.3 * delta)) * clampf(way.length() / 7.0, 0.0, 1.0)
 
 
 func shake(amount: float) -> void:
@@ -91,8 +107,15 @@ func _process(delta: float) -> void:
 		return
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	stick *= float(Save.read("controls", "stick"))
+	_by_hand = 0.0 if stick.length() > 0.05 else _by_hand + delta
+	if not Prompt.pad:  # a key is all or nothing, so it starts slowly
+		_turning = _turning + delta if stick.length() > 0.05 else 0.0
+		stick *= lerpf(0.22, 0.85, smoothstep(0.0, 0.7, _turning))
 	yaw -= stick.x * stick_speed * delta * lerpf(1.0, 0.6, zoom)
 	pitch = clampf(pitch - stick.y * stick_speed * 0.75 * delta * (-1.0 if invert_y or Save.read("controls", "invert_y") else 1.0), -1.25, highest_look)
+
+	if Save.read("controls", "follow") and _by_hand > 0.8:
+		_fall_in_behind(delta)
 
 	var want := target.get_global_transform_interpolated().origin + Vector3.UP * height
 	_pivot.x = want.x

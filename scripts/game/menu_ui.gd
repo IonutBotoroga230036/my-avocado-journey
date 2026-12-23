@@ -1,6 +1,6 @@
 class_name MenuUi
 extends CanvasLayer
-## Main menu, pause menu, chapter list and settings. One panel, several pages.
+## Main menu, pause menu, chapter list, settings and keys. One panel, several pages.
 
 signal turned(page: String)
 signal dressed(look: String)  ## he puts on another sticker
@@ -13,6 +13,9 @@ var _root: Control
 var _page: Control
 var _where := ""
 var _from := ""  ## the page the list of languages was opened from
+var _asking := ""  ## the next key he presses is for this
+var _asked: Button
+var _sets: Array[Button] = []  ## mouse and keyboard, only the keyboard
 
 
 func _ready() -> void:
@@ -36,6 +39,7 @@ func open(page: String) -> void:
 		_from = _where
 	visible = true
 	_where = page
+	_asking = ""
 	turned.emit(page)
 	if _page:
 		_page.queue_free()
@@ -45,6 +49,7 @@ func open(page: String) -> void:
 		"pause": _show_pause()
 		"chapters": _show_chapters()
 		"settings": _show_settings()
+		"keys": _show_keys()
 		"name": _show_name()
 		"stickers": _show_stickers()
 		"overripe": _show_overripe()
@@ -62,6 +67,9 @@ func close() -> void:
 func back() -> bool:
 	if _where == "language" and _from != "":
 		open(_from)
+		return true
+	if _where == "keys":
+		open("settings")
 		return true
 	if _where in ["settings", "chapters", "name", "stickers", "overripe", "language"]:
 		open(home)
@@ -334,11 +342,13 @@ func _show_settings() -> void:
 	list.add_child(row)
 	_title(row, "Settings", 52)
 	(row.get_child(0) as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(row, "Keys", func() -> void: open("keys"))
 	_button(row, "Reset all", func() -> void:
 		for section in ["audio", "controls", "video", "game"]:
 			for key: String in Save.DEFAULTS[section]:
 				if key != "language":
 					Save.write(section, key, Save.DEFAULTS[section][key])
+		Controls.apply()
 		open("settings"))
 	var out := _button(row, "Back", back)
 	var panel := PanelContainer.new()
@@ -368,6 +378,102 @@ func _show_settings() -> void:
 	_toggle(grid, "Full screen", "video", "fullscreen")
 	_choice(grid, "Graphics", "video", "quality", QUALITY)
 	out.grab_focus.call_deferred()
+
+
+# --- keys -----------------------------------------------------------------------------
+
+## Every key can be changed: click it, then press another one.
+func _show_keys() -> void:
+	var list := _column(false, 1000)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	list.add_child(row)
+	_title(row, "Keys", 52)
+	(row.get_child(0) as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sets.clear()
+	for one: Array in [[tr("Mouse and keyboard"), {}], [tr("Only the keyboard"), Controls.ONE_KEYBOARD]]:
+		var b := _button(row, one[0], func() -> void:
+			Controls.use_set(one[1])
+			open("keys"))
+		b.toggle_mode = true
+		b.set_pressed_no_signal(Controls.is_set(one[1]))
+		_sets.append(b)
+	var out := _button(row, "Back", back)
+	var panel := PanelContainer.new()
+	list.add_child(panel)
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 22)
+	grid.add_theme_constant_override("v_separation", 8)
+	panel.add_child(grid)
+	var half := ceili(Controls.LIST.size() / 2.0)
+	for i in half * 2:
+		var n := i / 2 + (half if i % 2 else 0)
+		if n >= Controls.LIST.size():
+			grid.add_child(Control.new())
+			grid.add_child(Control.new())
+		else:
+			_key_button(grid, Controls.LIST[n][0], Controls.LIST[n][1])
+	_name(grid, "Camera follows him")
+	var follow := Button.new()
+	follow.text = "On" if Save.read("controls", "follow") else "Off"
+	follow.mouse_entered.connect(follow.grab_focus)
+	follow.pressed.connect(func() -> void:
+		Save.write("controls", "follow", not Save.read("controls", "follow"))
+		follow.text = "On" if Save.read("controls", "follow") else "Off"
+		Sfx.play("ui"))
+	grid.add_child(follow)
+	out.grab_focus.call_deferred()
+
+
+func _key_button(grid: Node, action: String, text: String) -> void:
+	_name(grid, text)
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(190, 42)
+	b.set_meta("action", action)
+	b.mouse_entered.connect(b.grab_focus)
+	b.focus_entered.connect(func() -> void: Sfx.play("ui", 0.25, 1.4))
+	b.pressed.connect(func() -> void:
+		Sfx.play("ui")
+		if _asking != "":
+			_asked.queue_redraw()
+		_asking = action
+		_asked = b
+		b.queue_redraw())
+	b.draw.connect(func() -> void:
+		if _asking == action:
+			var words := tr("press a key")
+			b.draw_string(Ui.BOLD, Vector2(0, b.size.y * 0.5 + 8), words, HORIZONTAL_ALIGNMENT_CENTER, b.size.x, Ui.fit(Ui.BOLD, words, 24, b.size.x - 20.0), Ui.RUST)
+			return
+		var look := Controls.look_of(action)
+		if look == "":
+			return
+		var k := 0.70
+		Prompt.draw(b, [[look]], Vector2((b.size.x - Prompt.width([[look]], k)) * 0.5, b.size.y * 0.5 + 1.0), k))
+	grid.add_child(b)
+
+
+## Waiting for a key: the next one is it. Esc leaves everything as it was.
+func _input(event: InputEvent) -> void:
+	if _asking == "" or not visible or not event.is_pressed() or event.is_echo():
+		return
+	var code := 0
+	if event is InputEventKey:
+		code = (event as InputEventKey).physical_keycode
+	elif event is InputEventMouseButton and not (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
+		code = -(event as InputEventMouseButton).button_index
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	var action := _asking
+	_asking = ""
+	if code != KEY_ESCAPE and code != 0:
+		Controls.change(action, code)
+		Sfx.play("stick", 0.7, 1.2)
+		for i in _sets.size():
+			_sets[i].set_pressed_no_signal(Controls.is_set([{}, Controls.ONE_KEYBOARD][i]))
+	for b in _page.find_children("*", "Button", true, false):
+		(b as Button).queue_redraw()
 
 
 func _name(grid: Node, text: String) -> void:

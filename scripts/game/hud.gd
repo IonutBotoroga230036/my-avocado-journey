@@ -9,6 +9,7 @@ const GREEN := Color(0.55, 0.78, 0.27)
 const ROT := Color(0.42, 0.26, 0.13)
 const SEED_COLOR := Color(1.0, 0.62, 0.22)
 const DANGER := Color(0.95, 0.30, 0.22)
+const HINT_STAYS := 1.3  ## seconds a new tip is shown big before it goes to its corner
 
 var hero: Avocado
 var seed_body: Seed
@@ -32,6 +33,7 @@ var _flash := 0.0
 var _hint := ""
 var _hint_time := 0.0
 var _hint_in := 0.0
+var _hint_age := 0.0  ## seconds since this one was new
 var _subtitle := ""
 var _letters := 0.0
 var _speaker := ""
@@ -201,6 +203,7 @@ func hint(text: String, seconds := 4.0) -> void:
 	var line := _fill(text)
 	if line != _hint or _hint_time <= 0.0:
 		Sfx.play("ui", 0.35, 1.35)
+		_hint_age = 0.0
 	_hint = line
 	_hint_time = seconds
 	_hint_in = 0.0
@@ -216,6 +219,10 @@ func _input(event: InputEvent) -> void:
 		Prompt.pad = true
 	elif event is InputEventKey or event is InputEventMouseButton:
 		Prompt.pad = false
+
+
+func is_hinting(text: String) -> bool:
+	return _hint_time > 0.0 and _hint == _fill(text)
 
 
 func clear_hint() -> void:
@@ -373,6 +380,7 @@ func _process(delta: float) -> void:
 	_look_time -= delta
 	_empty -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
+	_hint_age += delta
 	_letters += delta * 34.0
 	_mumble -= delta
 	if _speaker != "" and _letters < _subtitle.length() and _mumble <= 0.0:
@@ -833,22 +841,23 @@ func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
 	_paper.draw_colored_polygon([e + dir * 18, e - dir * 7 + side * 13, e - dir * 7 - side * 13], color)
 
 
-## Jumps up, flashes, and keeps pressing its own key until he does it.
+## Jumps up big in the middle, where the eyes are, and then flies to its corner. There it keeps
+## pressing its own key until he does it.
 func _draw_hint(s: Vector2) -> void:
 	var fresh := (1.0 - _hint_in) * (1.0 - _hint_in)
 	var a := clampf(_hint_time * 3.0, 0.0, 1.0) * clampf(_hint_in * 4.0, 0.0, 1.0)
 	var line := Prompt.cut(_hint)
-	var corner := int(Save.read("game", "tips")) == 1
-	var k := 0.76 if corner else 1.1
-	k *= minf(1.0, s.x * (0.32 if corner else 0.60) / maxf(Prompt.width(line, k), 1.0)) * (1.0 + 0.25 * fresh)
+	var home := smoothstep(HINT_STAYS, HINT_STAYS + 0.4, _hint_age) if int(Save.read("game", "tips")) == 1 else 0.0
+	var big := 1.1 * minf(1.0, s.x * 0.60 / maxf(Prompt.width(line, 1.1), 1.0))
+	var small := 0.76 * minf(1.0, s.x * 0.32 / maxf(Prompt.width(line, 0.76), 1.0))
+	var k := lerpf(big, small, home) * (1.0 + 0.25 * fresh)
 	var wide := Prompt.width(line, k)
 	var beat := fposmod(_time * 0.75, 1.0)
 	var push := smoothstep(0.45, 0.58, beat) * (1.0 - smoothstep(0.80, 0.93, beat))
 	var middle := Vector2(s.x * 0.5, s.y * 0.80)
-	if corner:
-		middle = Vector2(62.0 + wide * 0.5, 74.0)
-	elif _subtitle != "":  # somebody is talking down there
+	if _subtitle != "":  # somebody is talking down there
 		middle.y = minf(middle.y, _caption.position.y - 58.0)
+	middle = middle.lerp(Vector2(62.0 + wide * 0.5, 74.0), home)
 	var box := Rect2(middle - Vector2(wide * 0.5 + 28.0, 44.0 * k), Vector2(wide + 56.0, 86.0 * k))
 	_paper.draw_rect(box, Color(INK.lerp(SEED_COLOR, fresh), 0.72 * a))
 	_paper.draw_rect(Rect2(box.position.x, box.end.y - 5.0, box.size.x, 5.0), Color(SEED_COLOR, a))

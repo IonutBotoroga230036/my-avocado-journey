@@ -8,11 +8,26 @@ const HER_PLACE := Vector3(13.4, 0, 7.9)  ## where she unpacks, on Tuesday
 const BAG_PLACE := Vector3(14.6, TABLE, 2.4)
 const COOK_PLACE := Vector3(14.6, 0, -7.3)  ## where she makes breakfast, on Wednesday
 const BOARD_PLACE := Vector3(14.9, TABLE, -2.5)
+const CHOP := Vector3(12.65, 9.95, -2.4)  ## where the handle of the knife is when the blade is through
+const MIDDLE := Vector3(14.5, 9.97, -2.4)  ## of the avocado, on the board
+const MIDDLE_OF_HIM := Vector3(0, 0.57, -0.075)  ## of the cut side of a half, seen from its feet
+const GROWN := 1.52  ## in here the halves are as big as the whole one was
 const SHELF := Vector3(-31.2, 14.4, -27.2)  ## inside the fridge
 const DRAWER := Vector3(-31.4, 1.65, -27.1)
 const DARK := Color(0.02, 0.02, 0.03)
 const HINGE_OPEN := Vector3(-36.6, 0, -24.75)
 const HINGE_SHUT := Vector3(-36.35, 0, -24.35)
+
+## How her right hand can hold something: where the fingers point and where the palm looks, from her
+## point of view (+z is in front of her, +x is her left). The left hand is the mirror image.
+const GRIPS := {
+	"plate": [Vector3(0.20, 0.58, 0.80), Vector3(0.0, 0.80, -0.60)],  # he stands in it, and she can look at him
+	"glass": [Vector3(0.35, 0.05, 1.0), Vector3(1.0, 0.1, -0.35)],  # around something, from the side
+	"claw": [Vector3(0.10, -0.50, 0.85), Vector3(0.0, -0.85, -0.50)],  # from above
+	"knife": [Vector3(0.0, -0.95, 0.30), Vector3(0.0, -0.30, -0.95)],  # around a handle, the blade points to her left
+	"knife_up": [Vector3(0.40, -0.86, 0.30), Vector3(0.13, -0.27, -0.94)],  # the same, just before
+	"pat": [Vector3(0.10, -0.12, 1.0), Vector3(0.0, -1.0, -0.12)],
+	"slice": [Vector3(0.80, 0.30, -0.25), Vector3(-0.20, 0.90, 0.35)]}  # under a slice of toast, on its way to her mouth
 
 static var first := 0  ## for tests: only play some of the scenes
 static var last := 9
@@ -32,9 +47,12 @@ var _bitten: Node3D
 var _lemon: Array[Node3D] = []  ## asleep, awake
 var _evening: Array[OmniLight3D] = []
 var _bulb: OmniLight3D  ## on the shelf where the camera is
+var _near: OmniLight3D  ## so we can read his name in the shadow of her head
 var _cat_goal := Vector3.INF
 var _cat_speed := 0.0
 var _slippers := false
+var _door_hand := false  ## her left hand is on the fridge door
+var _hand_moves: Array[Tween] = [null, null]
 
 
 func _setup() -> void:
@@ -80,6 +98,10 @@ func _setup() -> void:
 		l.visible = false
 		add_child(l)
 		_evening.append(l)
+	_near = _evening[0].duplicate()
+	_near.light_energy = 1.7
+	_near.omni_range = 7.0
+	add_child(_near)
 
 
 ## In here the fridge gets other food in it, with room for an avocado and a camera.
@@ -184,12 +206,15 @@ func _wake_him_up() -> void:
 
 
 ## Plays `what` with a number that goes from 0 to 1.
-func _move(what: Callable, seconds: float, ease_type := Tween.EASE_IN_OUT, trans := Tween.TRANS_CUBIC) -> void:
+func _move(what: Callable, seconds: float, ease_type := Tween.EASE_IN_OUT, trans := Tween.TRANS_CUBIC) -> Tween:
 	what.call(0.0)
-	create_tween().tween_method(what, 0.0, 1.0, seconds).set_trans(trans).set_ease(ease_type)
+	var t := create_tween()
+	t.tween_method(what, 0.0, 1.0, seconds).set_trans(trans).set_ease(ease_type)
+	return t
 
 
 func _cut(from: Vector3, look: Vector3, fov: float, sharp := 0.0, near := 0.0) -> void:
+	mom.head.visible = true
 	_camera(from, look, fov)
 	_focus(sharp if sharp > 0.0 else from.distance_to(look), near)
 
@@ -215,29 +240,77 @@ func _send_cat(to: Vector3, pace: float) -> void:
 	_cat_speed = pace
 
 
-## A hand goes there in so many seconds.
-func _hand(side: int, to: Vector3, seconds: float, palm := Vector3.INF, ease_type := Tween.EASE_IN_OUT) -> void:
-	mom.keep[side] = null
-	var from := mom.hand_at[side] if mom.reach[side] > 0.5 else mom.palm_place(side)
-	var before := mom.palm[side]
-	var weight := mom.reach[side]
-	_move(func(k: float) -> void:
-		mom.hand_at[side] = from.lerp(to, k)
-		mom.reach[side] = maxf(weight, minf(k * 2.0, 1.0))
-		if palm != Vector3.INF:
-			mom.palm[side] = before.lerp(palm, k), seconds, ease_type)
+## The hand is there and holds something like this. No time passes.
+func _hand_is(side: int, how: String, at: Vector3, shape := "") -> void:
+	var turn := _turned(side, how)
+	_let_go_of(side)
+	mom.reach[side] = 1.0
+	mom.hand_at[side] = at
+	mom.fingers[side] = -turn.y
+	mom.palm[side] = turn.z
+	if shape != "":
+		mom.shape_hand(side, shape)
+	mom.step(0.0)  # right now, so whatever she gets in this hand is in the right place
+
+
+## The hand goes there in so many seconds, and turns on the way.
+func _hand_to(side: int, how: String, at: Vector3, seconds: float, ease_type := Tween.EASE_IN_OUT) -> void:
+	_let_go_of(side)
+	var from := mom.palm_place(side)
+	var now := (mom.global_basis.inverse() * mom._hands[side].global_basis).orthonormalized().get_rotation_quaternion()
+	var then := _turned(side, how).get_rotation_quaternion()
+	mom.reach[side] = 1.0
+	_hand_moves[side] = _move(func(k: float) -> void:
+		var turn := Basis(now.slerp(then, k))
+		mom.hand_at[side] = from.lerp(at, k)
+		mom.fingers[side] = -turn.y
+		mom.palm[side] = turn.z, seconds, ease_type)
 	await _wait(seconds)
+
+
+## Whatever this hand was doing, it stops.
+func _let_go_of(side: int) -> void:
+	mom.keep[side] = null
+	if _hand_moves[side]:
+		_hand_moves[side].kill()
+
+
+func _turned(side: int, how: String) -> Basis:
+	var flip := Vector3(1.0 if side == 0 else -1.0, 1, 1)
+	return mom._hanging((GRIPS[how][0] as Vector3) * flip, (GRIPS[how][1] as Vector3) * flip)
+
+
+## Which way her palm looks, in the room.
+func _palm_way(side: int, how: String) -> Vector3:
+	return mom.global_basis.orthonormalized() * _turned(side, how).z
 
 
 ## The hand has done its work and hangs down again.
 func _drop_hand(side: int, seconds := 0.7) -> void:
-	mom.keep[side] = null
+	_let_go_of(side)
 	mom.shape_hand(side, "flat")
 	var from := mom.reach[side]
-	_move(func(k: float) -> void: mom.reach[side] = lerpf(from, 0.0, k), seconds)
+	_hand_moves[side] = _move(func(k: float) -> void:
+		mom.reach[side] = lerpf(from, 0.0, k)
+		if k >= 1.0:
+			mom.fingers[side] = Vector3.ZERO, seconds)
 
 
-## 0 is shut, 1 is wide open.
+## From now on this goes where her hand goes, but it keeps its own direction. `by` is how far it is
+## from the middle of her hand.
+func _give(what: Node3D, side: int, turn: Basis, by: Vector3) -> Array:
+	_take_away(what)
+	var h := [what, side, turn, by]
+	_held.append(h)
+	what.global_transform = Transform3D(turn, mom.palm_place(side) + by)
+	return h
+
+
+func _take_away(what: Node3D) -> void:
+	_held = _held.filter(func(h: Array) -> bool: return h[0] != what)
+
+
+## 0 is shut, 1 is wide open. When one of her hands is on it, that hand comes along.
 func _open_door(k: float) -> void:
 	var door := kitchen.body("FridgeDoor")
 	if door == null:
@@ -245,10 +318,18 @@ func _open_door(k: float) -> void:
 	door.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var hinge := HINGE_SHUT.lerp(HINGE_OPEN, k)
 	var turn := lerpf(PI, PI * 0.5, k)
-	door.global_transform = Transform3D(Basis(Vector3.UP, turn), hinge + Vector3(sin(turn - PI * 0.5), 0, cos(turn - PI * 0.5)) * 4.35 * Vector3(1, 1, 1))
+	var way := Vector3(sin(turn - PI * 0.5), 0, cos(turn - PI * 0.5))
+	door.global_transform = Transform3D(Basis(Vector3.UP, turn), hinge + way * 4.35)
 	var light := kitchen.get_node("Light/FridgeLight") as Light3D
 	light.visible = k > 0.12
 	_bulb.light_energy = 1.6 if k > 0.12 else 0.0
+	if _door_hand:
+		var her := mom.global_basis.orthonormalized().inverse()
+		mom.keep[1] = null
+		mom.reach[1] = 1.0
+		mom.hand_at[1] = hinge + way * 8.55 + Vector3.UP * (14.2 - mom.crouch * 4.4)
+		mom.fingers[1] = her * (way.rotated(Vector3.UP, PI * 0.5) + Vector3.UP * 0.2)
+		mom.palm[1] = her * -way
 
 
 # --- Tuesday -------------------------------------------------------------------------
@@ -342,42 +423,56 @@ func _not_yet() -> void:
 	mom.humming = false
 	mom.look_at_point = avo.global_position
 	mom.lean = 0.12
-	_cut(avo.global_position + Vector3(-2.2, 0.8, -4.6), avo.global_position + Vector3(0, 0.25, 0), 40.0)
+	var at := avo.global_position
+	_cut(at + Vector3(-2.2, 0.8, -4.6), at + Vector3(0, 0.25, 0), 40.0)
 	hud.say("")
-	_glide(avo.global_position + Vector3(-1.7, 0.7, -4.0), avo.global_position + Vector3(0, 0.2, 0), 2.4, 38.0)
-	await _wait(1.0)
+	_glide(at + Vector3(-1.9, 1.0, -4.5), at + Vector3(0, 0.55, 0), 2.0, 40.0)
+	await _wait(0.7)
 	if _skip: return
 	# Him. Out of all the things in there.
+	mom.elbow[0] = Vector3(-1.0, -0.2, -0.3)
+	var top := at - _palm_way(0, "claw") * 0.5
+	await _hand_to(0, "claw", top + Vector3(0.0, 1.2, 0.5), 0.65)
+	if _skip: return
 	mom.shape_hand(0, "hold")
-	mom.elbow[0] = Vector3(-1.0, -0.8, 0.2)
-	await _hand(0, avo.global_position + Vector3(0.15, 0.25, 0.75), 0.9, Vector3(-0.1, 0.1, 1.0))
+	await _hand_to(0, "claw", top, 0.25)
 	if _skip: return
 	Sfx.play_at("crinkle", BAG_PLACE, 0.6)
-	avo.reparent(mom.grip[0], true)
-	var was := avo.transform
-	var held := Transform3D(Basis.from_euler(Vector3(0.0, PI, 0.0)), Vector3(0, 0.1, 0.35))
-	_move(func(k: float) -> void: avo.transform = was.interpolate_with(held, k), 0.8)
-	_hand(0, HER_PLACE + Vector3(2.0, 16.3, -4.2), 1.0, Vector3(-0.35, 0.05, 1.0))
-	mom.watch = avo
+	_give(avo, 0, avo.global_basis.orthonormalized(), at - top)
+	_hand_to(0, "claw", top + Vector3(-0.4, 3.6, 0.8), 0.9)
 	await _wait(0.55)
 	if _skip: return
-	_cut(Vector3(9.4, 17.4, -4.8), Vector3(14.2, 17.9, 5.2), 36.0, 9.5)
-	_glide(Vector3(9.8, 17.5, -3.8), Vector3(14.2, 17.9, 5.2), 6.0, 34.0)
-	await _wait(0.8)
+	# What she sees.
+	mom.elbow[0] = Vector3(-0.9, -1.0, -0.1)
+	_hand_is(0, "plate", Vector3(12.5, 16.3, 2.2), "hold")
+	mom.watch = avo
+	var held := _give(avo, 0, Basis(Vector3.RIGHT, -0.40) * Basis(Vector3.UP, PI + 0.08), _palm_way(0, "plate") * 0.44 + Vector3.UP * 0.16)
+	_look_at_him(3.0)
+	await _wait(0.5)
+	_say(Story.MOM_LABEL, Story.MOM)
+	await _wait(1.7)
+	if _skip: return
 	mom.brows = 1.0
 	mom.talking = true
-	_say(Story.MOM_LABEL, Story.MOM)
-	await _wait(1.0)
+	_look_at_her(3.0)
+	await _wait(0.7)
 	mom.talking = false
 	await _read()
 	if _skip: return
+	# One squeeze. That is how you can tell.
+	hud.say("")
 	mom.brows = -0.6
 	mom.mouth = Mom.Mouth.FLAT
-	hud.say("")
+	_look_at_him(1.4)
+	await _wait(0.35)
+	var turn: Basis = held[2]
 	for i in 2:
+		if _skip: return
 		Sfx.play("squeak", 0.4, 0.8 + i * 0.1)
-		_move(func(k: float) -> void: avo.scale = Vector3(1.0 - 0.12 * sin(k * PI), 1.0 + 0.06 * sin(k * PI), 1.0 - 0.12 * sin(k * PI)), 0.4)
+		_move(func(k: float) -> void: held[2] = turn * Basis.from_scale(Vector3(1.0 - 0.14 * sin(k * PI), 1.0 + 0.07 * sin(k * PI), 1.0 - 0.14 * sin(k * PI))), 0.4)
 		await _wait(0.5)
+	if _skip: return
+	_look_at_her(4.0)
 	mom.talking = true
 	_say(Story.MOM_NOT_YET, Story.MOM)
 	await _wait(0.8)
@@ -387,19 +482,40 @@ func _not_yet() -> void:
 	await _read()
 
 
+## With her eyes: he stands in her hand.
+func _look_at_him(seconds: float) -> void:
+	var at := avo.global_position
+	_near.position = at + Vector3(1.8, 2.6, 2.8)
+	_near.visible = true
+	_cut(at + Vector3(0.75, 3.0, 3.5), at + Vector3(0.05, 0.0, 0), 37.0)
+	mom.head.visible = false  # this is where the camera is
+	_glide(at + Vector3(0.6, 2.7, 3.2), at + Vector3(0.05, 0.02, 0), seconds, 36.0)
+
+
+## With his.
+func _look_at_her(seconds: float) -> void:
+	_near.visible = false
+	_cut(Vector3(8.6, 16.9, -4.8), Vector3(13.6, 17.8, 5.2), 37.0, 9.5)
+	_glide(Vector3(9.0, 17.0, -3.8), Vector3(13.6, 17.8, 5.2), seconds, 35.0)
+
+
 # --- into the fridge -----------------------------------------------------------------
 
 func _cold() -> void:
 	hud.say("")
 	await hud.fade(true, 0.2, DARK)
-	_open_door(0.0)
 	mom.position = Vector3(-31.2, 0, -18.2)
 	mom.rotation.y = PI
 	mom.lean = 0.42
 	mom.crouch = 0.22
 	mom.watch = avo
-	mom.palm[0] = Vector3(-0.1, 0.2, 1.0)
-	mom.hand_at[0] = Vector3(-29.8, 15.4, -22.6)
+	mom.elbow = [Vector3(-1.0, -0.4, 0.0), Vector3(1.0, -0.4, -0.7)]
+	mom.shape_hand(1, "hold")
+	_door_hand = true
+	_open_door(0.0)
+	var palm := _palm_way(0, "glass")
+	_hand_is(0, "glass", Vector3(-29.6, 15.6, -21.4), "hold")
+	_give(avo, 0, Basis(Vector3.UP, 0.25), palm * 0.32)
 	cat.position = Vector3(-24.0, 0, -14.0)
 	cat.rotation.y = PI * 0.3
 	_bulb.position = Vector3(-32.6, 16.7, -29.4)
@@ -408,22 +524,31 @@ func _cold() -> void:
 	hud.fade(false, 0.1)
 	Sfx.play("door", 0.9)
 	_move(_open_door, 1.0, Tween.EASE_OUT)
-	await _wait(0.9)
+	await _wait(0.8)
 	if _skip: return
-	await _hand(0, SHELF + Vector3(0.0, 0.95, 0.9), 1.1, Vector3(-0.1, 0.0, 1.0))
+	var place := SHELF + Vector3.UP * 0.86
+	await _hand_to(0, "glass", place - palm * 0.32 + Vector3.UP * 0.35, 0.9)
 	if _skip: return
-	_put_down(avo, Transform3D(Basis(Vector3.UP, 0.25), SHELF + Vector3.UP * 0.86))
+	await _hand_to(0, "glass", place - palm * 0.32, 0.25)
+	if _skip: return
+	_put_down(avo, Transform3D(Basis(Vector3.UP, 0.25), place))
 	mom.mouth = Mom.Mouth.SMILE
 	mom.shape_hand(0, "flat")
+	await _hand_to(0, "glass", place - palm * 0.95 + Vector3(0, 0.3, 0.5), 0.3)
+	if _skip: return
 	# A little pat on the head. She does that to vegetables.
-	await _hand(0, SHELF + Vector3(0.2, 2.35, 1.0), 0.35, Vector3(0, -1, 0.3))
+	var tip := SHELF + Vector3(0.05, 1.50, 0.15)
+	await _hand_to(0, "pat", tip + Vector3.UP * 0.75, 0.4)
 	for i in 2:
-		await _hand(0, SHELF + Vector3(0.1, 1.95, 0.5), 0.16, Vector3(0, -1, 0.3))
-		await _hand(0, SHELF + Vector3(0.2, 2.35, 0.9), 0.2, Vector3(0, -1, 0.3))
+		if _skip: return
+		await _hand_to(0, "pat", tip, 0.13)
+		avo.scale = Vector3(1.03, 0.94, 1.03)
+		await _hand_to(0, "pat", tip + Vector3.UP * 0.5, 0.17)
+		avo.scale = Vector3.ONE
 	if _skip: return
 	_drop_hand(0, 0.8)
 	_move(func(k: float) -> void: mom.lean = 0.42 * (1.0 - k), 0.9)
-	await _wait(0.5)
+	await _wait(0.4)
 	await _shut_the_door()
 	Sfx.music(false)
 	_say(Story.OPENING_2)
@@ -431,6 +556,7 @@ func _cold() -> void:
 
 
 func _put_down(what: Node3D, at: Transform3D) -> void:
+	_take_away(what)
 	what.reparent(self, true)
 	what.global_transform = at
 	Sfx.play_at("stick", at.origin, 0.6, 0.7)
@@ -472,7 +598,7 @@ func _wednesday() -> void:
 	_lay_the_table()
 	avo.reparent(self, false)
 	avo.scale = Vector3.ONE
-	avo.global_transform = Transform3D(Basis(Vector3.BACK, PI * 0.5) * Basis(Vector3.UP, PI + 0.62), BOARD_PLACE + Vector3(-0.4, 0.42 + 0.55, 0.1))
+	avo.global_transform = Transform3D(Basis(Vector3.BACK, PI * 0.5) * Basis(Vector3.UP, PI + 0.62), MIDDLE)
 	mom.dress("pyjamas")
 	mom.position = COOK_PLACE
 	mom.rotation.y = 0.0
@@ -483,19 +609,14 @@ func _wednesday() -> void:
 	mom.mouth = Mom.Mouth.FLAT
 	mom.watch = null
 	mom.look_at_point = BOARD_PLACE + Vector3(-3.0, 1.0, 6.0)
-	for side in 2:
-		mom.reach[side] = 0.0
-		mom.keep[side] = null
+	_door_hand = false
+	_held.clear()
+	mom.elbow = [Vector3(-1.0, -0.2, -0.3), Vector3(1.0, -0.3, -0.3)]
 	mom.shape_hand(0, "fist")
-	_held = [[_knife, 0, Basis(Vector3.BACK, 0.12), Vector3(-0.6, -0.4, 0)]]
-	mom.elbow[0] = Vector3(-1.0, -0.6, -0.2)
-	mom.elbow[1] = Vector3(1.0, -0.6, -0.2)
-	mom.hand_at[0] = Vector3(11.9, 12.4, -3.6)
-	mom.palm[0] = Vector3(0.2, -0.3, 1.0)
-	mom.reach[0] = 1.0
-	mom.hand_at[1] = Vector3(17.4, 10.0, -4.0)
-	mom.palm[1] = Vector3(0, -1, 0)
-	mom.reach[1] = 1.0
+	_knife.reparent(mom._hands[0], false)
+	_knife.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(-1.30, -1.665, 0.30))
+	_blade_to(CHOP + Vector3(0.2, 2.6, -0.3), 0.0)
+	_hand_is(1, "pat", BOARD_PLACE + Vector3(2.35, 0.58, 0.1), "flat")
 	cat.position = Kitchen.SUNSPOT
 	cat.rotation.y = 0.0
 	cat.sprawl = 1.0
@@ -526,92 +647,125 @@ func _wednesday() -> void:
 	mom.mouth = Mom.Mouth.SMILE
 	mom.eyes_open = 0.75
 	mom.brows = 0.2
-	_hand(0, Vector3(12.6, 13.6, -2.9), 0.9)
-	await _wait(1.2)
+	await _wait(1.1)
 	if _skip: return
 	# Nobody asked him.
-	_cut(Vector3(13.2, 11.5, 3.2), Vector3(14.5, 10.8, -2.6), 44.0, 7.0)
-	_glide(Vector3(13.4, 11.2, 2.5), Vector3(14.6, 10.6, -2.6), 1.4, 42.0)
-	await _hand(0, Vector3(13.2, 12.5, -2.5), 0.8)
-	await _wait(0.35)
+	_cut(Vector3(12.9, 12.6, 4.6), Vector3(14.1, 11.4, -2.5), 44.0, 7.0)
+	_glide(Vector3(13.1, 12.3, 3.9), Vector3(14.2, 11.2, -2.5), 1.5, 43.0)
+	await _blade_to(CHOP + Vector3(0.0, 2.3, 0.0), 0.8, "knife_up")
+	await _wait(0.2)
 	if _skip: return
-	_hand(0, Vector3(13.0, 10.35, -2.5), 0.09, Vector3.INF, Tween.EASE_IN)
+	# Right through the middle of his name.
+	avo.global_transform = Transform3D(Basis(Vector3.BACK, PI * 0.5) * Basis(Vector3.UP, PI * 1.5), MIDDLE)
+	_cut(MIDDLE + Vector3(2.5, 3.0, 0.0), MIDDLE + Vector3(-0.25, 0.3, 0.0), 40.0, 3.8)
+	_glide(MIDDLE + Vector3(2.4, 2.9, 0.0), MIDDLE + Vector3(-0.2, 0.3, 0.0), 2.6, 39.0)
+	_blade_to(CHOP + Vector3(0.0, 1.5, 0.0), 0.5)
+	await _wait(0.85)
+	if _skip: return
+	_blade_to(CHOP, 0.09, "knife", Tween.EASE_IN)
 	await _wait(0.09)
 	Sfx.play("knife", 1.2)
 	hud.blink(Color(1, 1, 1), 0.35)
 	eye.shake(0.45)
 	_split()
-	await _hand(0, Vector3(11.4, 12.6, -3.4), 0.8)
-	await _wait(0.5)
+	_fall_apart(0.0)
+	await _wait(0.55)
+	_blade_to(CHOP + Vector3(-1.4, 2.6, -0.3), 0.7)
+	await _wait(0.15)
+	Sfx.play_at("stick", MIDDLE, 0.6, 0.7)
+	_move(_fall_apart, 0.6, Tween.EASE_IN, Tween.TRANS_QUAD)
+	await _wait(1.3)
 
 
-## The knife went through: two halves on their backs.
+## The handle of the knife goes there, with her fist around it.
+func _blade_to(at: Vector3, seconds: float, how := "knife", ease_type := Tween.EASE_IN_OUT) -> void:
+	var place := at - _turned(0, how) * Vector3(0, 0.4, -0.25)  # she stands straight in front of the board
+	if seconds <= 0.0:
+		_hand_is(0, how, place)
+	else:
+		await _hand_to(0, how, place, seconds, ease_type)
+
+
+## The knife went through. And through the sticker, too.
 func _split() -> void:
 	avo.visible = false
 	for i in 2:
 		var half := HeroModel.new()
+		half.is_the_other = i == 1
 		add_child(half)
 		half.undress()
 		half.wear("plain")
 		half.has_seed = i == 0
-		# On its back, tip away from us. Its middle is a good bit above its feet.
-		half.global_basis = Basis(Vector3.UP, PI + (0.25 if i == 0 else -0.3)) * Basis(Vector3.RIGHT, PI * 0.5)
-		half.global_position = BOARD_PLACE + Vector3(-1.05 if i == 0 else 0.75, 0.42, 0.25) - half.global_basis.y * 0.62 + Vector3.UP * 0.30
-		half.squash(0.3)
 		if i == 0:
 			_mine = half
 		else:
 			_other = half
-	Debris.puff(BOARD_PLACE + Vector3(0, 0.9, 0.2), Color("b9d15a"), 16, 0.05, 2.4)
+	Debris.puff(MIDDLE + Vector3(0, 0.5, 0.2), Color("b9d15a"), 16, 0.05, 2.4)
+
+
+## 0: the two halves still stand together, like one avocado. 1: both lie on their backs.
+func _fall_apart(k: float) -> void:
+	for i in 2:
+		var side := 1.0 if i == 0 else -1.0
+		var half := _mine if i == 0 else _other
+		var turn := Basis(Vector3.RIGHT, side * k * PI * 0.5) * Basis(Vector3.UP * side, Vector3.LEFT, Vector3.BACK * side)
+		var middle := MIDDLE + Vector3(0, 0.08 * k, side * (0.04 + 0.86 * k))
+		half.global_transform = Transform3D(turn.scaled(Vector3.ONE * GROWN), middle - turn * MIDDLE_OF_HIM * GROWN)
 
 
 # --- one half became toast --------------------------------------------------------------
 
 func _toast_time() -> void:
 	mom.watch = _other
-	_cut(Vector3(13.6, 12.4, 1.2), Vector3(14.7, 9.7, -2.5), 38.0, 5.5)
-	_glide(Vector3(13.4, 11.4, 0.9), Vector3(14.4, 9.8, -2.4), 3.4, 36.0)
-	mom.shape_hand(1, "hold")
-	await _hand(1, _other.global_position + Vector3(0.1, 0.9, -0.4), 0.8, Vector3(0, -1, 0.2))
+	_cut(Vector3(13.0, 13.0, 1.6), Vector3(14.7, 10.2, -2.6), 40.0, 5.5)
+	_glide(Vector3(13.1, 12.5, 1.4), Vector3(14.8, 10.5, -2.7), 3.4, 40.0)
+	mom.elbow[1] = Vector3(1.0, -0.1, -0.3)
+	_fall_apart(1.0)
+	var at := MIDDLE + Vector3(0, -0.05, -0.88)
+	var top := at - _palm_way(1, "claw") * 0.42
+	await _hand_to(1, "claw", top + Vector3(0.4, 1.3, -0.2), 0.6)
 	if _skip: return
-	_other.reparent(mom.grip[1], true)
-	Sfx.play_at("stick", _other.global_position, 0.5, 0.8)
+	mom.shape_hand(1, "hold")
+	await _hand_to(1, "claw", top, 0.25)
+	if _skip: return
+	_give(_other, 1, _other.global_basis, _other.global_position - top)
+	Sfx.play_at("stick", at, 0.5, 0.8)
 	_say(Story.OPENING_4)
-	await _hand(1, Vector3(19.0, 15.0, -5.0), 1.0, Vector3(0, -0.5, 1.0), Tween.EASE_IN)
+	await _hand_to(1, "claw", Vector3(18.6, 14.4, -5.2), 1.0, Tween.EASE_IN)
 	Sfx.play_at("toaster", Vector3(8.6, 10, -4.2), 0.9)
 	await _read()
 	if _skip: return
 	# The one who stayed can watch.
+	_take_away(_other)
 	_other.visible = false
+	_knife.reparent(self, false)
 	_knife.global_transform = Transform3D(Basis(Vector3.UP, 0.4) * Basis(Vector3.RIGHT, -PI * 0.5), Vector3(17.2, TABLE + 0.15, 0.6))
-	mom.shape_hand(0, "flat")
-	mom.reach[0] = 1.0
-	mom.hand_at[0] = Vector3(11.4, 9.7, -4.6)
-	mom.palm[0] = Vector3(0, -1, 0)
+	_hand_is(0, "pat", Vector3(11.6, TABLE + 0.33, -4.4), "flat")
 	mom.eyes_open = 1.0
 	mom.lean = 0.05
-	_toast.visible = true
-	_held = []
-	for t: Node3D in [_toast, _bitten]:
-		_held.append([t, 1, Basis(Vector3.UP, 0.35) * Basis(Vector3.RIGHT, 0.75), Vector3(-0.75, 0.1, 0.5)])
 	mom.watch = null
 	mom.look_at_point = Vector3(15.6, 16.8, 4.0)
-	mom.shape_hand(1, "flat")
-	mom.hand_at[1] = Vector3(17.0, 15.0, -3.2)
-	mom.palm[1] = Vector3(-1, 0.4, 0.2)
+	mom.elbow[1] = Vector3(1.0, -0.8, 0.25)
+	_hand_is(1, "slice", Vector3(16.9, 14.3, -3.7), "hold")
+	_toast.visible = true
+	var by := mom._hanging((GRIPS.slice[0] as Vector3) * Vector3(-1, 1, 1), (GRIPS.slice[1] as Vector3) * Vector3(-1, 1, 1)) * Vector3(0, -0.72, -0.18)
+	for t: Node3D in [_toast, _bitten]:
+		_give(t, 1, Basis(Vector3.RIGHT, 0.46), by)
 	_cut(Vector3(12.5, 10.2, 6.4), Vector3(14.5, 15.2, -6.0), 58.0, 16.0)
 	_glide(Vector3(12.8, 10.2, 5.6), Vector3(14.6, 15.4, -6.0), 6.0, 56.0)
 	hud.say("")
 	await _wait(0.6)
 	mom.mouth = Mom.Mouth.OPEN
-	await _hand(1, mom.head.global_transform * Vector3(1.35, 0.2, 2.6), 0.7)
+	var bite := mom.head.global_transform * Vector3(0.0, 0.72, 2.35) + Vector3(-0.5, -0.55, 0.62)
+	await _hand_to(1, "slice", bite - by, 0.7)
 	if _skip: return
 	Sfx.play("crunch", 1.0, 0.8)
 	_toast.visible = false
 	_bitten.visible = true
 	Debris.puff(mom.head.global_transform * Vector3(0, 0.5, 2.0), Color("d69e58"), 10, 0.06, 1.6)
 	mom.mouth = Mom.Mouth.SMILE
-	_hand(1, Vector3(17.2, 14.4, -3.0), 0.6)
+	await _wait(0.12)
+	_hand_to(1, "slice", Vector3(16.9, 14.2, -3.5), 0.6)
 	_say(Story.OPENING_5)
 	mom.brows = 1.0
 	for i in 5:
@@ -631,21 +785,19 @@ func _toast_time() -> void:
 func _tomorrow() -> void:
 	hud.say("")
 	await hud.fade(true, 0.2, DARK)
-	_open_door(1.0)
-	_held = []
+	_held.clear()
 	_toast.visible = false
 	_bitten.visible = false
 	mom.position = Vector3(-31.0, 0, -18.6)
 	mom.rotation.y = PI
 	mom.lean = 0.1
-	mom.shape_hand(0, "hold")
-	mom.elbow[0] = Vector3(-1.0, -0.4, -0.2)
-	mom.palm[0] = Vector3(-0.1, 0.4, 1.0)
-	mom.reach[0] = 1.0
-	mom.reach[1] = 0.0
-	mom.hand_at[0] = Vector3(-28.9, 13.6, -22.0)
-	_mine.reparent(mom.grip[0], false)
-	_mine.transform = Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, -0.6, 0.35))
+	mom.elbow = [Vector3(-1.0, -0.9, -0.1), Vector3(1.0, -0.4, -0.7)]
+	mom.shape_hand(1, "hold")
+	_door_hand = true
+	_open_door(1.0)
+	_hand_is(0, "plate", Vector3(-30.0, 14.6, -22.8), "hold")
+	var by := _palm_way(0, "plate") * 0.42 + Vector3.DOWN * 0.72
+	_give(_mine, 0, Basis(Vector3.UP, -2.2).scaled(Vector3.ONE * GROWN), by)
 	mom.watch = _mine
 	mom.brows = 0.4
 	mom.mouth = Mom.Mouth.SMILE
@@ -656,8 +808,8 @@ func _tomorrow() -> void:
 	cat.rotation.y = 0.9
 	cat.look_at_point = _mine.global_position
 	# Down she goes, all the way to the bottom.
-	_cut(Vector3(-17.0, 11.6, -7.0), Vector3(-30.2, 12.6, -20.6), 52.0, 26.0)
-	_glide(Vector3(-19.6, 6.4, -10.4), Vector3(-30.4, 7.8, -21.6), 4.2, 47.0)
+	_cut(Vector3(-17.4, 17.4, -12.8), Vector3(-30.4, 16.9, -20.6), 48.0, 26.0)
+	_glide(Vector3(-19.4, 8.6, -13.2), Vector3(-30.6, 7.4, -21.4), 4.4, 48.0)
 	hud.fade(false, 0.3)
 	mom.talking = true
 	_say(Story.MOM_TOMORROW, Story.MOM)
@@ -666,7 +818,8 @@ func _tomorrow() -> void:
 	_move(func(k: float) -> void:
 		mom.crouch = k * 1.05
 		mom.lean = lerpf(0.1, 0.36, k)
-		mom.hand_at[0] = Vector3(-28.9, 13.6, -22.0).lerp(Vector3(-30.4, 4.6, -23.2), k), 1.5)
+		_open_door(1.0)
+		mom.hand_at[0] = Vector3(-30.0, 14.6, -22.8).lerp(Vector3(-30.4, 4.8, -23.2), k), 1.5)
 	await _wait(1.5)
 	await _read()
 	if _skip: return
@@ -674,19 +827,24 @@ func _tomorrow() -> void:
 	# The same shelf as always. A new face.
 	_bulb.position = Vector3(-31.6, 4.9, -28.0)
 	_cut(Vector3(-30.3, 2.9, -30.3), Vector3(-31.8, 3.3, -22.0), 58.0, 30.0)
-	mom.hand_at[0] = Vector3(-30.6, 4.2, -23.6)
-	await _hand(0, DRAWER + Vector3(0.0, 0.95, 0.9), 0.9, Vector3(-0.1, 0.0, 1.0))
+	by = _palm_way(0, "claw") * 0.40 + Vector3.DOWN * 1.28
+	mom.elbow[0] = Vector3(-1.0, -0.1, 0.0)
+	_hand_is(0, "claw", Vector3(-30.4, 4.4, -23.0))
+	_give(_mine, 0, Basis(Vector3.UP, 1.0).scaled(Vector3.ONE * GROWN), by)
+	await _hand_to(0, "claw", DRAWER - by + Vector3.UP * 0.3, 0.8)
 	if _skip: return
-	_put_down(_mine, Transform3D(Basis(Vector3.UP, 1.0), DRAWER))
+	await _hand_to(0, "claw", DRAWER - by, 0.2)
+	if _skip: return
+	_put_down(_mine, Transform3D(Basis(Vector3.UP, 1.0).scaled(Vector3.ONE * GROWN), DRAWER))
 	mom.shape_hand(0, "flat")
-	await _hand(0, DRAWER + Vector3(0.6, 2.4, 2.8), 0.6, Vector3(0, -1, 0.3))
-	_drop_hand(0, 0.7)
+	await _hand_to(0, "claw", DRAWER - by + Vector3(0.1, 0.8, 0.7), 0.3)
+	_drop_hand(0, 0.8)
 	await _wait(0.3)
 	await _shut_the_door()
 	if _skip: return
 	# It is dark, but it is not empty.
 	_lights_out()
-	_cut(Vector3(-29.6, 2.9, -26.0), Vector3(-32.7, 2.45, -28.3), 52.0)
+	_cut(Vector3(-33.1, 3.3, -25.0), Vector3(-32.3, 2.6, -28.2), 56.0)
 	var glow := OmniLight3D.new()
 	glow.light_color = Color(0.55, 0.75, 1.0)
 	glow.light_energy = 0.0
@@ -706,6 +864,7 @@ func _tomorrow() -> void:
 ## The door is shut. No lamp, no sun, no sky.
 func _lights_out() -> void:
 	mom.visible = false
+	_door_hand = false
 	for l: Node in kitchen.get_node("Light").get_children():
 		if l is Light3D:
 			(l as Light3D).visible = false

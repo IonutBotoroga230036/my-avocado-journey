@@ -22,6 +22,7 @@ const UPPER := 4.1
 const LOWER := 3.7
 const BROW := 22.2  ## where the eyebrows are, in voxels of the head
 const PALM := 1.25  ## from the wrist to the middle of the palm
+const GRIP := Vector3(0, -1.6, 0.55)  ## from the wrist to the thing in her hand
 ## What she wears. Every outfit recolours these: jumper, its pattern, trousers, their pattern, shoes, soles.
 const CLOTHES := {
 	"jumper": [Color8(232, 176, 72), Color8(212, 152, 54), Color8(72, 98, 142), Color8(60, 82, 124), Color8(126, 78, 52), Color8(240, 236, 226)],
@@ -39,12 +40,15 @@ var eyes_open := 1.0
 var brows := 0.0  ## up is surprised, down is thinking
 var crouch := 0.0  ## 0 stands, 1 squats down
 var lean := 0.0  ## bends forward
-## For each hand: 0 = it hangs, 1 = it is exactly at `hand_at`.
+## For each hand: 0 = it hangs, 1 = it is exactly at `hand_at`, and whatever is in `grip` with it.
 var reach: Array[float] = [0.0, 0.0]
 var hand_at: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var keep: Array[Node3D] = [null, null]  ## or the hand stays on this
 var elbow: Array[Vector3] = [Vector3(-0.8, -1, -0.5), Vector3(0.8, -1, -0.5)]  ## which way the elbows point
 var palm: Array[Vector3] = [Vector3(1, 0, 0.2), Vector3(-1, 0, 0.2)]  ## and the palms
+## Where the fingers point. ZERO: straight on from the forearm. All of these are from her point of
+## view: +z is in front of her, +x is her left.
+var fingers: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var grip: Array[Node3D] = []  ## hang something in here and she holds it
 
 var head: Node3D
@@ -96,9 +100,9 @@ func _ready() -> void:
 		var lower := _node(upper, Vector3(0, -UPPER, 0))
 		_mesh(lower, "forearm", BODY, Vector3(6, 27, 6))
 		var hand := _node(lower, Vector3(0, -LOWER, 0))
-		for shape: Array in [["flat", "hand_flat", Vector3(7.5, 23, 3.5)], ["hold", "hand_hold", Vector3(7.5, 23, 2.5)], ["fist", "hand_fist", Vector3(7.5, 21, 5)]]:
+		for shape: Array in [["flat", "hand_flat", Vector3(7.5, 23, 3.5)], ["hold", "hand_hold", Vector3(7.5, 27, 2.5)], ["fist", "hand_fist", Vector3(7.5, 23, 5)]]:
 			_shapes[side][shape[0]] = _mesh(hand, shape[1], HAND, shape[2], side == 0)
-		var g := _node(hand, Vector3(0, -PALM - 0.35, 0.55))
+		var g := _node(hand, GRIP)
 		_uppers.append(upper)
 		_lowers.append(lower)
 		_hands.append(hand)
@@ -269,10 +273,14 @@ func _move_arm(side: int) -> void:
 	var hang := from + body * Vector3(s * 0.28, -UPPER - LOWER + 0.35, 0.5 + swing)
 	var on := smoothstep(0.0, 1.0, reach[side])
 	var palm_way := (body * Vector3(-s, 0, 0.15)).slerp((body * palm[side]).normalized(), on) if on > 0.0 else body * Vector3(-s, 0, 0.15)
+	var hand := Basis.IDENTITY
 	var to := hang.lerp(hand_at[side], on)
-	# hand_at is where the palm goes, so the wrist stops a bit before that.
+	if fingers[side] != Vector3.ZERO:  # the hand turns in the wrist
+		hand = _hanging(body * fingers[side], body * palm[side])
+		to = hang.lerp(hand_at[side] - hand * GRIP, on)
 	var way := from.direction_to(to)
-	to -= way * PALM * on
+	if fingers[side] == Vector3.ZERO:  # hand_at is where the palm goes, so the wrist stops a bit before that
+		to -= way * PALM * on
 	var gap := clampf(from.distance_to(to), 0.6, (UPPER + LOWER) * 0.995)
 	var bend := acos(clampf((UPPER * UPPER + gap * gap - LOWER * LOWER) / (2.0 * UPPER * gap), -1.0, 1.0))
 	var pole := (body * elbow[side]).slide(way).normalized()
@@ -283,6 +291,8 @@ func _move_arm(side: int) -> void:
 	var wrist := from + way * gap
 	_lowers[side].global_basis = _hanging(elbow_at.direction_to(wrist), palm_way)
 	_hands[side].rotation = Vector3.ZERO
+	if fingers[side] != Vector3.ZERO:
+		_hands[side].global_basis = _lowers[side].global_basis.orthonormalized().slerp(hand, on)
 
 
 ## Down points along `way`, the front as well as it can towards `front`.

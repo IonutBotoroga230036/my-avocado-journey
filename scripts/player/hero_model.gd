@@ -29,6 +29,7 @@ const BITES: Array[Vector4] = [
 	Vector4(3, 15, 11, 6.5), Vector4(35, 15, 11, 6.5), Vector4(19, 55, 9, 6.5), Vector4(34, 29, 9, 6.0), Vector4(4, 29, 9, 6.0),
 	Vector4(18, 1, 9, 6.0), Vector4(24, 24, 1, 7.0), Vector4(4, 40, 7, 5.5), Vector4(13, 38, 2, 6.5), Vector4(33, 41, 7, 5.5)]
 
+var is_the_other := false  ## the half without a seed. Set this before it goes into the scene.
 var pose: HeroPose
 var body: MeshInstance3D
 var belly_seed: MeshInstance3D
@@ -159,11 +160,12 @@ func _ready() -> void:
 	_anim.play("Idle")
 
 
-## The sticker with his name, low on his back where no bite ever reaches.
+## What is left of the sticker with his name, on his back where the knife went through. The rest of
+## it is on the other half.
 func _stick_on() -> void:
 	_sticker = MeshInstance3D.new()
-	_sticker.mesh = Sticker.patch(_full, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector2(11.5, 21.0), Vector2(18.0, 12.0))
 	var mat := StandardMaterial3D.new()
+	_sticker.mesh = Sticker.half(_full, BODY_VOXEL, BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, not is_the_other, mat)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	mat.alpha_scissor_threshold = 0.5
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED

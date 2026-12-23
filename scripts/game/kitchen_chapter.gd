@@ -25,6 +25,10 @@ var sunny := false  ## the curtain is open
 var stash: Stash
 var visits := 0
 
+var _knows_string := false  ## it fell for the string at least once
+var _teaching := false
+var _string_spot := Vector3.ZERO  ## a good place for a bit of string
+var _ring: MeshInstance3D  ## and a ring on the floor around it
 var _mercy := 12.0
 var _busy := false  ## a film is on its way
 var _taking := 0.0
@@ -84,9 +88,14 @@ func _setup() -> void:
 	cat.got_tired.connect(func() -> void: _tell("tired", Story.TIRED, 3.0, 2))
 	cat.stole_seed.connect(func() -> void: _tell("stolen", Story.STOLEN, 5.0, 3))
 	cat.dropped_seed.connect(func() -> void: _tell("dropped", Story.DROPPED, 2.5, 3))
-	cat.perched.connect(func() -> void: _tell("perched", Story.PERCHED_SEED if hero.tool == Avocado.Tool.SEED else Story.PERCHED, 7.0, 3))
-	cat.saw_string.connect(func() -> void: _tell("string", Story.STRING_BAIT, 2.5, 2))
-	cat.fell_for_it.connect(func() -> void: _tell("fell", Story.FELL_FOR_IT, 3.0, 2))
+	cat.perched.connect(func() -> void:
+		if not _knows_string and not overripe and not _told.has("string lesson"):
+			_told["string lesson"] = 1
+			_string_lesson.call_deferred())
+	cat.saw_string.connect(func() -> void: _tell("string", Story.STRING_BAIT, 2.5, 4))
+	cat.fell_for_it.connect(func() -> void:
+		_knows_string = true
+		_tell("fell", Story.FELL_FOR_IT, 3.0, 2))
 	cat.phase_changed.connect(func(p: int) -> void:
 		hud.hint(Story.PHASE_2 if p == 2 else Story.PHASE_3, 3.0)
 		Sfx.hurry(1.04 if p == 2 else 1.09))
@@ -375,6 +384,87 @@ func _fight() -> void:
 	Sfx.hurry(1.0)
 
 
+# --- what the bow is for ------------------------------------------------------------------------
+
+## The first time it sits up there everything stops, and he sees what no cat can resist.
+func _string_lesson() -> void:
+	if stage != Stage.PLAY or _busy:
+		return
+	_busy = true
+	stage = Stage.OPENING
+	hero.controllable = false
+	hero.bow.let_go(false)
+	hero.velocity = Vector3.ZERO
+	hero.set_physics_process(false)
+	hud.fighting = false
+	hud.clear_hint()
+	hud.toggle_help(false)
+	await films.string_lesson()
+	films.finish()
+	hero.set_physics_process(true)
+	hero._safe = 1.5
+	hero.bow.left = hero.bow.toothpicks
+	stage = Stage.PLAY
+	_busy = false
+	hud.fighting = true
+	cat._go(Cat.State.PERCH)
+	var to := cat.global_position - hero.global_position
+	_take_over(atan2(-to.x, -to.z), 0.02)
+
+
+## As long as it sits up there: what to do next, one step at a time, until it has worked once.
+func _teach_string() -> void:
+	if cat.state != Cat.State.PERCH or not hero.controllable:
+		if _teaching:
+			_teaching = false
+			_ring.visible = false
+			hud.exit_point = Vector3.INF
+		return
+	if _knows_string:
+		_tell("perched", Story.PERCHED_SEED if hero.tool == Avocado.Tool.SEED else Story.PERCHED, 6.0, 2)
+		return
+	if not _teaching:
+		_teaching = true
+		var inward := -cat.global_position * Vector3(1, 0, 1)
+		_string_spot = kitchen.nearest_walkable(cat.global_position * Vector3(1, 0, 1) + inward.normalized() * 8.0) + Vector3.UP * 0.2
+		if _ring == null:
+			_ring = _make_ring()
+		_ring.global_position = Vector3(_string_spot.x, 0.07, _string_spot.z)
+	_ring.visible = get_tree().get_nodes_in_group(StringEnd.GROUP).is_empty()
+	_ring.scale = Vector3.ONE * (1.0 + 0.12 * sin(Time.get_ticks_msec() * 0.007))
+	if not _ring.visible:
+		hud.exit_point = Vector3.INF  # it is there: now wait for the show
+		return
+	var text := Story.PERCHED
+	if hero.tool == Avocado.Tool.SEED:
+		text = Story.PERCHED_SEED
+	elif hero.bow.left < 1.0:
+		text = Story.NO_TOOTHPICKS
+	hud.exit_point = _string_spot
+	hud.exit_label = Story.MARK_STRING
+	if hud.is_hinting(text) and hud._hint_time > 0.4:
+		return
+	hud.hint(text, 6.0)
+
+
+func _make_ring() -> MeshInstance3D:
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 1.25
+	torus.outer_radius = 1.55
+	torus.rings = 40
+	torus.ring_segments = 4
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(1.0, 0.92, 0.55)
+	torus.material = mat
+	ring.mesh = torus
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(ring)
+	return ring
+
+
 # --- losing is a place ------------------------------------------------------------------------
 
 func _lose() -> void:
@@ -481,6 +571,7 @@ func _process(delta: float) -> void:
 				Lime.drop(self, hero, kitchen.nearest_walkable(hero.global_position + Vector3(randf_range(-8, 8), 0, randf_range(-8, 8))) + Vector3.UP * 3.0)
 		if not hero.has_seed and seed_body.is_loose() and seed_body.global_position.y > 4.4 and seed_body.since_thrown > 4.0:
 			_tell("call", Story.CALL, 5.0, 2)
+		_teach_string()
 	elif stage == Stage.WON:
 		if not has_tag and hud.task == Story.TASK_TAG:
 			_back_to_the_cat(delta)

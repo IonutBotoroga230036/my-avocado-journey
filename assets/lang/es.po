@@ -274,6 +274,10 @@ msgstr "hueso"
 msgid "grab the tail!"
 msgstr "¡agárrale la cola!"
 
+#. story.gd MARK_STRING
+msgid "string here"
+msgstr "hilo aquí"
+
 #. story.gd LIME
 msgid "lime"
 msgstr "lima"
@@ -671,8 +675,8 @@ msgid "Now! {swap} Seed at its head"
 msgstr "¡Ahora! {swap} El hueso, a la cabeza"
 
 #. story.gd PERCHED_SEED
-msgid "{swap} Bow! Lure it down"
-msgstr "{swap} ¡El arco! Hazlo bajar"
+msgid "{swap} Take your bow"
+msgstr "{swap} Coge el arco"
 
 #. story.gd TIRED
 msgid "It is tired. Now!"
@@ -691,12 +695,12 @@ msgid "Get your seed!"
 msgstr "¡Coge tu hueso!"
 
 #. story.gd PERCHED
-msgid "{use} Lure it down with the string"
-msgstr "{use} Hazlo bajar con el hilo"
+msgid "Tap {use} String on the floor"
+msgstr "Pulsa {use} Hilo en el suelo"
 
 #. story.gd STRING_BAIT
-msgid "It saw the string!"
-msgstr "¡Ha visto el hilo!"
+msgid "It saw the string! Step back"
+msgstr "¡Ha visto el hilo! Atrás"
 
 #. story.gd FELL_FOR_IT
 msgid "Headfirst. Every time."
@@ -705,6 +709,14 @@ msgstr "De cabeza. Siempre."
 #. story.gd FRESH
 msgid "Going brown! Find lime"
 msgstr "¡Te pones marrón! Busca lima"
+
+#. story.gd STRING_LESSON
+msgid "Too high up for a seed."
+msgstr "Demasiado alto para un hueso."
+
+#. story.gd STRING_LESSON
+msgid "But no cat can say no to string."
+msgstr "Pero ningún gato puede resistirse a un hilo."
 
 #. story.gd PHASE_2
 msgid "It wants a better view."
@@ -1295,6 +1307,14 @@ msgid "Main menu"
 msgstr "Menú principal"
 
 #. menu_ui.gd
+msgid "Keys"
+msgstr "Teclas"
+
+#. menu_ui.gd
+msgid "Reset all"
+msgstr "Restablecer todo"
+
+#. menu_ui.gd
 msgid "Everything"
 msgstr "Todo"
 
@@ -1347,8 +1367,8 @@ msgid "Graphics"
 msgstr "Gráficos"
 
 #. menu_ui.gd
-msgid "Reset all"
-msgstr "Restablecer todo"
+msgid "Camera follows him"
+msgstr "La cámara lo sigue"
 
 #. menu_ui.gd
 msgid "Restart from here"
@@ -1361,6 +1381,18 @@ msgstr "escribe un nombre"
 #. menu_ui.gd
 msgid "not built yet"
 msgstr "aún sin construir"
+
+#. menu_ui.gd
+msgid "Mouse and keyboard"
+msgstr "Ratón y teclado"
+
+#. menu_ui.gd
+msgid "Only the keyboard"
+msgstr "Solo teclado"
+
+#. menu_ui.gd
+msgid "press a key"
+msgstr "pulsa una tecla"
 
 #. menu_ui.gd
 msgid "Low"
@@ -1402,17 +1434,77 @@ msgstr "aquí"
 msgid "so far"
 msgstr "en total"
 
-#. hud.gd list of keys
-msgid "Walk"
-msgstr "Caminar"
+#. controls.gd, list of keys
+msgid "Walk forward"
+msgstr "Ir adelante"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
+msgid "Walk back"
+msgstr "Ir atrás"
+
+#. controls.gd, list of keys
+msgid "Walk left"
+msgstr "Ir a la izquierda"
+
+#. controls.gd, list of keys
+msgid "Walk right"
+msgstr "Ir a la derecha"
+
+#. controls.gd, list of keys
 msgid "Jump"
 msgstr "Saltar"
 
-#. hud.gd list of keys
+#. controls.gd, list of keys
 msgid "Dash"
 msgstr "Impulso"
+
+#. controls.gd, list of keys
+msgid "Slam, tiptoe"
+msgstr "Pisotón, de puntillas"
+
+#. controls.gd, list of keys
+msgid "Call the seed"
+msgstr "Llamar al hueso"
+
+#. controls.gd, list of keys
+msgid "Seed or bow"
+msgstr "Hueso o arco"
+
+#. controls.gd, list of keys
+msgid "Throw, fly there"
+msgstr "Lanzar, volar allí"
+
+#. controls.gd, list of keys
+msgid "Slam, pull it here"
+msgstr "Pisotón, traerlo aquí"
+
+#. controls.gd, list of keys
+msgid "Look up"
+msgstr "Mirar arriba"
+
+#. controls.gd, list of keys
+msgid "Look down"
+msgstr "Mirar abajo"
+
+#. controls.gd, list of keys
+msgid "Look left"
+msgstr "Mirar a la izquierda"
+
+#. controls.gd, list of keys
+msgid "Look right"
+msgstr "Mirar a la derecha"
+
+#. controls.gd, list of keys
+msgid "Next line"
+msgstr "Línea siguiente"
+
+#. controls.gd, list of keys
+msgid "Music on or off"
+msgstr "Música sí o no"
+
+#. hud.gd list of keys
+msgid "Walk"
+msgstr "Caminar"
 
 #. hud.gd list of keys
 msgid "Seed: throw"
@@ -1423,20 +1515,12 @@ msgid "Seed: slam"
 msgstr "Hueso: pisotón"
 
 #. hud.gd list of keys
-msgid "Call the seed"
-msgstr "Llamar al hueso"
-
-#. hud.gd list of keys
 msgid "Bow: fly there"
 msgstr "Arco: volar allí"
 
 #. hud.gd list of keys
 msgid "Bow: pull it here"
 msgstr "Arco: traerlo aquí"
-
-#. hud.gd list of keys
-msgid "Seed or bow"
-msgstr "Hueso o arco"
 
 #. hud.gd list of keys
 msgid "Pause"
