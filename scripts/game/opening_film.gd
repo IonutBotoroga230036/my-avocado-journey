@@ -735,9 +735,10 @@ func _toast_time() -> void:
 	Sfx.play_at("toaster", Vector3(8.6, 10, -4.2), 0.9)
 	await _read()
 	if _skip: return
-	# The one who stayed can watch.
+	# The one who stayed can watch. And whoever looks at the table instead of at her finds the other
+	# one: two spoonfuls became toast, the rest is in a bowl.
 	_take_away(_other)
-	_other.visible = false
+	_put_the_rest_away()
 	_knife.reparent(self, false)
 	_knife.global_transform = Transform3D(Basis(Vector3.UP, 0.4) * Basis(Vector3.RIGHT, -PI * 0.5), Vector3(17.2, TABLE + 0.15, 0.6))
 	_hand_is(0, "pat", Vector3(11.6, TABLE + 0.33, -4.4), "flat")
@@ -778,6 +779,17 @@ func _toast_time() -> void:
 	await _read()
 	mom.humming = false
 	mom.eyes_open = 1.0
+
+
+## Mom needs it again tomorrow, for the guacamole. Nobody says a word about it.
+func _put_the_rest_away() -> void:
+	const BOWL := Vector3(16.6, TABLE, -1.5)
+	_thing("film/bowl", 0.072, BOWL)
+	var spoon := _thing("toys/spoon", 0.075, BOWL + Vector3(0.95, 1.5, -0.35))
+	spoon.rotation = Vector3(-1.05, 0.9, 0.2)
+	# It leans on the edge with its back to us, so what is left of the name can be read.
+	var lean := Basis(Vector3.UP, 0.30) * Basis(Vector3.RIGHT, -0.38) * Basis(Vector3.BACK, 0.16)
+	_other.global_transform = Transform3D(lean.scaled(Vector3.ONE * GROWN), BOWL + Vector3(-0.2, 0.92, 0.15))
 
 
 # --- and the other one ---------------------------------------------------------------------

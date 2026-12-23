@@ -17,13 +17,13 @@ const GROUP := &"voxels"
 const MATERIAL := preload("res://shaders/voxel_material.tres")
 const PROP_MATERIAL := preload("res://shaders/prop_material.tres")  ## same look, but never blocks the view
 const SHINY := {"metal": preload("res://shaders/metal_material.tres"), "glass": preload("res://shaders/glass_material.tres")}
-const MAX_LOOSE := 70
 const LAYER_ROOM := 1
 const LAYER_PROPS := 2
 
 static var _shape_cache := {}
 static var _loose: Array[VoxelBody] = []
 static var destroyed_total := 0
+static var most_loose := 70  ## more loose things than this, and the smallest one falls apart
 
 var grid: VoxelGrid
 var voxel := 0.15
@@ -147,7 +147,7 @@ func _register_loose() -> void:
 		max_contacts_reported = 2
 		if not body_entered.is_connected(_on_touched):
 			body_entered.connect(_on_touched)
-	if _loose.size() > MAX_LOOSE:
+	if _loose.size() > most_loose:
 		# Too many pieces lying around: the smallest one quietly falls apart.
 		var smallest := _loose[0]
 		for b in _loose:

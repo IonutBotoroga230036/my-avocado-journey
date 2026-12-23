@@ -19,6 +19,7 @@ var exit_point := Vector3.INF  ## an arrow points here
 var exit_label := Story.MARK_OUT
 
 var fighting := false  ## bars, crosshair and markers
+var seed_matters := true  ## off where he has something else to do than looking for it
 var boss_awake := false  ## its bar at the top
 var hold := 0.0  ## 0..1 while a button is held to do something
 var task := ""  ## what he is trying to do right now
@@ -806,7 +807,7 @@ func _draw_string_sight(c: Vector2) -> void:
 
 
 func _draw_seed_marker(s: Vector2) -> void:
-	if hero.has_seed:
+	if hero.has_seed or not seed_matters:
 		return
 	var stolen := seed_body.state == Seed.State.STOLEN and cat != null
 	var at := cat.rig.tail_tip.global_position if stolen else seed_body.global_position

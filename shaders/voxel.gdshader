@@ -14,6 +14,7 @@ uniform float glow_energy = 2.6;
 uniform float see_through : hint_range(0.0, 1.0) = 0.0; // how far it may vanish when it blocks the view
 instance uniform float flash : hint_range(0.0, 1.0) = 0.0;
 instance uniform float hide : hint_range(0.0, 1.0) = 0.0; // 1 = everything in front of the avocado is gone
+instance uniform vec4 tint : source_color = vec4(1.0); // for things that change colour, like old guacamole
 global uniform vec3 view_target; // the avocado, set by camera_rig.gd
 
 varying vec3 world;
@@ -73,7 +74,7 @@ void fragment() {
 	float line = smoothstep(0.80, 1.0, max(e.x, e.y)) * detail;
 	vec2 lean = sign(fract(UV) - 0.5) * smoothstep(0.62, 1.0, e) * bevel * detail;
 	NORMAL = normalize(NORMAL + side_u * lean.x + side_v * lean.y);
-	vec3 color = COLOR.rgb;
+	vec3 color = COLOR.rgb * tint.rgb;
 	if (grain.y > -0.5) {
 		color *= mix(0.98, grain_at(UV), clamp(2.1 - far * 1.4, 0.0, 1.0));
 	}

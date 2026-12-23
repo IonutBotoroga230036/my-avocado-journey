@@ -67,10 +67,17 @@ var call_progress := 0.0
 var aim := Vector3.ZERO
 var tiptoe := false  ## no sound at all, but slow
 var pretend := false  ## somebody is looking: he is just an avocado now
+var toy: Toy  ## what this chapter gave him, see scripts/toys/toy.gd
+# What a toy changes about the way he moves.
+var fast := 1.0  ## how fast he walks, 1 is normal
+var icy := false  ## wherever he walks, it is ice
+var fall_limit := 40.0  ## he never falls faster than this
+var arms_up := false  ## he holds on to something above him
 
 var _dash_left := 0.0
 var _dash_wait := 0.0
 var _dash_dir := Vector3.ZERO
+var _dash_go := 18.0  ## how fast this one is
 var _safe := 0.0  ## seconds of not being hittable
 var _stun := 0.0
 var _coyote := 0.0
@@ -313,24 +320,28 @@ func _physics_process(delta: float) -> void:
 		wish = Vector3(stick.x, 0, stick.y).rotated(Vector3.UP, camera_rig.yaw)
 		_read_buttons(delta, wish, on_floor)
 		_change_freshness(-(minf(browning, OVERRIPE_BROWNING) if Game.overripe else browning) * delta, Vector3.ZERO)
+	if toy and toy.moves_him(delta, wish):
+		_look_after_seed(delta)
+		_was_on_floor = is_on_floor()
+		return
 	if _reach_time > 0.0 and wish == Vector3.ZERO:
 		wish = _reach_for * 0.7
 
-	var top := heavy_speed if has_seed else light_speed
+	var top := (heavy_speed if has_seed else light_speed) * fast
 	if charging:
 		top *= 0.55
 	if tiptoe:
 		top = tiptoe_speed
 	var grip := 11.0 if on_floor else 4.5
 	var on_butter := on_floor and _under == "butter"
-	var on_ice := on_floor and _under == "ice"
+	var on_ice := on_floor and (_under == "ice" or icy)
 	floor_stop_on_slope = not (on_butter or on_ice)
 	if on_butter:
 		grip = 0.5
 		top *= 1.9
 	elif on_ice:
-		grip = ice_grip
 		top *= 1.1
+		grip = ice_grip if not icy or velocity.length() < top else 0.3  # nothing slows him down
 	if _stun > 0.0:
 		grip = 1.2
 	var flat := Vector3(velocity.x, 0, velocity.z)
@@ -340,8 +351,8 @@ func _physics_process(delta: float) -> void:
 		flat = flat.lerp(wish * top, 1.0 - exp(-grip * delta))
 	if _dash_left > 0.0:
 		_dash_left -= delta
-		flat = _dash_dir * dash_speed
-		if _dash_left <= 0.0:
+		flat = _dash_dir * _dash_go
+		if _dash_left <= 0.0 and not icy:
 			flat *= 0.45
 	if on_butter:  # it is always downhill, and there is nothing to hold on to
 		var down := get_floor_normal()
@@ -359,7 +370,7 @@ func _physics_process(delta: float) -> void:
 		_step_up(wish.normalized())
 	_push_things(delta)
 	_feel_the_floor()
-	if can.climb and _no_climb <= 0.0 and not is_on_floor() and velocity.y < 3.5 and wish.length() > 0.3 and _slam == 0 and not bow.is_hanging():
+	if can.climb and _no_climb <= 0.0 and not (icy and flat.length() > 7.0) and not is_on_floor() and velocity.y < 3.5 and wish.length() > 0.3 and _slam == 0 and not bow.is_hanging():
 		try_climb(wish.normalized())
 	elif _reach_time > 0.0 and not is_on_floor():
 		try_climb(_reach_for)
@@ -369,6 +380,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if controllable and toy and event.is_action_pressed("swap"):
+		toy.swap()
+		return
 	if not (controllable and can.bow):
 		return
 	if event.is_action_pressed("swap"):
@@ -398,6 +412,8 @@ func equip(what: Tool) -> void:
 
 
 func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
+	if toy and toy.buttons(delta, wish, on_floor):
+		return
 	if Input.is_action_just_pressed("jump"):
 		_jump_wish = 0.12
 	if _jump_wish > 0.0 and bow.is_hanging():
@@ -443,6 +459,7 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 		_dash_dir = wish.normalized() if wish.length() > 0.2 else _look_dir()
 		_dash_left = dash_time
 		_dash_wait = dash_wait
+		_dash_go = maxf(dash_speed, minf(velocity.length() + 7.0, 34.0)) if icy else dash_speed
 		_safe = maxf(_safe, dash_time + 0.1)
 		velocity.y = maxf(velocity.y, 1.5)
 		model.squash(0.22)
@@ -471,6 +488,8 @@ func _read_buttons(delta: float, wish: Vector3, on_floor: bool) -> void:
 			charge = minf(charge + delta / charge_time, 1.0)
 			model.charge = maxf(charge, 0.01)
 			aim = camera_rig.aim_point([get_rid(), seed_body.get_rid()])
+			if toy:
+				aim = toy.better_aim(aim)
 			if not Input.is_action_pressed("use"):
 				_throw()
 
@@ -495,7 +514,7 @@ func _fall_down(delta: float, on_floor: bool) -> void:
 		velocity.y = -2.0
 	else:
 		velocity.y -= gravity * (1.4 if velocity.y < 0.0 else 1.0) * delta
-	velocity.y = maxf(velocity.y, -40.0)
+	velocity.y = maxf(velocity.y, -fall_limit)
 
 
 func _land_slam() -> void:
@@ -683,7 +702,7 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 	model.disguised = pretend and is_on_floor() and wish.length() < 0.1 and flat.length() < 0.8
 	model.loaded = bow.left >= 1.0
 	model.pose.tuck = move_toward(model.pose.tuck, 1.0 if _slam > 0 else 0.0, delta * 9.0)
-	model.hanging = bow.is_hanging() or _climb > 0.12
+	model.hanging = bow.is_hanging() or _climb > 0.12 or arms_up
 	model.move(flat.length(), is_on_floor() or _slam > 0 or _climb > 0.0)
 	model.visible = true if _safe < 0.12 or _stun > 0.0 or _dash_left > -0.12 else fmod(_safe, 0.16) > 0.05
 	if is_on_floor() and controllable:
@@ -713,7 +732,7 @@ func _look_after_seed(delta: float) -> void:
 		return
 	var middle := global_position + Vector3.UP * 0.8
 	var gap := seed_body.global_position.distance_to(middle)
-	if seed_body.can_be_caught():
+	if seed_body.can_be_caught() and not (toy and toy.fills_belly()):
 		if gap < 1.15:
 			_catch_seed()
 			return

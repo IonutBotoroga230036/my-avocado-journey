@@ -54,7 +54,7 @@ func _ready() -> void:
 	_menu.dressed.connect(func(look: String) -> void:
 		_hero.wear(look)
 		_hero.squash(-0.25))
-	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers", "keys"] else _title))
+	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers", "keys", "rooms"] else _title))
 	Sfx.tune("music_home")
 
 
@@ -84,6 +84,9 @@ func _pick(what: String) -> void:
 	await _hud.fade(true, 0.5)
 	VoxelBody.forget_everything()
 	Debris.clear()
+	if what.begins_with("room:"):
+		TestRoom.go(get_tree(), int(what.trim_prefix("room:")))
+		return
 	if what == "overripe":
 		Game.start_overripe(get_tree())
 		return

@@ -37,6 +37,8 @@ The minutes are for somebody who plays for the first time. Chapters 1 and 2 took
 
 Tuesday: Mom comes home, reads his name on the sticker and finds him not ripe yet. Wednesday: breakfast. The knife goes through the avocado, through the sticker, and through his name. "One half became toast", says the game, and that is what he believes. The half with the seed is for tomorrow. It wakes up in the cold, and an old lemon tells him that the hole in his belly is not a wound but a tree.
 
+**What really happened at breakfast.** Mom took two spoonfuls out of the other half, spread them on her toast, and put the rest in a bowl for the guacamole. The bowl stands on the table while she eats, with a spoon in it and the rest of his name on it. Nobody says a word about it. Almost nobody will see it the first time, and in chapter 3 everybody wants to go back and look.
+
 ### 2. The Kitchen
 
 Very early, everybody is asleep. He steals the tag that opens the cat flap, and for two seconds everything is fine. Then he drops the seed, on the nose of the one who must not wake up. When the cat sleeps again he takes the tag, leaves his string next to its paw, and walks out.
@@ -73,11 +75,13 @@ To use a power he has to put the seed down and walk away from it, and the fruit 
 
 The seed comes out with a small **crack**. It stays for the rest of the game, and in the last scene the sprout comes out of exactly that crack.
 
-Next to the blender stands a bowl, and in it sits the other half. The way out is the **toaster**: lever down, and it shoots both of them out of the kitchen.
+Next to the blender stands a bowl, and in it sits the other half. "One half became toast", the game told us in the first minute. "Well. Two spoonfuls of it did." That is also why the recipe is not finished: it says 1 avocado, and Mom only has half of one.
+
+The way out is the **toaster**: lever down, and it shoots both of them out of the kitchen.
 
 ### 4. The Other Half
 
-If the player typed PABLO, he has been wearing PAB for two chapters. Now he meets LO, with a spoon hole in it. Side by side they spell the whole name.
+If the player typed PABLO, he has been wearing PAB for two chapters. Now he meets LO, with a spoon hole in it. Side by side they spell the whole name. LO is browner than he is: it has been standing outside for a day while he was in the fridge. It knows how this ends, and he does not.
 
 Together they are a whole avocado and can **roll**: a hug, with the seed safely between them. Fast, loud, through everything that breaks. Apart, they can pass the seed to each other: one holds the door, the other one goes. This is also the co-op mode for after release.
 
@@ -134,4 +138,5 @@ Parked for now: viewers in the chat vote what the cat pushes off the counter nex
 
 - 22 December: Mom is a full character with a face. The seed grows only in the last scene. The text comes in several languages, English is the original.
 - 23 December: the plan above. The cat was the only boss Ionuț had in mind; he also imagined a bird in the garden. He likes the three stages of the cat, so the blender gets three as well. The other half does not survive, but it becomes the soil. Garden, not pot. No new toy in the last chapter. The toaster is how chapter 3 ends.
-- Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin.
+- Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin. Since 0.10.0 there are five of them, see the main menu. The toys are in `scripts/toys`, and the verdicts go into the sheet "Toys" in `roadmap.xlsx`.
+- Mom did not eat the other half. Ionuț asked how the two can meet again when she did, so now the bowl is in the opening film.

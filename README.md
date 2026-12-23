@@ -94,6 +94,22 @@ At the end of each chapter you get a receipt with everything you did.
 
 There are 14 of them, and he starts with a plain one: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
+## Test rooms
+
+Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy for chapters 3 to 5 has a room of its own, before anything gets built around it. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
+
+![Test rooms](docs/test_rooms.jpg)
+
+| Room | What is new | Try this |
+|---|---|---|
+| The pocket | Q puts something else in the hole in his belly: a magnet, a chili, a popcorn kernel, an ice cube. The seed stays behind | Walk up the fridge. Pull the cutlery and throw it at a wall while you look upwards: a ladder. Glide through the whole kitchen on a piece of popcorn |
+| Rolling together | Q is a hug, and two halves are a ball | How much can you break in 60 seconds? Without the hug: throw the seed to the other half and call it back |
+| The cat as a horse | You don't steer the cat, you steer the string | Catch the crow five times. It has your seed |
+| Guacamole glue | He sticks to everything, and one can walk on it | Three limes: on the wall, in the middle of the room, under the ceiling |
+| The toaster | Lever down, let go | Five targets. Or just as far as you can |
+
+What is fun and what isn't goes into the sheet **Toys** in `docs/roadmap.xlsx`.
+
 ## Overripe
 
 One life. No lime. From the bottom of the fridge to the garden, against the clock. It opens in the main menu when you have finished chapter 2 (in the editor it is always open), and it never touches your normal journey. Whoever makes it gets the last sticker.
@@ -111,6 +127,8 @@ He gets older, too: in the kitchen he can only be 90 % fresh, and every later ch
 | How she holds things | `GRIPS` in `scripts/game/opening_film.gd`: where the fingers point and where the palm looks |
 | Speed, jumps, climbing, throw power | Open a chapter scene, click **Avocado**, look at the Inspector |
 | How many toothpicks, how fast the string pulls | The numbers at the top of `scripts/player/bow.gd` |
+| The new toys: how fast, how far, how long | The numbers at the top of each script in `scripts/toys` |
+| What stands in a test room | `_build` in `scripts/rooms/..._room.gd` |
 | How tough or fast the cat is, and its **coat** | Open `scenes/chapter_2.tscn`, click **Cat** |
 | Where food and furniture stand | Open `scenes/fridge.tscn` or `scenes/kitchen.tscn` and drag it around |
 | How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
@@ -120,7 +138,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, and every later ch
 | How long it takes to freeze, how slippery ice is | `CHILL` in `scripts/level/freezer.gd`, **Butter and ice** on the Avocado |
 | Which bottles stand in the door, and when they tip over | The top of `scripts/level/door_rack.gd` |
 | Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: `_hide_stickers` in `fridge_chapter.gd` |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats` |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys` |
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
@@ -135,6 +153,8 @@ scripts/voxel/   the destruction engine: grids, meshing, falling pieces, debris
 scripts/player/  avocado, seed, bow and string, camera
 scripts/cat/     cat.gd is the brain, cat_rig.gd is the body
 scripts/level/   the rooms and pickups
+scripts/toys/    one script for every new toy. toy.gd explains how they work
+scripts/rooms/   the test rooms
 scripts/game/    story text, game flow, menus, HUD, sound, saving, statistics, receipt
 assets/lang/     every language except English
 assets/hero/     your original 2023 avocado, converted from avocado.blend. the_first_one.glb is him exactly as he came out of Blender

@@ -9,6 +9,7 @@ in scripts/game/ui.gd and the file to Project Settings > Localization > Translat
 import ast, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); LANG = os.path.join(ROOT, "assets", "lang")
 SKIP = {"NAMES", "SHOP_LINE_"}  # not for translating
+ONLY_FOR_US = {"Test rooms"}  # only in test builds, no player ever sees it
 
 
 def story():
@@ -44,7 +45,7 @@ def everything():
     """{text: where it comes from}, in the order of the game."""
     all = {}
     def add(t, where):
-        if t.strip() and re.search("[A-Za-z]", t) and not t.startswith("res://"): all.setdefault(t, where)
+        if t.strip() and re.search("[A-Za-z]", re.sub("%s", "", t)) and not t.startswith("res://") and t not in ONLY_FOR_US: all.setdefault(t, where)
     for name, v in story():
         for t in words(name, v): add(t, "story.gd " + name)
     s = open(os.path.join(ROOT, "scripts/player/sticker.gd"), encoding="utf-8").read()

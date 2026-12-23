@@ -53,6 +53,7 @@ func open(page: String) -> void:
 		"name": _show_name()
 		"stickers": _show_stickers()
 		"overripe": _show_overripe()
+		"rooms": _show_rooms()
 		"language": _show_languages()
 
 
@@ -71,7 +72,7 @@ func back() -> bool:
 	if _where == "keys":
 		open("settings")
 		return true
-	if _where in ["settings", "chapters", "name", "stickers", "overripe", "language"]:
+	if _where in ["settings", "chapters", "name", "stickers", "overripe", "language", "rooms"]:
 		open(home)
 		return true
 	return false
@@ -137,6 +138,8 @@ func _show_main() -> void:
 		_button(list, "Continue", _say("continue"))
 	_button(list, "New game", func() -> void: open("name"))
 	_button(list, "Chapters", func() -> void: open("chapters"))
+	if OS.is_debug_build():
+		_button(list, "Test rooms", func() -> void: open("rooms"))
 	# Not before he has seen the garden. In test builds everything is open.
 	_button(list, Story.OVER, func() -> void: open("overripe"), OS.is_debug_build() or int(Save.read("progress", "unlocked")) >= 3)
 	_button(list, "Stickers", func() -> void: open("stickers"))
@@ -272,6 +275,17 @@ func _show_stickers() -> void:
 		worn.grab_focus.call_deferred()
 
 
+## One for every new toy. Only in test builds, see test_room.gd.
+func _show_rooms() -> void:
+	var list := _column(home == "main", 620)
+	_title(list, "Test rooms", 52)
+	for i in TestRoom.ROOMS.size():
+		var r: Dictionary = TestRoom.ROOMS[i]
+		_button(list, "%s:  %s" % [r.name, r.line], _say("room:%d" % i), ResourceLoader.exists(r.scene))
+	_button(list, "Back", back)
+	_focus_first(list)
+
+
 func _show_overripe() -> void:
 	var list := _column(true, 520)
 	_title(list, Story.OVER, 64)
@@ -314,6 +328,8 @@ func _show_pause() -> void:
 	_title(list, "Paused")
 	_button(list, "Keep going", _say("resume"))
 	_button(list, "Start over" if Game.overripe else "Restart from here", _say("restart"))
+	if get_parent() is TestRoom:
+		_button(list, "Test rooms", func() -> void: open("rooms"))
 	_button(list, "Settings", func() -> void: open("settings"))
 	_button(list, "Main menu", _say("menu"))
 	_focus_first(list)
@@ -346,7 +362,7 @@ func _show_settings() -> void:
 	_button(row, "Reset all", func() -> void:
 		for section in ["audio", "controls", "video", "game"]:
 			for key: String in Save.DEFAULTS[section]:
-				if key != "language":
+				if not key in ["language", "records"]:
 					Save.write(section, key, Save.DEFAULTS[section][key])
 		Controls.apply()
 		open("settings"))

@@ -114,3 +114,19 @@ out("sticker", mix((bp(noise(.12), 2200, 9000) * np.linspace(.3, 1, int(SR * .12
 out("heel", mix((sweep(150, 62, .09) * env(int(SR * .09), .002, .06) * 1.2, 0), (burst(700, 3200, .04, .016) * .9, 0), (burst(400, 1800, .05, .02) * .5, .07)), .5)
 out("slipper", mix((lp(noise(.2), 1100) * env(int(SR * .2), .03, .12, 3), 0), (sweep(120, 60, .08) * env(int(SR * .08), .003, .05) * .7, .02)), .35)
 out("toaster", mix((burst(500, 4200, .07, .02) * 1.4, 0), (ping(860, .5, ((1, 1), (1.51, .5), (2.3, .3)), .6) * .6, .005), (sweep(260, 520, .12, .6) * env(int(SR * .12), .002, .08) * .8, .01), (burst(900, 5200, .03, .01) * .6, .19), (burst(900, 5200, .03, .01) * .35, .25)), .7)
+
+# --- 0.10: the new toys
+def crackle(sec, many, lo=900, hi=6000):
+    x = np.zeros(int(SR * sec)); x[rng.integers(0, len(x) - 400, many)] = rng.uniform(.3, 1, many); return bp(x, lo, hi) * 9
+bl = noise(.9); out("blast", mix((sweep(150, 34, .55, .45) * env(int(SR * .55), .002, .30, 3) * 1.5, 0), (lp(bl, 1500) * env(len(bl), .002, .28, 3.4) * 1.3, 0), (bp(noise(.5), 1800, 7000) * env(int(SR * .5), .001, .09) * .5, 0)), .9)
+fr = noise(.9); out("fire", (bp(fr, 180, 1500) * (1 + .6 * np.sin(2 * np.pi * 17 * t(.9) + 3 * np.sin(2 * np.pi * 5 * t(.9)))) + .22 * bp(noise(.9), 1200, 3800)) * np.minimum(1, t(.9) / .05) * np.exp(-t(.9) * 3.2) + crackle(.9, 30) * .35 * np.exp(-t(.9) * 3.0), .7)
+def caw(f0, d, g):
+    x = t(d); f = f0 * (1 + .22 * np.sin(np.pi * np.clip(x / d, 0, 1)) - .18 * x / d) * (1 + .05 * lp(noise(d), 60) * 8); ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(np.sin(k * ph) / k ** .55 for k in range(1, 15)) * (1 + .7 * np.sin(2 * np.pi * 68 * x)); return (bp(y, 700, 3600) + .35 * bp(noise(d), 1200, 4200)) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .45 * g
+out("caw", room(mix((caw(470, .26, 1.0), 0), (caw(440, .30, .8), .36)), .5, .10), .7)
+fl = noise(.24); out("flap", mix((bp(fl, 160, 1100) * np.sin(np.pi * np.linspace(0, 1, len(fl))) ** 2.4, 0), (bp(noise(.06), 1500, 5000) * env(int(SR * .06), .005, .03) * .25, .10)), .5)
+sq = noise(.20); out("squish", mix((bp(sq, 300, 1700) * env(len(sq), .004, .07) * (1 + .8 * np.sin(2 * np.pi * 42 * t(.20))), 0), (sweep(420, 150, .12, .6) * env(int(SR * .12), .004, .07) * .7, 0), (sweep(700, 1300, .05) * env(int(SR * .05), .004, .03) * .3, .11)), .5)
+n = int(SR * 2.0); ro = lp(rng.normal(0, 1, n * 2), 210)[n:]; ro = ro * np.linspace(0, 1, n) + lp(rng.normal(0, 1, n * 2), 210)[:n] * np.linspace(1, 0, n); bumps = sum(np.roll(np.concatenate((sweep(95, 60, .07) * env(int(SR * .07), .003, .05), np.zeros(n - int(SR * .07)))), int(i * n / 9)) * rng.uniform(.5, 1) for i in range(9))
+out("rolling", ro / np.max(np.abs(ro)) + bumps * .8, .6, True)
+out("ding", mix((ping(1318, 1.1, ((1, 1), (2.0, .3), (2.76, .35), (5.4, .15)), 1.3), 0), (ping(1976, 1.1, ((1, 1), (2.76, .3), (5.4, .12)), 1.3) * .8, .09)), .5)
+out("spring", (np.sin(2 * np.pi * np.cumsum(170 + 90 * np.sin(2 * np.pi * 21 * t(.8)) * np.exp(-t(.8) * 5) + 120 * np.exp(-t(.8) * 9)) / SR) + .4 * np.sin(2 * np.pi * np.cumsum(340 + 180 * np.sin(2 * np.pi * 21 * t(.8)) * np.exp(-t(.8) * 5)) / SR)) * env(int(SR * .8), .003, .55, 3), .7)

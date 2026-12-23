@@ -45,6 +45,7 @@ func _ready() -> void:
 	eye.add_to_group("camera_shaker")
 	Controls.setup()
 	Engine.time_scale = 1.0
+	VoxelBody.most_loose = 70
 	hero.seed_body = seed_body
 	hero.camera_rig = eye
 	seed_body.level = level

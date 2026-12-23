@@ -97,6 +97,14 @@ def juice():
     m = Model(14, 24, 14); m.tube(7, 7, 6.2, 0, 24, GLASS2); m.tube(7, 7, 5.0, 2, 24, None); m.tube(7, 7, 5.0, 2, 18, ORANGE); m.paint((m.Y > 2) & (m.Y < 18), ORANGE); m.speckle(ORANGE, (246, 166, 80), .15); m.paint((m.Y > 16) & (m.Y < 18), (252, 196, 116)); return m
 
 
+@model
+def bowl():
+    """For what is left. Guess of whom."""
+    m = Model(40, 18, 40); r = np.hypot(m.X - 20, m.Z - 20); out = 10.0 + 9.4 * np.clip(m.Y / 18, 0, 1) ** .55
+    m.where((r < out) & (m.Y > 1), WHITE); m.where((r < out - 2.2) & (m.Y > 3), None); m.where((r < 9.5) & (m.Y < 2), WHITE)
+    m.paint((m.Y > 13.2) & (m.Y < 15.2) & (r > out - 1.6), BLUE); m.paint((m.Y > 10.6) & (m.Y < 11.6) & (r > out - 1.6), SKY); return m
+
+
 if __name__ == "__main__":
     os.makedirs(K.OUT, exist_ok=True)
     for name, f in MODELS.items():
