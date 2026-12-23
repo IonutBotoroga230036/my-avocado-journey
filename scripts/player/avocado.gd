@@ -46,6 +46,7 @@ enum Tool { SEED, BOW }
 @export var charge_time := 0.75
 @export_group("Freshness")
 @export var browning := 0.22  ## lost every second, just from being cut open
+const OVERRIPE_BROWNING := 0.10  ## not more than this when nothing can bring it back
 @export var bite_every := 13.0  ## one missing chunk per this much freshness
 @export var lime_power := 26.0
 
@@ -227,6 +228,8 @@ func take_hit(from: Vector3, cost: float, knock := 9.0) -> bool:
 
 
 func heal(amount: float) -> void:
+	if Game.overripe:
+		return
 	_change_freshness(amount, Vector3.ZERO)
 	Sfx.play("heal")
 	Stats.add("limes")
@@ -309,7 +312,7 @@ func _physics_process(delta: float) -> void:
 		var stick := Input.get_vector("left", "right", "forward", "back")
 		wish = Vector3(stick.x, 0, stick.y).rotated(Vector3.UP, camera_rig.yaw)
 		_read_buttons(delta, wish, on_floor)
-		_change_freshness(-browning * delta, Vector3.ZERO)
+		_change_freshness(-(minf(browning, OVERRIPE_BROWNING) if Game.overripe else browning) * delta, Vector3.ZERO)
 	if _reach_time > 0.0 and wish == Vector3.ZERO:
 		wish = _reach_for * 0.7
 

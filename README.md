@@ -4,6 +4,8 @@ Half an avocado. One seed. A very interested cat.
 
 A story-driven game in which everything is made of voxels and everything can be broken.
 
+![Tuesday](docs/opening.png)
+
 ![The fridge](docs/fridge.png)
 
 ![The freezer](docs/freezer.png)
@@ -35,13 +37,15 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Call the seed or take something, hold | E | Y |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
 
-Hold Enter (or Y) to skip a scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
+Talking goes on with Space (or A), and with Enter (or Y) while you play. Hold Enter (or Y) to skip a whole scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
+
+The game speaks English, German, Spanish, French, Dutch and Romanian. It starts in the language of your computer. To change that: the button with the globe in the main menu, or Settings.
 
 On a receipt, S (or X) saves it as a picture in your Pictures folder.
 
 ## Chapter 1: The Fridge
 
-Mom comes home, the avocado gets cut in half, and the half with the seed wakes up in the vegetable drawer. The only way out is at the very top, eight shelves up. Every shelf teaches something: climbing, dashing, throwing, being light without the seed, butter, jelly, and the bow. Then it gets colder:
+On Tuesday Mom comes home with an avocado. On Wednesday there is breakfast. The half with the seed wakes up in the vegetable drawer. The only way out is at the very top, eight shelves up. Every shelf teaches something: climbing, dashing, throwing, being light without the seed, butter, jelly, and the bow. Then it gets colder:
 
 - **Shelf 6:** salami, and a drawbridge made of chocolate. A toothpick high up in it pulls it over.
 - **Shelf 7, the freezer:** everything that lies still turns to ice. That is a problem, and also the way up. It goes for him, too.
@@ -60,7 +64,7 @@ He steps out of the fridge at the very top. The curtains are closed, the cat is 
 - The cat hears every sound that you hear. The meter with the cat's face shows how much more it takes. Steps are quiet, falling off things is not, glass is terrible.
 - **Tiptoe** makes no sound at all. Towels, laundry and rugs swallow the noise. While the **fridge hums** the cat hears nothing: run.
 - One eye opens? **Stand still.** He pulls in his legs and is just an avocado.
-- Open the curtain and the cat moves into the sun. Then take the tag from its collar.
+- Open the curtain and the cat moves into the sun. Then take the tag from its collar. What could go wrong.
 
 **Then they fight**, one way or another.
 
@@ -72,6 +76,7 @@ He steps out of the fridge at the very top. The curtains are closed, the cat is 
 - **Freshness** is your health. Hits take real chunks out of you. Smash boxes, bags and the fruit bowl to find lime.
 - Going brown is not the end. The cat gets bored and carries you to the place where it keeps lost things. Find the way out.
 - You can shoot down the lamp, or rip two legs out from under the table.
+- When it finally sleeps: take the tag, say goodbye, and walk out through the flap.
 
 ## The wishbone bow
 
@@ -85,13 +90,22 @@ At the end of each chapter you get a receipt with everything you did.
 
 ## Hidden stickers
 
-There are 14 of them: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. The album in the main menu keeps them, and has a hint for every one that is still missing.
+There are 14 of them, and he starts with a plain one: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. The album in the main menu keeps them, and has a hint for every one that is still missing.
+
+## Overripe
+
+One life. No lime. From the bottom of the fridge to the garden, against the clock. It opens in the main menu when you have finished chapter 2 (in the editor it is always open), and it never touches your normal journey. Whoever makes it gets the last sticker.
+
+He gets older, too: in the kitchen he can only be 90 % fresh, and every later chapter takes a bit more.
 
 ## Change things without code
 
 | I want to change... | Go here |
 |---|---|
-| Every line of text, and what is on the receipt | `scripts/game/story.gd` |
+| Every line of text, and what is on the receipt | `scripts/game/story.gd`. Hints are a few words with keys in them: `"Hold {use} Throw the seed"` draws the real mouse button |
+| The texts in other languages | `assets/lang`, one `.po` file per language. Any text editor will do, [Poedit](https://poedit.net) is nicer. After changing English texts run `python tools/update_languages.py`: it adds what is new and lists what is missing. How to add a language is written at the top of that script |
+| The opening film: who stands where, camera, timing | `scripts/game/opening_film.gd`, one function per scene. Run `scenes/opening.tscn` with F6 to watch it |
+| Mom: her clothes, her face, how she walks | `scripts/level/mom.gd` (`CLOTHES` at the top), her shapes in `tools/build_mom.py` |
 | Speed, jumps, climbing, throw power | Open a chapter scene, click **Avocado**, look at the Inspector |
 | How many toothpicks, how fast the string pulls | The numbers at the top of `scripts/player/bow.gd` |
 | How tough or fast the cat is, and its **coat** | Open `scenes/chapter_2.tscn`, click **Cat** |
@@ -119,6 +133,7 @@ scripts/player/  avocado, seed, bow and string, camera
 scripts/cat/     cat.gd is the brain, cat_rig.gd is the body
 scripts/level/   the rooms and pickups
 scripts/game/    story text, game flow, menus, HUD, sound, saving, statistics, receipt
+assets/lang/     every language except English
 assets/hero/     your original 2023 avocado, converted from avocado.blend. the_first_one.glb is him exactly as he came out of Blender
 tools/           Python scripts that generated the assets
 docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list
@@ -135,7 +150,8 @@ Settings, progress and statistics are stored in `user://save.cfg` (Project > Ope
 ## Before this goes on Steam
 
 - The avocado, his rig and his three animations are Ionut's own work.
-- The cat, the food, the furniture, Mom's hands, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
+- The cat, the food, the furniture, Mom, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
+- The translations are AI-made too. Let somebody who speaks the language read each one before the release.
 - The font is Pixelify Sans, free for commercial use under the Open Font License, with the digits 2 and 5 redrawn. Keep `PixelifySans-OFL.txt` next to it.
 
 ## Make a Windows build

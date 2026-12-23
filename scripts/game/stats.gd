@@ -7,6 +7,7 @@ extends Node
 
 var chapter := 0
 var now := {}
+var run := {}  ## an overripe run is its own little journey, and it is not saved
 
 
 func _ready() -> void:
@@ -36,14 +37,16 @@ func best(what: String, value: float) -> void:
 
 ## Writes this chapter's list to disk.
 func keep() -> void:
-	if chapter > 0:
+	if chapter > 0 and Game.overripe:
+		run[chapter] = now.duplicate()
+	elif chapter > 0:
 		Save.write_stats(chapter, now)
 
 
 ## All chapters added up.
 func journey() -> Dictionary:
 	var sum := {}
-	var parts := Save.all_stats()
+	var parts: Dictionary = run.duplicate() if Game.overripe else Save.all_stats()
 	if chapter > 0:
 		parts[chapter] = now
 	for number: int in parts:

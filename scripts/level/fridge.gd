@@ -449,11 +449,17 @@ func _fittings() -> void:
 	var white := StandardMaterial3D.new()
 	white.albedo_color = COLORS[PLASTIC]
 	white.roughness = 0.35
-	# Under the eggs and under the butter.
+	# Under the eggs.
 	for z: float in [-2.6, -0.6, 0.6, 2.6]:
 		_bar(Vector3(-12.4, 9.2, z), Vector3(-5.2, 9.2, z), 0.18, chrome)
-	for z: float in [-2.6, -1.0, 1.0, 2.6]:
-		_bar(Vector3(-6.4, 27.8, z), Vector3(8.4, 27.8, z), 0.18, chrome)
+	# The butter lies on a wire rack that hangs between the shelves.
+	for z: float in [-3.4, -2.05, -0.7, 0.65, 2.0, 3.35]:
+		_bar(Vector3(-6.3, 27.2, z), Vector3(8.3, 27.2, z), 0.18, chrome)
+	for x: float in [-6.3, 8.3]:
+		_bar(Vector3(x, 27.2, -3.4), Vector3(x, 27.2, 3.35), 0.18, chrome)
+		for z: float in [-3.4, 3.35]:
+			_bar(Vector3(x, 27.2, z), Vector3(x, 30.1, z), 0.18, chrome)
+			_bar(Vector3(x, 30.1, z), Vector3(x + 0.7 * signf(x), 30.1, z), 0.18, chrome)
 	# What the salami hangs on.
 	for z: float in [-4.6, -1.6, 4.2]:
 		_bar(Vector3(-3.2, 58.4, z), Vector3(7.6, 58.4, z), 0.2, chrome)

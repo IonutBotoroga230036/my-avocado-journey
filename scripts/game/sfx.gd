@@ -9,7 +9,7 @@ const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow"]
 const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore", "yawn"]  ## these follow the cat slider
 const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "pop", "door", "knife", "hum", "crinkle", "mumble", "power", "slide", "print", "register", "throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
 	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small", "fridge_hum", "squeak", "beep", "yawn", "tick", "birds", "rip", "whoosh",
-	"peas", "splash", "power_down", "cork", "sticker",
+	"peas", "splash", "power_down", "cork", "sticker", "heel", "slipper", "toaster",
 	"music_sneak", "music_home", "music_fridge", "music_cat", "music_ice"]
 
 var _streams := {}

@@ -51,6 +51,9 @@ def leek():
     for i in range(9): m.box(0, i % 5 + 1, i * 3 % 5 + 1, 4, i % 5 + 2, i * 3 % 5 + 2, CREAM2)
     return m
 @model
+def sugar_cube():
+    m = Model(8, 8, 8); m.box(0, 0, 0, 8, 8, 8, (250, 250, 250)); m.speckle((250, 250, 250), (226, 232, 240), .3); return m.bevel()
+@model
 def onion():
     """Another half. It has been in here longer than anybody and it does not talk."""
     m = Model(18, 18, 9); d = np.hypot(m.X - 9, m.Y - 8.4); m.where((d <= 8.3) & (m.Z > 9 - np.sqrt(np.clip(70 - d * d, 0, None)) - .3), (190, 116, 62)); m.speckle((190, 116, 62), (212, 142, 84), .25)

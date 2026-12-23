@@ -8,11 +8,34 @@ const INK := Color(0.10, 0.09, 0.08)
 const PAPER := Color(0.99, 0.96, 0.88)
 const ORANGE := Color(1.0, 0.62, 0.22)
 const RUST := Color(0.70, 0.32, 0.08)
+## Every language the game speaks, the way its speakers write it. The texts are in assets/lang,
+## see tools/update_languages.py for how to add one.
+const LANGUAGES := {"en": "English", "de": "Deutsch", "es": "Español", "fr": "Français", "nl": "Nederlands", "ro": "Română"}
+
+
+## The language that is on right now: what he picked, or what his computer speaks.
+static func language() -> String:
+	var picked := str(Save.read("game", "language"))
+	if LANGUAGES.has(picked):
+		return picked
+	var here := OS.get_locale_language()
+	return here if LANGUAGES.has(here) else "en"
 
 
 ## A text in the language of the player. For places that cannot call tr().
 static func words(text: String) -> String:
 	return TranslationServer.translate(text)
+
+
+## The biggest letters, up to `size`, with which a text still fits. Some languages need more room.
+static func fit(font: Font, text: String, size: int, wide: float) -> int:
+	var now := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return size if now <= wide else maxi(int(size * wide / now), 8)
+
+
+## 754.3 seconds is 12:34.3
+static func clock(seconds: float) -> String:
+	return "%d:%04.1f" % [int(seconds / 60.0), fmod(seconds, 60.0)]
 
 
 static func bold() -> Font:

@@ -5,15 +5,19 @@ extends RefCounted
 ## Ionut: these are placeholders. You are the writer, so make them yours.
 
 const TITLE := "MY AVOCADO JOURNEY"
+## "film" plays before a chapter, but only when it starts at the very beginning. "best" is how
+## fresh he can still be in there.
 const CHAPTERS := [
-	{"name": "The Fridge", "scene": "res://scenes/chapter_1.tscn"},
-	{"name": "The Kitchen", "scene": "res://scenes/chapter_2.tscn"},
-	{"name": "The Counter", "scene": ""},
-	{"name": "The Garden", "scene": ""},
+	{"name": "The Fridge", "scene": "res://scenes/chapter_1.tscn", "film": "res://scenes/opening.tscn", "best": 100},
+	{"name": "The Kitchen", "scene": "res://scenes/chapter_2.tscn", "best": 90},
+	{"name": "The Counter", "scene": "", "best": 75},
+	{"name": "The Garden", "scene": "", "best": 60},
 	{"name": "Soil", "scene": ""},
 ]
 
-const SKIP := "hold {skip} to skip"
+const MUSIC_ON := "Music on"
+const MUSIC_OFF := "Music off"
+const SKIP := "{skip} Hold to skip"
 const MONTHS := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 const DAYS := ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
@@ -34,9 +38,14 @@ static func hero_name() -> String:
 
 # Chapter 1, opening scene.
 const OPENING_1 := "Tuesday. Mom came home from the store."
+const MOM := "Mom"
+const MOM_LABEL := "It says {name} on the sticker. Aww."
+const MOM_NOT_YET := "Hm. Not ripe yet."
 const OPENING_2 := "It was cold in there. It was fine."
 const OPENING_3 := "Wednesday. Breakfast."
 const OPENING_4 := "One half became toast."
+const OPENING_5 := "It was a very good toast."
+const MOM_TOMORROW := "And you are for tomorrow."
 
 # The one who has been in there the longest.
 const LEMON := "Old Lemon"
@@ -55,44 +64,60 @@ const LEMON_OUCH := {
 	7: "Is this funny to you? Is this what they teach you in the shop?",
 	10: "All right! Take my sticker. Take it and go."}
 const LEMON_DARK := "Who turned off the light?!"
-const SHAKE_OFF := "Frozen solid! Press {jump} a few times to shake it off."
+const SHAKE_OFF := "Frozen! {jump} {jump} {jump}"
 ## What he shouts after you, from further and further away. One line per shelf.
 const LEMON_BELOW := ["", "You are up! Mind the eggs. They hold a grudge.", "Those boxes have been there since Easter!", "...don't eat... the butter...", "", "", "", ""]
-const LEMON_LIGHT := "So that is what morning looks like."
+const LEMON_LIGHT := "So that is what outside looks like."
+
+# What is written on the keys, where that is not the same everywhere.
+const KEYS := ["Space", "Shift", "Ctrl", "Enter"]
+
+# Little words above an arrow.
+const MARK_UP := "up"
+const MARK_FLY := "fly here"
+const MARK_DIAL := "thermostat"
+const MARK_CURTAIN := "curtain"
+const MARK_TAG := "tag"
+const MARK_OUT := "outside"
+const MARK_SEED := "seed"
+const MARK_TAIL := "grab the tail!"
+const LIME := "lime"
+const ENERGY := "energy"
+const FRESH_BAR := "FRESHNESS"
+const OVER_BAR := "OVERRIPE"
 
 # Lessons in the fridge. They stay on screen until you have done it.
-const L_MOVE := "Walk with {move}, look around with {look}."
-const L_LIME := "Air turns you brown. Eat lime to stay fresh!"
-const LIME := "lime"
-const L_JUMP := "Jump with {jump}."
-const L_CLIMB := "Too high to jump over? Jump against it and he pulls himself up."
-const L_UP := "There is a hole in the shelf above. Climb!"
-const L_DASH := "Too far for a jump. Jump, then dash with {dash}."
-const L_EGGS := "Walking on eggs. Keep moving, they crack."
-const L_THROW := "Leftovers in the way. Hold {use} to aim, let go to throw your seed."
-const L_FETCH := "Now go and get it back!"
-const L_LIGHT := "The seed is heavy. Throw it up there first. Without it you can jump twice."
-const L_CALL := "Stand still and hold {call}. Your seed always finds you."
-const L_BUTTER := "Butter! No brakes, and it is all downhill."
-const L_JELLY := "Jelly! Jump on it. Press {slam} in the air and it throws you twice as high."
-const L_PARTS := "Too high, even for jelly. But everything you need for a bow is on this shelf."
-const L_FLY := "See that slice of cheese up there? Toothpicks love cheese. Aim at it, hold {use} and fly."
-const FLY_HERE := "fly here"
-const L_ACROSS := "Aim at the cheese on the other side and hold {use}. Or swing on a salami."
-const L_PICKS := "You carry two toothpicks. Stand still for a moment and they grow back."
-const L_BAR := "A drawbridge made of chocolate. Aim high and pull it over with {alt}."
-const BAR_LOW := "Too low, it only wobbles. Aim higher."
-const L_TIN := "Up! Climb the yarn."
-const L_ICE := "Ice! You stop when the ice lets you."
-const L_FREEZE := "Too high, even with two jumps. Throw your seed to the foot of the ice and leave it there for a moment."
-const L_CUBE := "A step! Push it to the wall, jump on top, and then up with two jumps."
-const L_BREAK := "Stand still and hold {call}. The ice breaks and your seed comes to you."
-const L_DIAL := "The hole in the ceiling is frozen shut. Throw your seed at the thermostat!"
-const DIAL := "thermostat"
-const L_RACK := "Across the bottles in the door! Stay in the middle of the lids, but not for long."
-const L_WEDGE := "One bit of cheese holds that melon. With {alt} the string brings things to you."
+# A few words, and the key: what stands in { } is drawn as a key, see prompt.gd.
+const L_MOVE := "{move} Walk"
+const L_LIME := "Lime keeps you fresh"
+const L_JUMP := "{jump} Jump"
+const L_CLIMB := "Jump at the edge to climb"
+const L_UP := "Up through the hole!"
+const L_DASH := "{jump} then {dash} Dash"
+const L_EGGS := "They crack. Keep moving!"
+const L_THROW := "Hold {use} Throw the seed"
+const L_FETCH := "Go and get it!"
+const L_LIGHT := "Too heavy! Throw the seed up"
+const L_DOUBLE := "{jump} {jump} Jump twice"
+const L_CALL := "Hold {call} Call the seed"
+const L_BUTTER := "Slippery!"
+const L_JELLY := "In the air {slam} Big bounce"
+const L_PARTS := "Find 4 parts"
+const L_FLY := "Hold {use} Fly"
+const L_ACROSS := "Hold {use} Fly across"
+const L_PICKS := "Toothpicks grow back on the ground"
+const L_BAR := "{alt} Pull the bridge down"
+const BAR_LOW := "Higher!"
+const L_TIN := "Climb the yarn!"
+const L_ICE := "Ice!"
+const L_FREEZE := "Leave the seed at the ice wall"
+const L_CUBE := "Push the ice cube. Climb!"
+const L_BREAK := "Hold {call} Break it free"
+const L_DIAL := "Hit it with the seed!"
+const L_RACK := "Over the bottles. Don't stop!"
+const L_WEDGE := "{alt} Pull out the cheese"
 const PARTS := {"part_wishbone": "Wishbone", "part_band": "Rubber band", "part_twine": "Kitchen string", "part_picks": "Toothpicks"}
-const NO_WISHBONE := "There is something hard in that chicken. Throw your seed at it!"
+const NO_WISHBONE := "Throw the seed at the chicken!"
 const BOW := "THE WISHBONE BOW"
 const BOW_LINE := "makes one wish come true: up"
 const NEW_STICKER := "NEW STICKER"
@@ -124,11 +149,12 @@ const POP_BYE := "Don't look so sad, green one. I was juice before, and now I am
 const POP_STEP := "You are standing on my face. It is fine."
 
 # Chapter 2, opening scene. Old Lemon has watched this kitchen for ninety days.
-const WORLD := "It was a lot bigger than the fridge."
+const WORLD := "It was a lot bigger than the fridge. And nobody was up yet."
 const LEMON_KITCHEN := [
 	"See that little door over there, kid? That is the garden.",
 	"It only opens for the cat. The trick is the tag on its collar.",
 	"And it sleeps on it. All day. I have watched.",
+	"Yes. It has a portrait.",
 	"But cats follow the sun. Open the curtain and it will move.",
 	"And tiptoe. It hears everything. I once dropped a pip."]
 const OOPS := "Ah."
@@ -137,48 +163,47 @@ const OOPS := "Ah."
 const TASK_CURTAIN := "Open the curtain"
 const TASK_TAG := "Take the tag from its collar"
 const TASK_FLAP := "Get out through the cat flap"
-const TASK_FIND_TAG := "Pick up the tag"
 const HUM := "brrrrr"
-const S_NOISE := "Every sound wakes it up a bit more. Keep an eye on its ears."
-const S_SOFT := "Soft things swallow the noise: towels, laundry, rugs."
-const S_TIPTOE := "Hold {slam_key} to tiptoe. No sound at all."
-const S_HUM := "The fridge is humming. As long as it does, the cat hears nothing. Run!"
-const S_EYE := "Don't move! You are just an avocado."
-const S_EYE_AGAIN := "Don't move!"
-const S_CORD := "Jump and grab the cord."
-const S_BED := "It sleeps on the tag. First it has to move."
-const S_TAG := "Hold {call} to take the tag. Slowly."
-const S_SEED_FIRST := "Not without your seed. Stand still and hold {call}."
+const S_NOISE := "Shhh. Watch its ears"
+const S_SOFT := "Soft things make no noise"
+const S_TIPTOE := "Hold {slam} Tiptoe"
+const S_HUM := "The fridge hums. Run!"
+const S_EYE := "Don't move!"
+const S_CORD := "{jump} Grab the cord"
+const S_BED := "It sleeps on the tag"
+const S_TAG := "Hold {call} Take the tag"
+const S_SEED_FIRST := "Hold {call} Your seed first"
 const SUNNY := "Cats follow the sun."
 const THE_TAG := "There. The tag."
 const GOT_TAG := "Got it."
-const TAG_FELL := "Its tag came off! Take it, the cat flap listens to it."
-const NEED_TAG := "Locked. It only listens to the tag."
+const PUT_BACK := "He hung it back. As if nothing had happened."
+const TAG_AGAIN := "This time, nothing fell."
+const NEED_TAG := "Locked. You need its tag"
 const BOSS_NAME := "THE CAT"
 const BOSS_LINE := "has not been fed for eleven minutes"
 
 # Hints during the fight.
 const GET_SEED := "Get your seed back!"
-const BAIT := "It is going to pounce. Stand in front of something solid, then dash!"
-const DIZZY := "It is seeing stars! Hold {use} and throw the seed at its head."
-const TAKE_SEED := "Take your seed with {swap}. "
-const TAKE_BOW := "Take your bow with {swap}. "
-const TIRED := "It ran out of breath! Now!"
-const STOLEN := "It stole your seed! Run it down and grab its tail."
-const DROPPED := "It dropped the seed!"
-const LOST := "Your seed! You are fast and light without it. Grab it!"
-const CALL := "Seed out of reach? Stand still and hold {call}."
-const PERCHED := "Too high to reach! But cats love string. Tap {use} and leave some dangling in front of something solid."
-const STRING_BAIT := "It saw the string. Look at those eyes."
-const FELL_FOR_IT := "Headfirst. Every single time."
-const FRESH := "You are turning brown. Smash boxes and bags to find lime."
+const BAIT := "{dash} Dodge! Let it crash"
+const DIZZY := "Now! Hold {use} Hit its head"
+const DIZZY_BOW := "Now! {swap} Seed at its head"
+const PERCHED_SEED := "{swap} Bow! Lure it down"
+const TIRED := "It is tired. Now!"
+const STOLEN := "Catch it! Grab its tail"
+const DROPPED := "Get the seed!"
+const LOST := "Get your seed!"
+const CALL := "Hold {call} Call the seed"
+const PERCHED := "{use} Lure it down with the string"
+const STRING_BAIT := "It saw the string!"
+const FELL_FOR_IT := "Headfirst. Every time."
+const FRESH := "Going brown! Find lime"
 const PHASE_2 := "It wants a better view."
 const PHASE_3 := "Zoomies. Oh no."
 const ASLEEP := "Shhh."
-const LEAVE := "The cat flap knows the tag. Take your seed outside."
-const NEED_SEED := "Not without your seed."
+const LEAVE := "Out through the cat flap!"
+const NEED_SEED := "Hold {call} Not without your seed"
 
-const NO_TOOTHPICKS := "No toothpicks left. They grow back while you stand on the ground."
+const NO_TOOTHPICKS := "No toothpicks. Land first"
 const GIFT := [
 	"He could have gone. The way was free.",
 	"But eleven minutes without breakfast is a long time.",
@@ -198,7 +223,16 @@ const PICKED_UP := "It got bored of him."
 # Endings.
 const BROWN := "YOU WENT BROWN"
 const BROWN_LINE := "It happens to the best of us."
-const AGAIN := "press R to try again"
+const AGAIN := "{restart} Try again"
+
+# Overripe: one life, no lime.
+const OVER := "Overripe"
+const OVER_ABOUT := ["One life.", "No lime.", "From the fridge to the garden."]
+const OVER_BEST := "Best time"
+const OVER_LOST := "GUACAMOLE"
+const OVER_LINES := ["Everybody has to go one day.", "He had a good run.", "So close to the soil.", "At least he was tasty."]
+const OVER_AGAIN := "{restart} Once more, from the beginning"
+const LEMON_OVER := "You look terrible. No lime this time, kid."
 const OUTSIDE := "The garden smells of soil. This could be the place."
 const CONTINUED := "To be continued"
 
@@ -236,7 +270,7 @@ const FRESHNESS := "FRESHNESS LEFT"
 const VERDICT := "You were"
 const THANKS := "Thank you. No refunds on broken cups."
 const ANY_KEY := "press any key"
-const PICTURE := "{picture} saves this as a picture"
+const PICTURE := "{picture} Save as a picture"
 const PICTURE_SAVED := "Saved in your Pictures folder"
 const PICTURE_FAILED := "Could not save it"
 # Name, line, what it is about, and how much of it per minute is a lot. The last one is for everybody else.

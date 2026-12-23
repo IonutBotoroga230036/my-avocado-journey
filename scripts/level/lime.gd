@@ -11,6 +11,8 @@ var _spin: Node3D
 
 
 static func drop(parent: Node, target: Avocado, at: Vector3) -> Lime:
+	if Game.overripe:
+		return null
 	var l := Lime.new()
 	l.hero = target
 	if target.seed_body and target.seed_body.level:
@@ -25,6 +27,8 @@ static func drop(parent: Node, target: Avocado, at: Vector3) -> Lime:
 ## One that stays where it is until he eats it.
 static func put(parent: Node, target: Avocado, at: Vector3) -> Lime:
 	var l := drop(parent, target, at)
+	if l == null:
+		return null
 	l._speed = Vector3.ZERO
 	l._life = INF
 	return l

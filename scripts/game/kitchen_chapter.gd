@@ -5,6 +5,7 @@ extends Game
 ## First he sneaks: along the counters to the curtain, let the sun in, then across the floor
 ## to the cat, which has moved into the light. When he takes its tag he drops his seed, on its
 ## nose. Is he too loud on the way, that happens a bit sooner. Either way there is a fight.
+## When it sleeps again he takes the tag, leaves his bow, and walks out.
 
 ## Checkpoints. Restarting begins at the last one.
 enum { FROM_THE_TOP, IN_THE_SUN, FIGHT }
@@ -50,7 +51,7 @@ func _setup() -> void:
 	sneak.peeked.connect(func() -> void:
 		_tell("eye", Story.S_EYE, 3.0)
 		if int(_told.get("eye", 0)) > 0 and sneak.peeks > 1:
-			_tell("eye again", Story.S_EYE_AGAIN, 1.6, 2))
+			_tell("eye again", Story.S_EYE, 1.6, 2))
 	sneak.hummed.connect(func(on: bool) -> void:
 		if on:
 			_tell("hum", Story.S_HUM, 5.0))
@@ -79,11 +80,11 @@ func _setup() -> void:
 			_tell("fresh", Story.FRESH, 6.0))
 	cat.fell_asleep.connect(_win)
 	cat.pounce_coming.connect(func() -> void: _tell("bait", Story.BAIT, 3.4, 3))
-	cat.got_dizzy.connect(func() -> void: _tell("dizzy", (Story.TAKE_SEED if hero.tool == Avocado.Tool.BOW else "") + Story.DIZZY, 4.0, 3))
+	cat.got_dizzy.connect(func() -> void: _tell("dizzy", Story.DIZZY_BOW if hero.tool == Avocado.Tool.BOW else Story.DIZZY, 4.0, 3))
 	cat.got_tired.connect(func() -> void: _tell("tired", Story.TIRED, 3.0, 2))
 	cat.stole_seed.connect(func() -> void: _tell("stolen", Story.STOLEN, 5.0, 3))
 	cat.dropped_seed.connect(func() -> void: _tell("dropped", Story.DROPPED, 2.5, 3))
-	cat.perched.connect(func() -> void: _tell("perched", (Story.TAKE_BOW if hero.tool == Avocado.Tool.SEED else "") + Story.PERCHED, 7.0, 3))
+	cat.perched.connect(func() -> void: _tell("perched", Story.PERCHED_SEED if hero.tool == Avocado.Tool.SEED else Story.PERCHED, 7.0, 3))
 	cat.saw_string.connect(func() -> void: _tell("string", Story.STRING_BAIT, 2.5, 2))
 	cat.fell_for_it.connect(func() -> void: _tell("fell", Story.FELL_FOR_IT, 3.0, 2))
 	cat.phase_changed.connect(func(p: int) -> void:
@@ -206,12 +207,12 @@ func _sneak_along(delta: float) -> void:
 		if at.distance_to(cat.global_position) < 8.0:
 			_tell("bed", Story.S_BED, 4.0)
 		hud.exit_point = kitchen.cord.global_position + Vector3.UP * 1.4
-		hud.exit_label = "curtain"
+		hud.exit_label = Story.MARK_CURTAIN
 		return
 	var tag := cat.rig.tag.global_position
 	var gap := Vector2(at.x - tag.x, at.z - tag.z).length()
 	hud.exit_point = tag + Vector3.UP * 0.6
-	hud.exit_label = "tag"
+	hud.exit_label = Story.MARK_TAG
 	if gap < 4.5:
 		_tell("tag", Story.S_TAG if hero.has_seed else Story.S_SEED_FIRST, 5.0, 2)
 	_take_tag(delta, gap)
@@ -263,7 +264,6 @@ func _got_tag() -> void:
 	if _busy:
 		return
 	_busy = true
-	has_tag = true
 	if sneak.peeks <= 1:  # once it opens an eye no matter what he does
 		found_sticker("ninja")
 	stage = Stage.OPENING
@@ -378,7 +378,7 @@ func _fight() -> void:
 # --- losing is a place ------------------------------------------------------------------------
 
 func _lose() -> void:
-	if stage != Stage.PLAY or sneaking:
+	if stage != Stage.PLAY or sneaking or overripe:
 		super()
 		return
 	stage = Stage.OPENING
@@ -433,17 +433,14 @@ func _move_to(where: Level) -> void:
 
 
 func _raisin_talks() -> void:
-	for text: String in Story.RAISIN_SAYS[mini(visits - 1, Story.RAISIN_SAYS.size() - 1)]:
-		await get_tree().create_timer(0.7).timeout
-		if stash == null or not stash.active:
-			return
-		_say(text, Story.RAISIN)
-		await get_tree().create_timer(Story.reading_time(text)).timeout
-	hud.say("")
+	await get_tree().create_timer(0.7, false).timeout
+	if stash != null and stash.active:
+		_chat(Story.RAISIN, Story.RAISIN_SAYS[mini(visits - 1, Story.RAISIN_SAYS.size() - 1)])
 
 
 ## Back into the light. The cat had a nap in the meantime.
 func _out_again() -> void:
+	_hush()
 	stage = Stage.OPENING
 	hero.controllable = false
 	hud.fighting = false
@@ -485,6 +482,8 @@ func _process(delta: float) -> void:
 		if not hero.has_seed and seed_body.is_loose() and seed_body.global_position.y > 4.4 and seed_body.since_thrown > 4.0:
 			_tell("call", Story.CALL, 5.0, 2)
 	elif stage == Stage.WON:
+		if not has_tag and hud.task == Story.TASK_TAG:
+			_back_to_the_cat(delta)
 		var gap := Vector2(hero.global_position.x - kitchen.flap_place.x, hero.global_position.z - kitchen.flap_place.z).length()
 		if gap < 2.6:
 			if not has_tag:
@@ -508,24 +507,68 @@ func _win() -> void:
 	hud.boss_awake = false
 	hud.hint(Story.ASLEEP, 2.5)
 	await get_tree().create_timer(2.6).timeout
-	if has_tag:
-		_unlock()
+	_taking = 0.0
+	hud.task = Story.TASK_TAG
+
+
+## It sleeps for real this time. First the tag, before anything else.
+func _back_to_the_cat(delta: float) -> void:
+	var tag := cat.rig.tag.global_position
+	var at := hero.global_position
+	var gap := Vector2(at.x - tag.x, at.z - tag.z).length()
+	hud.exit_point = tag + Vector3.UP * 0.8
+	hud.exit_label = Story.MARK_TAG
+	if gap < 4.8:
+		_tell("tag again", Story.S_TAG if hero.has_seed else Story.S_SEED_FIRST, 3.0, 3)
+	var before := _taking
+	var at_it := gap < 3.4 and hero.has_seed and hero.is_on_floor() and Input.is_action_pressed("call")
+	_taking = clampf(_taking + delta / 1.1 if at_it else _taking - delta, 0.0, 1.0)
+	if at_it and int(before * 4.0) != int(_taking * 4.0):
+		Sfx.play("heart", 0.5 + _taking * 0.5)
+	hud.hold = _taking
+	if _taking >= 1.0:
+		hud.hold = 0.0
+		_say_goodbye()
+
+
+func _say_goodbye() -> void:
+	if _busy:
 		return
-	# The tag came off when it fell over.
+	_busy = true
+	stage = Stage.OPENING
+	hero.controllable = false
+	hero.bow.let_go(false)
+	hero.velocity = Vector3.ZERO
+	hero.set_physics_process(false)
+	hud.fighting = false
+	hud.task = ""
+	hud.exit_point = Vector3.INF
+	hud.clear_hint()
+	hud.toggle_help(false)
+	await films.gift()
+	await hud.fade(true, 0.25)
+	films.finish()
+	has_tag = true
+	cat.state = Cat.State.SLEEP
+	cat.rig.wink = 0.0
+	cat.rig.swipe = -1.0
 	cat.rig.tag.visible = false
-	var from := cat.rig.head.global_position
-	var to := kitchen.nearest_walkable(from + (hero.global_position - from).normalized() * 4.0) + Vector3.UP * 0.9
-	var tag := Pickup.put(self, hero, "fine/tag", from, 0.05)
-	tag.pop_out(to)
-	Sfx.play_at("jingle", from, 0.9)
-	hud.hint(Story.TAG_FELL, 5.0)
-	hud.task = Story.TASK_FIND_TAG
-	hud.exit_point = to + Vector3.UP * 0.5
-	hud.exit_label = "tag"
-	tag.taken.connect(func() -> void:
-		has_tag = true
-		Sfx.play("jingle", 0.8)
-		_unlock())
+	hero.equip(Avocado.Tool.SEED)
+	hero.can.bow = false
+	hero.model.has_bow = false
+	hero.model.hanging = false
+	if not overripe:
+		Save.write("progress", "bow", false)
+	var out := (kitchen.flap_place - hero.global_position) * Vector3(1, 0, 1)
+	var spot := kitchen.nearest_walkable(hero.global_position + out.normalized() * 4.5)
+	hero.set_physics_process(true)
+	hero.place(Vector3(spot.x, 0.05, spot.z), atan2(-out.x, -out.z))
+	stage = Stage.WON
+	_busy = false
+	hud.fighting = true
+	_take_over(atan2(-out.x, -out.z))
+	hud.fade(false, 0.35)
+	_unlock()
 
 
 func _unlock() -> void:
@@ -534,7 +577,7 @@ func _unlock() -> void:
 	kitchen.open_flap()
 	hud.task = Story.TASK_FLAP
 	hud.exit_point = kitchen.flap_place + Vector3.UP * 3.4
-	hud.exit_label = "outside"
+	hud.exit_label = Story.MARK_OUT
 	hud.hint(Story.LEAVE, 6.0)
 
 
@@ -551,12 +594,6 @@ func _leave() -> void:
 	hero.collision_mask = 0
 	hero.set_physics_process(false)
 	hero.velocity = Vector3.ZERO
-	if hero.model.has_bow:
-		await films.gift()
-		hero.model.has_bow = false
-		Save.write("progress", "bow", false)
-		await hud.fade(true, 0.25)
-		films.finish()
 	var door := kitchen.flap_place
 	_camera(door + Vector3(-4.6, 3.0, -8.4), door + Vector3(0, 1.4, 0), 50.0)
 	_glide(door + Vector3(-3.8, 2.4, -6.4), door + Vector3(0, 1.3, 0), 1.6, 48.0)
@@ -581,3 +618,5 @@ func _leave() -> void:
 	Sfx.tune("music_home")
 	hud.cinema(false)
 	_show_receipt()
+	if overripe:
+		_overripe_is_done()

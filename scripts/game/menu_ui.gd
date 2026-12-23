@@ -12,6 +12,7 @@ var home := "main"  ## page that Back returns to: "main" or "pause"
 var _root: Control
 var _page: Control
 var _where := ""
+var _from := ""  ## the page the list of languages was opened from
 
 
 func _ready() -> void:
@@ -31,6 +32,8 @@ func is_open() -> bool:
 func open(page: String) -> void:
 	if page in ["main", "pause"]:
 		home = page
+	if page == "language" and _where != "language":
+		_from = _where
 	visible = true
 	_where = page
 	turned.emit(page)
@@ -44,6 +47,8 @@ func open(page: String) -> void:
 		"settings": _show_settings()
 		"name": _show_name()
 		"stickers": _show_stickers()
+		"overripe": _show_overripe()
+		"language": _show_languages()
 
 
 func close() -> void:
@@ -55,7 +60,10 @@ func close() -> void:
 
 ## Esc or B: one step back. Returns false when there is nowhere to go back to.
 func back() -> bool:
-	if _where in ["settings", "chapters", "name", "stickers"]:
+	if _where == "language" and _from != "":
+		open(_from)
+		return true
+	if _where in ["settings", "chapters", "name", "stickers", "overripe", "language"]:
 		open(home)
 		return true
 	return false
@@ -121,10 +129,49 @@ func _show_main() -> void:
 		_button(list, "Continue", _say("continue"))
 	_button(list, "New game", func() -> void: open("name"))
 	_button(list, "Chapters", func() -> void: open("chapters"))
+	# Not before he has seen the garden. In test builds everything is open.
+	_button(list, Story.OVER, func() -> void: open("overripe"), OS.is_debug_build() or int(Save.read("progress", "unlocked")) >= 3)
 	_button(list, "Stickers", func() -> void: open("stickers"))
 	_button(list, "Settings", func() -> void: open("settings"))
 	_button(list, "Quit", _say("quit"))
+	_language_button()
 	_focus_first(list)
+
+
+## In the corner, with a globe on it, for everybody who cannot read the rest of the menu.
+func _language_button() -> void:
+	var corner := MarginContainer.new()
+	corner.set_anchors_preset(Control.PRESET_FULL_RECT)
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_page.add_child(corner)
+	var b := _button(corner, "      " + str(Ui.LANGUAGES[Ui.language()]), func() -> void: open("language"))
+	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	b.size_flags_horizontal = Control.SIZE_SHRINK_END
+	b.size_flags_vertical = Control.SIZE_SHRINK_END
+	b.draw.connect(func() -> void:
+		var m := Vector2(34, b.size.y * 0.5)
+		b.draw_arc(m, 14.0, 0, TAU, 32, Ui.INK, 3.5)
+		b.draw_line(m - Vector2(14, 0), m + Vector2(14, 0), Ui.INK, 3)
+		b.draw_line(m - Vector2(0, 14), m + Vector2(0, 14), Ui.INK, 3)
+		b.draw_set_transform(m, 0.0, Vector2(0.48, 1.0))
+		b.draw_arc(Vector2.ZERO, 14.0, 0, TAU, 32, Ui.INK, 4)
+		b.draw_set_transform(Vector2.ZERO))
+
+
+func _show_languages() -> void:
+	var list := _column(_from != "settings" or home == "main", 420)
+	_title(list, "Language", 52)
+	var now: Button
+	for code: String in Ui.LANGUAGES:
+		var b := _button(list, Ui.LANGUAGES[code], func() -> void:
+			Save.write("game", "language", code)
+			open("language"))
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		if code == Ui.language():
+			now = b
+	_button(list, "Back", back)
+	if now:
+		now.grab_focus.call_deferred()
 
 
 ## Every avocado gets a sticker. This one gets a name.
@@ -217,6 +264,27 @@ func _show_stickers() -> void:
 		worn.grab_focus.call_deferred()
 
 
+func _show_overripe() -> void:
+	var list := _column(true, 520)
+	_title(list, Story.OVER, 64)
+	for line: String in Story.OVER_ABOUT:
+		var l := Label.new()
+		l.text = line
+		l.add_theme_font_size_override("font_size", 34)
+		list.add_child(l)
+	var best := float(Save.read("progress", "overripe"))
+	if best > 0.0:
+		var l := Label.new()
+		l.text = tr(Story.OVER_BEST) + "  " + Ui.clock(best)
+		l.add_theme_color_override("font_color", Ui.ORANGE)
+		l.add_theme_font_override("font", Ui.bold())
+		l.add_theme_font_size_override("font_size", 38)
+		list.add_child(l)
+	_button(list, "Go", _say("overripe"))
+	_button(list, "Back", back)
+	_focus_first(list)
+
+
 func _draw_look(b: Button, look: String, got: bool, worn: bool) -> void:
 	var size := Vector2(108, 72)
 	var at := (b.size - size) * 0.5
@@ -237,7 +305,7 @@ func _show_pause() -> void:
 	var list := _column(false, 420)
 	_title(list, "Paused")
 	_button(list, "Keep going", _say("resume"))
-	_button(list, "Restart from here", _say("restart"))
+	_button(list, "Start over" if Game.overripe else "Restart from here", _say("restart"))
 	_button(list, "Settings", func() -> void: open("settings"))
 	_button(list, "Main menu", _say("menu"))
 	_focus_first(list)
@@ -251,7 +319,9 @@ func _show_chapters() -> void:
 	for i in Story.CHAPTERS.size():
 		var open_now: bool = i == 0 or reached > i or (reached >= i + 1)
 		var ready_now: bool = Story.CHAPTERS[i].scene != ""
-		var text: String = "%d  %s" % [i + 1, Story.CHAPTERS[i].name] if ready_now else "%d  %s  (not built yet)" % [i + 1, Story.CHAPTERS[i].name]
+		var text: String = "%d  %s" % [i + 1, tr(Story.CHAPTERS[i].name)]
+		if not ready_now:
+			text += "  (%s)" % tr("not built yet")
 		_button(list, text, _say("chapter:%d" % (i + 1)), open_now and ready_now)
 	_button(list, "Back", back)
 	_focus_first(list)
@@ -259,7 +329,18 @@ func _show_chapters() -> void:
 
 func _show_settings() -> void:
 	var list := _column(false, 820)
-	_title(list, "Settings", 52)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	list.add_child(row)
+	_title(row, "Settings", 52)
+	(row.get_child(0) as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(row, "Reset all", func() -> void:
+		for section in ["audio", "controls", "video", "game"]:
+			for key: String in Save.DEFAULTS[section]:
+				if key != "language":
+					Save.write(section, key, Save.DEFAULTS[section][key])
+		open("settings"))
+	var out := _button(row, "Back", back)
 	var panel := PanelContainer.new()
 	list.add_child(panel)
 	var grid := GridContainer.new()
@@ -267,6 +348,12 @@ func _show_settings() -> void:
 	grid.add_theme_constant_override("h_separation", 26)
 	grid.add_theme_constant_override("v_separation", 9)
 	panel.add_child(grid)
+	_name(grid, "Language")
+	var speak := _button(grid, Ui.LANGUAGES[Ui.language()], func() -> void: open("language"))
+	speak.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	speak.custom_minimum_size.x = 200
+	speak.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	grid.add_child(Control.new())
 	_slider(grid, "Everything", "audio", "master", 0.0, 1.0)
 	_slider(grid, "Music", "audio", "music", 0.0, 1.0)
 	_slider(grid, "Effects", "audio", "effects", 0.0, 1.0, "wood")
@@ -280,16 +367,7 @@ func _show_settings() -> void:
 	_toggle(grid, "Look upside down", "controls", "invert_y")
 	_toggle(grid, "Full screen", "video", "fullscreen")
 	_choice(grid, "Graphics", "video", "quality", QUALITY)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	list.add_child(row)
-	_button(row, "Back", back)
-	_button(row, "Reset all", func() -> void:
-		for section in ["audio", "controls", "video", "game"]:
-			for key: String in Save.DEFAULTS[section]:
-				Save.write(section, key, Save.DEFAULTS[section][key])
-		open("settings"))
-	_focus_first(row)
+	out.grab_focus.call_deferred()
 
 
 func _name(grid: Node, text: String) -> void:

@@ -1,0 +1,1447 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: My Avocado Journey\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. story.gd TITLE
+msgid "MY AVOCADO JOURNEY"
+msgstr ""
+
+#. story.gd CHAPTERS
+msgid "The Fridge"
+msgstr "Der Kühlschrank"
+
+#. story.gd CHAPTERS
+msgid "The Kitchen"
+msgstr "Die Küche"
+
+#. story.gd CHAPTERS
+msgid "The Counter"
+msgstr "Die Arbeitsplatte"
+
+#. story.gd CHAPTERS
+msgid "The Garden"
+msgstr "Der Garten"
+
+#. story.gd CHAPTERS
+msgid "Soil"
+msgstr "Erde"
+
+#. story.gd MUSIC_ON
+msgid "Music on"
+msgstr "Musik an"
+
+#. story.gd MUSIC_OFF
+msgid "Music off"
+msgstr "Musik aus"
+
+#. story.gd SKIP
+msgid "{skip} Hold to skip"
+msgstr "{skip} Halten zum Überspringen"
+
+#. story.gd MONTHS
+msgid "January"
+msgstr "Januar"
+
+#. story.gd MONTHS
+msgid "February"
+msgstr "Februar"
+
+#. story.gd MONTHS
+msgid "March"
+msgstr "März"
+
+#. story.gd MONTHS
+msgid "April"
+msgstr "April"
+
+#. story.gd MONTHS
+msgid "May"
+msgstr "Mai"
+
+#. story.gd MONTHS
+msgid "June"
+msgstr "Juni"
+
+#. story.gd MONTHS
+msgid "July"
+msgstr "Juli"
+
+#. story.gd MONTHS
+msgid "August"
+msgstr "August"
+
+#. story.gd MONTHS
+msgid "September"
+msgstr "September"
+
+#. story.gd MONTHS
+msgid "October"
+msgstr "Oktober"
+
+#. story.gd MONTHS
+msgid "November"
+msgstr "November"
+
+#. story.gd MONTHS
+msgid "December"
+msgstr "Dezember"
+
+#. story.gd DAYS
+msgid "Sunday"
+msgstr "Sonntag"
+
+#. story.gd DAYS
+msgid "Monday"
+msgstr "Montag"
+
+#. story.gd DAYS
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#. story.gd DAYS
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#. story.gd DAYS
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#. story.gd DAYS
+msgid "Friday"
+msgstr "Freitag"
+
+#. story.gd DAYS
+msgid "Saturday"
+msgstr "Samstag"
+
+#. story.gd OPENING_1
+msgid "Tuesday. Mom came home from the store."
+msgstr "Dienstag. Mama kam vom Einkaufen nach Hause."
+
+#. story.gd MOM
+msgid "Mom"
+msgstr "Mama"
+
+#. story.gd MOM_LABEL
+msgid "It says {name} on the sticker. Aww."
+msgstr "Auf dem Aufkleber steht {name}. Oh."
+
+#. story.gd MOM_NOT_YET
+msgid "Hm. Not ripe yet."
+msgstr "Hm. Noch nicht reif."
+
+#. story.gd OPENING_2
+msgid "It was cold in there. It was fine."
+msgstr "Es war kalt da drin. Es war okay."
+
+#. story.gd OPENING_3
+msgid "Wednesday. Breakfast."
+msgstr "Mittwoch. Frühstück."
+
+#. story.gd OPENING_4
+msgid "One half became toast."
+msgstr "Eine Hälfte wurde Toast."
+
+#. story.gd OPENING_5
+msgid "It was a very good toast."
+msgstr "Es war ein sehr guter Toast."
+
+#. story.gd MOM_TOMORROW
+msgid "And you are for tomorrow."
+msgstr "Und du bist für morgen."
+
+#. story.gd LEMON
+msgid "Old Lemon"
+msgstr "Alte Zitrone"
+
+#. story.gd LEMON_HELLO
+msgid "Took you long enough."
+msgstr "Hat ja lange genug gedauert."
+
+#. story.gd LEMON_HELLO
+msgid "Don't look so shocked. Everybody grows legs in here, if you wait long enough."
+msgstr "Schau nicht so erschrocken. Hier drin wachsen jedem Beine, wenn man lange genug wartet."
+
+#. story.gd LEMON_HELLO
+msgid "That hole in your belly? That is not a wound, kid. That is a tree."
+msgstr "Das Loch in deinem Bauch? Das ist keine Wunde, Kleiner. Das ist ein Baum."
+
+#. story.gd LEMON_HELLO
+msgid "It needs soil, water and light. There is none of that in here."
+msgstr "Er braucht Erde, Wasser und Licht. Nichts davon gibt es hier."
+
+#. story.gd LEMON_HELLO
+msgid "And you are going brown around the edges. Lime helps. Don't look at me like that. I am a lemon."
+msgstr "Und an den Rändern wirst du schon braun. Limette hilft. Schau mich nicht so an. Ich bin eine Zitrone."
+
+#. story.gd LEMON_HELLO
+msgid "The door only opens from the very top. I never made it up there."
+msgstr "Die Tür geht nur ganz oben auf. So weit habe ich es nie geschafft."
+
+#. story.gd LEMON_HELLO
+msgid "Go. Before Mom gets hungry again."
+msgstr "Geh. Bevor Mama wieder Hunger bekommt."
+
+#. story.gd LEMON_OUCH
+msgid "Ow! I am ninety days old. Have some respect."
+msgstr "Au! Ich bin neunzig Tage alt. Etwas mehr Respekt."
+
+#. story.gd LEMON_OUCH
+msgid "Stop that. I bruise easily."
+msgstr "Lass das. Ich bekomme schnell Druckstellen."
+
+#. story.gd LEMON_OUCH
+msgid "Is this funny to you? Is this what they teach you in the shop?"
+msgstr "Findest du das lustig? Lernt man das heute im Laden?"
+
+#. story.gd LEMON_OUCH
+msgid "All right! Take my sticker. Take it and go."
+msgstr "Schon gut! Nimm meinen Aufkleber. Nimm ihn und geh."
+
+#. story.gd LEMON_DARK
+msgid "Who turned off the light?!"
+msgstr "Wer hat das Licht ausgemacht?!"
+
+#. story.gd SHAKE_OFF
+msgid "Frozen! {jump} {jump} {jump}"
+msgstr "Eingefroren! {jump} {jump} {jump}"
+
+#. story.gd LEMON_BELOW
+msgid "You are up! Mind the eggs. They hold a grudge."
+msgstr "Du bist oben! Vorsicht, die Eier. Die sind nachtragend."
+
+#. story.gd LEMON_BELOW
+msgid "Those boxes have been there since Easter!"
+msgstr "Die Dosen stehen da seit Ostern!"
+
+#. story.gd LEMON_BELOW
+msgid "...don't eat... the butter..."
+msgstr "...iss nicht... die Butter..."
+
+#. story.gd LEMON_LIGHT
+msgid "So that is what outside looks like."
+msgstr "So sieht es also draußen aus."
+
+#. story.gd KEYS
+msgid "Space"
+msgstr "Leertaste"
+
+#. story.gd KEYS
+msgid "Shift"
+msgstr "Umschalt"
+
+#. story.gd KEYS
+msgid "Ctrl"
+msgstr "Strg"
+
+#. story.gd KEYS
+msgid "Enter"
+msgstr "Enter"
+
+#. story.gd MARK_UP
+msgid "up"
+msgstr "nach oben"
+
+#. story.gd MARK_FLY
+msgid "fly here"
+msgstr "flieg hierher"
+
+#. story.gd MARK_DIAL
+msgid "thermostat"
+msgstr "Thermostat"
+
+#. story.gd MARK_CURTAIN
+msgid "curtain"
+msgstr "Vorhang"
+
+#. story.gd MARK_TAG
+msgid "tag"
+msgstr "Marke"
+
+#. story.gd MARK_OUT
+msgid "outside"
+msgstr "nach draußen"
+
+#. story.gd MARK_SEED
+msgid "seed"
+msgstr "Kern"
+
+#. story.gd MARK_TAIL
+msgid "grab the tail!"
+msgstr "pack den Schwanz!"
+
+#. story.gd LIME
+msgid "lime"
+msgstr "Limette"
+
+#. story.gd ENERGY
+msgid "energy"
+msgstr "Energie"
+
+#. story.gd FRESH_BAR
+msgid "FRESHNESS"
+msgstr "FRISCHE"
+
+#. story.gd OVER_BAR
+msgid "OVERRIPE"
+msgstr "ÜBERREIF"
+
+#. story.gd L_MOVE
+msgid "{move} Walk"
+msgstr "{move} Laufen"
+
+#. story.gd L_LIME
+msgid "Lime keeps you fresh"
+msgstr "Limette hält dich frisch"
+
+#. story.gd L_JUMP
+msgid "{jump} Jump"
+msgstr "{jump} Springen"
+
+#. story.gd L_CLIMB
+msgid "Jump at the edge to climb"
+msgstr "Spring an die Kante zum Klettern"
+
+#. story.gd L_UP
+msgid "Up through the hole!"
+msgstr "Hoch, durch das Loch!"
+
+#. story.gd L_DASH
+msgid "{jump} then {dash} Dash"
+msgstr "{jump} dann {dash} Sprint"
+
+#. story.gd L_EGGS
+msgid "They crack. Keep moving!"
+msgstr "Sie knacken. Bleib in Bewegung!"
+
+#. story.gd L_THROW
+msgid "Hold {use} Throw the seed"
+msgstr "Halte {use} Wirf den Kern"
+
+#. story.gd L_FETCH
+msgid "Go and get it!"
+msgstr "Hol ihn dir!"
+
+#. story.gd L_LIGHT
+msgid "Too heavy! Throw the seed up"
+msgstr "Zu schwer! Wirf den Kern hoch"
+
+#. story.gd L_DOUBLE
+msgid "{jump} {jump} Jump twice"
+msgstr "{jump} {jump} Spring zweimal"
+
+#. story.gd L_CALL
+msgid "Hold {call} Call the seed"
+msgstr "Halte {call} Ruf den Kern"
+
+#. story.gd L_BUTTER
+msgid "Slippery!"
+msgstr "Rutschig!"
+
+#. story.gd L_JELLY
+msgid "In the air {slam} Big bounce"
+msgstr "In der Luft {slam} Riesensprung"
+
+#. story.gd L_PARTS
+msgid "Find 4 parts"
+msgstr "Finde 4 Teile"
+
+#. story.gd L_FLY
+msgid "Hold {use} Fly"
+msgstr "Halte {use} Flieg"
+
+#. story.gd L_ACROSS
+msgid "Hold {use} Fly across"
+msgstr "Halte {use} Flieg hinüber"
+
+#. story.gd L_PICKS
+msgid "Toothpicks grow back on the ground"
+msgstr "Zahnstocher wachsen am Boden nach"
+
+#. story.gd L_BAR
+msgid "{alt} Pull the bridge down"
+msgstr "{alt} Zieh die Brücke herunter"
+
+#. story.gd BAR_LOW
+msgid "Higher!"
+msgstr "Höher!"
+
+#. story.gd L_TIN
+msgid "Climb the yarn!"
+msgstr "Kletter am Garn hoch!"
+
+#. story.gd L_ICE
+msgid "Ice!"
+msgstr "Eis!"
+
+#. story.gd L_FREEZE
+msgid "Leave the seed at the ice wall"
+msgstr "Lass den Kern an der Eiswand liegen"
+
+#. story.gd L_CUBE
+msgid "Push the ice cube. Climb!"
+msgstr "Schieb den Eiswürfel. Kletter!"
+
+#. story.gd L_BREAK
+msgid "Hold {call} Break it free"
+msgstr "Halte {call} Hol ihn heraus"
+
+#. story.gd L_DIAL
+msgid "Hit it with the seed!"
+msgstr "Triff ihn mit dem Kern!"
+
+#. story.gd L_RACK
+msgid "Over the bottles. Don't stop!"
+msgstr "Über die Flaschen. Nicht anhalten!"
+
+#. story.gd L_WEDGE
+msgid "{alt} Pull out the cheese"
+msgstr "{alt} Zieh den Käse heraus"
+
+#. story.gd PARTS
+msgid "Wishbone"
+msgstr "Wunschknochen"
+
+#. story.gd PARTS
+msgid "Rubber band"
+msgstr "Gummiband"
+
+#. story.gd PARTS
+msgid "Kitchen string"
+msgstr "Küchengarn"
+
+#. story.gd PARTS
+msgid "Toothpicks"
+msgstr "Zahnstocher"
+
+#. story.gd NO_WISHBONE
+msgid "Throw the seed at the chicken!"
+msgstr "Wirf den Kern auf das Hähnchen!"
+
+#. story.gd BOW
+msgid "THE WISHBONE BOW"
+msgstr "DER WUNSCHKNOCHENBOGEN"
+
+#. story.gd BOW_LINE
+msgid "makes one wish come true: up"
+msgstr "erfüllt genau einen Wunsch: nach oben"
+
+#. story.gd NEW_STICKER
+msgid "NEW STICKER"
+msgstr "NEUER AUFKLEBER"
+
+#. story.gd STICKER_WHERE
+msgid "All of them are in the main menu."
+msgstr "Alle sind im Hauptmenü."
+
+#. story.gd FIRST_ONE
+msgid "THE FIRST ONE"
+msgstr "DER ERSTE"
+
+#. story.gd FELL
+msgid "Oops."
+msgstr "Hoppla."
+
+#. story.gd FELL
+msgid "Again."
+msgstr "Noch mal."
+
+#. story.gd FELL
+msgid "Gravity."
+msgstr "Schwerkraft."
+
+#. story.gd FELL
+msgid "That was the short way down."
+msgstr "Das war der kurze Weg nach unten."
+
+#. story.gd PINS
+msgid "Pincushion"
+msgstr "Nadelkissen"
+
+#. story.gd PINS_SAYS
+msgid "Biscuits? No. There are no biscuits. There are never any biscuits."
+msgstr "Kekse? Nein. Hier sind keine Kekse. Hier sind nie Kekse."
+
+#. story.gd PINS_SAYS
+msgid "And I am not a tomato. I have told them. Two years in the fridge."
+msgstr "Und ich bin keine Tomate. Ich habe es ihnen gesagt. Zwei Jahre im Kühlschrank."
+
+#. story.gd PINS_OUCH
+msgid "Ow! Poking people is my job."
+msgstr "Au! Pieksen ist mein Beruf."
+
+#. story.gd POP
+msgid "Popsicle"
+msgstr "Wassereis"
+
+#. story.gd POP_SHOUT
+msgid "Hello? Is that somebody with legs?"
+msgstr "Hallo? Ist da jemand mit Beinen?"
+
+#. story.gd POP_SHOUT
+msgid "Careful! In here, everything that lies still turns to ice."
+msgstr "Vorsicht! Was hier drin still liegt, wird zu Eis."
+
+#. story.gd POP_HELLO
+msgid "You made it over! Nobody ever makes it over."
+msgstr "Du hast es geschafft! Das schafft sonst nie einer."
+
+#. story.gd POP_HELLO
+msgid "One bite. Somebody took one bite and put me back. That was two summers ago."
+msgstr "Ein Biss. Jemand hat einmal abgebissen und mich zurückgelegt. Vor zwei Sommern."
+
+#. story.gd POP_HELLO
+msgid "There is a joke on my stick, you know. I have never been able to read it."
+msgstr "Auf meinem Stiel steht ein Witz. Ich konnte ihn noch nie lesen."
+
+#. story.gd POP_HELLO
+msgid "The way up? That hole up there. Frozen shut."
+msgstr "Der Weg nach oben? Das Loch da. Zugefroren."
+
+#. story.gd POP_HELLO
+msgid "And whatever you do, do not touch that thermostat."
+msgstr "Und egal, was du tust, fass den Thermostat nicht an."
+
+#. story.gd POP_WARM
+msgid "Is it just me, or is it getting warm in here?"
+msgstr "Liegt das an mir, oder wird es hier warm?"
+
+#. story.gd POP_WARM
+msgid "Oh. That was you. Well. It had to happen one day."
+msgstr "Oh. Das warst du. Na ja. Irgendwann musste es passieren."
+
+#. story.gd POP_READS
+msgid "Wait. I can see my stick from down here!"
+msgstr "Warte. Von hier unten sehe ich meinen Stiel!"
+
+#. story.gd JOKE
+msgid "Why did the popsicle never cross the road?"
+msgstr "Warum ging das Eis nie über die Straße?"
+
+#. story.gd JOKE
+msgid "It was July."
+msgstr "Es war Juli."
+
+#. story.gd POP_LAUGHS
+msgid "Ha! July. That is terrible. I love it."
+msgstr "Ha! Juli. Furchtbar. Ich liebe ihn."
+
+#. story.gd POP_BYE
+msgid "Don't look so sad, green one. I was juice before, and now I am juice again. Up you go."
+msgstr "Schau nicht so traurig, Grüner. Ich war mal Saft, und jetzt bin ich wieder Saft. Ab nach oben."
+
+#. story.gd POP_STEP
+msgid "You are standing on my face. It is fine."
+msgstr "Du stehst auf meinem Gesicht. Macht nichts."
+
+#. story.gd WORLD
+msgid "It was a lot bigger than the fridge. And nobody was up yet."
+msgstr "Es war viel größer als der Kühlschrank. Und noch war niemand wach."
+
+#. story.gd LEMON_KITCHEN
+msgid "See that little door over there, kid? That is the garden."
+msgstr "Siehst du die kleine Tür da drüben, Kleiner? Das ist der Garten."
+
+#. story.gd LEMON_KITCHEN
+msgid "It only opens for the cat. The trick is the tag on its collar."
+msgstr "Sie geht nur für die Katze auf. Der Trick ist die Marke an ihrem Halsband."
+
+#. story.gd LEMON_KITCHEN
+msgid "And it sleeps on it. All day. I have watched."
+msgstr "Und darauf schläft sie. Den ganzen Tag. Ich habe zugesehen."
+
+#. story.gd LEMON_KITCHEN
+msgid "Yes. It has a portrait."
+msgstr "Ja. Es gibt ein Porträt von ihr."
+
+#. story.gd LEMON_KITCHEN
+msgid "But cats follow the sun. Open the curtain and it will move."
+msgstr "Aber Katzen folgen der Sonne. Zieh den Vorhang auf, dann zieht sie um."
+
+#. story.gd LEMON_KITCHEN
+msgid "And tiptoe. It hears everything. I once dropped a pip."
+msgstr "Und geh auf Zehenspitzen. Sie hört alles. Mir ist mal ein Kern runtergefallen."
+
+#. story.gd OOPS
+msgid "Ah."
+msgstr "Ah."
+
+#. story.gd TASK_CURTAIN
+msgid "Open the curtain"
+msgstr "Zieh den Vorhang auf"
+
+#. story.gd TASK_TAG
+msgid "Take the tag from its collar"
+msgstr "Nimm die Marke vom Halsband"
+
+#. story.gd TASK_FLAP
+msgid "Get out through the cat flap"
+msgstr "Raus durch die Katzenklappe"
+
+#. story.gd HUM
+msgid "brrrrr"
+msgstr "brrrrr"
+
+#. story.gd S_NOISE
+msgid "Shhh. Watch its ears"
+msgstr "Psst. Achte auf ihre Ohren"
+
+#. story.gd S_SOFT
+msgid "Soft things make no noise"
+msgstr "Weiche Dinge machen keinen Lärm"
+
+#. story.gd S_TIPTOE
+msgid "Hold {slam} Tiptoe"
+msgstr "Halte {slam} Auf Zehenspitzen"
+
+#. story.gd S_HUM
+msgid "The fridge hums. Run!"
+msgstr "Der Kühlschrank brummt. Lauf!"
+
+#. story.gd S_EYE
+msgid "Don't move!"
+msgstr "Nicht bewegen!"
+
+#. story.gd S_CORD
+msgid "{jump} Grab the cord"
+msgstr "{jump} Greif die Schnur"
+
+#. story.gd S_BED
+msgid "It sleeps on the tag"
+msgstr "Sie schläft auf der Marke"
+
+#. story.gd S_TAG
+msgid "Hold {call} Take the tag"
+msgstr "Halte {call} Nimm die Marke"
+
+#. story.gd S_SEED_FIRST
+msgid "Hold {call} Your seed first"
+msgstr "Halte {call} Erst dein Kern"
+
+#. story.gd SUNNY
+msgid "Cats follow the sun."
+msgstr "Katzen folgen der Sonne."
+
+#. story.gd THE_TAG
+msgid "There. The tag."
+msgstr "Da. Die Marke."
+
+#. story.gd GOT_TAG
+msgid "Got it."
+msgstr "Hab sie."
+
+#. story.gd PUT_BACK
+msgid "He hung it back. As if nothing had happened."
+msgstr "Er hängte sie zurück. Als wäre nichts passiert."
+
+#. story.gd TAG_AGAIN
+msgid "This time, nothing fell."
+msgstr "Diesmal fiel nichts runter."
+
+#. story.gd NEED_TAG
+msgid "Locked. You need its tag"
+msgstr "Abgeschlossen. Du brauchst ihre Marke"
+
+#. story.gd BOSS_NAME
+msgid "THE CAT"
+msgstr "DIE KATZE"
+
+#. story.gd BOSS_LINE
+msgid "has not been fed for eleven minutes"
+msgstr "hat seit elf Minuten nichts gegessen"
+
+#. story.gd GET_SEED
+msgid "Get your seed back!"
+msgstr "Hol dir deinen Kern zurück!"
+
+#. story.gd BAIT
+msgid "{dash} Dodge! Let it crash"
+msgstr "{dash} Ausweichen! Lass sie krachen"
+
+#. story.gd DIZZY
+msgid "Now! Hold {use} Hit its head"
+msgstr "Jetzt! Halte {use} Triff ihren Kopf"
+
+#. story.gd DIZZY_BOW
+msgid "Now! {swap} Seed at its head"
+msgstr "Jetzt! {swap} Den Kern an ihren Kopf"
+
+#. story.gd PERCHED_SEED
+msgid "{swap} Bow! Lure it down"
+msgstr "{swap} Der Bogen! Lock sie herunter"
+
+#. story.gd TIRED
+msgid "It is tired. Now!"
+msgstr "Sie ist müde. Jetzt!"
+
+#. story.gd STOLEN
+msgid "Catch it! Grab its tail"
+msgstr "Hinterher! Pack ihren Schwanz"
+
+#. story.gd DROPPED
+msgid "Get the seed!"
+msgstr "Hol den Kern!"
+
+#. story.gd LOST
+msgid "Get your seed!"
+msgstr "Hol deinen Kern!"
+
+#. story.gd PERCHED
+msgid "{use} Lure it down with the string"
+msgstr "{use} Lock sie mit der Schnur herunter"
+
+#. story.gd STRING_BAIT
+msgid "It saw the string!"
+msgstr "Sie hat die Schnur gesehen!"
+
+#. story.gd FELL_FOR_IT
+msgid "Headfirst. Every time."
+msgstr "Kopfüber. Jedes Mal."
+
+#. story.gd FRESH
+msgid "Going brown! Find lime"
+msgstr "Du wirst braun! Such Limetten"
+
+#. story.gd PHASE_2
+msgid "It wants a better view."
+msgstr "Sie will eine bessere Aussicht."
+
+#. story.gd PHASE_3
+msgid "Zoomies. Oh no."
+msgstr "Die wilden fünf Minuten. Oh nein."
+
+#. story.gd ASLEEP
+msgid "Shhh."
+msgstr "Psst."
+
+#. story.gd LEAVE
+msgid "Out through the cat flap!"
+msgstr "Raus durch die Katzenklappe!"
+
+#. story.gd NEED_SEED
+msgid "Hold {call} Not without your seed"
+msgstr "Halte {call} Nicht ohne deinen Kern"
+
+#. story.gd NO_TOOTHPICKS
+msgid "No toothpicks. Land first"
+msgstr "Keine Zahnstocher. Erst landen"
+
+#. story.gd GIFT
+msgid "He could have gone. The way was free."
+msgstr "Er hätte gehen können. Der Weg war frei."
+
+#. story.gd GIFT
+msgid "But eleven minutes without breakfast is a long time."
+msgstr "Aber elf Minuten ohne Frühstück sind eine lange Zeit."
+
+#. story.gd GIFT
+msgid "He kept the seed. He left the string."
+msgstr "Den Kern behielt er. Die Schnur ließ er da."
+
+#. story.gd RAISIN
+msgid "Raisin"
+msgstr "Rosine"
+
+#. story.gd RAISIN_SAYS
+msgid "Oh. A new one. It brings them all here."
+msgstr "Oh. Ein Neuer. Sie bringt sie alle hierher."
+
+#. story.gd RAISIN_SAYS
+msgid "Don't take it personally. It gets bored, and then it forgets."
+msgstr "Nimm es nicht persönlich. Ihr wird langweilig, und dann vergisst sie es."
+
+#. story.gd RAISIN_SAYS
+msgid "There is a lime behind the yellow brick. And mind the paw."
+msgstr "Hinter dem gelben Stein liegt eine Limette. Und pass auf die Pfote auf."
+
+#. story.gd RAISIN_SAYS
+msgid "Back already?"
+msgstr "Schon wieder da?"
+
+#. story.gd RAISIN_SAYS
+msgid "It had a nap in the meantime. Just so you know."
+msgstr "Sie hat inzwischen ein Nickerchen gemacht. Nur damit du es weißt."
+
+#. story.gd RAISIN_SAYS
+msgid "I was a grape once. I had plans."
+msgstr "Ich war mal eine Traube. Ich hatte Pläne."
+
+#. story.gd RAISIN_SAYS
+msgid "You still have a seed. Go."
+msgstr "Du hast noch einen Kern. Geh."
+
+#. story.gd RAISIN_SAYS
+msgid "The sock has been here longer than me. We don't talk."
+msgstr "Die Socke ist schon länger hier als ich. Wir reden nicht."
+
+#. story.gd RAISIN_SAYS
+msgid "You know the way."
+msgstr "Du kennst den Weg."
+
+#. story.gd RAISIN_SAYS
+msgid "Every time you come back, you are a little older."
+msgstr "Jedes Mal, wenn du zurückkommst, bist du ein bisschen älter."
+
+#. story.gd RAISIN_SAYS
+msgid "It suits you. Go."
+msgstr "Steht dir. Geh."
+
+#. story.gd TASK_STASH
+msgid "Find the way out"
+msgstr "Finde den Ausgang"
+
+#. story.gd PICKED_UP
+msgid "It got bored of him."
+msgstr "Er wurde ihr langweilig."
+
+#. story.gd BROWN
+msgid "YOU WENT BROWN"
+msgstr "DU BIST BRAUN"
+
+#. story.gd BROWN_LINE
+msgid "It happens to the best of us."
+msgstr "Das passiert den Besten."
+
+#. story.gd AGAIN
+msgid "{restart} Try again"
+msgstr "{restart} Noch mal versuchen"
+
+#. story.gd OVER
+msgid "Overripe"
+msgstr "Überreif"
+
+#. story.gd OVER_ABOUT
+msgid "One life."
+msgstr "Ein Leben."
+
+#. story.gd OVER_ABOUT
+msgid "No lime."
+msgstr "Keine Limette."
+
+#. story.gd OVER_ABOUT
+msgid "From the fridge to the garden."
+msgstr "Vom Kühlschrank bis in den Garten."
+
+#. story.gd OVER_BEST
+msgid "Best time"
+msgstr "Bestzeit"
+
+#. story.gd OVER_LOST
+msgid "GUACAMOLE"
+msgstr "GUACAMOLE"
+
+#. story.gd OVER_LINES
+msgid "Everybody has to go one day."
+msgstr "Irgendwann muss jeder gehen."
+
+#. story.gd OVER_LINES
+msgid "He had a good run."
+msgstr "Er hatte eine gute Zeit."
+
+#. story.gd OVER_LINES
+msgid "So close to the soil."
+msgstr "So nah an der Erde."
+
+#. story.gd OVER_LINES
+msgid "At least he was tasty."
+msgstr "Wenigstens war er lecker."
+
+#. story.gd OVER_AGAIN
+msgid "{restart} Once more, from the beginning"
+msgstr "{restart} Noch einmal von vorn"
+
+#. story.gd LEMON_OVER
+msgid "You look terrible. No lime this time, kid."
+msgstr "Du siehst furchtbar aus. Diesmal keine Limette, Kleiner."
+
+#. story.gd OUTSIDE
+msgid "The garden smells of soil. This could be the place."
+msgstr "Der Garten riecht nach Erde. Das könnte der Ort sein."
+
+#. story.gd CONTINUED
+msgid "To be continued"
+msgstr "Fortsetzung folgt"
+
+#. story.gd SHOP
+msgid "MOM'S GROCERIES"
+msgstr "MAMAS LEBENSMITTEL"
+
+#. story.gd SHOP_LINE
+msgid "one avocado, sold in halves"
+msgstr "eine Avocado, in Hälften verkauft"
+
+#. story.gd RECEIPT
+msgid "Seed thrown"
+msgstr "Kern geworfen"
+
+#. story.gd RECEIPT
+msgid "...at the cat, and hit it"
+msgstr "...auf die Katze, und getroffen"
+
+#. story.gd RECEIPT
+msgid "Seed lost"
+msgstr "Kern verloren"
+
+#. story.gd RECEIPT
+msgid "Seed called back"
+msgstr "Kern zurückgerufen"
+
+#. story.gd RECEIPT
+msgid "Seconds without your seed"
+msgstr "Sekunden ohne Kern"
+
+#. story.gd RECEIPT
+msgid "String shots"
+msgstr "Schüsse mit Schnur"
+
+#. story.gd RECEIPT
+msgid "Flown on a string, in avocados"
+msgstr "An der Schnur geflogen, in Avocados"
+
+#. story.gd RECEIPT
+msgid "Ledges climbed"
+msgstr "Kanten erklettert"
+
+#. story.gd RECEIPT
+msgid "Highest point, in avocados"
+msgstr "Höchster Punkt, in Avocados"
+
+#. story.gd RECEIPT
+msgid "Walked, in avocados"
+msgstr "Gelaufen, in Avocados"
+
+#. story.gd RECEIPT
+msgid "Jumps"
+msgstr "Sprünge"
+
+#. story.gd RECEIPT
+msgid "Dashes"
+msgstr "Sprints"
+
+#. story.gd RECEIPT
+msgid "Slams"
+msgstr "Stampfer"
+
+#. story.gd RECEIPT
+msgid "Times the cat saw stars"
+msgstr "Katze sah Sterne"
+
+#. story.gd RECEIPT
+msgid "Times the cat fell for string"
+msgstr "Katze fiel auf Schnur rein"
+
+#. story.gd RECEIPT
+msgid "Times you got hurt"
+msgstr "Treffer eingesteckt"
+
+#. story.gd RECEIPT
+msgid "Limes eaten"
+msgstr "Limetten gegessen"
+
+#. story.gd RECEIPT
+msgid "Times gone brown"
+msgstr "Braun geworden"
+
+#. story.gd RECEIPT
+msgid "Eggs stepped on"
+msgstr "Auf Eier getreten"
+
+#. story.gd RECEIPT
+msgid "Falls"
+msgstr "Stürze"
+
+#. story.gd RECEIPT
+msgid "Household items ruined"
+msgstr "Hausrat zerstört"
+
+#. story.gd RECEIPT
+msgid "Bottles knocked over"
+msgstr "Flaschen umgeworfen"
+
+#. story.gd RECEIPT
+msgid "Stickers found"
+msgstr "Aufkleber gefunden"
+
+#. story.gd TOTAL
+msgid "VOXELS BROKEN"
+msgstr "VOXEL ZERSTÖRT"
+
+#. story.gd TIME
+msgid "TIME"
+msgstr "ZEIT"
+
+#. story.gd FRESHNESS
+msgid "FRESHNESS LEFT"
+msgstr "FRISCHE ÜBRIG"
+
+#. story.gd VERDICT
+msgid "You were"
+msgstr "Du warst"
+
+#. story.gd THANKS
+msgid "Thank you. No refunds on broken cups."
+msgstr "Danke. Kein Umtausch bei kaputten Tassen."
+
+#. story.gd ANY_KEY
+msgid "press any key"
+msgstr "beliebige Taste drücken"
+
+#. story.gd PICTURE
+msgid "{picture} Save as a picture"
+msgstr "{picture} Als Bild speichern"
+
+#. story.gd PICTURE_SAVED
+msgid "Saved in your Pictures folder"
+msgstr "In deinem Bilder-Ordner gespeichert"
+
+#. story.gd PICTURE_FAILED
+msgid "Could not save it"
+msgstr "Speichern hat nicht geklappt"
+
+#. story.gd TITLES
+msgid "THE WRECKING HALF"
+msgstr "DIE ABRISSHÄLFTE"
+
+#. story.gd TITLES
+msgid "Nothing was left standing."
+msgstr "Nichts blieb stehen."
+
+#. story.gd TITLES
+msgid "THE PITCHER"
+msgstr "DER WERFER"
+
+#. story.gd TITLES
+msgid "Throws first, thinks later."
+msgstr "Erst werfen, dann denken."
+
+#. story.gd TITLES
+msgid "THE MOUNTAINEER"
+msgstr "DER BERGSTEIGER"
+
+#. story.gd TITLES
+msgid "Rarely seen on the ground."
+msgstr "Selten am Boden gesehen."
+
+#. story.gd TITLES
+msgid "THE TRAPEZE ARTIST"
+msgstr "DER TRAPEZKÜNSTLER"
+
+#. story.gd TITLES
+msgid "Lives on a string."
+msgstr "Lebt an einer Schnur."
+
+#. story.gd TITLES
+msgid "THE CAT WHISPERER"
+msgstr "DER KATZENFLÜSTERER"
+
+#. story.gd TITLES
+msgid "One bit of string, one cat."
+msgstr "Eine Schnur, eine Katze."
+
+#. story.gd TITLES
+msgid "THE JUMPING BEAN"
+msgstr "DER FLUMMI"
+
+#. story.gd TITLES
+msgid "Technically still an avocado."
+msgstr "Technisch gesehen noch eine Avocado."
+
+#. story.gd TITLES
+msgid "ALMOST GUACAMOLE"
+msgstr "FAST GUACAMOLE"
+
+#. story.gd TITLES
+msgid "Took every hit and kept going."
+msgstr "Hat alles eingesteckt und weitergemacht."
+
+#. story.gd TITLES
+msgid "A VERY FINE AVOCADO"
+msgstr "EINE SEHR FEINE AVOCADO"
+
+#. story.gd TITLES
+msgid "Ripe, calm and in one piece."
+msgstr "Reif, ruhig und in einem Stück."
+
+#. sticker.gd plain, top of the sticker, short!
+msgid "HASS AVOCADO"
+msgstr ""
+
+#. sticker.gd plain, hint
+msgid "This is how they sell them."
+msgstr "So werden sie verkauft."
+
+#. sticker.gd bio, top of the sticker, short!
+msgid "100% ORGANIC"
+msgstr "100% BIO"
+
+#. sticker.gd bio, hint
+msgid "The Fridge. Look behind you."
+msgstr "Der Kühlschrank. Schau hinter dich."
+
+#. sticker.gd free, top of the sticker, short!
+msgid "FREE RANGE"
+msgstr "FREILAND"
+
+#. sticker.gd free, bottom of the sticker, short!
+msgid "NEVER IN A CAGE"
+msgstr "NIE IM KÄFIG"
+
+#. sticker.gd free, hint
+msgid "The Fridge. One bottle of milk stands apart from the others."
+msgstr "Der Kühlschrank. Eine Milchflasche steht abseits von den anderen."
+
+#. sticker.gd sale, top of the sticker, short!
+msgid "REDUCED"
+msgstr "REDUZIERT"
+
+#. sticker.gd sale, hint
+msgid "The Fridge. Dad keeps something in his leftovers."
+msgstr "Der Kühlschrank. Papa hat etwas in seinen Resten versteckt."
+
+#. sticker.gd sweet, top of the sticker, short!
+msgid "EXTRA SWEET"
+msgstr "EXTRA SÜSS"
+
+#. sticker.gd sweet, bottom of the sticker, short!
+msgid "MAY CONTAIN NUTS"
+msgstr "KANN NÜSSE ENTHALTEN"
+
+#. sticker.gd sweet, hint
+msgid "The Fridge. There is something in the cake."
+msgstr "Der Kühlschrank. In der Torte steckt etwas."
+
+#. sticker.gd chef, top of the sticker, short!
+msgid "CHEF'S CHOICE"
+msgstr "WAHL DES KÜCHENCHEFS"
+
+#. sticker.gd chef, bottom of the sticker, short!
+msgid "SERVES ONE"
+msgstr "FÜR EINE PERSON"
+
+#. sticker.gd chef, hint
+msgid "The Fridge. The broccoli at dinner has the best view."
+msgstr "Der Kühlschrank. Der Brokkoli beim Abendessen hat die beste Aussicht."
+
+#. sticker.gd made, top of the sticker, short!
+msgid "HANDMADE"
+msgstr "HANDGEMACHT"
+
+#. sticker.gd made, bottom of the sticker, short!
+msgid "WITH LOVE"
+msgstr "MIT LIEBE"
+
+#. sticker.gd made, hint
+msgid "The Fridge. Behind the biggest yarn in the biscuit tin."
+msgstr "Der Kühlschrank. Hinter der größten Garnrolle in der Keksdose."
+
+#. sticker.gd frozen, top of the sticker, short!
+msgid "KEEP FROZEN"
+msgstr "TIEFGEKÜHLT LAGERN"
+
+#. sticker.gd frozen, bottom of the sticker, short!
+msgid "BELOW -18"
+msgstr "UNTER -18"
+
+#. sticker.gd frozen, hint
+msgid "The Fridge. Go into the freezer and do nothing at all."
+msgstr "Der Kühlschrank. Geh ins Gefrierfach und tu gar nichts."
+
+#. sticker.gd top, top of the sticker, short!
+msgid "TOP SHELF"
+msgstr "OBERSTES REGAL"
+
+#. sticker.gd top, bottom of the sticker, short!
+msgid "PREMIUM"
+msgstr "PREMIUM"
+
+#. sticker.gd top, hint
+msgid "The Fridge. On the most expensive thing in it."
+msgstr "Der Kühlschrank. Auf dem Teuersten, was drin ist."
+
+#. sticker.gd lemon, top of the sticker, short!
+msgid "NOT A LEMON"
+msgstr "KEINE ZITRONE"
+
+#. sticker.gd lemon, bottom of the sticker, short!
+msgid "PROMISE"
+msgstr "EHRENWORT"
+
+#. sticker.gd lemon, hint
+msgid "The Fridge. Annoy somebody who is ninety days old."
+msgstr "Der Kühlschrank. Ärgere jemanden, der neunzig Tage alt ist."
+
+#. sticker.gd ninja, top of the sticker, short!
+msgid "NEVER SEEN"
+msgstr "NIE GESEHEN"
+
+#. sticker.gd ninja, bottom of the sticker, short!
+msgid "BY ANYBODY"
+msgstr "VON NIEMANDEM"
+
+#. sticker.gd ninja, hint
+msgid "The Kitchen. Take the tag, and give the cat no reason to open an eye."
+msgstr "Die Küche. Nimm die Marke und gib der Katze keinen Grund, ein Auge zu öffnen."
+
+#. sticker.gd high, top of the sticker, short!
+msgid "HIGH QUALITY"
+msgstr "HOHE QUALITÄT"
+
+#. sticker.gd high, bottom of the sticker, short!
+msgid "HANDLE WITH CARE"
+msgstr "VORSICHT, ZERBRECHLICH"
+
+#. sticker.gd high, hint
+msgid "The Kitchen. Closer to the ceiling than to the floor."
+msgstr "Die Küche. Näher an der Decke als am Boden."
+
+#. sticker.gd cat, top of the sticker, short!
+msgid "CAT APPROVED"
+msgstr "KATZENGEPRÜFT"
+
+#. sticker.gd cat, bottom of the sticker, short!
+msgid "9 OUT OF 10"
+msgstr "9 VON 10"
+
+#. sticker.gd cat, hint
+msgid "The Kitchen. Its second favourite place."
+msgstr "Die Küche. Der zweitliebste Platz der Katze."
+
+#. sticker.gd lost, top of the sticker, short!
+msgid "LOST PROPERTY"
+msgstr "FUNDSACHE"
+
+#. sticker.gd lost, bottom of the sticker, short!
+msgid "NO REFUNDS"
+msgstr "KEIN UMTAUSCH"
+
+#. sticker.gd lost, hint
+msgid "The Kitchen. You only find this one if you lose."
+msgstr "Die Küche. Den findest du nur, wenn du verlierst."
+
+#. sticker.gd over, bottom of the sticker, short!
+msgid "BEST BEFORE: NO"
+msgstr "HALTBAR BIS: NEIN"
+
+#. sticker.gd over, hint
+msgid "Finish both chapters in overripe mode."
+msgstr "Beende beide Kapitel im überreifen Modus."
+
+#. menu_ui.gd
+msgid "Continue"
+msgstr "Weiter"
+
+#. menu_ui.gd
+msgid "New game"
+msgstr "Neues Spiel"
+
+#. menu_ui.gd
+msgid "Chapters"
+msgstr "Kapitel"
+
+#. menu_ui.gd
+msgid "Stickers"
+msgstr "Aufkleber"
+
+#. menu_ui.gd
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. menu_ui.gd
+msgid "Quit"
+msgstr "Beenden"
+
+#. menu_ui.gd
+msgid "Language"
+msgstr "Sprache"
+
+#. menu_ui.gd
+msgid "Back"
+msgstr "Zurück"
+
+#. menu_ui.gd
+msgid "What is he called?"
+msgstr "Wie heißt er?"
+
+#. menu_ui.gd
+msgid "Stick it on"
+msgstr "Aufkleben"
+
+#. menu_ui.gd
+msgid "Surprise me"
+msgstr "Überrasch mich"
+
+#. menu_ui.gd
+msgid "Go"
+msgstr "Los"
+
+#. menu_ui.gd
+msgid "Paused"
+msgstr "Pause"
+
+#. menu_ui.gd
+msgid "Keep going"
+msgstr "Weiterspielen"
+
+#. menu_ui.gd
+msgid "Start over"
+msgstr "Von vorn"
+
+#. menu_ui.gd
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+#. menu_ui.gd
+msgid "Everything"
+msgstr "Alles"
+
+#. menu_ui.gd
+msgid "Music"
+msgstr "Musik"
+
+#. menu_ui.gd
+msgid "Effects"
+msgstr "Effekte"
+
+#. menu_ui.gd
+msgid "The cat"
+msgstr "Die Katze"
+
+#. menu_ui.gd
+msgid "Mouse speed"
+msgstr "Maustempo"
+
+#. menu_ui.gd
+msgid "Stick speed"
+msgstr "Sticktempo"
+
+#. menu_ui.gd
+msgid "Field of view"
+msgstr "Sichtfeld"
+
+#. menu_ui.gd
+msgid "Screen shake"
+msgstr "Bildwackeln"
+
+#. menu_ui.gd
+msgid "Time to read"
+msgstr "Lesezeit"
+
+#. menu_ui.gd
+msgid "Tips"
+msgstr "Tipps"
+
+#. menu_ui.gd
+msgid "Look upside down"
+msgstr "Blick umkehren"
+
+#. menu_ui.gd
+msgid "Full screen"
+msgstr "Vollbild"
+
+#. menu_ui.gd
+msgid "Graphics"
+msgstr "Grafik"
+
+#. menu_ui.gd
+msgid "Reset all"
+msgstr "Alles zurücksetzen"
+
+#. menu_ui.gd
+msgid "Restart from here"
+msgstr "Ab hier neu starten"
+
+#. menu_ui.gd
+msgid "write a name"
+msgstr "schreib einen Namen"
+
+#. menu_ui.gd
+msgid "not built yet"
+msgstr "noch nicht gebaut"
+
+#. menu_ui.gd
+msgid "Low"
+msgstr "Niedrig"
+
+#. menu_ui.gd
+msgid "Medium"
+msgstr "Mittel"
+
+#. menu_ui.gd
+msgid "High"
+msgstr "Hoch"
+
+#. menu_ui.gd
+msgid "Bottom"
+msgstr "Unten"
+
+#. menu_ui.gd
+msgid "Corner"
+msgstr "Ecke"
+
+#. menu_ui.gd
+msgid "Off"
+msgstr "Aus"
+
+#. menu_ui.gd
+msgid "On"
+msgstr "An"
+
+#. receipt.gd
+msgid "half"
+msgstr "halb"
+
+#. receipt.gd
+msgid "here"
+msgstr "hier"
+
+#. receipt.gd
+msgid "so far"
+msgstr "bisher"
+
+#. hud.gd list of keys
+msgid "Walk"
+msgstr "Laufen"
+
+#. hud.gd list of keys
+msgid "Jump"
+msgstr "Springen"
+
+#. hud.gd list of keys
+msgid "Dash"
+msgstr "Sprint"
+
+#. hud.gd list of keys
+msgid "Seed: throw"
+msgstr "Kern: werfen"
+
+#. hud.gd list of keys
+msgid "Seed: slam"
+msgstr "Kern: stampfen"
+
+#. hud.gd list of keys
+msgid "Call the seed"
+msgstr "Kern rufen"
+
+#. hud.gd list of keys
+msgid "Bow: fly there"
+msgstr "Bogen: hinfliegen"
+
+#. hud.gd list of keys
+msgid "Bow: pull it here"
+msgstr "Bogen: herziehen"
+
+#. hud.gd list of keys
+msgid "Seed or bow"
+msgstr "Kern oder Bogen"
+
+#. hud.gd list of keys
+msgid "Pause"
+msgstr "Pause"
+
+#. hud.gd list of keys
+msgid "This list"
+msgstr "Diese Liste"

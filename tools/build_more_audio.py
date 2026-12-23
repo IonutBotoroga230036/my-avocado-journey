@@ -104,3 +104,8 @@ x = t(2.2); down = 50 * np.exp(-x * 1.1) + 9; ph = 2 * np.pi * np.cumsum(down) /
 out("power_down", (np.sin(ph) + .7 * np.sin(2 * ph) + .4 * np.sin(4 * ph) + .25 * np.sin(6 * ph)) * shudder * np.clip(1 - x / 2.2, 0, 1) ** .6 + mix((burst(200, 1500, .2, .09) * 1.6, 1.9), (np.zeros(len(x)), 0))[:len(x)], .7)
 out("cork", mix((burst(300, 2400, .12, .05) * 1.4, 0), (sweep(240, 900, .09, .5) * env(int(SR * .09), .002, .08), 0), (hp(noise(1.1), 4200) * env(int(SR * 1.1), .02, .9, 3) * .35, .06)), .8)
 out("sticker", mix((bp(noise(.12), 2200, 9000) * np.linspace(.3, 1, int(SR * .12)) * .5, 0), *[(ping(midi(m), .7, ((1, 1), (3.0, .25), (5.8, .1)), .8) * .7, .12 + i * .085) for i, m in enumerate((74, 78, 81, 86))]), .6)
+
+# --- Mom
+out("heel", mix((sweep(150, 62, .09) * env(int(SR * .09), .002, .06) * 1.2, 0), (burst(700, 3200, .04, .016) * .9, 0), (burst(400, 1800, .05, .02) * .5, .07)), .5)
+out("slipper", mix((lp(noise(.2), 1100) * env(int(SR * .2), .03, .12, 3), 0), (sweep(120, 60, .08) * env(int(SR * .08), .003, .05) * .7, .02)), .35)
+out("toaster", mix((burst(500, 4200, .07, .02) * 1.4, 0), (ping(860, .5, ((1, 1), (1.51, .5), (2.3, .3)), .6) * .6, .005), (sweep(260, 520, .12, .6) * env(int(SR * .12), .002, .08) * .8, .01), (burst(900, 5200, .03, .01) * .6, .19), (burst(900, 5200, .03, .01) * .35, .25)), .7)

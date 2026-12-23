@@ -11,6 +11,9 @@ const SKIP_TIME := 0.9  ## how long the skip button has to be held
 
 static var retry := false  ## start in the action, without the opening
 static var checkpoint := 0  ## where to start again, chapters decide what the number means
+static var overripe := false  ## one life and no lime, from the fridge to the garden
+static var clock := 0.0  ## how long this overripe run has taken so far
+static var rot := 100.0  ## how fresh he still was at the end of the last chapter
 
 @onready var level: Level = $Level
 @onready var hero: Avocado = $Avocado
@@ -30,6 +33,9 @@ var _armed := false  ## the skip button was pressed during this film, not before
 var _hold := 0.0
 var _line_left := 0.0  ## seconds until the last line has been on screen long enough
 var _shot: Tween
+var _talk := 0  ## goes up with every conversation, so an old one knows that it is over
+var _talking := false
+var _lens: CameraAttributesPractical
 var _told := {}
 var _slow := false
 
@@ -58,6 +64,9 @@ func _ready() -> void:
 	_setup()
 	if Stats.chapter != number:  # started straight from the editor
 		Stats.begin(number)
+	# He does not get any younger: every chapter takes a bit off the top.
+	hero.best_freshness = 100.0 if overripe else float((Story.CHAPTERS[number - 1] as Dictionary).get("best", 100.0))
+	hero.start_with(rot if overripe else 100.0)
 	if retry:
 		retry = false
 		_again()
@@ -86,7 +95,7 @@ func _again() -> void:
 
 ## Shows a hint, but only the first few times. Nobody likes being told twice.
 func _tell(key: String, text: String, seconds: float, times := 1) -> void:
-	if stage != Stage.PLAY or int(_told.get(key, 0)) >= times:
+	if not stage in [Stage.PLAY, Stage.WON] or int(_told.get(key, 0)) >= times:
 		return
 	_told[key] = int(_told.get(key, 0)) + 1
 	hud.hint(text, seconds)
@@ -132,6 +141,24 @@ func _glide(from: Vector3, look: Vector3, seconds: float, fov := 50.0) -> void:
 		eye.camera.fov = lerpf(f, fov, k), 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+## Everything much further away than this gets a little soft, like in a real film. `near` does the
+## same to what is closer than that. 0 makes everything sharp again.
+func _focus(far: float, near := 0.0) -> void:
+	if far <= 0.0 or int(Save.read("video", "quality")) < 1:
+		eye.camera.attributes = null
+		return
+	if _lens == null:
+		_lens = CameraAttributesPractical.new()
+		_lens.dof_blur_far_enabled = true
+		_lens.dof_blur_amount = 0.07
+	_lens.dof_blur_far_distance = far * 1.35
+	_lens.dof_blur_far_transition = far * 1.6
+	_lens.dof_blur_near_enabled = near > 0.0
+	_lens.dof_blur_near_distance = near
+	_lens.dof_blur_near_transition = near * 0.7
+	eye.camera.attributes = _lens
+
+
 ## Waits, unless the player skips the film.
 func _wait(seconds: float) -> void:
 	var left := seconds
@@ -147,13 +174,51 @@ func _say(text: String, who := "") -> void:
 		hud.say(text)
 	else:
 		hud.talk(who, text)
-	_line_left = Story.reading_time(text)
+	_line_left = Story.reading_time(tr(text))
 
 
-## Waits until everybody had enough time to read the last line.
+## Waits until everybody had enough time to read the last line, or until he says he is done.
 func _read() -> void:
+	hud.next_key = "jump"
 	while _line_left > 0.0 and not _skip:
 		await _frame()
+	hud.next_key = ""
+
+
+## Read it already? The first press shows the whole line, the second one goes on.
+func _next_line() -> void:
+	if hud.is_typing():
+		hud.finish_typing()
+		_line_left = minf(_line_left, 2.5)
+	else:
+		_line_left = 0.0
+
+
+## Somebody talks while he does what he wants. The skip button brings the next line.
+func _chat(who: String, lines: Array) -> void:
+	_talk += 1
+	_talking = true
+	var mine := _talk
+	for line: String in lines:
+		_say(line, who)
+		_line_left += 0.6
+		hud.next_key = "skip"
+		while _line_left > 0.0:
+			await _frame()
+			if mine != _talk:
+				return
+			if stage != Stage.PLAY:
+				_talking = false
+				hud.next_key = ""
+				return
+	_hush()
+
+
+func _hush() -> void:
+	_talk += 1
+	_talking = false
+	hud.next_key = ""
+	hud.say("")
 
 
 func start_film() -> void:
@@ -165,7 +230,8 @@ func start_film() -> void:
 
 ## Films end when the skip button is held for a moment. Pressing anything just tells how.
 func _watch_skip(delta: float) -> void:
-	_line_left -= delta
+	if not get_tree().paused:
+		_line_left -= delta
 	if not hud.is_film():
 		_hold = 0.0
 		_armed = false
@@ -220,6 +286,8 @@ func _process(delta: float) -> void:
 		hero.place(level.safe_place(hero.global_position), hero._facing)
 	if stage == Stage.PLAY:
 		played += delta
+		if overripe and not get_tree().paused:
+			clock += delta
 
 
 func _lose() -> void:
@@ -232,7 +300,10 @@ func _lose() -> void:
 	Sfx.play("lose")
 	await get_tree().create_timer(1.3, true, false, true).timeout
 	Engine.time_scale = 1.0
-	hud.card([Story.BROWN, Story.BROWN_LINE, "", Story.AGAIN], 0.6)
+	if overripe:
+		hud.card([Story.OVER_LOST, Story.OVER_LINES.pick_random(), "", Story.OVER_AGAIN], 0.6)
+	else:
+		hud.card([Story.BROWN, Story.BROWN_LINE, "", Story.AGAIN], 0.6)
 
 
 ## Moves what this attempt counted into the statistics.
@@ -247,10 +318,11 @@ func _count() -> void:
 ## The end of the chapter: everything he did, on a receipt.
 func _show_receipt() -> void:
 	_count()
+	rot = hero.freshness
 	stage = Stage.DONE
 	receipt = Receipt.new()
 	add_child(receipt)
-	receipt.fill("%d  %s" % [number, tr(Story.CHAPTERS[number - 1].name)], Stats.now, Stats.journey())
+	receipt.fill("%d  %s" % [number, tr(Story.CHAPTERS[number - 1].name)] + ("  " + tr(Story.OVER) if overripe else ""), Stats.now, Stats.journey())
 
 
 func _clean_up() -> void:
@@ -267,22 +339,51 @@ func _clean_up() -> void:
 func _restart(skip_opening: bool) -> void:
 	retry = skip_opening
 	_clean_up()
+	if overripe:  # there is no "from here" in this mode
+		start_overripe(get_tree())
+		return
 	get_tree().reload_current_scene()
 
 
 ## `from` is a checkpoint: Continue in the menu starts there, without the opening.
 static func start_chapter(tree: SceneTree, which: int, from := 0) -> void:
+	overripe = false
 	retry = from > 0
 	checkpoint = from
 	if from > 0:
 		Stats.resume(which)
 	else:
 		Stats.begin(which)
+	var chapter: Dictionary = Story.CHAPTERS[which - 1]
+	tree.change_scene_to_file(chapter.get("film", chapter.scene) if from == 0 else chapter.scene)
+
+
+## One life for the whole game. The saved journey stays the way it is.
+static func start_overripe(tree: SceneTree, which := 1) -> void:
+	if which == 1:
+		clock = 0.0
+		rot = 100.0
+		Stats.run = {}
+	overripe = true
+	retry = true
+	checkpoint = 0
+	Stats.begin(which)
 	tree.change_scene_to_file(Story.CHAPTERS[which - 1].scene)
+
+
+## He made it, all the way through, browner than any avocado before him.
+func _overripe_is_done() -> void:
+	var best := float(Save.read("progress", "overripe"))
+	if best <= 0.0 or clock < best:
+		Save.write("progress", "overripe", clock)
+	found_sticker("over")
 
 
 func _next(which: int) -> void:
 	_clean_up()
+	if overripe:
+		start_overripe(get_tree(), which)
+		return
 	Save.reached(which)
 	start_chapter(get_tree(), which)
 
@@ -290,6 +391,7 @@ func _next(which: int) -> void:
 func _to_menu() -> void:
 	_clean_up()
 	retry = false
+	overripe = false
 	checkpoint = 0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -324,13 +426,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_action("mute"):
-		hud.hint("Music on" if Sfx.toggle_music() else "Music off", 1.2)
+		hud.hint(Story.MUSIC_ON if Sfx.toggle_music() else Story.MUSIC_OFF, 1.2)
 	elif event.is_action("pause") and stage in [Stage.OPENING, Stage.PLAY, Stage.WON, Stage.LEAVING]:
 		_pause(true)
 	elif hud.is_film() and stage != Stage.DONE:
-		hud.offer_skip()
 		if event.is_action("skip"):
 			_armed = true
+			_next_line()
+			hud.offer_skip()
+		elif event.is_action("jump") or event.is_action("use") or event.is_action("call"):
+			_next_line()
+		else:
+			hud.offer_skip()
+	elif event.is_action("skip") and hud.next_key == "skip":
+		_next_line()
 	elif event.is_action("help"):
 		hud.toggle_help(not hud._help)
 	elif event.is_action("restart") and stage in [Stage.PLAY, Stage.WON, Stage.LOST]:

@@ -12,6 +12,7 @@ Spoilers for the whole game below. What gets built when, with minutes and hours,
 2. **Every chapter gives you one toy and takes it away at the end.** So every hour plays differently, and nobody runs through the whole game with the bow.
 3. **Every boss wants the seed, for its own reason.** You beat it with the room, not by shooting until it stops. Nobody dies.
 4. **He never says a word.** Everybody else does.
+5. **Nobody reads while something is moving.** During play a hint is a few words and the key, drawn as a key, and it stays until he has done it. Longer sentences only when the hands are free: in films, and there a key brings the next line.
 
 ## Three hours
 
@@ -23,15 +24,15 @@ Spoilers for the whole game below. What gets built when, with minutes and hours,
 | 3 | The Garden | A cocktail umbrella | The crow | 50 |
 | 3 | The Soil | Nothing | | 10 |
 
-About 22 of these 180 minutes can be played today. That number is an estimate until somebody who has never seen the game takes the time.
+The fridge took Ionuț 8 minutes and both chapters together 15, on the evening of 22 December. That was before the freezer, the shelves in the door, the sneaking and the place where the cat keeps lost things. The next time somebody plays it, write down the new times in `roadmap.xlsx`.
 
 Three hours is a good length, but it should never drop below two: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
 
 ## The story
 
-**Fridge.** Mom cuts an avocado in half. "One half became toast", says the game, and that is what he believes. The half with the seed wakes up in the cold. An old lemon tells him that the hole in his belly is not a wound but a tree.
+**Fridge.** Tuesday: Mom comes home, reads his name on the sticker and finds him not ripe yet. Wednesday: breakfast. "One half became toast", says the game, and that is what he believes. The half with the seed is for tomorrow. It wakes up in the cold, and an old lemon tells him that the hole in his belly is not a wound but a tree.
 
-**Kitchen.** The seed rolls away and he runs after it, straight at a cat many times his size. He is braver for the seed than for himself. He makes it through the cat flap and sees the sky for two seconds. Then a hand picks him up.
+**Kitchen.** Very early, everybody is asleep. He steals the tag that opens the cat flap, and for two seconds everything is fine. Then he drops the seed, on the nose of the one who must not wake up. He is braver for the seed than for himself. When the cat sleeps again he takes the tag, leaves his bow next to its paw, and walks out. He sees the sky for two seconds. Then a hand picks him up.
 
 **Counter.** Mom puts him down next to a bowl. In it sits the other half, which did not become toast after all. For ten minutes he is whole. Then she starts making guacamole.
 
@@ -74,25 +75,37 @@ This is also the co-op mode for after release. Player two is the other half.
 
 - **His name.** Every avocado in a shop has a little sticker. The player writes a name on it in the first minute. It is on every receipt, and on the sign next to the tree.
 - **When you do nothing, he does something.** He sits down, polishes the seed, shows it the view, hums the song Mom was humming.
-- **The seed grows.** A crack after the cat, a root after the blender, a leaf in the garden. You are carrying somebody.
-- **He gets older.** The best freshness he can reach drops from 100 to 85 to 60. Scars stay.
+- **The seed grows, but only at the very end.** For three hours it is a stone. In the last scene it opens. Ionuț's decision, and a good one: the surprise belongs where it hurts.
+- **He gets older.** The best freshness he can reach drops from 100 in the fridge to 90 in the kitchen, 75 on the counter and 60 in the garden. Scars stay.
+- **Mom is a person.** She hums, she yawns, she pats vegetables on the head. She is not the villain. She is just hungry.
 
 ## Made for streams
 
-- **Losing is a place.** When the cat wins, there is no "try again". It carries him to its secret stash behind the cupboard, full of everything that ever disappeared in this house, and he has to climb out.
-- **Chat is the cat's brain.** The streamer types in a channel name, and viewers vote what the cat pushes off the counter next. The game only reads the chat, so nobody has to log in.
+In the game:
+
+- **Losing is a place.** When the cat wins, there is no "try again". It carries him to its secret stash under the sideboard, full of everything that ever disappeared in this house, and he has to find the way out.
 - **The receipt.** One button saves it as a picture to share.
+- **Overripe mode.** One life, no lime, and a clock. For people who have finished the game.
+- **Hidden stickers with hats.** Fourteen reasons to look behind things.
+
+Parked for now:
+
+- **Chat is the cat's brain.** The streamer types in a channel name, and viewers vote what the cat pushes off the counter next.
 - **Ripe for five minutes.** The freshness bar tells the joke everybody knows: not yet, not yet, not yet, EAT ME NOW, too late.
-- **Overripe mode.** One life and no lime, for people who have finished the game.
 
 ## What I would leave out
 
 - **Online play before release.** Keeping every broken voxel the same on two computers is a project of its own.
 - **More weapons.** The seed plus one toy is enough to learn.
 
+## Decided
+
+- Mom is a full character with a face (22 December).
+- The seed grows only in the last scene.
+- The text comes in several languages. English is the original.
+
 ## Questions only you can answer
 
-1. Is Mom ever seen? So far she is only two hands. I would keep it that way and give her a voice.
+1. Which three bosses did you imagine back then? The blender and the crow are my proposals.
 2. Does the other half survive? The version above says no.
 3. Pot or garden? You mentioned both. I chose the garden, because a pot means Mom found him.
-4. Which three bosses did you imagine back then? The blender and the crow are my proposals.

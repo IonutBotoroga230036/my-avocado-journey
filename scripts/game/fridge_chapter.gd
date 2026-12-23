@@ -30,7 +30,6 @@ const MELON_AT := Vector3(-12.9, TOP + 2.8, -2.6)
 
 @onready var fridge: Fridge = $Level
 
-var _film: FridgeOpening
 var _lemon: Node3D
 var _lemon_faces: Array[MeshInstance3D] = []
 var _lessons: Array[Dictionary] = []
@@ -42,7 +41,6 @@ var _wedge: VoxelBody
 var _wedge_at := Vector3.ZERO
 var _rolling := false
 var _falling := false
-var _talk := 0
 var _ouch := 0.0
 var _eggs_wait := 0.0
 var _lime: Lime  ## the one he learns to eat
@@ -140,21 +138,15 @@ func show_melon(on: bool) -> void:
 func _open() -> void:
 	stage = Stage.OPENING
 	start_film()
-	_film = FridgeOpening.new()
-	_film.game = self
-	add_child(_film)
-	await _film.play()
-	if not _skip:
-		await _film.wake_up()
+	var film := FridgeOpening.new()
+	film.game = self
+	add_child(film)
+	await film.wake_up()
 	if not _skip:
 		await _meet_the_lemon()
 	await hud.fade(true, 0.2)
-	eye.camera.attributes = null
-	show_melon(true)
-	fridge.open_door(0.0)
 	fridge.darkness(0.0)
-	_film.queue_free()
-	_film = null
+	film.queue_free()
 	_again()
 	hud.fade(false, 0.4)
 
@@ -209,7 +201,9 @@ func _again() -> void:
 	_take_over(spot.yaw, -0.18)
 	fridge.follow(spot.at, 100.0)
 	hud.fighting = true
-	if checkpoint == 0:  # cut open since yesterday, and it shows
+	if checkpoint == 0 and overripe:
+		_shout(Story.LEMON_OVER)
+	elif checkpoint == 0:  # cut open since yesterday, and it shows
 		hero.start_with(62.0)
 		_lime = Lime.put(self, hero, Vector3(-5.9, 0.8, -1.4))
 	hud.reset_bars()
@@ -320,18 +314,12 @@ func _shout(text: String, who := Story.LEMON) -> void:
 	_chat(who, [text])
 
 
-## Somebody talks while he does what he wants.
+## In the freezer it is rude to let somebody freeze while you talk to him.
 func _chat(who: String, lines: Array) -> void:
-	_talk += 1
-	var mine := _talk
 	fridge.freezer.polite = true
-	for line: String in lines:
-		hud.talk(who, line)
-		await get_tree().create_timer(Story.reading_time(line) + 0.6, false).timeout
-		if mine != _talk or stage != Stage.PLAY:
-			return
-	hud.say("")
-	fridge.freezer.polite = false
+	await super(who, lines)
+	if not _talking:
+		fridge.freezer.polite = false
 
 
 ## He does not like it. Ten times, and he pays to make it stop.
@@ -357,7 +345,7 @@ func _fall() -> void:
 	hero.place(spot.at, spot.yaw)
 	if not hero.has_seed:
 		hero._catch_seed()
-	hero._change_freshness(-3.0, Vector3.ZERO)
+	hero._change_freshness(-6.0 if overripe else -3.0, Vector3.ZERO)
 	hero.model.squash(0.4)
 	eye.yaw = spot.yaw
 	eye.pitch = -0.18
@@ -379,26 +367,27 @@ func _make_lessons() -> void:
 		{"text": Story.L_LIME, "when": on.call(0, -99.0, 1.0), "done": func(_at: Vector3) -> bool: return not is_instance_valid(_lime)},
 		{"text": Story.L_JUMP, "when": on.call(0, -9.0, 1.0), "done": func(at: Vector3) -> bool: return at.x > -4.4},
 		{"text": Story.L_CLIMB, "when": on.call(0, -3.4, 1.0), "done": func(at: Vector3) -> bool: return at.x > 1.0 and at.y > 2.0 or at.x > 2.2},
-		{"text": Story.L_UP, "point": Vector3(12.6, 10.4, 0.0), "label": "up", "when": on.call(0, 4.0, 1.0), "done": func(at: Vector3) -> bool: return at.y > 7.0},
+		{"text": Story.L_UP, "point": Vector3(12.6, 10.4, 0.0), "label": Story.MARK_UP, "when": on.call(0, 4.0, 1.0), "done": func(at: Vector3) -> bool: return at.y > 7.0},
 		{"text": Story.L_DASH, "when": on.call(1, 12.4, -1.0), "done": func(at: Vector3) -> bool: return at.x < -0.6 and at.y > 9.5},
 		{"text": Story.L_EGGS, "when": on.call(1, -1.0, -1.0), "done": func(at: Vector3) -> bool: return at.x < -12.2},
 		{"text": Story.L_THROW, "when": on.call(2, -12.4, 1.0), "done": func(at: Vector3) -> bool: return at.x > -4.0 or _wall_open()},
 		{"text": Story.L_FETCH, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 2 and at.x < 2.0 and _wall_open() and not hero.has_seed, "done": func(at: Vector3) -> bool: return hero.has_seed or at.x > 2.0},
+		{"text": Story.L_DOUBLE, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 2 and at.y < 24.8 and at.x > -3.4 and at.x < 1.4 and not hero.has_seed and seed_body.global_position.y > 25.0, "done": func(at: Vector3) -> bool: return at.y > 24.8},
 		{"text": Story.L_LIGHT, "when": on.call(2, -3.4, 1.0), "done": func(at: Vector3) -> bool: return at.y > 24.8},
 		{"text": Story.L_CALL, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 2 and at.y > 24.8 and not hero.has_seed, "done": func(at: Vector3) -> bool: return hero.has_seed or at.y > 29.0},
 		{"text": Story.L_BUTTER, "when": on.call(3, 12.4, -1.0), "done": func(at: Vector3) -> bool: return at.x < -6.6},
 		{"text": Story.L_JELLY, "when": on.call(3, -6.6, -1.0), "done": func(at: Vector3) -> bool: return at.y > 38.5},
-		{"text": Story.L_FLY, "point": Vector3(12.6, 49.6, 0.0), "label": Story.FLY_HERE, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 4 and hero.can.bow, "done": func(at: Vector3) -> bool: return at.y > 49.5},
+		{"text": Story.L_FLY, "point": Vector3(12.6, 49.6, 0.0), "label": Story.MARK_FLY, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 4 and hero.can.bow, "done": func(at: Vector3) -> bool: return at.y > 49.5},
 		{"text": Story.L_PICKS, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 5 and at.x > 6.0 and hero.bow.left < 2.0, "done": func(_at: Vector3) -> bool: return hero.bow.left >= 2.0},
-		{"text": Story.L_ACROSS, "point": Vector3(-3.0, 49.6, 0.0), "label": Story.FLY_HERE, "when": on.call(5, -2.6, 1.0), "done": func(at: Vector3) -> bool: return at.x < -3.0},
+		{"text": Story.L_ACROSS, "point": Vector3(-3.0, 49.6, 0.0), "label": Story.MARK_FLY, "when": on.call(5, -2.6, 1.0), "done": func(at: Vector3) -> bool: return at.x < -3.0},
 		{"text": Story.L_BAR, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 5 and at.x < -3.0 and at.x > -7.0 and not fridge.tin.is_open, "done": func(_at: Vector3) -> bool: return fridge.tin.is_open},
 		{"text": Story.L_TIN, "when": on.call(5, -12.6, -1.0), "done": func(at: Vector3) -> bool: return at.y > 58.0},
 		{"text": Story.L_ICE, "when": on.call(6, -12.4, 1.0), "done": func(at: Vector3) -> bool: return at.x > -8.6},
 		{"text": Story.L_FREEZE, "when": func(at: Vector3) -> bool: return _before_the_ice(at) and not seed_body.is_frozen(), "done": func(at: Vector3) -> bool: return seed_body.is_frozen() or at.y > 66.0},
 		{"text": Story.L_CUBE, "when": func(at: Vector3) -> bool: return _before_the_ice(at) and seed_body.is_frozen(), "done": func(at: Vector3) -> bool: return at.y > 66.8},
 		{"text": Story.L_BREAK, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.y > 66.8 and seed_body.is_frozen(), "done": func(_at: Vector3) -> bool: return hero.has_seed},
-		{"text": Story.L_DIAL, "point": Freezer.DIAL + Vector3(-0.6, 0, 0), "label": Story.DIAL, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.x > 8.8 and fridge.freezer.cold and _knows_way, "done": func(_at: Vector3) -> bool: return not fridge.freezer.cold},
-		{"text": Story.L_FLY, "point": Vector3(12.6, TOP - 0.4, 0.0), "label": Story.FLY_HERE, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.x > 8.8 and not fridge.freezer.cold, "done": func(at: Vector3) -> bool: return at.y > TOP - 0.5},
+		{"text": Story.L_DIAL, "point": Freezer.DIAL + Vector3(-0.6, 0, 0), "label": Story.MARK_DIAL, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.x > 8.8 and fridge.freezer.cold and _knows_way, "done": func(_at: Vector3) -> bool: return not fridge.freezer.cold},
+		{"text": Story.L_FLY, "point": Vector3(12.6, TOP - 0.4, 0.0), "label": Story.MARK_FLY, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 6 and at.x > 8.8 and not fridge.freezer.cold, "done": func(at: Vector3) -> bool: return at.y > TOP - 0.5},
 		{"text": Story.L_RACK, "when": func(at: Vector3) -> bool: return fridge.shelf_of(at.y) == 7 and at.x > -5.8, "done": func(at: Vector3) -> bool: return at.x < -6.4},
 		{"text": Story.L_WEDGE, "when": on.call(7, -10.2, -1.0), "done": func(_at: Vector3) -> bool: return _rolling},
 	]
@@ -488,7 +477,8 @@ func _found(what: String) -> void:
 
 func _give_bow(show_it: bool) -> void:
 	hero.can.bow = true
-	Save.write("progress", "bow", true)
+	if not overripe:
+		Save.write("progress", "bow", true)
 	if not show_it:
 		hud.set_slots({})
 		hero.model.has_bow = true
@@ -550,7 +540,7 @@ func _thaw() -> void:
 	if stage != Stage.PLAY or _thawing:
 		return
 	_thawing = true
-	_talk += 1
+	_hush()
 	var ice := fridge.freezer
 	hero.controllable = false
 	hero.velocity = Vector3.ZERO

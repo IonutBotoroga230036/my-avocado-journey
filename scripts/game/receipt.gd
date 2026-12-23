@@ -167,9 +167,12 @@ func _draw_sheet() -> void:
 		var x := s.x * 0.5 + WIDTH * 0.5 * fit + 20.0
 		var room := s.x * 0.5 - WIDTH * 0.5 * fit - 40.0
 		_sheet.draw_string(_bold, Vector2(x, s.y - 46.0), tr(Story.ANY_KEY), HORIZONTAL_ALIGNMENT_CENTER, room, 28, Color(0.74, 0.36, 0.08, a))
-		var pad := not Input.get_connected_joypads().is_empty()
-		var line := _note if _note_time > 0.0 else tr(Story.PICTURE).format({"picture": "X" if pad else "S"})
-		_sheet.draw_multiline_string(_bold, Vector2(x, s.y - 120.0), line, HORIZONTAL_ALIGNMENT_CENTER, room, 24, -1, Color(0.30, 0.26, 0.20, 0.85))
+		if _note_time > 0.0:
+			_sheet.draw_multiline_string(_bold, Vector2(x, s.y - 120.0), _note, HORIZONTAL_ALIGNMENT_CENTER, room, 24, -1, Color(0.30, 0.26, 0.20, 0.85))
+		else:
+			var line := Prompt.cut(tr(Story.PICTURE))
+			var small := minf(0.62, 0.62 * room / Prompt.width(line, 0.62))
+			Prompt.draw(_sheet, line, Vector2(x + (room - Prompt.width(line, small)) * 0.5, s.y - 126.0), small, 0.95, 0.0, Prompt.INK)
 
 
 ## Paper with torn edges and a soft shadow, and everything that is printed on it so far.
@@ -199,8 +202,8 @@ func _outline(by: Vector2) -> PackedVector2Array:
 
 func _draw_line(l: Array, y: float, x: float, w: float) -> void:
 	match l[0]:
-		BIG: _pen.draw_string(_bold, Vector2(x - 20, y + 36), l[1], HORIZONTAL_ALIGNMENT_CENTER, w + 40, 42, INK)
-		SMALL: _pen.draw_string(Ui.FONT, Vector2(x - 20, y + 19), l[1], HORIZONTAL_ALIGNMENT_CENTER, w + 40, 23, FAINT)
+		BIG: _pen.draw_string(_bold, Vector2(x - 20, y + 36), l[1], HORIZONTAL_ALIGNMENT_CENTER, w + 40, Ui.fit(_bold, l[1], 42, w + 16), INK)
+		SMALL: _pen.draw_string(Ui.FONT, Vector2(x - 20, y + 19), l[1], HORIZONTAL_ALIGNMENT_CENTER, w + 40, Ui.fit(Ui.FONT, l[1], 23, w + 30), FAINT)
 		RULE:
 			for i in 38:
 				_pen.draw_rect(Rect2(x + i * w / 38.0, y + 7, w / 60.0, 3), FAINT)
@@ -221,13 +224,14 @@ func _draw_line(l: Array, y: float, x: float, w: float) -> void:
 			var size: int = {MID: 28, HEAD: 25, ROW: 24}[l[0]]
 			var base := y + size * 0.85
 			var color := INK
-			_pen.draw_string(font, Vector2(x, base), l[1], HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+			var words := Ui.fit(font, l[1], size, w - (212.0 if _two and not head else 100.0))
+			_pen.draw_string(font, Vector2(x, base), l[1], HORIZONTAL_ALIGNMENT_LEFT, -1, words, color)
 			if _two:
-				_pen.draw_string(font, Vector2(x + w - 250, base), l[2], HORIZONTAL_ALIGNMENT_RIGHT, 120, size, color)
+				_pen.draw_string(font, Vector2(x + w - 250, base), l[2], HORIZONTAL_ALIGNMENT_RIGHT, 120, Ui.fit(font, str(l[2]), size, 116.0), color)
 			var right := str(l[3] if _two or head or l[2] == "" else l[2])
-			_pen.draw_string(font, Vector2(x + w - 125, base), right, HORIZONTAL_ALIGNMENT_RIGHT, 125, size, color)
+			_pen.draw_string(font, Vector2(x + w - 125, base), right, HORIZONTAL_ALIGNMENT_RIGHT, 125, Ui.fit(font, right, size, 120.0), color)
 			if l[0] == ROW:
-				var from := x + font.get_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 10.0
+				var from := x + font.get_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, -1, words).x + 10.0
 				var to: float = x + w - (200.0 if _two else 70.0)
 				var dx := from
 				while dx < to:

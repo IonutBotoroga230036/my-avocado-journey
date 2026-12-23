@@ -1,0 +1,1447 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: My Avocado Journey\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. story.gd TITLE
+msgid "MY AVOCADO JOURNEY"
+msgstr ""
+
+#. story.gd CHAPTERS
+msgid "The Fridge"
+msgstr "De koelkast"
+
+#. story.gd CHAPTERS
+msgid "The Kitchen"
+msgstr "De keuken"
+
+#. story.gd CHAPTERS
+msgid "The Counter"
+msgstr "Het aanrecht"
+
+#. story.gd CHAPTERS
+msgid "The Garden"
+msgstr "De tuin"
+
+#. story.gd CHAPTERS
+msgid "Soil"
+msgstr "Aarde"
+
+#. story.gd MUSIC_ON
+msgid "Music on"
+msgstr "Muziek aan"
+
+#. story.gd MUSIC_OFF
+msgid "Music off"
+msgstr "Muziek uit"
+
+#. story.gd SKIP
+msgid "{skip} Hold to skip"
+msgstr "{skip} Ingedrukt houden om over te slaan"
+
+#. story.gd MONTHS
+msgid "January"
+msgstr "Januari"
+
+#. story.gd MONTHS
+msgid "February"
+msgstr "Februari"
+
+#. story.gd MONTHS
+msgid "March"
+msgstr "Maart"
+
+#. story.gd MONTHS
+msgid "April"
+msgstr "April"
+
+#. story.gd MONTHS
+msgid "May"
+msgstr "Mei"
+
+#. story.gd MONTHS
+msgid "June"
+msgstr "Juni"
+
+#. story.gd MONTHS
+msgid "July"
+msgstr "Juli"
+
+#. story.gd MONTHS
+msgid "August"
+msgstr "Augustus"
+
+#. story.gd MONTHS
+msgid "September"
+msgstr "September"
+
+#. story.gd MONTHS
+msgid "October"
+msgstr "Oktober"
+
+#. story.gd MONTHS
+msgid "November"
+msgstr "November"
+
+#. story.gd MONTHS
+msgid "December"
+msgstr "December"
+
+#. story.gd DAYS
+msgid "Sunday"
+msgstr "Zondag"
+
+#. story.gd DAYS
+msgid "Monday"
+msgstr "Maandag"
+
+#. story.gd DAYS
+msgid "Tuesday"
+msgstr "Dinsdag"
+
+#. story.gd DAYS
+msgid "Wednesday"
+msgstr "Woensdag"
+
+#. story.gd DAYS
+msgid "Thursday"
+msgstr "Donderdag"
+
+#. story.gd DAYS
+msgid "Friday"
+msgstr "Vrijdag"
+
+#. story.gd DAYS
+msgid "Saturday"
+msgstr "Zaterdag"
+
+#. story.gd OPENING_1
+msgid "Tuesday. Mom came home from the store."
+msgstr "Dinsdag. Mama kwam thuis van de winkel."
+
+#. story.gd MOM
+msgid "Mom"
+msgstr "Mama"
+
+#. story.gd MOM_LABEL
+msgid "It says {name} on the sticker. Aww."
+msgstr "Er staat {name} op de sticker. Ach."
+
+#. story.gd MOM_NOT_YET
+msgid "Hm. Not ripe yet."
+msgstr "Hm. Nog niet rijp."
+
+#. story.gd OPENING_2
+msgid "It was cold in there. It was fine."
+msgstr "Het was er koud. Het was prima."
+
+#. story.gd OPENING_3
+msgid "Wednesday. Breakfast."
+msgstr "Woensdag. Ontbijt."
+
+#. story.gd OPENING_4
+msgid "One half became toast."
+msgstr "Eén helft werd toast."
+
+#. story.gd OPENING_5
+msgid "It was a very good toast."
+msgstr "Het was heel goede toast."
+
+#. story.gd MOM_TOMORROW
+msgid "And you are for tomorrow."
+msgstr "En jij bent voor morgen."
+
+#. story.gd LEMON
+msgid "Old Lemon"
+msgstr "Oude Citroen"
+
+#. story.gd LEMON_HELLO
+msgid "Took you long enough."
+msgstr "Dat duurde lang genoeg."
+
+#. story.gd LEMON_HELLO
+msgid "Don't look so shocked. Everybody grows legs in here, if you wait long enough."
+msgstr "Kijk niet zo geschrokken. Iedereen krijgt hier benen, als je maar lang genoeg wacht."
+
+#. story.gd LEMON_HELLO
+msgid "That hole in your belly? That is not a wound, kid. That is a tree."
+msgstr "Dat gat in je buik? Dat is geen wond, jochie. Dat is een boom."
+
+#. story.gd LEMON_HELLO
+msgid "It needs soil, water and light. There is none of that in here."
+msgstr "Die heeft aarde, water en licht nodig. Dat is hier allemaal niet."
+
+#. story.gd LEMON_HELLO
+msgid "And you are going brown around the edges. Lime helps. Don't look at me like that. I am a lemon."
+msgstr "En je wordt bruin langs de randen. Limoen helpt. Kijk me niet zo aan. Ik ben een citroen."
+
+#. story.gd LEMON_HELLO
+msgid "The door only opens from the very top. I never made it up there."
+msgstr "De deur gaat alleen helemaal bovenaan open. Zo ver ben ik nooit gekomen."
+
+#. story.gd LEMON_HELLO
+msgid "Go. Before Mom gets hungry again."
+msgstr "Ga. Voordat mama weer honger krijgt."
+
+#. story.gd LEMON_OUCH
+msgid "Ow! I am ninety days old. Have some respect."
+msgstr "Au! Ik ben negentig dagen oud. Beetje respect."
+
+#. story.gd LEMON_OUCH
+msgid "Stop that. I bruise easily."
+msgstr "Hou daarmee op. Ik krijg snel plekken."
+
+#. story.gd LEMON_OUCH
+msgid "Is this funny to you? Is this what they teach you in the shop?"
+msgstr "Vind je dit grappig? Leren ze je dat in de winkel?"
+
+#. story.gd LEMON_OUCH
+msgid "All right! Take my sticker. Take it and go."
+msgstr "Goed dan! Neem mijn sticker. Neem hem en ga."
+
+#. story.gd LEMON_DARK
+msgid "Who turned off the light?!"
+msgstr "Wie heeft het licht uitgedaan?!"
+
+#. story.gd SHAKE_OFF
+msgid "Frozen! {jump} {jump} {jump}"
+msgstr "Bevroren! {jump} {jump} {jump}"
+
+#. story.gd LEMON_BELOW
+msgid "You are up! Mind the eggs. They hold a grudge."
+msgstr "Je bent boven! Pas op voor de eieren. Die zijn haatdragend."
+
+#. story.gd LEMON_BELOW
+msgid "Those boxes have been there since Easter!"
+msgstr "Die bakjes staan daar al sinds Pasen!"
+
+#. story.gd LEMON_BELOW
+msgid "...don't eat... the butter..."
+msgstr "...niet eten... de boter..."
+
+#. story.gd LEMON_LIGHT
+msgid "So that is what outside looks like."
+msgstr "Dus zo ziet buiten eruit."
+
+#. story.gd KEYS
+msgid "Space"
+msgstr "Spatie"
+
+#. story.gd KEYS
+msgid "Shift"
+msgstr "Shift"
+
+#. story.gd KEYS
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. story.gd KEYS
+msgid "Enter"
+msgstr "Enter"
+
+#. story.gd MARK_UP
+msgid "up"
+msgstr "omhoog"
+
+#. story.gd MARK_FLY
+msgid "fly here"
+msgstr "vlieg hierheen"
+
+#. story.gd MARK_DIAL
+msgid "thermostat"
+msgstr "thermostaat"
+
+#. story.gd MARK_CURTAIN
+msgid "curtain"
+msgstr "gordijn"
+
+#. story.gd MARK_TAG
+msgid "tag"
+msgstr "penning"
+
+#. story.gd MARK_OUT
+msgid "outside"
+msgstr "buiten"
+
+#. story.gd MARK_SEED
+msgid "seed"
+msgstr "pit"
+
+#. story.gd MARK_TAIL
+msgid "grab the tail!"
+msgstr "pak de staart!"
+
+#. story.gd LIME
+msgid "lime"
+msgstr "limoen"
+
+#. story.gd ENERGY
+msgid "energy"
+msgstr "energie"
+
+#. story.gd FRESH_BAR
+msgid "FRESHNESS"
+msgstr "VERSHEID"
+
+#. story.gd OVER_BAR
+msgid "OVERRIPE"
+msgstr "OVERRIJP"
+
+#. story.gd L_MOVE
+msgid "{move} Walk"
+msgstr "{move} Lopen"
+
+#. story.gd L_LIME
+msgid "Lime keeps you fresh"
+msgstr "Limoen houdt je vers"
+
+#. story.gd L_JUMP
+msgid "{jump} Jump"
+msgstr "{jump} Springen"
+
+#. story.gd L_CLIMB
+msgid "Jump at the edge to climb"
+msgstr "Spring tegen de rand om te klimmen"
+
+#. story.gd L_UP
+msgid "Up through the hole!"
+msgstr "Omhoog door het gat!"
+
+#. story.gd L_DASH
+msgid "{jump} then {dash} Dash"
+msgstr "{jump} dan {dash} Sprint"
+
+#. story.gd L_EGGS
+msgid "They crack. Keep moving!"
+msgstr "Ze breken. Blijf lopen!"
+
+#. story.gd L_THROW
+msgid "Hold {use} Throw the seed"
+msgstr "Houd {use} Gooi de pit"
+
+#. story.gd L_FETCH
+msgid "Go and get it!"
+msgstr "Ga hem halen!"
+
+#. story.gd L_LIGHT
+msgid "Too heavy! Throw the seed up"
+msgstr "Te zwaar! Gooi de pit omhoog"
+
+#. story.gd L_DOUBLE
+msgid "{jump} {jump} Jump twice"
+msgstr "{jump} {jump} Spring twee keer"
+
+#. story.gd L_CALL
+msgid "Hold {call} Call the seed"
+msgstr "Houd {call} Roep de pit"
+
+#. story.gd L_BUTTER
+msgid "Slippery!"
+msgstr "Glad!"
+
+#. story.gd L_JELLY
+msgid "In the air {slam} Big bounce"
+msgstr "In de lucht {slam} Grote sprong"
+
+#. story.gd L_PARTS
+msgid "Find 4 parts"
+msgstr "Zoek 4 onderdelen"
+
+#. story.gd L_FLY
+msgid "Hold {use} Fly"
+msgstr "Houd {use} Vlieg"
+
+#. story.gd L_ACROSS
+msgid "Hold {use} Fly across"
+msgstr "Houd {use} Vlieg naar de overkant"
+
+#. story.gd L_PICKS
+msgid "Toothpicks grow back on the ground"
+msgstr "Tandenstokers groeien terug op de grond"
+
+#. story.gd L_BAR
+msgid "{alt} Pull the bridge down"
+msgstr "{alt} Trek de brug omlaag"
+
+#. story.gd BAR_LOW
+msgid "Higher!"
+msgstr "Hoger!"
+
+#. story.gd L_TIN
+msgid "Climb the yarn!"
+msgstr "Klim langs het garen!"
+
+#. story.gd L_ICE
+msgid "Ice!"
+msgstr "IJs!"
+
+#. story.gd L_FREEZE
+msgid "Leave the seed at the ice wall"
+msgstr "Laat de pit bij de ijsmuur liggen"
+
+#. story.gd L_CUBE
+msgid "Push the ice cube. Climb!"
+msgstr "Duw het ijsblok. Klim!"
+
+#. story.gd L_BREAK
+msgid "Hold {call} Break it free"
+msgstr "Houd {call} Breek hem los"
+
+#. story.gd L_DIAL
+msgid "Hit it with the seed!"
+msgstr "Raak hem met de pit!"
+
+#. story.gd L_RACK
+msgid "Over the bottles. Don't stop!"
+msgstr "Over de flessen. Niet stoppen!"
+
+#. story.gd L_WEDGE
+msgid "{alt} Pull out the cheese"
+msgstr "{alt} Trek de kaas eruit"
+
+#. story.gd PARTS
+msgid "Wishbone"
+msgstr "Vorkbeentje"
+
+#. story.gd PARTS
+msgid "Rubber band"
+msgstr "Elastiekje"
+
+#. story.gd PARTS
+msgid "Kitchen string"
+msgstr "Keukentouw"
+
+#. story.gd PARTS
+msgid "Toothpicks"
+msgstr "Tandenstokers"
+
+#. story.gd NO_WISHBONE
+msgid "Throw the seed at the chicken!"
+msgstr "Gooi de pit tegen de kip!"
+
+#. story.gd BOW
+msgid "THE WISHBONE BOW"
+msgstr "DE VORKBEENBOOG"
+
+#. story.gd BOW_LINE
+msgid "makes one wish come true: up"
+msgstr "vervult één wens: omhoog"
+
+#. story.gd NEW_STICKER
+msgid "NEW STICKER"
+msgstr "NIEUWE STICKER"
+
+#. story.gd STICKER_WHERE
+msgid "All of them are in the main menu."
+msgstr "Ze staan allemaal in het hoofdmenu."
+
+#. story.gd FIRST_ONE
+msgid "THE FIRST ONE"
+msgstr "DE EERSTE"
+
+#. story.gd FELL
+msgid "Oops."
+msgstr "Oeps."
+
+#. story.gd FELL
+msgid "Again."
+msgstr "Nog een keer."
+
+#. story.gd FELL
+msgid "Gravity."
+msgstr "Zwaartekracht."
+
+#. story.gd FELL
+msgid "That was the short way down."
+msgstr "Dat was de korte weg omlaag."
+
+#. story.gd PINS
+msgid "Pincushion"
+msgstr "Speldenkussen"
+
+#. story.gd PINS_SAYS
+msgid "Biscuits? No. There are no biscuits. There are never any biscuits."
+msgstr "Koekjes? Nee. Er zijn geen koekjes. Er zijn nooit koekjes."
+
+#. story.gd PINS_SAYS
+msgid "And I am not a tomato. I have told them. Two years in the fridge."
+msgstr "En ik ben geen tomaat. Ik heb het ze gezegd. Twee jaar in de koelkast."
+
+#. story.gd PINS_OUCH
+msgid "Ow! Poking people is my job."
+msgstr "Au! Prikken is mijn werk."
+
+#. story.gd POP
+msgid "Popsicle"
+msgstr "Waterijsje"
+
+#. story.gd POP_SHOUT
+msgid "Hello? Is that somebody with legs?"
+msgstr "Hallo? Is dat iemand met benen?"
+
+#. story.gd POP_SHOUT
+msgid "Careful! In here, everything that lies still turns to ice."
+msgstr "Pas op! Alles wat hier stilligt, bevriest."
+
+#. story.gd POP_HELLO
+msgid "You made it over! Nobody ever makes it over."
+msgstr "Je bent eroverheen! Niemand komt er ooit overheen."
+
+#. story.gd POP_HELLO
+msgid "One bite. Somebody took one bite and put me back. That was two summers ago."
+msgstr "Eén hap. Iemand nam één hap en legde me terug. Twee zomers geleden."
+
+#. story.gd POP_HELLO
+msgid "There is a joke on my stick, you know. I have never been able to read it."
+msgstr "Er staat een grap op mijn stokje, weet je. Ik heb hem nooit kunnen lezen."
+
+#. story.gd POP_HELLO
+msgid "The way up? That hole up there. Frozen shut."
+msgstr "De weg omhoog? Dat gat daar. Dichtgevroren."
+
+#. story.gd POP_HELLO
+msgid "And whatever you do, do not touch that thermostat."
+msgstr "En wat je ook doet, blijf van die thermostaat af."
+
+#. story.gd POP_WARM
+msgid "Is it just me, or is it getting warm in here?"
+msgstr "Ligt het aan mij of wordt het hier warm?"
+
+#. story.gd POP_WARM
+msgid "Oh. That was you. Well. It had to happen one day."
+msgstr "O. Dat was jij. Tja. Het moest er een keer van komen."
+
+#. story.gd POP_READS
+msgid "Wait. I can see my stick from down here!"
+msgstr "Wacht. Van hier kan ik mijn stokje zien!"
+
+#. story.gd JOKE
+msgid "Why did the popsicle never cross the road?"
+msgstr "Waarom stak het ijsje nooit de weg over?"
+
+#. story.gd JOKE
+msgid "It was July."
+msgstr "Het was juli."
+
+#. story.gd POP_LAUGHS
+msgid "Ha! July. That is terrible. I love it."
+msgstr "Ha! Juli. Wat slecht. Ik vind hem geweldig."
+
+#. story.gd POP_BYE
+msgid "Don't look so sad, green one. I was juice before, and now I am juice again. Up you go."
+msgstr "Niet zo sip, groene. Ik was ooit sap, en nu ben ik weer sap. Hup, omhoog."
+
+#. story.gd POP_STEP
+msgid "You are standing on my face. It is fine."
+msgstr "Je staat op mijn gezicht. Geeft niks."
+
+#. story.gd WORLD
+msgid "It was a lot bigger than the fridge. And nobody was up yet."
+msgstr "Het was een stuk groter dan de koelkast. En er was nog niemand op."
+
+#. story.gd LEMON_KITCHEN
+msgid "See that little door over there, kid? That is the garden."
+msgstr "Zie je dat deurtje daar, jochie? Dat is de tuin."
+
+#. story.gd LEMON_KITCHEN
+msgid "It only opens for the cat. The trick is the tag on its collar."
+msgstr "Het gaat alleen open voor de kat. De truc is de penning aan haar halsband."
+
+#. story.gd LEMON_KITCHEN
+msgid "And it sleeps on it. All day. I have watched."
+msgstr "En daar slaapt ze op. De hele dag. Ik heb gekeken."
+
+#. story.gd LEMON_KITCHEN
+msgid "Yes. It has a portrait."
+msgstr "Ja. Er hangt een portret van haar."
+
+#. story.gd LEMON_KITCHEN
+msgid "But cats follow the sun. Open the curtain and it will move."
+msgstr "Maar katten volgen de zon. Doe het gordijn open en ze verhuist."
+
+#. story.gd LEMON_KITCHEN
+msgid "And tiptoe. It hears everything. I once dropped a pip."
+msgstr "En loop op je tenen. Ze hoort alles. Ik heb ooit een pitje laten vallen."
+
+#. story.gd OOPS
+msgid "Ah."
+msgstr "Ah."
+
+#. story.gd TASK_CURTAIN
+msgid "Open the curtain"
+msgstr "Doe het gordijn open"
+
+#. story.gd TASK_TAG
+msgid "Take the tag from its collar"
+msgstr "Pak de penning van de halsband"
+
+#. story.gd TASK_FLAP
+msgid "Get out through the cat flap"
+msgstr "Naar buiten door het kattenluik"
+
+#. story.gd HUM
+msgid "brrrrr"
+msgstr "brrrrr"
+
+#. story.gd S_NOISE
+msgid "Shhh. Watch its ears"
+msgstr "Ssst. Let op haar oren"
+
+#. story.gd S_SOFT
+msgid "Soft things make no noise"
+msgstr "Zachte dingen maken geen geluid"
+
+#. story.gd S_TIPTOE
+msgid "Hold {slam} Tiptoe"
+msgstr "Houd {slam} Op je tenen"
+
+#. story.gd S_HUM
+msgid "The fridge hums. Run!"
+msgstr "De koelkast bromt. Rennen!"
+
+#. story.gd S_EYE
+msgid "Don't move!"
+msgstr "Niet bewegen!"
+
+#. story.gd S_CORD
+msgid "{jump} Grab the cord"
+msgstr "{jump} Grijp het koord"
+
+#. story.gd S_BED
+msgid "It sleeps on the tag"
+msgstr "Ze slaapt op de penning"
+
+#. story.gd S_TAG
+msgid "Hold {call} Take the tag"
+msgstr "Houd {call} Pak de penning"
+
+#. story.gd S_SEED_FIRST
+msgid "Hold {call} Your seed first"
+msgstr "Houd {call} Eerst je pit"
+
+#. story.gd SUNNY
+msgid "Cats follow the sun."
+msgstr "Katten volgen de zon."
+
+#. story.gd THE_TAG
+msgid "There. The tag."
+msgstr "Daar. De penning."
+
+#. story.gd GOT_TAG
+msgid "Got it."
+msgstr "Hebbes."
+
+#. story.gd PUT_BACK
+msgid "He hung it back. As if nothing had happened."
+msgstr "Hij hing hem terug. Alsof er niets gebeurd was."
+
+#. story.gd TAG_AGAIN
+msgid "This time, nothing fell."
+msgstr "Deze keer viel er niets."
+
+#. story.gd NEED_TAG
+msgid "Locked. You need its tag"
+msgstr "Op slot. Je hebt haar penning nodig"
+
+#. story.gd BOSS_NAME
+msgid "THE CAT"
+msgstr "DE KAT"
+
+#. story.gd BOSS_LINE
+msgid "has not been fed for eleven minutes"
+msgstr "heeft al elf minuten niets gegeten"
+
+#. story.gd GET_SEED
+msgid "Get your seed back!"
+msgstr "Pak je pit terug!"
+
+#. story.gd BAIT
+msgid "{dash} Dodge! Let it crash"
+msgstr "{dash} Ontwijk! Laat haar botsen"
+
+#. story.gd DIZZY
+msgid "Now! Hold {use} Hit its head"
+msgstr "Nu! Houd {use} Raak haar kop"
+
+#. story.gd DIZZY_BOW
+msgid "Now! {swap} Seed at its head"
+msgstr "Nu! {swap} De pit, op haar kop"
+
+#. story.gd PERCHED_SEED
+msgid "{swap} Bow! Lure it down"
+msgstr "{swap} De boog! Lok haar omlaag"
+
+#. story.gd TIRED
+msgid "It is tired. Now!"
+msgstr "Ze is moe. Nu!"
+
+#. story.gd STOLEN
+msgid "Catch it! Grab its tail"
+msgstr "Erachteraan! Pak haar staart"
+
+#. story.gd DROPPED
+msgid "Get the seed!"
+msgstr "Pak de pit!"
+
+#. story.gd LOST
+msgid "Get your seed!"
+msgstr "Pak je pit!"
+
+#. story.gd PERCHED
+msgid "{use} Lure it down with the string"
+msgstr "{use} Lok haar omlaag met het touw"
+
+#. story.gd STRING_BAIT
+msgid "It saw the string!"
+msgstr "Ze heeft het touw gezien!"
+
+#. story.gd FELL_FOR_IT
+msgid "Headfirst. Every time."
+msgstr "Met haar kop vooruit. Elke keer."
+
+#. story.gd FRESH
+msgid "Going brown! Find lime"
+msgstr "Je wordt bruin! Zoek limoen"
+
+#. story.gd PHASE_2
+msgid "It wants a better view."
+msgstr "Ze wil een beter uitzicht."
+
+#. story.gd PHASE_3
+msgid "Zoomies. Oh no."
+msgstr "Een dolle vijf minuten. O nee."
+
+#. story.gd ASLEEP
+msgid "Shhh."
+msgstr "Ssst."
+
+#. story.gd LEAVE
+msgid "Out through the cat flap!"
+msgstr "Naar buiten door het kattenluik!"
+
+#. story.gd NEED_SEED
+msgid "Hold {call} Not without your seed"
+msgstr "Houd {call} Niet zonder je pit"
+
+#. story.gd NO_TOOTHPICKS
+msgid "No toothpicks. Land first"
+msgstr "Geen tandenstokers. Land eerst"
+
+#. story.gd GIFT
+msgid "He could have gone. The way was free."
+msgstr "Hij had kunnen gaan. De weg was vrij."
+
+#. story.gd GIFT
+msgid "But eleven minutes without breakfast is a long time."
+msgstr "Maar elf minuten zonder ontbijt is lang."
+
+#. story.gd GIFT
+msgid "He kept the seed. He left the string."
+msgstr "De pit hield hij. Het touw liet hij achter."
+
+#. story.gd RAISIN
+msgid "Raisin"
+msgstr "Rozijn"
+
+#. story.gd RAISIN_SAYS
+msgid "Oh. A new one. It brings them all here."
+msgstr "O. Een nieuwe. Ze brengt ze allemaal hierheen."
+
+#. story.gd RAISIN_SAYS
+msgid "Don't take it personally. It gets bored, and then it forgets."
+msgstr "Vat het niet persoonlijk op. Ze gaat zich vervelen, en dan vergeet ze het."
+
+#. story.gd RAISIN_SAYS
+msgid "There is a lime behind the yellow brick. And mind the paw."
+msgstr "Achter de gele steen ligt een limoen. En pas op voor de poot."
+
+#. story.gd RAISIN_SAYS
+msgid "Back already?"
+msgstr "Nu al terug?"
+
+#. story.gd RAISIN_SAYS
+msgid "It had a nap in the meantime. Just so you know."
+msgstr "Ze heeft intussen een dutje gedaan. Dan weet je dat."
+
+#. story.gd RAISIN_SAYS
+msgid "I was a grape once. I had plans."
+msgstr "Ik was ooit een druif. Ik had plannen."
+
+#. story.gd RAISIN_SAYS
+msgid "You still have a seed. Go."
+msgstr "Jij hebt nog een pit. Ga."
+
+#. story.gd RAISIN_SAYS
+msgid "The sock has been here longer than me. We don't talk."
+msgstr "De sok is hier al langer dan ik. We praten niet."
+
+#. story.gd RAISIN_SAYS
+msgid "You know the way."
+msgstr "Je weet de weg."
+
+#. story.gd RAISIN_SAYS
+msgid "Every time you come back, you are a little older."
+msgstr "Elke keer dat je terugkomt, ben je een beetje ouder."
+
+#. story.gd RAISIN_SAYS
+msgid "It suits you. Go."
+msgstr "Het staat je. Ga."
+
+#. story.gd TASK_STASH
+msgid "Find the way out"
+msgstr "Zoek de uitgang"
+
+#. story.gd PICKED_UP
+msgid "It got bored of him."
+msgstr "Ze was op hem uitgekeken."
+
+#. story.gd BROWN
+msgid "YOU WENT BROWN"
+msgstr "JE BENT BRUIN"
+
+#. story.gd BROWN_LINE
+msgid "It happens to the best of us."
+msgstr "Het overkomt de besten."
+
+#. story.gd AGAIN
+msgid "{restart} Try again"
+msgstr "{restart} Probeer opnieuw"
+
+#. story.gd OVER
+msgid "Overripe"
+msgstr "Overrijp"
+
+#. story.gd OVER_ABOUT
+msgid "One life."
+msgstr "Eén leven."
+
+#. story.gd OVER_ABOUT
+msgid "No lime."
+msgstr "Geen limoen."
+
+#. story.gd OVER_ABOUT
+msgid "From the fridge to the garden."
+msgstr "Van de koelkast tot de tuin."
+
+#. story.gd OVER_BEST
+msgid "Best time"
+msgstr "Beste tijd"
+
+#. story.gd OVER_LOST
+msgid "GUACAMOLE"
+msgstr "GUACAMOLE"
+
+#. story.gd OVER_LINES
+msgid "Everybody has to go one day."
+msgstr "Iedereen moet een keer gaan."
+
+#. story.gd OVER_LINES
+msgid "He had a good run."
+msgstr "Hij heeft een mooi leven gehad."
+
+#. story.gd OVER_LINES
+msgid "So close to the soil."
+msgstr "Zo dicht bij de aarde."
+
+#. story.gd OVER_LINES
+msgid "At least he was tasty."
+msgstr "Hij was tenminste lekker."
+
+#. story.gd OVER_AGAIN
+msgid "{restart} Once more, from the beginning"
+msgstr "{restart} Nog een keer, vanaf het begin"
+
+#. story.gd LEMON_OVER
+msgid "You look terrible. No lime this time, kid."
+msgstr "Je ziet er vreselijk uit. Deze keer geen limoen, jochie."
+
+#. story.gd OUTSIDE
+msgid "The garden smells of soil. This could be the place."
+msgstr "De tuin ruikt naar aarde. Dit zou de plek kunnen zijn."
+
+#. story.gd CONTINUED
+msgid "To be continued"
+msgstr "Wordt vervolgd"
+
+#. story.gd SHOP
+msgid "MOM'S GROCERIES"
+msgstr "MAMA'S KRUIDENIER"
+
+#. story.gd SHOP_LINE
+msgid "one avocado, sold in halves"
+msgstr "één avocado, per helft verkocht"
+
+#. story.gd RECEIPT
+msgid "Seed thrown"
+msgstr "Pit gegooid"
+
+#. story.gd RECEIPT
+msgid "...at the cat, and hit it"
+msgstr "...naar de kat, en raak"
+
+#. story.gd RECEIPT
+msgid "Seed lost"
+msgstr "Pit kwijtgeraakt"
+
+#. story.gd RECEIPT
+msgid "Seed called back"
+msgstr "Pit teruggeroepen"
+
+#. story.gd RECEIPT
+msgid "Seconds without your seed"
+msgstr "Seconden zonder pit"
+
+#. story.gd RECEIPT
+msgid "String shots"
+msgstr "Schoten met touw"
+
+#. story.gd RECEIPT
+msgid "Flown on a string, in avocados"
+msgstr "Gevlogen aan touw, in avocado's"
+
+#. story.gd RECEIPT
+msgid "Ledges climbed"
+msgstr "Randen beklommen"
+
+#. story.gd RECEIPT
+msgid "Highest point, in avocados"
+msgstr "Hoogste punt, in avocado's"
+
+#. story.gd RECEIPT
+msgid "Walked, in avocados"
+msgstr "Gelopen, in avocado's"
+
+#. story.gd RECEIPT
+msgid "Jumps"
+msgstr "Sprongen"
+
+#. story.gd RECEIPT
+msgid "Dashes"
+msgstr "Sprints"
+
+#. story.gd RECEIPT
+msgid "Slams"
+msgstr "Stampen"
+
+#. story.gd RECEIPT
+msgid "Times the cat saw stars"
+msgstr "Kat zag sterretjes"
+
+#. story.gd RECEIPT
+msgid "Times the cat fell for string"
+msgstr "Kat trapte in het touw"
+
+#. story.gd RECEIPT
+msgid "Times you got hurt"
+msgstr "Klappen gekregen"
+
+#. story.gd RECEIPT
+msgid "Limes eaten"
+msgstr "Limoenen gegeten"
+
+#. story.gd RECEIPT
+msgid "Times gone brown"
+msgstr "Bruin geworden"
+
+#. story.gd RECEIPT
+msgid "Eggs stepped on"
+msgstr "Op eieren gestapt"
+
+#. story.gd RECEIPT
+msgid "Falls"
+msgstr "Gevallen"
+
+#. story.gd RECEIPT
+msgid "Household items ruined"
+msgstr "Huisraad gesloopt"
+
+#. story.gd RECEIPT
+msgid "Bottles knocked over"
+msgstr "Flessen omgegooid"
+
+#. story.gd RECEIPT
+msgid "Stickers found"
+msgstr "Stickers gevonden"
+
+#. story.gd TOTAL
+msgid "VOXELS BROKEN"
+msgstr "VOXELS GESLOOPT"
+
+#. story.gd TIME
+msgid "TIME"
+msgstr "TIJD"
+
+#. story.gd FRESHNESS
+msgid "FRESHNESS LEFT"
+msgstr "VERSHEID OVER"
+
+#. story.gd VERDICT
+msgid "You were"
+msgstr "Jij was"
+
+#. story.gd THANKS
+msgid "Thank you. No refunds on broken cups."
+msgstr "Bedankt. Geen geld terug voor kapotte kopjes."
+
+#. story.gd ANY_KEY
+msgid "press any key"
+msgstr "druk op een toets"
+
+#. story.gd PICTURE
+msgid "{picture} Save as a picture"
+msgstr "{picture} Bewaar als plaatje"
+
+#. story.gd PICTURE_SAVED
+msgid "Saved in your Pictures folder"
+msgstr "Bewaard in je map Afbeeldingen"
+
+#. story.gd PICTURE_FAILED
+msgid "Could not save it"
+msgstr "Bewaren is niet gelukt"
+
+#. story.gd TITLES
+msgid "THE WRECKING HALF"
+msgstr "DE SLOOPHELFT"
+
+#. story.gd TITLES
+msgid "Nothing was left standing."
+msgstr "Niets bleef overeind."
+
+#. story.gd TITLES
+msgid "THE PITCHER"
+msgstr "DE WERPER"
+
+#. story.gd TITLES
+msgid "Throws first, thinks later."
+msgstr "Eerst gooien, dan denken."
+
+#. story.gd TITLES
+msgid "THE MOUNTAINEER"
+msgstr "DE BERGBEKLIMMER"
+
+#. story.gd TITLES
+msgid "Rarely seen on the ground."
+msgstr "Zelden op de grond gezien."
+
+#. story.gd TITLES
+msgid "THE TRAPEZE ARTIST"
+msgstr "DE TRAPEZEARTIEST"
+
+#. story.gd TITLES
+msgid "Lives on a string."
+msgstr "Leeft aan een touwtje."
+
+#. story.gd TITLES
+msgid "THE CAT WHISPERER"
+msgstr "DE KATTENFLUISTERAAR"
+
+#. story.gd TITLES
+msgid "One bit of string, one cat."
+msgstr "Eén touwtje, één kat."
+
+#. story.gd TITLES
+msgid "THE JUMPING BEAN"
+msgstr "DE STUITERBAL"
+
+#. story.gd TITLES
+msgid "Technically still an avocado."
+msgstr "Technisch gezien nog steeds een avocado."
+
+#. story.gd TITLES
+msgid "ALMOST GUACAMOLE"
+msgstr "BIJNA GUACAMOLE"
+
+#. story.gd TITLES
+msgid "Took every hit and kept going."
+msgstr "Ving elke klap op en ging door."
+
+#. story.gd TITLES
+msgid "A VERY FINE AVOCADO"
+msgstr "EEN PRACHTIGE AVOCADO"
+
+#. story.gd TITLES
+msgid "Ripe, calm and in one piece."
+msgstr "Rijp, rustig en heel."
+
+#. sticker.gd plain, top of the sticker, short!
+msgid "HASS AVOCADO"
+msgstr ""
+
+#. sticker.gd plain, hint
+msgid "This is how they sell them."
+msgstr "Zo liggen ze in de winkel."
+
+#. sticker.gd bio, top of the sticker, short!
+msgid "100% ORGANIC"
+msgstr "100% BIOLOGISCH"
+
+#. sticker.gd bio, hint
+msgid "The Fridge. Look behind you."
+msgstr "De koelkast. Kijk achter je."
+
+#. sticker.gd free, top of the sticker, short!
+msgid "FREE RANGE"
+msgstr "VRIJE UITLOOP"
+
+#. sticker.gd free, bottom of the sticker, short!
+msgid "NEVER IN A CAGE"
+msgstr "NOOIT IN EEN HOK"
+
+#. sticker.gd free, hint
+msgid "The Fridge. One bottle of milk stands apart from the others."
+msgstr "De koelkast. Eén fles melk staat apart van de andere."
+
+#. sticker.gd sale, top of the sticker, short!
+msgid "REDUCED"
+msgstr "AFGEPRIJSD"
+
+#. sticker.gd sale, hint
+msgid "The Fridge. Dad keeps something in his leftovers."
+msgstr "De koelkast. Papa bewaart iets in zijn restjes."
+
+#. sticker.gd sweet, top of the sticker, short!
+msgid "EXTRA SWEET"
+msgstr "EXTRA ZOET"
+
+#. sticker.gd sweet, bottom of the sticker, short!
+msgid "MAY CONTAIN NUTS"
+msgstr "KAN NOTEN BEVATTEN"
+
+#. sticker.gd sweet, hint
+msgid "The Fridge. There is something in the cake."
+msgstr "De koelkast. Er zit iets in de taart."
+
+#. sticker.gd chef, top of the sticker, short!
+msgid "CHEF'S CHOICE"
+msgstr "KEUZE VAN DE CHEF"
+
+#. sticker.gd chef, bottom of the sticker, short!
+msgid "SERVES ONE"
+msgstr "VOOR ÉÉN PERSOON"
+
+#. sticker.gd chef, hint
+msgid "The Fridge. The broccoli at dinner has the best view."
+msgstr "De koelkast. De broccoli bij het avondeten heeft het beste uitzicht."
+
+#. sticker.gd made, top of the sticker, short!
+msgid "HANDMADE"
+msgstr "HANDGEMAAKT"
+
+#. sticker.gd made, bottom of the sticker, short!
+msgid "WITH LOVE"
+msgstr "MET LIEFDE"
+
+#. sticker.gd made, hint
+msgid "The Fridge. Behind the biggest yarn in the biscuit tin."
+msgstr "De koelkast. Achter de grootste klos in de koektrommel."
+
+#. sticker.gd frozen, top of the sticker, short!
+msgid "KEEP FROZEN"
+msgstr "BEVROREN BEWAREN"
+
+#. sticker.gd frozen, bottom of the sticker, short!
+msgid "BELOW -18"
+msgstr "ONDER -18"
+
+#. sticker.gd frozen, hint
+msgid "The Fridge. Go into the freezer and do nothing at all."
+msgstr "De koelkast. Ga de vriezer in en doe helemaal niets."
+
+#. sticker.gd top, top of the sticker, short!
+msgid "TOP SHELF"
+msgstr "BOVENSTE PLANK"
+
+#. sticker.gd top, bottom of the sticker, short!
+msgid "PREMIUM"
+msgstr "PREMIUM"
+
+#. sticker.gd top, hint
+msgid "The Fridge. On the most expensive thing in it."
+msgstr "De koelkast. Op het duurste wat erin staat."
+
+#. sticker.gd lemon, top of the sticker, short!
+msgid "NOT A LEMON"
+msgstr "GEEN CITROEN"
+
+#. sticker.gd lemon, bottom of the sticker, short!
+msgid "PROMISE"
+msgstr "BELOOFD"
+
+#. sticker.gd lemon, hint
+msgid "The Fridge. Annoy somebody who is ninety days old."
+msgstr "De koelkast. Erger iemand van negentig dagen oud."
+
+#. sticker.gd ninja, top of the sticker, short!
+msgid "NEVER SEEN"
+msgstr "NOOIT GEZIEN"
+
+#. sticker.gd ninja, bottom of the sticker, short!
+msgid "BY ANYBODY"
+msgstr "DOOR NIEMAND"
+
+#. sticker.gd ninja, hint
+msgid "The Kitchen. Take the tag, and give the cat no reason to open an eye."
+msgstr "De keuken. Pak de penning en geef de kat geen reden om een oog open te doen."
+
+#. sticker.gd high, top of the sticker, short!
+msgid "HIGH QUALITY"
+msgstr "HOGE KWALITEIT"
+
+#. sticker.gd high, bottom of the sticker, short!
+msgid "HANDLE WITH CARE"
+msgstr "VOORZICHTIG"
+
+#. sticker.gd high, hint
+msgid "The Kitchen. Closer to the ceiling than to the floor."
+msgstr "De keuken. Dichter bij het plafond dan bij de vloer."
+
+#. sticker.gd cat, top of the sticker, short!
+msgid "CAT APPROVED"
+msgstr "DOOR KAT GEKEURD"
+
+#. sticker.gd cat, bottom of the sticker, short!
+msgid "9 OUT OF 10"
+msgstr "9 VAN DE 10"
+
+#. sticker.gd cat, hint
+msgid "The Kitchen. Its second favourite place."
+msgstr "De keuken. De op één na favoriete plek van de kat."
+
+#. sticker.gd lost, top of the sticker, short!
+msgid "LOST PROPERTY"
+msgstr "GEVONDEN VOORWERP"
+
+#. sticker.gd lost, bottom of the sticker, short!
+msgid "NO REFUNDS"
+msgstr "GEEN GELD TERUG"
+
+#. sticker.gd lost, hint
+msgid "The Kitchen. You only find this one if you lose."
+msgstr "De keuken. Deze vind je alleen als je verliest."
+
+#. sticker.gd over, bottom of the sticker, short!
+msgid "BEST BEFORE: NO"
+msgstr "THT: NEE"
+
+#. sticker.gd over, hint
+msgid "Finish both chapters in overripe mode."
+msgstr "Speel beide hoofdstukken uit in overrijpe modus."
+
+#. menu_ui.gd
+msgid "Continue"
+msgstr "Verder"
+
+#. menu_ui.gd
+msgid "New game"
+msgstr "Nieuw spel"
+
+#. menu_ui.gd
+msgid "Chapters"
+msgstr "Hoofdstukken"
+
+#. menu_ui.gd
+msgid "Stickers"
+msgstr "Stickers"
+
+#. menu_ui.gd
+msgid "Settings"
+msgstr "Instellingen"
+
+#. menu_ui.gd
+msgid "Quit"
+msgstr "Stoppen"
+
+#. menu_ui.gd
+msgid "Language"
+msgstr "Taal"
+
+#. menu_ui.gd
+msgid "Back"
+msgstr "Terug"
+
+#. menu_ui.gd
+msgid "What is he called?"
+msgstr "Hoe heet hij?"
+
+#. menu_ui.gd
+msgid "Stick it on"
+msgstr "Plak hem erop"
+
+#. menu_ui.gd
+msgid "Surprise me"
+msgstr "Verras me"
+
+#. menu_ui.gd
+msgid "Go"
+msgstr "Start"
+
+#. menu_ui.gd
+msgid "Paused"
+msgstr "Pauze"
+
+#. menu_ui.gd
+msgid "Keep going"
+msgstr "Doorgaan"
+
+#. menu_ui.gd
+msgid "Start over"
+msgstr "Opnieuw beginnen"
+
+#. menu_ui.gd
+msgid "Main menu"
+msgstr "Hoofdmenu"
+
+#. menu_ui.gd
+msgid "Everything"
+msgstr "Alles"
+
+#. menu_ui.gd
+msgid "Music"
+msgstr "Muziek"
+
+#. menu_ui.gd
+msgid "Effects"
+msgstr "Effecten"
+
+#. menu_ui.gd
+msgid "The cat"
+msgstr "De kat"
+
+#. menu_ui.gd
+msgid "Mouse speed"
+msgstr "Muissnelheid"
+
+#. menu_ui.gd
+msgid "Stick speed"
+msgstr "Sticksnelheid"
+
+#. menu_ui.gd
+msgid "Field of view"
+msgstr "Gezichtsveld"
+
+#. menu_ui.gd
+msgid "Screen shake"
+msgstr "Schermtrilling"
+
+#. menu_ui.gd
+msgid "Time to read"
+msgstr "Leestijd"
+
+#. menu_ui.gd
+msgid "Tips"
+msgstr "Tips"
+
+#. menu_ui.gd
+msgid "Look upside down"
+msgstr "Omgekeerd kijken"
+
+#. menu_ui.gd
+msgid "Full screen"
+msgstr "Volledig scherm"
+
+#. menu_ui.gd
+msgid "Graphics"
+msgstr "Beeldkwaliteit"
+
+#. menu_ui.gd
+msgid "Reset all"
+msgstr "Alles resetten"
+
+#. menu_ui.gd
+msgid "Restart from here"
+msgstr "Opnieuw vanaf hier"
+
+#. menu_ui.gd
+msgid "write a name"
+msgstr "schrijf een naam"
+
+#. menu_ui.gd
+msgid "not built yet"
+msgstr "nog niet gebouwd"
+
+#. menu_ui.gd
+msgid "Low"
+msgstr "Laag"
+
+#. menu_ui.gd
+msgid "Medium"
+msgstr "Normaal"
+
+#. menu_ui.gd
+msgid "High"
+msgstr "Hoog"
+
+#. menu_ui.gd
+msgid "Bottom"
+msgstr "Onder"
+
+#. menu_ui.gd
+msgid "Corner"
+msgstr "Hoek"
+
+#. menu_ui.gd
+msgid "Off"
+msgstr "Uit"
+
+#. menu_ui.gd
+msgid "On"
+msgstr "Aan"
+
+#. receipt.gd
+msgid "half"
+msgstr "half"
+
+#. receipt.gd
+msgid "here"
+msgstr "hier"
+
+#. receipt.gd
+msgid "so far"
+msgstr "tot nu toe"
+
+#. hud.gd list of keys
+msgid "Walk"
+msgstr "Lopen"
+
+#. hud.gd list of keys
+msgid "Jump"
+msgstr "Springen"
+
+#. hud.gd list of keys
+msgid "Dash"
+msgstr "Sprint"
+
+#. hud.gd list of keys
+msgid "Seed: throw"
+msgstr "Pit: gooien"
+
+#. hud.gd list of keys
+msgid "Seed: slam"
+msgstr "Pit: stampen"
+
+#. hud.gd list of keys
+msgid "Call the seed"
+msgstr "Roep de pit"
+
+#. hud.gd list of keys
+msgid "Bow: fly there"
+msgstr "Boog: vlieg erheen"
+
+#. hud.gd list of keys
+msgid "Bow: pull it here"
+msgstr "Boog: trek het hierheen"
+
+#. hud.gd list of keys
+msgid "Seed or bow"
+msgstr "Pit of boog"
+
+#. hud.gd list of keys
+msgid "Pause"
+msgstr "Pauze"
+
+#. hud.gd list of keys
+msgid "This list"
+msgstr "Deze lijst"

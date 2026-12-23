@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/opening_film.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/kitchen.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/player/avocado.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player/seed.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/game/hud.gd" id="6"]
+
+[node name="Opening" type="Node3D"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="Level" parent="." instance=ExtResource("2")]
+process_mode = 1
+
+[node name="Avocado" type="CharacterBody3D" parent="."]
+process_mode = 1
+script = ExtResource("3")
+
+[node name="Seed" type="RigidBody3D" parent="."]
+process_mode = 1
+script = ExtResource("4")
+
+[node name="CameraRig" type="Node3D" parent="."]
+process_mode = 1
+script = ExtResource("5")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("6")

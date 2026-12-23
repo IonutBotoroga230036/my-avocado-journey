@@ -82,8 +82,10 @@ static func paint(c: Control, name: String, look: String, size: Vector2, at := V
 	while points > 20 and big.get_string_size(name, HORIZONTAL_ALIGNMENT_CENTER, -1, int(points * k)).x > 312.0 * k:
 		points -= 2
 	c.draw_string(big, Vector2(0, size.y * 0.5 + points * 0.34 * k), name, HORIZONTAL_ALIGNMENT_CENTER, size.x, int(points * k), l[1])
-	c.draw_string(big, Vector2(0, size.y * 0.5 - 56 * k), Ui.words(all.top), HORIZONTAL_ALIGNMENT_CENTER, size.x, int(25 * k), l[2])
-	c.draw_string(big, Vector2(0, size.y * 0.5 + 80 * k), Ui.words(all.bottom), HORIZONTAL_ALIGNMENT_CENTER, size.x, int((30 if str(all.bottom).length() < 10 else 21) * k), l[2])
+	var above := Ui.words(all.top)
+	var below := Ui.words(all.bottom)
+	c.draw_string(big, Vector2(0, size.y * 0.5 - 56 * k), above, HORIZONTAL_ALIGNMENT_CENTER, size.x, Ui.fit(big, above, int(25 * k), 236.0 * k), l[2])
+	c.draw_string(big, Vector2(0, size.y * 0.5 + 80 * k), below, HORIZONTAL_ALIGNMENT_CENTER, size.x, Ui.fit(big, below, int(30 * k), 196.0 * k), l[2])
 
 
 ## A mesh that lies on the back of a voxel body like paper. `middle` and `size` in voxels.

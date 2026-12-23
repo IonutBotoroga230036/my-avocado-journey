@@ -482,6 +482,20 @@ toughness = 1.6
 sound = "paper"
 surface = "butter"
 
+[node name="SugarA" type="Node3D" parent="."]
+transform = Transform3D(0.97815, 0, 0.20791, 0, 1, 0, -0.20791, 0, 0.97815, -5.3, 27.29, -0.75)
+script = ExtResource("2")
+model = "res://assets/props/fridge/sugar_cube.vox"
+voxel_size = 0.11
+sound = "stone"
+
+[node name="SugarB" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.93969, -2.8, 27.29, -0.8)
+script = ExtResource("2")
+model = "res://assets/props/fridge/sugar_cube.vox"
+voxel_size = 0.11
+sound = "stone"
+
 [node name="YogurtD" type="Node3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0, 10.0, 30.0, -5.6)
 script = ExtResource("2")

@@ -85,6 +85,9 @@ func _pick(what: String) -> void:
 	await _hud.fade(true, 0.5)
 	VoxelBody.forget_everything()
 	Debris.clear()
+	if what == "overripe":
+		Game.start_overripe(get_tree())
+		return
 	Game.start_chapter(get_tree(), number, int(Save.read("progress", "checkpoint")) if what == "continue" else 0)
 
 

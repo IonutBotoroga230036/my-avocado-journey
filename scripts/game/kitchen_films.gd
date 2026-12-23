@@ -7,8 +7,6 @@ const STUCK := 8.0  ## nobody waits longer than this for a cat
 
 var game: KitchenChapter
 
-var _blur: CameraAttributesPractical
-
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -23,19 +21,11 @@ func _shot(from: Vector3, look: Vector3, fov := 45.0, sharp := 0.0) -> void:
 
 
 func _focus(far: float) -> void:
-	if int(Save.read("video", "quality")) < 1:
-		return
-	if _blur == null:
-		_blur = CameraAttributesPractical.new()
-		_blur.dof_blur_far_enabled = true
-		_blur.dof_blur_amount = 0.07
-	_blur.dof_blur_far_distance = far * 1.35
-	_blur.dof_blur_far_transition = far * 1.6
-	game.eye.camera.attributes = _blur
+	game._focus(far)
 
 
 func finish() -> void:
-	game.eye.camera.attributes = null
+	game._focus(0.0)
 
 
 func _line(text: String, who := "") -> void:
@@ -96,13 +86,22 @@ func opening() -> void:
 	game._glide(bed + Vector3(7.4, 4.4, -6.4), bed + Vector3(0.2, 0.7, -0.4), 4.6, 38.0)
 	await _line(Story.LEMON_KITCHEN[2], Story.LEMON)
 	if game._skip: return
+	# Up the wall, to the picture right above the bed. No doubt about who runs this place.
+	var face := Kitchen.PORTRAIT
+	game._glide(face + Vector3(20.0, -2.6, -3.0), face + Vector3(0, -1.5, 0), 1.9, 42.0)
+	_focus(30.0)
+	await game._wait(1.5)
+	if game._skip: return
+	game._glide(face + Vector3(16.5, -1.4, -1.6), face + Vector3(0, -1.3, 0), 4.0, 42.0)
+	await _line(Story.LEMON_KITCHEN[3], Story.LEMON)
+	if game._skip: return
 	_shot(Vector3(6, 8.5, 9), Vector3(39, 18.6, 1.5), 46.0, 60.0)
 	game._glide(Vector3(15, 11.0, 6), Vector3(39, 18.6, 0.6), 5.0, 46.0)
-	await _line(Story.LEMON_KITCHEN[3], Story.LEMON)
+	await _line(Story.LEMON_KITCHEN[4], Story.LEMON)
 	if game._skip: return
 	_shot(door + Vector3(1.6, 0.9, 3.4), door + Vector3(0, 0.95, 0), 36.0)
 	game._glide(door + Vector3(1.2, 1.1, 2.9), door + Vector3(0, 1.0, 0), 4.0, 34.0)
-	await _line(Story.LEMON_KITCHEN[4], Story.LEMON)
+	await _line(Story.LEMON_KITCHEN[5], Story.LEMON)
 	game.hero.model.set_mood(HeroModel.Mood.EFFORT, 0.8)
 	game.hero.model.squash(0.12)
 	await game._wait(0.5)
@@ -199,12 +198,72 @@ func got_the_tag() -> void:
 	hero.velocity = Vector3.ZERO
 	hero.set_physics_process(false)
 	hero.model.move(0.0, true)
+	var side := _face_the_cat()
 	var here := hero.global_position
-	var head := cat.rig.head.global_position
-	var away := here - head
-	away.y = 0.0
-	away = away.normalized()
-	hero.model.rotation = Vector3(0, atan2(-away.x, -away.z) + 0.35, 0)
+	var nose := cat.rig.head.global_position + Vector3.UP * 0.9
+	var middle := here.lerp(Vector3(nose.x, here.y, nose.z), 0.42) + Vector3.UP * 1.25
+	_shot(_free_view(middle, 5.6, 1.0, side + 1.75), middle, 42.0)
+	var tag := _take_the_tag()
+	game._say(Story.GOT_TAG)
+	await game._read()
+	hero.model.hanging = false
+	if game._skip:
+		_put_back(tag, true)
+		return
+	# Out it falls, straight onto the nose of the one who must not wake up.
+	await _drop_seed()
+	if game._skip:
+		_put_back(tag, true)
+		return
+	_shot(_free_view(nose, 5.2, 0.9, side + 1.35), nose.lerp(here + Vector3.UP * 1.2, 0.35), 40.0)
+	await _fly(hero.model.belly_position(), nose, 1.3, 0.65)
+	Sfx.play_at("seed_hit", nose, 1.0)
+	Debris.puff(nose, Color("8a4a1e"), 6, 0.06, 2.0)
+	cat.rig.head_drop = 0.3
+	cat.rig.flash(0.3)
+	var way := (here - cat.rig.head.global_position) * Vector3(1, 0, 1)
+	await _fly(nose, Vector3(nose.x, Seed.RADIUS, nose.z) + way.normalized() * 1.3 + way.normalized().cross(Vector3.UP) * 1.1, 1.0, 0.5)
+	game.seed_body.reset_physics_interpolation()
+	if game._skip:
+		_put_back(tag, true)
+		return
+	# One eye. He does what anybody would do.
+	await game._wait(0.35)
+	cat.rig.wink = 1.0
+	cat.rig.eyes_open = 0.6
+	cat.rig.pupils = 0.7
+	Sfx.play_at("tink", nose, 0.4, 0.8)
+	hero.model.set_mood(HeroModel.Mood.WORRIED, 4.0)
+	await game._wait(0.9)
+	if game._skip:
+		_put_back(tag, true)
+		return
+	game._say(Story.PUT_BACK)
+	await _put_back(tag, false)
+	await game._read()
+	game.hud.say("")
+
+
+## Turns him towards the sleeping cat, not too close. Returns the direction from the cat to him.
+func _face_the_cat() -> float:
+	var hero := game.hero
+	var head := game.cat.rig.head.global_position
+	var way := (hero.global_position - head) * Vector3(1, 0, 1)
+	if way.length() < 0.3:
+		way = game.cat.forward()
+	if way.length() < 2.3:
+		var spot := head + way.normalized() * 2.3
+		hero.global_position = Vector3(spot.x, hero.global_position.y, spot.z)
+		hero.reset_physics_interpolation()
+	var side := atan2(way.x, way.z)
+	hero.model.rotation = Vector3(0, side, 0)
+	return side
+
+
+## Off the collar and up in the air. He is very proud of it.
+func _take_the_tag() -> MeshInstance3D:
+	var hero := game.hero
+	var cat := game.cat
 	var tag := MeshInstance3D.new()
 	tag.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/fine/tag.vox"), 0.045)
 	tag.material_override = load("res://shaders/metal_material.tres")
@@ -212,34 +271,24 @@ func got_the_tag() -> void:
 	game.add_child(tag)
 	tag.global_position = cat.rig.tag.global_position
 	cat.rig.tag.visible = false
-	_shot(_free_view(here + Vector3.UP * 1.2, 5.0, 0.7, atan2(away.x, away.z) + 0.55), here + Vector3.UP * 1.35, 40.0)
-	create_tween().tween_property(tag, "global_position", here + Vector3.UP * 2.35, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(tag, "global_position", hero.global_position + Vector3.UP * 2.35, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(tag, "rotation:y", TAU * 1.5, 1.7)
 	hero.model.hanging = true
 	hero.model.set_mood(HeroModel.Mood.HAPPY)
 	hero.model.squash(-0.2)
 	Sfx.play("jingle", 0.8)
-	game._say(Story.GOT_TAG)
-	var turning := create_tween()
-	turning.tween_property(tag, "rotation:y", TAU * 1.5, 1.7)
-	await game._read()
+	return tag
+
+
+## As if nothing had happened.
+func _put_back(tag: MeshInstance3D, at_once: bool) -> void:
+	var rig := game.cat.rig
+	if not at_once:
+		create_tween().tween_property(tag, "global_position", rig.tag.global_position, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await game._wait(1.1)
+		Sfx.play_at("jingle", rig.tag.global_position, 0.35, 0.8)
 	tag.queue_free()
-	hero.model.hanging = false
-	if game._skip: return
-	await _drop_seed()
-	if game._skip: return
-	# Straight onto its nose.
-	var seed_body := game.seed_body
-	var from := hero.model.belly_position()
-	var nose := cat.rig.head.global_position + Vector3.UP * 0.9
-	_shot(_free_view(nose, 5.4, 1.0, atan2(away.x, away.z) + 0.9), nose - Vector3.UP * 0.3, 40.0)
-	await _fly(from, nose, 1.5, 0.6)
-	Sfx.play_at("seed_hit", nose, 1.0)
-	Debris.puff(nose, Color("8a4a1e"), 6, 0.06, 2.0)
-	cat.rig.head_drop = 0.3
-	cat.rig.flash(0.3)
-	await _fly(nose, Vector3(nose.x, Seed.RADIUS, nose.z) + away * 1.9, 1.2, 0.5)
-	seed_body.reset_physics_interpolation()
-	game.hud.say("")
+	rig.tag.visible = true
 
 
 ## Something was too loud.
@@ -467,10 +516,12 @@ func carried_off() -> void:
 
 # --- 4. goodbye ----------------------------------------------------------------------
 
-## Every chapter gives him a toy and takes it away again. This one he gives away himself.
+## First the tag. Then the bow: every chapter gives him a toy and takes it away again, and this
+## one he gives away himself.
 func gift() -> void:
 	var hero := game.hero
 	var cat := game.cat
+	game.start_film()
 	var ahead := cat.forward()
 	var spot := cat.global_position + ahead * 4.2
 	spot = game.kitchen.nearest_walkable(spot)
@@ -484,6 +535,13 @@ func gift() -> void:
 	var turn := atan2(spot.x - to.x, spot.z - to.z)
 	_shot(_free_view(middle, 6.6, 0.9, turn + PI * 0.5), middle, 40.0)
 	game.hud.fade(false, 0.35)
+	await game._wait(0.4)
+	if game._skip: return
+	var tag := _take_the_tag()
+	await _line(Story.TAG_AGAIN)
+	hero.model.hanging = false
+	tag.queue_free()
+	if game._skip: return
 	await _line(Story.GIFT[0])
 	if game._skip: return
 	await _line(Story.GIFT[1])
@@ -505,6 +563,7 @@ func gift() -> void:
 	_shot(_free_view(near + Vector3.UP, 4.4, 0.6, turn + PI * 0.4), near.lerp(to, 0.45) + Vector3.UP * 0.5, 38.0)
 	await game._wait(0.9)
 	# One eye. One paw.
+	cat.state = Cat.State.WAIT
 	cat.rig.wink = 1.0
 	cat.rig.eyes_open = 0.5
 	cat.rig.swipe = 0.0

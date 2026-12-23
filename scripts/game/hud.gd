@@ -15,7 +15,7 @@ var seed_body: Seed
 var cat: Cat
 var sneak: Sneak  ## when somebody is asleep: how loud is it in here?
 var exit_point := Vector3.INF  ## an arrow points here
-var exit_label := "outside"
+var exit_label := Story.MARK_OUT
 
 var fighting := false  ## bars, crosshair and markers
 var boss_awake := false  ## its bar at the top
@@ -24,6 +24,7 @@ var task := ""  ## what he is trying to do right now
 var _paper: Control
 var _bold: Font
 var _icon: ImageTexture
+var _half: ImageTexture  ## the same one without a face, for the title
 var _energy := 1.0
 var _energy_ghost := 1.0
 var _fresh_ghost := 1.0
@@ -34,6 +35,7 @@ var _hint_in := 0.0
 var _subtitle := ""
 var _letters := 0.0
 var _speaker := ""
+var next_key := ""  ## this key brings the next line, "" when there is nothing to wait for
 var _sticker_view: Control
 var _caption: PanelContainer  ## what somebody says, on a dark strip so it can be read everywhere
 var _caption_name: Label
@@ -143,7 +145,7 @@ func _place_caption() -> void:
 
 
 ## A tiny portrait, taken straight from the avocado's own voxels.
-func _make_icon() -> ImageTexture:
+func _make_icon(with_face := true) -> ImageTexture:
 	var g := VoxelGrid.load_vox(HeroModel.BODY)
 	var img := Image.create(g.nx + 4, g.ny + 4, false, Image.FORMAT_RGBA8)
 	for y in g.ny:
@@ -165,6 +167,8 @@ func _make_icon() -> ImageTexture:
 				if Rect2i(Vector2i.ZERO, img.get_size()).has_point(p) and shape.get_pixelv(p).a > 0.0:
 					img.set_pixel(x, y, Color(0.14, 0.27, 0.07))
 					break
+	if not with_face:
+		return ImageTexture.create_from_image(img)
 	for e: Vector2i in [Vector2i(11, 16), Vector2i(26, 16)]:
 		for y in 7:
 			for x in 7:
@@ -192,16 +196,26 @@ func blink(color: Color, seconds: float) -> void:
 	t.tween_property(_fade, "color:a", 0.0, seconds)
 
 
-func hint(text: String, seconds := 5.0) -> void:
-	_hint = _keys(tr(text))
-	_hint_time = maxf(seconds, Story.reading_time(_hint) * 0.85)
+## A few words and the keys they are about, like "Hold {use} Throw". See prompt.gd.
+func hint(text: String, seconds := 4.0) -> void:
+	var line := _fill(text)
+	if line != _hint or _hint_time <= 0.0:
+		Sfx.play("ui", 0.35, 1.35)
+	_hint = line
+	_hint_time = seconds
 	_hint_in = 0.0
 
 
-func _keys(text: String) -> String:
-	var pad := not Input.get_connected_joypads().is_empty()
-	return text.format({"name": Story.hero_name(), "skip": "Y" if pad else "Enter", "use": "RT" if pad else "left mouse", "alt": "LT" if pad else "right mouse", "call": "Y" if pad else "E", "swap": "LB" if pad else "Q", "slam": "B or LT" if pad else "Ctrl or right mouse", "slam_key": "B" if pad else "Ctrl",
-		"dash": "X" if pad else "Shift", "jump": "A" if pad else "Space", "move": "the left stick" if pad else "W A S D", "look": "the right stick" if pad else "the mouse"})
+func _fill(text: String) -> String:
+	return tr(text).format({"name": Story.hero_name()})
+
+
+## What he plays with right now: the keys in the hints change with it.
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5):
+		Prompt.pad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		Prompt.pad = false
 
 
 func clear_hint() -> void:
@@ -209,7 +223,7 @@ func clear_hint() -> void:
 
 
 func say(text: String) -> void:
-	_subtitle = _keys(tr(text))
+	_subtitle = _fill(text)
 	_letters = 0.0
 	if text == "":
 		_speaker = ""
@@ -219,6 +233,15 @@ func say(text: String) -> void:
 	var wide := _paper.size.x * 0.66
 	_caption_text.custom_minimum_size.x = minf(FONT.get_string_size(_subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 8.0, wide)
 	_place_caption()
+
+
+## Is somebody still busy saying it?
+func is_typing() -> bool:
+	return _subtitle != "" and _letters < _subtitle.length()
+
+
+func finish_typing() -> void:
+	_letters = 9999.0
 
 
 func is_film() -> bool:
@@ -289,7 +312,9 @@ func title(lines: Array[String]) -> void:
 
 
 func card(lines: Array[String], dark := 0.55, on_light := false) -> void:
-	_card = lines
+	_card = lines.duplicate()
+	for i in _card.size():
+		_card[i] = _fill(_card[i])
 	_card_in = 0.0
 	_card_dark = dark
 	_card_light = on_light
@@ -425,6 +450,8 @@ func _draw_all() -> void:
 		_paper.draw_rect(Rect2(0, s.y - h, s.x, h), Color(0.04, 0.04, 0.04))
 	if is_film() and (_skip_show > 0.0 or skip_hold > 0.0):
 		_draw_skip(s)
+	if next_key != "" and _subtitle != "" and not is_typing():
+		_draw_next()
 	if _note_time > 0.0:
 		_text(FONT, Vector2(s.x - 430, s.y - 36), _note, 26, Color(PAPER, minf(_note_time * 2.0, 0.8)), HORIZONTAL_ALIGNMENT_RIGHT, 400)
 	if _name_card > 0.0:
@@ -434,20 +461,79 @@ func _draw_all() -> void:
 	if _help:
 		_draw_help(s)
 	if not _title.is_empty():
-		_centered(_bold, s.y * 0.19, _title[0], 118, PAPER, 26)
+		_draw_title(s.y * 0.19)
 		_centered(FONT, s.y * 0.19 + 56, _title[1], 36, PAPER)
 		_centered(FONT, s.y * 0.92, _title[2], 34, Color(SEED_COLOR, 0.65 + 0.35 * sin(_time * 3.5)))
 	if not _card.is_empty():
 		_draw_card(s)
 
 
+## The name of the game. Both O's in AVOCADO are avocados: one with a seed, one without.
+func _draw_title(y: float) -> void:
+	const SIZE := 118
+	const TALL := 116.0
+	if _half == null:
+		_half = _make_icon(false)
+	var wide := TALL * _half.get_width() / _half.get_height()
+	var text := _title[0]
+	var word := text.find("AVOCADO")
+	var pieces := []  # words, and halves in between
+	var run := ""
+	for i in text.length():
+		if text[i] == "O" and word >= 0 and i > word and i < word + 7:
+			pieces.append_array([run, i < word + 6])
+			run = ""
+		else:
+			run += text[i]
+	pieces.append(run)
+	var total := 0.0
+	for p: Variant in pieces:
+		total += wide + 10.0 if p is bool else _bold.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE).x
+	var x := (_paper.size.x - total) * 0.5
+	for p: Variant in pieces:
+		if p is bool:
+			var turn := sin(_time * 1.7 + (0.0 if p else 1.9)) * 0.07
+			var middle := Vector2(x + wide * 0.5 + 5.0, y - 42.0)
+			var size := Vector2(wide, TALL)
+			_paper.draw_set_transform(middle, turn, Vector2.ONE)
+			for d: Vector2 in [Vector2(9, 0), Vector2(-9, 0), Vector2(0, 9), Vector2(0, -9), Vector2(6, 6), Vector2(-6, 6), Vector2(6, -6), Vector2(-6, -6)]:
+				_paper.draw_texture_rect(_half, Rect2(d - size * 0.5, size), false, Color(INK, 1.0).darkened(1.0))
+			_paper.draw_texture_rect(_half, Rect2(-size * 0.5, size), false)
+			var pit := Vector2(0, TALL * 0.13)
+			if p:
+				_paper.draw_circle(pit, 18.5, Color(0.42, 0.18, 0.05))
+				_paper.draw_circle(pit, 15.0, Color(0.72, 0.33, 0.10))
+				_paper.draw_rect(Rect2(pit + Vector2(-9, -10), Vector2(8, 5)), Color(0.92, 0.55, 0.28))
+			else:
+				_paper.draw_circle(pit, 17.0, Color(0.62, 0.66, 0.28))
+				_paper.draw_circle(pit + Vector2(1.5, 2.0), 14.0, Color(0.76, 0.78, 0.42))
+			_paper.draw_set_transform(Vector2.ZERO)
+			x += wide + 10.0
+		else:
+			_text(_bold, Vector2(x, y), p, SIZE, PAPER, HORIZONTAL_ALIGNMENT_LEFT, -1, 26)
+			x += _bold.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE).x
+
+
 func _draw_skip(s: Vector2) -> void:
-	var a := 1.0 if skip_hold > 0.0 else clampf(_skip_show * 2.0, 0.0, 0.85)
-	var text := _keys(tr(Story.SKIP))
-	var r := Rect2(s.x - 276, s.y - 26, 240, 8)
-	_text(FONT, Vector2(s.x - 536, s.y - 38), text, 26, Color(PAPER, a), HORIZONTAL_ALIGNMENT_RIGHT, 500)
-	_paper.draw_rect(r, Color(PAPER, 0.25 * a))
-	_paper.draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(skip_hold, 0.0, 1.0), r.size.y)), Color(SEED_COLOR, a))
+	var a := 1.0 if skip_hold > 0.0 else clampf(_skip_show * 2.0, 0.0, 0.9)
+	var line := Prompt.cut(tr(Story.SKIP))
+	var wide := Prompt.width(line, 0.62)
+	var at := Vector2(s.x - 36.0 - wide, s.y - 46.0)
+	Prompt.draw(_paper, line, at, 0.62, a, 1.0 if skip_hold > 0.0 else 0.0)
+	_paper.draw_rect(Rect2(at.x, s.y - 18.0, wide, 6), Color(PAPER, 0.25 * a))
+	_paper.draw_rect(Rect2(at.x, s.y - 18.0, wide * clampf(skip_hold, 0.0, 1.0), 6), Color(SEED_COLOR, a))
+
+
+## Read it already? This is how to go on.
+func _draw_next() -> void:
+	var key := Prompt.cut("{%s}" % next_key)
+	var a := 0.55 + 0.45 * sin(_time * 5.0)
+	var k := 0.5
+	var at := _caption.position + Vector2(_caption.size.x + 14.0, _caption.size.y * 0.5)
+	Prompt.draw(_paper, key, at, k, 0.9, clampf(a, 0.0, 1.0) * 0.6)
+	var tip := at + Vector2(Prompt.width(key, k) + 24.0 + sin(_time * 5.0) * 2.0, 0)
+	for pair: Array in [[4.0, INK], [0.0, SEED_COLOR]]:
+		_paper.draw_colored_polygon([tip + Vector2(pair[0], 0), tip + Vector2(-11 - pair[0], -9 - pair[0]), tip + Vector2(-11 - pair[0], 9 + pair[0])], pair[1])
 
 
 ## The names of the limes nearby, so nobody takes them for cucumber.
@@ -492,8 +578,8 @@ func _draw_boss(s: Vector2) -> void:
 	var w := minf(620.0, s.x * 0.5)
 	var y := lerpf(-60.0, 58.0, _boss_in)
 	var r := Rect2(s.x * 0.5 - w * 0.5, y, w, 20)
-	_text(_bold, Vector2(r.position.x, y - 14), Story.BOSS_NAME, 30, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
-	_text(FONT, Vector2(r.position.x, y - 14), "energy", 22, Color(PAPER, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, w)
+	_text(_bold, Vector2(r.position.x, y - 14), tr(Story.BOSS_NAME), 30, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(FONT, Vector2(r.position.x, y - 14), tr(Story.ENERGY), 22, Color(PAPER, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, w)
 	_bar(r, _energy, _energy_ghost, Color(1.0, 0.78, 0.30).lerp(DANGER, 1.0 - _energy))
 	for part: float in [0.33, 0.66]:
 		_paper.draw_rect(Rect2(r.position.x + w * part - 2, y, 4, 20), INK)
@@ -510,8 +596,8 @@ func _draw_freshness(s: Vector2) -> void:
 		_paper.draw_circle(seed_at, 12.5, Color(0.72, 0.33, 0.10))
 		_paper.draw_rect(Rect2(seed_at + Vector2(-7, -8), Vector2(6, 4)), Color(0.92, 0.55, 0.28))
 	var r := Rect2(at.x + 92, at.y - 34, minf(300.0, s.x * 0.24), 18)
-	_text(_bold, Vector2(r.position.x, r.position.y - 13), tr("FRESHNESS"), 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
-	_bar(r, fresh, _fresh_ghost, ROT.lerp(GREEN, clampf(fresh * 1.25, 0.0, 1.0)))
+	_text(_bold, Vector2(r.position.x, r.position.y - 13), tr(Story.OVER_BAR if Game.overripe else Story.FRESH_BAR), 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+	_bar(r, fresh, _fresh_ghost, ROT.lerp(Color(0.62, 0.36, 0.62) if Game.overripe else GREEN, clampf(fresh * 1.25, 0.0, 1.0)))
 	var best := hero.best_freshness / 100.0
 	if best < 1.0:  # the part of him that will never be fresh again
 		var gone := Rect2(r.position + Vector2(r.size.x * best, 0), Vector2(r.size.x * (1.0 - best), r.size.y))
@@ -520,6 +606,8 @@ func _draw_freshness(s: Vector2) -> void:
 			_paper.draw_line(gone.position + Vector2(x, gone.size.y), gone.position + Vector2(minf(x + 7.0, gone.size.x), 0), Color(0.36, 0.23, 0.13), 3)
 	if hero.can.bow:
 		_draw_tools(s)
+	if Game.overripe:
+		_text(_bold, Vector2(s.x - 334, 62), Ui.clock(Game.clock), 40, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 300)
 
 
 # --- the noise meter ------------------------------------------------------------------
@@ -620,7 +708,6 @@ func no_toothpicks() -> void:
 
 ## The two things he can hold, the one in his hand is bigger.
 func _draw_tools(s: Vector2) -> void:
-	var pad := not Input.get_connected_joypads().is_empty()
 	var right := s.x - 34.0
 	for i: int in [1, 0]:
 		var active: bool = hero.tool == i
@@ -644,7 +731,8 @@ func _draw_tools(s: Vector2) -> void:
 			_paper.draw_texture_rect(_bow_icon, Rect2(c - dims * 0.5, dims), false, Color(1, 1, 1, 1.0 if active else 0.6))
 			_draw_toothpicks(Vector2(r.get_center().x - hero.bow.toothpicks * 11.0 + 5.0, r.position.y - 16.0))
 		right = r.position.x - 22.0
-	_text(_bold, Vector2(right - 70.0, s.y - 52.0), "LB" if pad else "Q", 28, Color(PAPER, 0.9), HORIZONTAL_ALIGNMENT_RIGHT, 70)
+	var key := Prompt.cut("{swap}")
+	Prompt.draw(_paper, key, Vector2(right + 6.0 - Prompt.width(key, 0.6), s.y - 62.0), 0.6)
 
 
 func _draw_crosshair(s: Vector2) -> void:
@@ -714,7 +802,7 @@ func _draw_seed_marker(s: Vector2) -> void:
 		return
 	var stolen := seed_body.state == Seed.State.STOLEN and cat != null
 	var at := cat.rig.tail_tip.global_position if stolen else seed_body.global_position
-	_marker(s, at + Vector3.UP * 0.7, DANGER if stolen else SEED_COLOR, "grab the tail!" if stolen else "seed")
+	_marker(s, at + Vector3.UP * 0.7, DANGER if stolen else SEED_COLOR, Story.MARK_TAIL if stolen else Story.MARK_SEED)
 
 
 ## A little arrow above something, or at the edge of the screen when it is out of view.
@@ -731,7 +819,7 @@ func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
 		var tip := p + Vector2(0, -8 + bounce)
 		_paper.draw_colored_polygon([tip + Vector2(0, 3), tip + Vector2(-17, -23), tip + Vector2(17, -23)], INK)
 		_paper.draw_colored_polygon([tip + Vector2(0, -3), tip + Vector2(-11, -19), tip + Vector2(11, -19)], color)
-		_text(_bold, tip + Vector2(-100, -32), label, 22, color, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		_text(_bold, tip + Vector2(-150, -32), tr(label), 22, color, HORIZONTAL_ALIGNMENT_CENTER, 300)
 		return
 	var dir := (p - s * 0.5) * (-1.0 if behind else 1.0)
 	if dir.length() < 1.0:
@@ -745,40 +833,41 @@ func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
 	_paper.draw_colored_polygon([e + dir * 18, e - dir * 7 + side * 13, e - dir * 7 - side * 13], color)
 
 
+## Jumps up, flashes, and keeps pressing its own key until he does it.
 func _draw_hint(s: Vector2) -> void:
-	var a := clampf(_hint_time * 2.5, 0.0, 1.0) * _hint_in
-	if int(Save.read("game", "tips")) == 1:  # in the corner, without a box
-		var room := minf(s.x * 0.30, 520.0)
-		var tall := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_LEFT, room, 28).y
-		var x := 34.0 - (1.0 - _hint_in) * 26.0
-		_paper.draw_rect(Rect2(x, 36, 6, tall + 6), Color(SEED_COLOR, a))
-		_text(_bold, Vector2(x + 22, 62), _hint, 28, Color(PAPER, a), HORIZONTAL_ALIGNMENT_LEFT, room, 9)
-		return
-	var wide := s.x * 0.43  # stays clear of the freshness bar
-	var size := _bold.get_multiline_string_size(_hint, HORIZONTAL_ALIGNMENT_CENTER, wide, 28)
-	# At the bottom, so it never covers a cat on a counter. Unless someone is talking there.
-	var y := 106.0 - (1.0 - _hint_in) * 14.0 if _subtitle != "" else s.y - size.y - 62.0 + (1.0 - _hint_in) * 14.0
-	var box := Rect2(s.x * 0.5 - size.x * 0.5 - 24, y, size.x + 48, size.y + 22)
-	_paper.draw_rect(box.grow(4), Color(INK, 0.9 * a))
-	_paper.draw_rect(box, Color(PAPER, 0.95 * a))
-	_text(_bold, Vector2(s.x * 0.5 - wide * 0.5, box.position.y + 37), _hint, 28, Color(INK, a), HORIZONTAL_ALIGNMENT_CENTER, wide, 0)
+	var fresh := (1.0 - _hint_in) * (1.0 - _hint_in)
+	var a := clampf(_hint_time * 3.0, 0.0, 1.0) * clampf(_hint_in * 4.0, 0.0, 1.0)
+	var line := Prompt.cut(_hint)
+	var corner := int(Save.read("game", "tips")) == 1
+	var k := 0.76 if corner else 1.1
+	k *= minf(1.0, s.x * (0.32 if corner else 0.60) / maxf(Prompt.width(line, k), 1.0)) * (1.0 + 0.25 * fresh)
+	var wide := Prompt.width(line, k)
+	var beat := fposmod(_time * 0.75, 1.0)
+	var push := smoothstep(0.45, 0.58, beat) * (1.0 - smoothstep(0.80, 0.93, beat))
+	var middle := Vector2(s.x * 0.5, s.y * 0.80)
+	if corner:
+		middle = Vector2(62.0 + wide * 0.5, 74.0)
+	elif _subtitle != "":  # somebody is talking down there
+		middle.y = minf(middle.y, _caption.position.y - 58.0)
+	var box := Rect2(middle - Vector2(wide * 0.5 + 28.0, 44.0 * k), Vector2(wide + 56.0, 86.0 * k))
+	_paper.draw_rect(box, Color(INK.lerp(SEED_COLOR, fresh), 0.72 * a))
+	_paper.draw_rect(Rect2(box.position.x, box.end.y - 5.0, box.size.x, 5.0), Color(SEED_COLOR, a))
+	Prompt.draw(_paper, line, middle - Vector2(wide * 0.5, 0), k, a, push)
 
 
 func _draw_help(s: Vector2) -> void:
-	var pad := not Input.get_connected_joypads().is_empty()
-	var rows := [["Move", "Left stick" if pad else "W A S D"], ["Jump", "A" if pad else "Space"], ["Dash", "X" if pad else "Shift"],
-		["Seed: throw (hold)", "RT" if pad else "Left mouse"], ["Seed: slam", "LT / B" if pad else "Right mouse"], ["Call seed (hold)", "Y" if pad else "E"],
-		["Bow: take me there", "RT" if pad else "Left mouse"], ["Bow: come here", "LT" if pad else "Right mouse"], ["Seed or bow", "LB" if pad else "Q / wheel"],
-		["Pause / restart", "Start" if pad else "Esc / R"], ["Music", "" if pad else "M"], ["This list", "Back" if pad else "Tab"]]
-	var w := 400.0
-	var step := 31.0
-	var box := Rect2(s.x - w - 34, s.y * 0.68 - rows.size() * step - 30, w, rows.size() * step + 30)
-	_paper.draw_rect(box.grow(4), Color(INK, 0.9))
-	_paper.draw_rect(box, Color(PAPER, 0.92))
+	var rows := [["Walk", "{move}"], ["Jump", "{jump}"], ["Dash", "{dash}"], ["Seed: throw", "{use}"], ["Seed: slam", "{alt}"], ["Call the seed", "{call}"],
+		["Bow: fly there", "{use}"], ["Bow: pull it here", "{alt}"], ["Seed or bow", "{swap}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["This list", "{help}"]]
+	var w := 380.0
+	var step := 40.0
+	var box := Rect2(s.x - w - 34, s.y * 0.76 - rows.size() * step - 24, w, rows.size() * step + 24)
+	_paper.draw_rect(box, Color(INK, 0.78))
+	_paper.draw_rect(Rect2(box.position, Vector2(5, box.size.y)), SEED_COLOR)
 	for i in rows.size():
-		var y := box.position.y + 37 + i * step
-		_text(FONT, Vector2(box.position.x + 20, y), rows[i][0], 22, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, 0)
-		_text(_bold, Vector2(box.position.x + 20, y), rows[i][1], 22, Color(0.70, 0.32, 0.08), HORIZONTAL_ALIGNMENT_RIGHT, w - 40, 0)
+		var y := box.position.y + 32 + i * step
+		_text(FONT, Vector2(box.position.x + 24, y + 8), tr(rows[i][0]), 24, PAPER, HORIZONTAL_ALIGNMENT_LEFT, -1, 0)
+		var key := Prompt.cut(rows[i][1])
+		Prompt.draw(_paper, key, Vector2(box.end.x - 20 - Prompt.width(key, 0.56), y), 0.56)
 
 
 ## First line big, the rest small, the last one blinking.
@@ -793,5 +882,10 @@ func _draw_card(s: Vector2) -> void:
 	y += 62
 	for i in range(1, _card.size()):
 		var last := i == _card.size() - 1
+		if "{" in _card[i]:
+			var line := Prompt.cut(_card[i])
+			Prompt.draw(_paper, line, Vector2((s.x - Prompt.width(line, 0.9)) * 0.5, y + 14.0), 0.9, a, maxf(sin(_time * 4.0), 0.0))
+			y += 48
+			continue
 		_centered(FONT, y, _card[i], 32, Color(accent, a * (0.65 + 0.35 * sin(_time * 3.5))) if last else Color(ink, a), outline)
 		y += 48
