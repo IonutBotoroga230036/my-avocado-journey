@@ -7,7 +7,7 @@ const DEFAULTS := {
 	"audio": {"master": 0.9, "music": 0.7, "effects": 0.8, "cat": 0.55},
 	"controls": {"mouse": 1.0, "stick": 1.0, "invert_y": false, "follow": false, "keys": {}},
 	"video": {"fullscreen": false, "quality": 2, "shake": 1.0, "fov": 55.0, "view": 0},
-	"game": {"tips": 0, "reading": 1.0, "language": "", "records": {}},
+	"game": {"tips": 0, "reading": 1.0, "language": "", "records": {}, "notes": true},
 	"progress": {"chapter": 0, "checkpoint": 0, "unlocked": 0, "bow": false, "name": "", "sticker": "plain", "stickers": [], "overripe": 0.0},
 }
 ## Loudness of each channel when its slider is all the way up, in decibels.
@@ -67,6 +67,7 @@ func reached(chapter: int, checkpoint := 0) -> void:
 	write("progress", "chapter", chapter)
 	write("progress", "checkpoint", checkpoint)
 	write("progress", "unlocked", maxi(chapter, int(read("progress", "unlocked"))))
+	Playtest.write("checkpoint", "%d.%d" % [chapter, checkpoint])
 
 
 func apply() -> void:

@@ -130,3 +130,62 @@ n = int(SR * 2.0); ro = lp(rng.normal(0, 1, n * 2), 210)[n:]; ro = ro * np.linsp
 out("rolling", ro / np.max(np.abs(ro)) + bumps * .8, .6, True)
 out("ding", mix((ping(1318, 1.1, ((1, 1), (2.0, .3), (2.76, .35), (5.4, .15)), 1.3), 0), (ping(1976, 1.1, ((1, 1), (2.76, .3), (5.4, .12)), 1.3) * .8, .09)), .5)
 out("spring", (np.sin(2 * np.pi * np.cumsum(170 + 90 * np.sin(2 * np.pi * 21 * t(.8)) * np.exp(-t(.8) * 5) + 120 * np.exp(-t(.8) * 9)) / SR) + .4 * np.sin(2 * np.pi * np.cumsum(340 + 180 * np.sin(2 * np.pi * 21 * t(.8)) * np.exp(-t(.8) * 5)) / SR)) * env(int(SR * .8), .003, .55, 3), .7)
+
+# --- 0.11: the kid's room
+def key(m, sec=1.1): x = t(sec); f = midi(m); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 3.4) + .42 * np.sin(2 * np.pi * f * 2.02 * x) * np.exp(-x * 6) + .24 * np.sin(2 * np.pi * f * 3.96 * x) * np.exp(-x * 11) + .10 * np.sin(2 * np.pi * f * 6.7 * x) * np.exp(-x * 18)) * np.minimum(1, np.arange(len(x)) / 40)  # a toy piano has rods, no strings
+def box(m, sec=1.8): x = t(sec); f = midi(m); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 2.8) + .20 * np.sin(2 * np.pi * f * 3.0 * x) * np.exp(-x * 7) + .10 * np.sin(2 * np.pi * f * 5.9 * x) * np.exp(-x * 12)) * np.minimum(1, np.arange(len(x)) / 40)
+out("toy_note", mix((key(72, 1.3), 0), (burst(900, 5000, .02, .008) * .35, 0)), .6)
+sz = noise(1.3); out("sizzle", hp(sz, 3000) * np.minimum(1, t(1.3) / .08) * np.exp(-t(1.3) * 2.0) * .5 + crackle(1.3, 46, 1500, 9000) * np.exp(-t(1.3) * 1.4) * .5, .5)
+out("tock", mix((ping(620, .10, ((1, 1), (2.7, .5), (5.1, .2)), .22), 0), (burst(1500, 6000, .02, .008) * .5, 0)), .4)
+def sniffs(n): return mix(*[(bp(noise(.09), 1100, 5200) * np.sin(np.pi * np.linspace(0, 1, int(SR * .09))) ** 1.5 * (1 - .12 * i), i * .13) for i in range(n)])
+out("sniff", sniffs(4), .35)
+gu = noise(.26); out("nom", mix((sweep(180, 420, .10, .7) * env(int(SR * .10), .004, .09), 0), (bp(gu, 300, 1800) * env(len(gu), .01, .09) * .8, .02), (sweep(360, 130, .14, .6) * env(int(SR * .14), .006, .10), .11), (burst(200, 900, .05, .02) * .8, .24)), .7)
+def pip(f0, f1, d): x = t(d); f = (f0 + (f1 - f0) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .8) * (1 + .018 * np.sin(2 * np.pi * 38 * x)); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + .35 * np.sin(2 * ph) + .12 * np.sin(3 * ph)) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .5
+out("hamster", mix((pip(1500, 2300, .11), 0), (pip(1700, 2700, .15) * .9, .13)), .5)
+out("squeal", mix((pip(1300, 3000, .42), 0), (bp(noise(.42), 2500, 8000) * np.sin(np.pi * np.linspace(0, 1, int(SR * .42))) * .10, 0)), .55)
+out("grumble", lp(sum(np.sin(2 * np.pi * np.cumsum(k * (92 + 26 * np.sin(2 * np.pi * 2.1 * t(.9)) + 20 * np.sin(2 * np.pi * 19 * t(.9)))) / SR) / k for k in range(1, 9)), 1300) * np.sin(np.pi * np.linspace(0, 1, int(SR * .9))) ** .6, .6)
+sp2 = noise(.13); out("spit", mix((bp(sp2, 700, 5200) * env(len(sp2), .003, .05), 0), (sweep(900, 260, .09, .6) * env(int(SR * .09), .002, .06) * .7, 0)), .6)
+inn = noise(1.7); out("inhale", bp(inn, 260, 2600) * np.linspace(.05, 1, len(inn)) ** 1.6 * np.minimum(1, (len(inn) - np.arange(len(inn))) / (.08 * SR)) + .5 * lp(inn, 420) * np.linspace(0, 1, len(inn)) ** 2, .6)
+out("crack", mix((burst(700, 7000, .10, .03) * 1.5, 0), (sweep(520, 180, .10, .5) * env(int(SR * .10), .001, .05), 0), *[(burst(1800, 9000, .03, .010) * .7, rng.uniform(.03, .22)) for i in range(7)]), .8)
+n = int(SR * 1.6); x = np.arange(n) / SR; whirr = sum(a * np.sin(2 * np.pi * f * x + p) for f, a, p in ((130, 1, 0), (260, .55, 1), (390, .5, 2), (780, .35, .3), (1560, .16, 1.1))) * (1 + .25 * np.sin(2 * np.pi * 32.5 * x)); gears = bp(rng.normal(0, 1, n * 2), 900, 4200)[n:]; gears = gears * np.linspace(0, 1, n) + bp(rng.normal(0, 1, n * 2), 900, 4200)[:n] * np.linspace(1, 0, n)
+out("engine", whirr / np.max(np.abs(whirr)) + .22 * gears / np.max(np.abs(gears)) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 65 * x))), .55, True)
+out("wind_up", mix(*[(ping(1500 + 40 * i, .05, ((1, 1), (2.3, .5)), .12) * .6 + 0, i * .055) for i in range(14)], (burst(900, 5000, .03, .01), .80)), .4)
+out("school", mix(*[(ping(1046 if i % 2 == 0 else 1244, .16, ((1, 1), (2.76, .5), (5.4, .3)), .5), i * .062) for i in range(16)]), .4)
+
+# Mom's song again. This time it is eight in the morning and it comes out of a toy box. 104 bpm.
+s = Song(104, 16)
+ch = {"D": (38, (62, 66, 69)), "G": (43, (62, 67, 71)), "A": (45, (61, 64, 69)), "Bm": (47, (62, 66, 71)), "Em": (40, (59, 64, 67)), "F#": (42, (61, 66, 70))}
+walk = [("D", "D"), ("D", "G"), ("G", "D"), ("A", "D"), ("D", "Bm"), ("A", "G"), ("G", "D"), ("A", "D"), ("Bm", "Bm"), ("G", "D"), ("Em", "Em"), ("A", "A"), ("D", "Bm"), ("A", "G"), ("G", "D"), ("A", "D")]
+for b, pair in enumerate(walk):
+    for half, name in enumerate(pair):
+        root, notes = ch[name]; at = b * 4 + half * 2
+        s.put(bass(midi(root), .3), at, .75); s.put(bass(midi(root + 7 if root < 44 else root - 5), .25), at + 1, .45)
+        for k, i in enumerate((0, 1, 2, 1)): s.put(key(notes[i] + 12, .5), at + k * .5, .075 if k else .10, .004)
+    for q in range(8): s.put(brush(.04, 6000, 13000), b * 4 + q * .5 + (.06 if q % 2 else 0), .07 if q % 2 else .035)
+    s.put(block(1050), b * 4 + 1, .10); s.put(block(790), b * 4 + 3, .10)
+    if b % 4 == 3: s.put(block(1050), b * 4 + 2.5, .09); s.put(block(1240), b * 4 + 3.5, .09)
+part = [[(0, 69), (1, 74), (1.5, 73), (2, 71), (3, 69)], [(0, 66), (1, 69), (1.5, 66), (2, 67)], [(0, 67), (1, 71), (1.5, 69), (2, 66), (3, 64)], [(0, 62), (1, 64), (1.5, 62), (2, 66)],
+    [(0, 69), (1, 74), (1.5, 76), (2, 74), (3, 71)], [(0, 73), (1, 69), (1.5, 73), (2, 71)], [(0, 71), (1, 73), (1.5, 74), (2, 69), (3, 66)], [(0, 64), (1, 61), (1.5, 64), (2, 62)],
+    [(0, 78), (.5, 78), (1, 74), (2, 73), (2.5, 74), (3, 71)], [(0, 74), (.5, 71), (1, 67), (2, 69)], [(0, 79), (.5, 79), (1, 76), (2, 74), (2.5, 76), (3, 71)], [(0, 73), (.5, 76), (1, 79), (2, 81)],
+    [(0, 69), (1, 74), (1.5, 76), (2, 74), (3, 71)], [(0, 73), (1, 69), (1.5, 73), (2, 71)], [(0, 71), (1, 73), (1.5, 74), (2, 69), (3, 66)], [(0, 64), (1, 61), (1.5, 64), (2, 62)]]
+for b, notes in enumerate(part):
+    for beat, m in notes: s.put(box(m + 12), b * 4 + beat, .34, .005); s.put(key(m, .8), b * 4 + beat, .13, .003)
+    if b in (3, 7, 11): 
+        for i, m in enumerate((86, 90, 93)): s.put(box(m, 1.0), b * 4 + 3 + i / 3, .10)
+out("music_room", s.finish(1.3, .20, 5200), .62, True)
+
+# The hamster. Somebody with very short legs is in a very big hurry. 176 bpm.
+def xylo(m, sec=.35): x = t(sec); f = midi(m); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 13) + .30 * np.sin(2 * np.pi * f * 3.0 * x) * np.exp(-x * 26) + .10 * np.sin(2 * np.pi * f * 6.1 * x) * np.exp(-x * 40)) * np.minimum(1, np.arange(len(x)) / 25)
+def tuba(m, sec): x = t(sec); f = midi(m) * (1 + .05 * np.exp(-x * 40)); ph = 2 * np.pi * np.cumsum(f) / SR; return lp(sum(np.sin(k * ph) / k ** 1.1 for k in range(1, 9)), 620) * np.minimum(1, np.arange(len(x)) / 300) * np.minimum(1, (len(x) - np.arange(len(x))) / 900) * np.exp(-x * 2.2)
+s = Song(176, 16)
+road = [("Gm", 43, 38, (70, 74, 79)), ("Gm", 43, 38, (70, 74, 79)), ("D7", 38, 45, (69, 72, 78)), ("Gm", 43, 38, (70, 74, 79)), ("Cm", 36, 43, (67, 72, 75)), ("Gm", 43, 38, (70, 74, 79)), ("D7", 38, 45, (69, 72, 78)), ("Gm", 43, 38, (70, 74, 79)),
+    ("Bb", 46, 41, (70, 74, 77)), ("F", 41, 48, (69, 72, 77)), ("Bb", 46, 41, (70, 74, 77)), ("F", 41, 48, (69, 72, 77)), ("Eb", 39, 46, (70, 75, 79)), ("Gm", 43, 38, (70, 74, 79)), ("A7", 45, 40, (69, 73, 79)), ("D7", 38, 45, (69, 72, 78))]
+run = ["79 78 79 81 82 81 82 84", "86 84 82 81 79 .. 74 ..", "78 77 78 79 81 79 78 76", "74 76 78 81 79 .. .. ..", "84 83 84 86 87 86 84 82", "82 81 82 84 86 84 82 81", "81 79 78 76 74 76 78 81", "79 .. 74 .. 79 .. .. ..",
+    "82 .. 86 .. 89 87 86 84", "84 86 84 81 77 .. .. ..", "82 .. 86 .. 89 87 86 89", "93 91 89 87 86 84 81 77", "91 89 87 86 87 86 84 82", "86 84 82 81 82 81 79 78", "79 81 82 85 88 85 82 79", "78 81 84 86 90 .. 86 .."]
+for b, (name, root, fifth, notes) in enumerate(road):
+    for q in range(4): s.put(tuba(root if q % 2 == 0 else fifth, .24), b * 4 + q, .46 if q % 2 == 0 else .34); [s.put(pluck(midi(m), .11, .486, 4200), b * 4 + q + .5, .16) for m in notes]; s.put(brush(.05, 3000, 11000), b * 4 + q + .5, .14)
+    s.put(sweep(120, 50, .08) * env(int(SR * .08), .002, .07), b * 4, .5); s.put(sweep(120, 50, .08) * env(int(SR * .08), .002, .07), b * 4 + 2, .4)
+    for i, word in enumerate(run[b].split()):
+        if word != "..": s.put(xylo(int(word)), b * 4 + i * .5, .34 if i % 2 == 0 else .26, .002); s.put(xylo(int(word) - 12), b * 4 + i * .5, .12, .002)
+    if b % 4 == 3: [s.put(block(f), b * 4 + 2 + i * .5, .20) for i, f in enumerate((900, 1200, 900, 700))]
+out("music_hamster", s.finish(.8, .11, 6000), .66, True)

@@ -11,6 +11,11 @@ const CHARGE := 1.1  ## seconds between two dashes
 var other: OtherHalf
 var ball: HugBall
 
+var may_hug := true  ## not while the other half is busy
+var dirt := Color.WHITE
+var dirty := 0.0  ## how much of what they rolled through still sticks to them
+var rolled := 0.0  ## how far
+
 var _coming := false
 var _wait := 0.0
 var _far := 7.0  ## how far away the camera was before
@@ -40,9 +45,26 @@ func together() -> bool:
 func swap() -> void:
 	if ball.rolling:
 		_part()
-	elif not _coming and hero._climb <= 0.0:
+	elif not _coming and hero._climb <= 0.0 and may_hug and other.state in [OtherHalf.State.FOLLOW, OtherHalf.State.LEAP]:
 		_coming = true
 		other.leap(_meet)
+
+
+## Somebody drives into them, and both let go.
+func break_up(push: Vector3) -> void:
+	if not ball.rolling:
+		return
+	_part()
+	hero.velocity = push
+	other.velocity = Vector3(-push.x, push.y, -push.z) * 0.8
+
+
+## What they look like now. The ball and the two of them are not the same models.
+func set_dirt(what: Color, amount: float) -> void:
+	dirt = what
+	dirty = amount
+	for h: HeroModel in [hero.model, other.model, ball.one, ball.two]:
+		h.set_dust(what, amount * 0.62)
 
 
 func _meet() -> void:
@@ -69,7 +91,7 @@ func _part() -> void:
 	ball.stop()
 	var aside := hero.camera_rig.forward().cross(Vector3.UP)
 	hero.collision_layer = 0b100
-	hero.collision_mask = 0b11
+	hero.collision_mask = Avocado.MASK
 	hero.model.visible = true
 	hero.place(at + Vector3.DOWN * 0.82, hero.camera_rig.yaw)
 	hero.velocity = speed * 0.55 - aside * 2.5 + Vector3.UP * 6.0
@@ -97,6 +119,9 @@ func moves_him(delta: float, wish: Vector3) -> bool:
 	if not ball.rolling:
 		return false
 	ball.drive(delta, wish)
+	var turn := Vector2(ball.linear_velocity.x, ball.linear_velocity.z).length() * delta
+	rolled += turn
+	Stats.add("rolled", turn / HeroModel.HEIGHT)
 	ball.one.has_seed = hero.has_seed
 	hero.velocity = ball.linear_velocity
 	hero.global_position = ball.global_position + Vector3.DOWN * 0.85
@@ -106,7 +131,7 @@ func moves_him(delta: float, wish: Vector3) -> bool:
 func buttons(delta: float, wish: Vector3, _on_floor: bool) -> bool:
 	_wait -= delta
 	if not ball.rolling:
-		if other.holding and Input.is_action_just_pressed("call"):
+		if other.holding and other.held_for > 0.3 and (Input.is_action_pressed("call") or (other.helpful and other.held_for > 0.9)):
 			other.throw_back()
 		return false
 	if Input.is_action_just_pressed("jump") and ball.jump():

@@ -17,6 +17,7 @@ var _blur := CameraAttributesPractical.new()
 
 func _ready() -> void:
 	Controls.setup()
+	Sfx.quiet()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_hero = HeroModel.new()
@@ -76,7 +77,10 @@ func _pick(what: String) -> void:
 	if what == "new":
 		Save.new_game()
 	elif what == "continue":
-		number = clampi(int(Save.read("progress", "chapter")), number, 2)
+		var last := Story.CHAPTERS.size()
+		while Story.CHAPTERS[last - 1].scene == "":
+			last -= 1
+		number = clampi(int(Save.read("progress", "chapter")), number, last)
 	elif what.begins_with("chapter:"):
 		number = int(what.trim_prefix("chapter:"))
 	_menu.close()

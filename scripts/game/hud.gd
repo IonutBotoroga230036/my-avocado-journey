@@ -21,6 +21,16 @@ var exit_label := Story.MARK_OUT
 var fighting := false  ## bars, crosshair and markers
 var seed_matters := true  ## off where he has something else to do than looking for it
 var boss_awake := false  ## its bar at the top
+var boss: Node3D  ## whose energy that is, when it is not the cat's
+var boss_name := Story.BOSS_NAME
+var thief: Node3D  ## who has his seed, when it is not the cat, and what it says there
+var thief_label := ""
+var pocket: Pocket  ## what is in his belly is shown next to the seed
+var hugs := false  ## there is somebody to hug
+var warm := -1.0  ## 0..1 around the crosshair: something in his belly is getting warm...
+var fuse := -1.0  ## ...or it is hot, and this is how many seconds are left
+var tags := []  ## words that hang in the air: [place, text, bright]
+var aimed := ""  ## under the crosshair: what he could do with what he looks at
 var hold := 0.0  ## 0..1 while a button is held to do something
 var task := ""  ## what he is trying to do right now
 var _paper: Control
@@ -203,6 +213,7 @@ func blink(color: Color, seconds: float) -> void:
 func hint(text: String, seconds := 4.0) -> void:
 	var line := _fill(text)
 	if line != _hint or _hint_time <= 0.0:
+		Playtest.write("hint", text)
 		Sfx.play("ui", 0.35, 1.35)
 		_hint_age = 0.0
 	_hint = line
@@ -211,7 +222,7 @@ func hint(text: String, seconds := 4.0) -> void:
 
 
 func _fill(text: String) -> String:
-	return tr(text).format({"name": Story.hero_name()})
+	return tr(text).format({"name": Story.hero_name(), "other": Story.other_name()})
 
 
 ## What he plays with right now: the keys in the hints change with it.
@@ -388,7 +399,7 @@ func _process(delta: float) -> void:
 		_mumble = randf_range(0.10, 0.16)
 		Sfx.play("mumble", 0.6, randf_range(1.05, 1.45))
 	_bars = lerpf(_bars, _want_bars, 1.0 - exp(-7.0 * delta))
-	_boss_in = lerpf(_boss_in, 1.0 if fighting and boss_awake and cat and cat.energy > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
+	_boss_in = lerpf(_boss_in, 1.0 if fighting and boss_awake and _boss_energy() > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
 	_sneak_in = lerpf(_sneak_in, 1.0 if fighting and sneak and sneak.state != Sneak.State.OFF else 0.0, 1.0 - exp(-7.0 * delta))
 	if task != _task_was:
 		_task_was = task
@@ -397,8 +408,9 @@ func _process(delta: float) -> void:
 	_card_in = minf(_card_in + delta * 1.6, 1.0)
 	_name_card -= delta
 	_flash = maxf(_flash - delta * 1.8, 0.0)
-	if cat:
-		_energy = lerpf(_energy, cat.energy / cat.energy_max, 1.0 - exp(-14.0 * delta))
+	var who: Node3D = boss if boss else cat as Node3D
+	if who:
+		_energy = lerpf(_energy, float(who.get("energy")) / float(who.get("energy_max")), 1.0 - exp(-14.0 * delta))
 		_energy_ghost = maxf(_energy, _energy_ghost - delta * 0.12)
 	if hero:
 		_fresh_ghost = maxf(hero.freshness / 100.0, _fresh_ghost - delta * 0.12)
@@ -436,6 +448,7 @@ func _draw_all() -> void:
 		_draw_limes()
 		_draw_freshness(s)
 		_draw_seed_marker(s)
+		_draw_tags()
 		_draw_crosshair(s)
 	if exit_point != Vector3.INF:
 		_marker(s, exit_point, Color(1.0, 0.92, 0.55), exit_label)
@@ -583,11 +596,15 @@ func _edges(color: Color, strength: float) -> void:
 	_paper.draw_polygon([Vector2(s.x, 0), s, Vector2(s.x - d, s.y - d), Vector2(s.x - d, d)], [c, c, clear, clear])
 
 
+func _boss_energy() -> float:
+	return float(boss.get("energy")) if boss else (cat.energy if cat else 0.0)
+
+
 func _draw_boss(s: Vector2) -> void:
 	var w := minf(620.0, s.x * 0.5)
 	var y := lerpf(-60.0, 58.0, _boss_in)
 	var r := Rect2(s.x * 0.5 - w * 0.5, y, w, 20)
-	_text(_bold, Vector2(r.position.x, y - 14), tr(Story.BOSS_NAME), 30, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(_bold, Vector2(r.position.x, y - 14), tr(boss_name), 30, PAPER, HORIZONTAL_ALIGNMENT_LEFT)
 	_text(FONT, Vector2(r.position.x, y - 14), tr(Story.ENERGY), 22, Color(PAPER, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, w)
 	_bar(r, _energy, _energy_ghost, Color(1.0, 0.78, 0.30).lerp(DANGER, 1.0 - _energy))
 	for part: float in [0.33, 0.66]:
@@ -615,6 +632,8 @@ func _draw_freshness(s: Vector2) -> void:
 			_paper.draw_line(gone.position + Vector2(x, gone.size.y), gone.position + Vector2(minf(x + 7.0, gone.size.x), 0), Color(0.36, 0.23, 0.13), 3)
 	if hero.can.bow:
 		_draw_tools(s)
+	elif pocket:
+		_draw_pocket(s)
 	if Game.overripe:
 		_text(_bold, Vector2(s.x - 334, 62), Ui.clock(Game.clock), 40, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 300)
 
@@ -695,7 +714,7 @@ func _draw_task(s: Vector2) -> void:
 	var top := 40.0 if int(Save.read("game", "tips")) == 0 else s.y * 0.30
 	_paper.draw_rect(Rect2(34, top, 14, 14), Color(INK, 0.9 * a))
 	_paper.draw_rect(Rect2(37, top + 3, 8, 8), Color(SEED_COLOR, a))
-	_text(FONT, Vector2(60, top + 15), tr(task), 26, Color(PAPER, 0.92 * a), HORIZONTAL_ALIGNMENT_LEFT, s.x * 0.3)
+	_text(FONT, Vector2(60, top + 15), _fill(task), 26, Color(PAPER, 0.92 * a), HORIZONTAL_ALIGNMENT_LEFT, s.x * 0.3)
 
 
 ## One little stick for every toothpick, filling up while he stands on the ground.
@@ -744,13 +763,70 @@ func _draw_tools(s: Vector2) -> void:
 	Prompt.draw(_paper, key, Vector2(right + 6.0 - Prompt.width(key, 0.6), s.y - 62.0), 0.6)
 
 
+## What sits in the hole in his belly right now, and what else could.
+func _draw_pocket(s: Vector2) -> void:
+	var there: PocketItem = pocket.inside
+	var here := "seed" if hero.has_seed else (there.model if there else "")
+	var other := "seed" if there else (pocket.last.model if is_instance_valid(pocket.last) else "")
+	var right := s.x - 34.0
+	for small: bool in [true, false]:
+		var what := other if small else here
+		if small and what == "":
+			continue
+		var size := 66.0 if small else 96.0
+		var r := Rect2(right - size, s.y - 34.0 - size, size, size)
+		_paper.draw_rect(r.grow(5), INK if small else SEED_COLOR)
+		_paper.draw_rect(r, Color(PAPER, 0.55) if small else PAPER)
+		var c := r.get_center()
+		var k := size / 96.0
+		if what in ["seed", ""]:
+			var is_there: bool = hero.has_seed or (small and seed_body.is_loose())
+			_paper.draw_circle(c, 27 * k, Color(0.42, 0.18, 0.05, 1.0 if is_there else 0.35))
+			if is_there:
+				_paper.draw_circle(c, 22 * k, Color(0.72, 0.33, 0.10))
+				_paper.draw_rect(Rect2(c + Vector2(-12, -14) * k, Vector2(10, 7) * k), Color(0.92, 0.55, 0.28))
+		else:
+			if not _slot_icons.has(what):
+				_slot_icons[what] = _icon_of(what)
+			var icon: ImageTexture = _slot_icons[what]
+			var dims := icon.get_size() * (size - 26.0) / maxf(icon.get_height(), icon.get_width())
+			_paper.draw_texture_rect(icon, Rect2(c - dims * 0.5, dims), false, Color(1, 1, 1, 0.6 if small else 1.0))
+		right = r.position.x - 22.0
+	var key := Prompt.cut("{swap}")
+	Prompt.draw(_paper, key, Vector2(right + 6.0 - Prompt.width(key, 0.6), s.y - 62.0), 0.6)
+
+
+func _draw_tags() -> void:
+	var cam := _paper.get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	for t: Array in tags:
+		if cam.is_position_behind(t[0]):
+			continue
+		var line := Prompt.cut(tr(t[1]))
+		var k := 0.66 if t[2] else 0.52
+		Prompt.draw(_paper, line, cam.unproject_position(t[0]) - Vector2(Prompt.width(line, k) * 0.5, 0), k, 1.0 if t[2] else 0.75)
+
+
 func _draw_crosshair(s: Vector2) -> void:
 	var c := s * 0.5
 	if hero.tool == Avocado.Tool.BOW:
 		_draw_string_sight(c)
 		return
 	_draw_call(c)
-	if not hero.has_seed:
+	if fuse >= 0.0:
+		_draw_fuse(c)
+	elif warm >= 0.0:
+		_paper.draw_arc(c, 24, 0, TAU, 40, Color(INK, 0.55), 10)
+		_paper.draw_arc(c, 24, -PI / 2, -PI / 2 + TAU * clampf(warm, 0.0, 1.0), 40, Color(1.0, 0.86, 0.42), 6)
+		var line := Prompt.cut(tr(Story.WARMING))
+		Prompt.draw(_paper, line, c + Vector2(-Prompt.width(line, 0.56) * 0.5, 36), 0.56)
+	if aimed != "":
+		var line := Prompt.cut(tr(aimed))
+		Prompt.draw(_paper, line, c + Vector2(-Prompt.width(line, 0.62) * 0.5, 52), 0.62)
+		_paper.draw_arc(c, 17.0 + sin(_time * 7.0) * 1.5, 0, TAU, 40, Color(INK, 0.7), 8)
+		_paper.draw_arc(c, 17.0 + sin(_time * 7.0) * 1.5, 0, TAU, 40, SEED_COLOR, 4)
+	if not hero.has_seed and not hero.charging and not (pocket and pocket.inside):
 		_paper.draw_circle(c, 2.5, Color(PAPER, 0.35))
 		return
 	if hero.charging:
@@ -759,6 +835,21 @@ func _draw_crosshair(s: Vector2) -> void:
 		_paper.draw_arc(c, r, -PI / 2, -PI / 2 + TAU * hero.charge, 40, SEED_COLOR if hero.charge < 1.0 else DANGER, 4)
 	_paper.draw_circle(c, 5.0, Color(INK, 0.7))
 	_paper.draw_circle(c, 3.0, PAPER)
+
+
+## Seconds until it pops. Everybody can read a clock that runs out.
+func _draw_fuse(c: Vector2) -> void:
+	var beat := 1.0 - fmod(fuse, 1.0)  # a jump with every second
+	var r := 30.0 + 5.0 * maxf(0.0, 1.0 - beat * 4.0)
+	_paper.draw_arc(c, r, 0, TAU, 48, Color(INK, 0.6), 13)
+	_paper.draw_arc(c, r, -PI / 2, -PI / 2 + TAU * clampf(warm, 0.0, 1.0), 48, DANGER if fuse < 2.0 and fmod(fuse, 0.3) < 0.15 else Color(1.0, 0.55, 0.22), 8)
+	var words := str(ceili(fuse))
+	var font := Ui.bold()
+	var size := int(46.0 + 12.0 * maxf(0.0, 1.0 - beat * 4.0))
+	var wide := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var at := c + Vector2(-wide * 0.5, -46.0)
+	_paper.draw_string_outline(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 12, INK)
+	_paper.draw_string(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(1.0, 0.86, 0.42) if fuse > 2.0 else DANGER)
 
 
 func _draw_call(c: Vector2) -> void:
@@ -809,7 +900,10 @@ func _draw_string_sight(c: Vector2) -> void:
 func _draw_seed_marker(s: Vector2) -> void:
 	if hero.has_seed or not seed_matters:
 		return
-	var stolen := seed_body.state == Seed.State.STOLEN and cat != null
+	var stolen := seed_body.state == Seed.State.STOLEN and (cat != null or thief != null)
+	if stolen and thief:
+		_marker(s, thief.global_position + Vector3.UP * 4.9, DANGER, thief_label)
+		return
 	var at := cat.rig.tail_tip.global_position if stolen else seed_body.global_position
 	_marker(s, at + Vector3.UP * 0.7, DANGER if stolen else SEED_COLOR, Story.MARK_TAIL if stolen else Story.MARK_SEED)
 
@@ -867,7 +961,11 @@ func _draw_hint(s: Vector2) -> void:
 
 func _draw_help(s: Vector2) -> void:
 	var rows := [["Walk", "{move}"], ["Jump", "{jump}"], ["Dash", "{dash}"], ["Seed: throw", "{use}"], ["Seed: slam", "{alt}"], ["Call the seed", "{call}"],
-		["Bow: fly there", "{use}"], ["Bow: pull it here", "{alt}"], ["Seed or bow", "{swap}"], ["Through his eyes", "{view}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["This list", "{help}"]]
+		["Bow: fly there", "{use}"], ["Bow: pull it here", "{alt}"], ["Seed or bow", "{swap}"], ["Magnet: pull, throw", "{use}"], ["Seed or magnet", "{swap}"], ["Hug", "{swap}"],
+		["Through his eyes", "{view}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["This list", "{help}"]]
+	var toy := "Magnet, magnet" if pocket else ("Hug" if hugs else "Bow, bow")  # what the others are called does not matter now
+	rows = rows.filter(func(row: Array) -> bool:
+		return not ["Bow", "bow", "Magnet", "magnet", "Hug"].any(func(t: String) -> bool: return t in str(row[0]) and not t in toy))
 	var w := 380.0
 	var step := 40.0
 	var box := Rect2(s.x - w - 34, s.y * 0.76 - rows.size() * step - 24, w, rows.size() * step + 24)

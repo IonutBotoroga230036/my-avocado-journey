@@ -12,12 +12,14 @@ var small := 0.021  ## size of its voxels in his belly...
 var big := 0.030  ## ...and when it lies around, so he can find it
 var turn := Vector3.ZERO  ## how it sits in there
 var sticks_out := 0.0
+var returns := false  ## comes back to him when he presses the swap key far away from it
 var pocket: Pocket
 var hero: Avocado  ## only while he has it
 
 var _mesh: MeshInstance3D
 var _home := Vector3.INF
 var _gone := 0.0  ## seconds until there is a new one
+var _on_its_way := false
 
 
 func _ready() -> void:
@@ -41,7 +43,7 @@ func _ready() -> void:
 
 
 func is_there() -> bool:
-	return visible and pocket == null and _gone <= 0.0
+	return visible and pocket == null and _gone <= 0.0 and not _on_its_way
 
 
 func go_in(to: Pocket) -> void:
@@ -67,6 +69,27 @@ func go_out(at: Vector3, way: Vector3) -> void:
 	linear_velocity = way
 	angular_velocity = Vector3(randf_range(-4, 4), randf_range(-4, 4), randf_range(-4, 4))
 	reset_physics_interpolation()
+
+
+## Flies to him, through everything, and into his belly.
+func come_back(to: Pocket) -> void:
+	if _on_its_way:
+		return
+	_on_its_way = true
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+	var from := global_position
+	var time := clampf(from.distance_to(to.hero.global_position) / 26.0, 0.22, 0.9)
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	t.tween_method(func(k: float) -> void:
+		if to.hero:
+			global_position = from.lerp(to.hero.global_position + Vector3.UP * 0.9, k) + Vector3.UP * sin(k * PI) * minf(from.distance_to(to.hero.global_position) * 0.15, 3.0)
+			rotation += Vector3(0.2, 0.3, 0.1), 0.0, 1.0, time)
+	t.tween_callback(func() -> void:
+		_on_its_way = false
+		if to.hero:
+			to.take(self))
 
 
 ## Used up. After a while there is a new one where it came from.

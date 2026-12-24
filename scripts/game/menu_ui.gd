@@ -146,7 +146,27 @@ func _show_main() -> void:
 	_button(list, "Settings", func() -> void: open("settings"))
 	_button(list, "Quit", _say("quit"))
 	_language_button()
+	_test_version()
 	_focus_first(list)
+
+
+## Above the globe: which version this is, and how to tell somebody what is wrong with it.
+func _test_version() -> void:
+	if not Playtest.is_on():
+		return
+	var l := Label.new()
+	l.text = "%s %s   F9: %s" % [tr("Test version"), ProjectSettings.get_setting("application/config/version"), tr("write a note")]
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.add_theme_font_size_override("font_size", 20)
+	l.modulate = Color(1, 1, 1, 0.75)
+	var corner := MarginContainer.new()
+	corner.set_anchors_preset(Control.PRESET_FULL_RECT)
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	corner.add_theme_constant_override("margin_bottom", 58)  # the globe is right under it
+	_page.add_child(corner)
+	corner.add_child(l)
+	l.size_flags_horizontal = Control.SIZE_SHRINK_END
+	l.size_flags_vertical = Control.SIZE_SHRINK_END
 
 
 ## In the corner, with a globe on it, for everybody who cannot read the rest of the menu.
@@ -331,6 +351,8 @@ func _show_pause() -> void:
 	if get_parent() is TestRoom:
 		_button(list, "Test rooms", func() -> void: open("rooms"))
 	_button(list, "Settings", func() -> void: open("settings"))
+	if Playtest.is_on():
+		_button(list, "Write a note", Playtest.ask)
 	_button(list, "Main menu", _say("menu"))
 	_focus_first(list)
 
@@ -401,6 +423,9 @@ func _show_settings() -> void:
 	_toggle(grid, "Full screen", "video", "fullscreen")
 	_choice(grid, "Tips", "game", "tips", ["Bottom", "Corner"])
 	_toggle(grid, "Look upside down", "controls", "invert_y")
+	if Playtest.ON:
+		_toggle(grid, "Notes for the maker", "game", "notes")
+		_button(grid, "Show my notes", Playtest.show_folder).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	out.grab_focus.call_deferred()
 
 

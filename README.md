@@ -14,13 +14,21 @@ A story-driven game in which everything is made of voxels and everything can be 
 
 ![The kitchen, a bit later](docs/screenshot.png)
 
+![The kid's room](docs/kids_room.jpg)
+
+![The hamster](docs/hamster.jpg)
+
+![The other half](docs/other_half.jpg)
+
+![DUSTIN](docs/dustin.jpg)
+
 ## Play it
 
 1. Open Godot 4.8 and choose **Import**, then pick `project.godot` in this folder.
 2. Wait a few seconds the first time while it imports.
 3. Press **F5**. The game starts in the main menu.
 
-To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` or `chapter_2.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
+To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_4.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|
@@ -28,7 +36,7 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Jump (twice when you are without the seed) | Space | A |
 | Climb | Walk or jump against any edge | same |
 | Dash | Shift | X |
-| Switch between seed and bow | Q, mouse wheel, 1, 2 | LB |
+| Switch between seed and bow. Later: the pocket, and the hug | Q, mouse wheel, 1, 2 | LB |
 | Seed: throw, hold for power | Left mouse | RT |
 | Seed: slam | Right mouse, Ctrl | LT, B |
 | Bow: take me there, hold to fly | Left mouse | RT |
@@ -83,6 +91,52 @@ He steps out of the fridge at the very top. The curtains are closed, the cat is 
 - You can shoot down the lamp, or rip two legs out from under the table.
 - When it finally sleeps: take the tag, say goodbye, and walk out through the flap.
 
+On the table stands an empty bowl, and green footprints go around the cat and under the white door. That is a story for later.
+
+## Chapter 3: The Kid's Room
+
+It is eight in the morning. A kid has found him on the doorstep, hung his seed into a glass of water, put him to bed in the doll's house, and gone to school. It is the third glass. The other two have dried up, because somebody forgot the water. Only a bit.
+
+**The hole in his belly is a pocket.** One thing fits in there. **Q** swaps it with whatever lies next to him, and Q far away from everything calls the magnet back.
+
+- **Magnet:** it sticks on the stove in the doll's kitchen. Hold the throw button and everything small made of metal comes to him. Let go, and it flies where he looks. Tacks stay in the wall: look upwards while you let go, and they become a ladder. What is too big to pull pulls him.
+- **Popcorn:** cold kernels do nothing. Carry one into the hot light under the magnifying glass and stay until the ring is full. From then on the ring runs out, and at zero it pops and takes him up to the ceiling. The chalk circle in front of the wardrobe is a good place to wait for that. Hold the throw button to get rid of it in time.
+- He starts without his seed. It hangs in a glass on the window sill, and the way there goes once around the room.
+
+**The hamster** eats whatever it finds, and it has found the seed.
+
+- **It is hungry.** Heat up a kernel and throw it. When it lies on its back, jump on its belly. After that it is full for a while and only wants one thing: him.
+- **It is in its ball.** Popcorn does not get in there. Metal does, sort of.
+- **It breathes in.** Run, or throw something hot into the wind.
+- It never runs out of room. Almost never.
+
+When it has caught him, he ends up under the bed, with the brother of a sock you may have met.
+
+At the end there is a truck, a door, and somebody on the other side of it who has been waiting. He carries a teaspoon on his back. Whoever looks at the kitchen table in chapter 2 will find that a spoon is missing.
+
+There is a toy piano that plays four notes when he comes close, a rocket that is ready for launch, and a puppy that nothing can hurt.
+
+## Chapter 4: The Other Half
+
+Half past three. The way out is downstairs, and in front of the stairs there is a gate. "Half a ball does not roll", says the other half. Two halves do.
+
+- **Q is a hug**, and a hug is a ball. It rolls, it hops, and with a **dash** it goes through things. Q again, and they let go. The seed is safe between them.
+- **Vases** are pins. All six in one go is a strike.
+- That wakes up **DUSTIN**, who only wants everything to be clean. He can't get over a doorstep. Nobody has told him.
+- **The bathtub** is a half-pipe. A dash at the lowest point, twice, and they are up on the shelf, in front of the mirror.
+- **Passing the seed:** throw it at the other half, and he hits it with his teaspoon. He never misses a handle or a button.
+
+**DUSTIN follows dirt**, and that is the only thing one has to know about him.
+
+- **Upstairs:** roll through the powder, and wherever the ball goes, a white trail stays behind. He drives along it very fast and can't stop. Three times into the gate.
+- **On the platform** he has learned something: "Stairs detected. Safety first." Lead him to the edge with a trail of soil and give him a push from behind. And once more.
+- **In the hall** he is at full power, and he has eaten the other half. Give him more than he can eat: let him crash into the furniture, or break it yourself. When he asks somebody to empty his dust container, do him the favour.
+- Red light means that he takes a deep breath, or that he is about to charge. Get out of the way, or jump over him.
+
+Whoever goes brown ends up inside his dust box. It is warm in there, and everybody is very friendly.
+
+At four o'clock somebody comes home.
+
 ## The wishbone bow
 
 - The sight shows what a toothpick would hit. **Green arrow up**: "take me there" works. **Blue arrow down**: "come here" works. **Red cross**: toothpicks do not stick in metal and glass.
@@ -95,11 +149,11 @@ At the end of each chapter you get a receipt with everything you did.
 
 ## Hidden stickers
 
-There are 14 of them, and he starts with a plain one: one on every shelf of the fridge, more in the kitchen, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
+There are 24 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
 ## Test rooms
 
-Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy for chapters 3 to 5 has a room of its own, before anything gets built around it. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
+Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy has a room of its own, before anything gets built around it. The magnet and the popcorn have already moved into chapter 3, and rolling into chapter 4. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
 
 ![Test rooms](docs/test_rooms.jpg)
 
@@ -115,9 +169,9 @@ What is fun and what isn't goes into the sheet **Toys** in `docs/roadmap.xlsx`.
 
 ## Overripe
 
-One life. No lime. From the bottom of the fridge to the garden, against the clock. It opens in the main menu when you have finished chapter 2 (in the editor it is always open), and it never touches your normal journey. Whoever makes it gets the last sticker.
+One life. No lime. From the bottom of the fridge to the cat flap, against the clock. It opens in the main menu when you have finished chapter 2 (in the editor it is always open), and it never touches your normal journey. Whoever makes it gets the last sticker.
 
-He gets older, too: in the kitchen he can only be 90 % fresh, and every later chapter takes a bit more.
+He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 85 %, in chapter 4 75 %, and every later chapter takes a bit more.
 
 ## Change things without code
 
@@ -134,15 +188,28 @@ He gets older, too: in the kitchen he can only be 90 % fresh, and every later ch
 | The new toys: how fast, how far, how long | The numbers at the top of each script in `scripts/toys` |
 | What stands in a test room | `_build` in `scripts/rooms/..._room.gd` |
 | How tough or fast the cat is, and its **coat** | Open `scenes/chapter_2.tscn`, click **Cat** |
-| Where food and furniture stand | Open `scenes/fridge.tscn` or `scenes/kitchen.tscn` and drag it around |
+| The hamster: how hungry, how fast, how much popcorn it takes | The numbers at the top of `scripts/hamster/hamster.gd` |
+| The films in the kid's room | `scripts/game/room_films.gd`, one function per film. The last one, with the truck, has its own file: `scripts/game/landing_film.gd`. The kid himself is `scripts/level/kid.gd` |
+| How long popcorn takes to pop | `fuse` in `scripts/toys/pocket_kernel.gd` |
+| The other half: his scar, his spoon, how tired he looks | `SPOONFULS`, `has_spoon` and `calm` in `scripts/player/hero_model.gd` |
+| The wallpaper and the carpet outside the kid's room | `scripts/level/house_walls.gd` |
+| DUSTIN: how fast, how patient, how much he can eat | The numbers at the top of `scripts/vacuum/vacuum.gd`. His eyes, his ring and his lid: `vacuum_rig.gd` |
+| How long powder and soil stick to the ball | `lasts` in `scripts/toys/trail.gd` |
+| The ball: how fast, how high it hops | The numbers at the top of `scripts/toys/hug_ball.gd` |
+| The curve of the bathtub | The numbers at the top of `scripts/level/tub.gd` |
+| The films in chapter 4 | `scripts/game/house_films.gd`, one function per film |
+| What happens after what in chapter 4 | `Step` and `_follow_steps` in `scripts/game/house_chapter.gd` |
+| What DUSTIN keeps in his dust box | `FOUND` in `scripts/level/dust_box.gd` |
+| What happens after what in chapter 3 | `Step` and `_follow_steps` in `scripts/game/room_chapter.gd` |
+| Where food and furniture stand | Open `scenes/fridge.tscn`, `kitchen.tscn`, `kids_room.tscn` or `house.tscn` and drag it around |
 | How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
 | How well the cat hears, and how loud everything is | The list at the top of `scripts/game/sneak.gd` |
 | The light in the kitchen, dark and sunny | `scenes/kitchen_light.tscn`, and `MOODS` in `scripts/level/kitchen.gd` |
 | Shelves, holes and light of the fridge | The lists at the top of `scripts/level/fridge.gd` |
 | How long it takes to freeze, how slippery ice is | `CHILL` in `scripts/level/freezer.gd`, **Butter and ice** on the Avocado |
 | Which bottles stand in the door, and when they tip over | The top of `scripts/level/door_rack.gd` |
-| Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: `_hide_stickers` in `fridge_chapter.gd` |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys` |
+| Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: look for `hide_sticker` in the chapter scripts |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house` |
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
@@ -156,6 +223,8 @@ scenes/          main menu, one scene per chapter, the rooms, lighting
 scripts/voxel/   the destruction engine: grids, meshing, falling pieces, debris
 scripts/player/  avocado, seed, bow and string, camera
 scripts/cat/     cat.gd is the brain, cat_rig.gd is the body
+scripts/hamster/ the same for the hamster
+scripts/vacuum/  the same for the robot vacuum
 scripts/level/   the rooms and pickups
 scripts/toys/    one script for every new toy. toy.gd explains how they work
 scripts/rooms/   the test rooms
@@ -163,7 +232,7 @@ scripts/game/    story text, game flow, menus, HUD, sound, saving, statistics, r
 assets/lang/     every language except English
 assets/hero/     your original 2023 avocado, converted from avocado.blend. the_first_one.glb is him exactly as he came out of Blender
 tools/           Python scripts that generated the assets
-docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list
+docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list. playtest.xlsx: how to test with other people
 ```
 
 `game.gd` is what all chapters share. A new chapter is a script that extends `Game` plus a scene, and one line in `Story.CHAPTERS`.
@@ -172,12 +241,20 @@ Settings, progress and statistics are stored in `user://save.cfg` (Project > Ope
 
 **How it stays fast:** neighbouring voxels that look the same are drawn as one bigger face, a whole piece of furniture is one draw call, and a wall nobody has hit yet is a single picture. Only what breaks turns into real voxels. The kitchen has about 4 million of them and needs about 200 draw calls.
 
-`tools/build_kitchen_scene.py` and `tools/build_fridge_scene.py` overwrite `kitchen.tscn` and `fridge.tscn`. Do not run them after you have moved things by hand.
+`tools/build_kitchen_scene.py`, `build_fridge_scene.py`, `build_kids_room_scene.py` and `build_house_scene.py` overwrite `kitchen.tscn`, `fridge.tscn`, `kids_room.tscn` and `house.tscn`. Do not run them after you have moved things by hand.
+
+## Testing it with other people
+
+`docs/playtest.xlsx` has everything: what to say, what to write down, what to ask afterwards, and a list that works out what to fix first.
+
+The game helps. While somebody plays it writes a small table: how long every part took, where they were, which hints they needed, where they lost. **F9** opens a box for a note, together with a picture of the moment. Nothing is ever sent anywhere: it all stays on their computer, and **Settings > Show my notes** packs it into one file they can send you. `python tools/read_playtests.py <folder or zip>` turns what you get into one table, and into a map of every chapter that shows where people spent their time.
+
+All of that is in `scripts/game/playtest.gd`. Set `ON` to `false` before the game goes into a shop.
 
 ## Before this goes on Steam
 
 - The avocado, his rig and his three animations are Ionut's own work.
-- The cat, the food, the furniture, Mom, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
+- The cat, the hamster, the robot vacuum, the food, the furniture, Mom, the kid, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
 - The translations are AI-made too. Let somebody who speaks the language read each one before the release.
 - The font is Pixelify Sans, free for commercial use under the Open Font License, with the digits 2 and 5 redrawn. Keep `PixelifySans-OFL.txt` next to it.
 

@@ -19,8 +19,16 @@ msgid "The Kitchen"
 msgstr "La cocina"
 
 #. story.gd CHAPTERS
-msgid "The Counter"
-msgstr "La encimera"
+msgid "The Kid's Room"
+msgstr "El cuarto del niño"
+
+#. story.gd CHAPTERS
+msgid "The Other Half"
+msgstr "La otra mitad"
+
+#. story.gd CHAPTERS
+msgid "Guacamole"
+msgstr "Guacamole"
 
 #. story.gd CHAPTERS
 msgid "The Garden"
@@ -29,6 +37,38 @@ msgstr "El jardín"
 #. story.gd CHAPTERS
 msgid "Soil"
 msgstr "Tierra"
+
+#. story.gd TEST_ASK
+msgid "What is going on?"
+msgstr "¿Qué pasa?"
+
+#. story.gd TEST_KINDS
+msgid "This is fun"
+msgstr "Es divertido"
+
+#. story.gd TEST_KINDS
+msgid "I am stuck"
+msgstr "Estoy atascado"
+
+#. story.gd TEST_KINDS
+msgid "I don't get it"
+msgstr "No lo entiendo"
+
+#. story.gd TEST_KINDS
+msgid "Something is broken"
+msgstr "Algo está roto"
+
+#. story.gd TEST_WORDS
+msgid "Write as much or as little as you like. A picture of this moment comes with it."
+msgstr "Escribe mucho o poco, como quieras. Se guarda también una imagen de este momento."
+
+#. story.gd TEST_KEEP
+msgid "Keep it"
+msgstr "Guardar"
+
+#. story.gd TEST_NEVER
+msgid "Never mind"
+msgstr "Déjalo"
 
 #. story.gd MUSIC_ON
 msgid "Music on"
@@ -810,6 +850,486 @@ msgstr "Encuentra la salida"
 msgid "It got bored of him."
 msgstr "Se aburrió de él."
 
+#. story.gd KID
+msgid "The kid"
+msgstr "El niño"
+
+#. story.gd TASK_SEED
+msgid "Get your seed back"
+msgstr "Recupera tu hueso"
+
+#. story.gd TASK_REMOTE
+msgid "Get the remote from the wardrobe"
+msgstr "Coge el mando de encima del armario"
+
+#. story.gd TASK_HAMSTER
+msgid "It has your seed. Feed it"
+msgstr "Tiene tu hueso. Dale de comer"
+
+#. story.gd TASK_TRUCK
+msgid "Get on the truck"
+msgstr "Súbete al camión"
+
+#. story.gd TASK_CHEEK
+msgid "Get out of its cheek"
+msgstr "Sal de su moflete"
+
+#. story.gd THINGS
+msgid "magnet"
+msgstr "imán"
+
+#. story.gd THINGS
+msgid "popcorn"
+msgstr "palomitas"
+
+#. story.gd MARK_PULL
+msgid "pull"
+msgstr "atrae"
+
+#. story.gd MARK_THROW
+msgid "throw it here"
+msgstr "lánzalo aquí"
+
+#. story.gd MARK_PSST
+msgid "psst!"
+msgstr "¡psst!"
+
+#. story.gd MARK_TACKS
+msgid "tacks"
+msgstr "chinchetas"
+
+#. story.gd MARK_LADDER
+msgid "make a ladder"
+msgstr "haz una escalera"
+
+#. story.gd MARK_BANK
+msgid "savings"
+msgstr "ahorros"
+
+#. story.gd MARK_HOT
+msgid "hot light"
+msgstr "luz caliente"
+
+#. story.gd MARK_WARDROBE
+msgid "up there"
+msgstr "ahí arriba"
+
+#. story.gd MARK_WAIT
+msgid "wait here"
+msgstr "espera aquí"
+
+#. story.gd MARK_PUSH
+msgid "push"
+msgstr "empuja"
+
+#. story.gd MARK_CHEEK
+msgid "in its cheek"
+msgstr "en su moflete"
+
+#. story.gd MARK_FEED
+msgid "feed it!"
+msgstr "¡dale de comer!"
+
+#. story.gd MARK_FULL
+msgid "full"
+msgstr "lleno"
+
+#. story.gd MAGNET
+msgid "FRIDGE MAGNET"
+msgstr "IMÁN DE NEVERA"
+
+#. story.gd MAGNET_LINE
+msgid "as if it was made for him"
+msgstr "como si estuviera hecho para él"
+
+#. story.gd MARK_GET_ON
+msgid "get on"
+msgstr "sube"
+
+#. story.gd MARK_STICK
+msgid "red stick"
+msgstr "palanca roja"
+
+#. story.gd K_FIND
+msgid "{swap} Put it in the hole"
+msgstr "{swap} Ponlo en el hueco"
+
+#. story.gd K_PULL
+msgid "Hold {use} Pull metal"
+msgstr "Mantén {use} Atrae el metal"
+
+#. story.gd K_FLING
+msgid "Aim, then let go"
+msgstr "Apunta y suelta"
+
+#. story.gd K_TACKS
+msgid "Hold {use} Pull the tacks"
+msgstr "Mantén {use} Atrae las chinchetas"
+
+#. story.gd K_WALL
+msgid "Throw them into the wall"
+msgstr "Lánzalas contra la pared"
+
+#. story.gd K_CLIMB
+msgid "Now climb!"
+msgstr "¡Ahora trepa!"
+
+#. story.gd K_SHOE
+msgid "Throw something at the shoe"
+msgstr "Lanza algo al zapato"
+
+#. story.gd K_BANK
+msgid "Coins! Metal, too"
+msgstr "¡Monedas! También son de metal"
+
+#. story.gd K_BIG
+msgid "Too big to pull? Hold {use} Fly there"
+msgstr "¿Demasiado grande? Mantén {use} Vuela hasta allí"
+
+#. story.gd K_STUCK
+msgid "It is stuck. Go and get it"
+msgstr "Está atascado. Ve a por él"
+
+#. story.gd K_SWAP
+msgid "One hole! {swap} Seed or magnet"
+msgstr "¡Un solo hueco! {swap} Hueso o imán"
+
+#. story.gd K_KERNEL
+msgid "{swap} Take a kernel"
+msgstr "{swap} Coge un grano"
+
+#. story.gd K_WARM
+msgid "Cold. Take it to the hot light"
+msgstr "Frío. Llévalo a la luz caliente"
+
+#. story.gd WARMING
+msgid "Stay! It gets warm"
+msgstr "¡Quieto! Se calienta"
+
+#. story.gd K_HOT
+msgid "HOT! Run to the wardrobe"
+msgstr "¡QUEMA! Corre al armario"
+
+#. story.gd K_WAIT
+msgid "Here. Wait until it pops"
+msgstr "Aquí. Espera a que estalle"
+
+#. story.gd K_FLOAT
+msgid "{move} Float up there"
+msgstr "{move} Flota hasta arriba"
+
+#. story.gd K_RADIATOR
+msgid "Ow! The heating is on"
+msgstr "¡Ay! La calefacción está puesta"
+
+#. story.gd HAMSTER
+msgid "THE HAMSTER"
+msgstr "EL HÁMSTER"
+
+#. story.gd HAMSTER_LINE
+msgid "has room for one more"
+msgstr "tiene sitio para uno más"
+
+#. story.gd K_FEED
+msgid "It eats everything. Make it popcorn!"
+msgstr "Se lo come todo. ¡Hazle palomitas!"
+
+#. story.gd K_THROW_IT
+msgid "Hold {use} Throw it. Quick!"
+msgstr "Mantén {use} Lánzalo. ¡Rápido!"
+
+#. story.gd K_COLD
+msgid "Too cold. Heat it up first"
+msgstr "Muy frío. Caliéntalo primero"
+
+#. story.gd K_BELLY
+msgid "Jump on its belly!"
+msgstr "¡Salta sobre su barriga!"
+
+#. story.gd K_FULL
+msgid "It is full for now. Dodge!"
+msgstr "Ahora está lleno. ¡Esquiva!"
+
+#. story.gd K_HUNGRY
+msgid "Its tummy rumbles. Feed it!"
+msgstr "Le suena la barriga. ¡Dale de comer!"
+
+#. story.gd K_BALL
+msgid "Popcorn does not get in there"
+msgstr "Las palomitas no entran ahí"
+
+#. story.gd K_MAGNET
+msgid "{swap} Magnet. Throw metal!"
+msgstr "{swap} Imán. ¡Lanza metal!"
+
+#. story.gd K_CRACK
+msgid "It cracks! More metal"
+msgstr "¡Se agrieta! Más metal"
+
+#. story.gd K_FURIOUS
+msgid "It wants MORE popcorn"
+msgstr "Quiere MÁS palomitas"
+
+#. story.gd K_BREATH
+msgid "Run! Or feed it now"
+msgstr "¡Corre! O dale de comer ya"
+
+#. story.gd K_KICK
+msgid "Kick the popcorn into its throat"
+msgstr "Chuta las palomitas a su garganta"
+
+#. story.gd K_STICK
+msgid "Hold {use} Hit the red stick"
+msgstr "Mantén {use} Dale a la palanca roja"
+
+#. story.gd K_YOUR_SEED
+msgid "Hold {call} Your seed! Quick!"
+msgstr "Mantén {call} ¡Tu hueso! ¡Rápido!"
+
+#. story.gd K_HOLD_ON
+msgid "Hold on tight!"
+msgstr "¡Agárrate fuerte!"
+
+#. story.gd K_GET_ON
+msgid "It needs a driver"
+msgstr "Le falta un conductor"
+
+#. story.gd R_OUTSIDE
+msgid "Outside smelled of soil. For about two seconds."
+msgstr "Fuera olía a tierra. Durante unos dos segundos."
+
+#. story.gd KID_LEGS
+msgid "MOM! It has LEGS!"
+msgstr "¡MAMÁ! ¡Tiene PIERNAS!"
+
+#. story.gd MOM_DEAR
+msgid "That's nice, dear. Shoes off."
+msgstr "Qué bien, cariño. Quítate los zapatos."
+
+#. story.gd KID_SEED
+msgid "This is how you make a tree. We did it at school."
+msgstr "Así se hace un árbol. Lo hicimos en el cole."
+
+#. story.gd KID_WATER
+msgid "It needs sun. And fresh water, every single day."
+msgstr "Necesita sol. Y agua fresca, todos los días."
+
+#. story.gd KID_BEFORE
+msgid "The other two dried up. I forgot the water. Only a bit."
+msgstr "Los otros dos se secaron. Me olvidé del agua. Solo un poquito."
+
+#. story.gd KID_PROMISE
+msgid "But this time I will never, ever for..."
+msgstr "Pero esta vez nunca, nunca me olvi..."
+
+#. story.gd MOM_SCHOOL
+msgid "SCHOOL! SHOES!"
+msgstr "¡EL COLE! ¡LOS ZAPATOS!"
+
+#. story.gd KID_COMING
+msgid "COMING!"
+msgstr "¡YA VOY!"
+
+#. story.gd KID_SLEEP
+msgid "You have legs, so you get a bed. I am back at four!"
+msgstr "Tienes piernas, así que te toca una cama. ¡Vuelvo a las cuatro!"
+
+#. story.gd R_EIGHT
+msgid "At eight he had promised."
+msgstr "A las ocho lo había prometido."
+
+#. story.gd R_EIGHT
+msgid "By nine he had forgotten all about the water."
+msgstr "A las nueve ya se había olvidado del agua."
+
+#. story.gd R_PLAN
+msgid "The door was shut."
+msgstr "La puerta estaba cerrada."
+
+#. story.gd R_PLAN
+msgid "The truck was strong enough for a door. It looked like it had done it before."
+msgstr "El camión tenía fuerza para una puerta. Parecía que ya lo había hecho antes."
+
+#. story.gd R_PLAN
+msgid "And the remote was up there. Of course it was."
+msgstr "Y el mando estaba ahí arriba. Cómo no."
+
+#. story.gd R_BALL
+msgid "It went where no popcorn could follow."
+msgstr "Se fue adonde ninguna palomita podía seguirlo."
+
+#. story.gd R_ONE_MORE
+msgid "It did have room for one more."
+msgstr "Sí que tenía sitio para uno más."
+
+#. story.gd R_BREAKFAST
+msgid "It had never been hungry. It had just never been full."
+msgstr "Nunca había tenido hambre. Solo que nunca había estado lleno."
+
+#. story.gd R_BREAKFAST
+msgid "Now it was."
+msgstr "Ahora sí."
+
+#. story.gd R_SPAT
+msgid "He tasted of fridge."
+msgstr "Sabía a nevera."
+
+#. story.gd R_LANDING
+msgid "Somebody was waiting on the landing."
+msgstr "Alguien esperaba en el rellano."
+
+#. story.gd R_LANDING
+msgid "On his back was the rest of the name."
+msgstr "En la espalda llevaba el resto del nombre."
+
+#. story.gd OTHER_TOAST
+msgid "I heard it was a very good toast."
+msgstr "He oído que fue una tostada muy buena."
+
+#. story.gd DOMINO
+msgid "Domino"
+msgstr "Domino"
+
+#. story.gd DOMINO_PSST
+msgid "Psst! Green one! Up here, on the bed."
+msgstr "¡Psst! ¡El verde! Aquí arriba, en la cama."
+
+#. story.gd DOMINO_SAYS
+msgid "So you are the one with the legs. I have heard all about you. For ten minutes."
+msgstr "Así que tú eres el de las piernas. Me lo han contado todo. Durante diez minutos."
+
+#. story.gd DOMINO_SAYS
+msgid "Don't be mad at the kid. He means well. He just forgets things. Mostly plants."
+msgstr "No te enfades con el niño. Lo hace con buena intención. Solo que se le olvidan las cosas. Sobre todo las plantas."
+
+#. story.gd DOMINO_SAYS
+msgid "Your seed is over there, in the window. Up the wall, along the shelf, over the books."
+msgstr "Tu hueso está allí, en la ventana. Pared arriba, por la estantería, por encima de los libros."
+
+#. story.gd DOMINO_SAYS
+msgid "There are tacks on the nightstand. And you are magnetic today. You see where I am going with this."
+msgstr "Hay chinchetas en la mesilla. Y tú hoy eres magnético. Ya ves por dónde voy."
+
+#. story.gd DOMINO_SAYS
+msgid "You are not the first avocado in here, you know."
+msgstr "No eres el primer aguacate que pasa por aquí, ¿sabes?"
+
+#. story.gd DOMINO_SAYS
+msgid "There was one last night. Green feet. It painted arrows on everything."
+msgstr "Anoche hubo uno. Pies verdes. Pintó flechas por todas partes."
+
+#. story.gd DOMINO_OUCH
+msgid "Hey. I am a good boy."
+msgstr "Eh. Soy un buen perro."
+
+#. story.gd DOMINO_OUCH
+msgid "I have been through the washing machine. This is nothing."
+msgstr "He pasado por la lavadora. Esto no es nada."
+
+#. story.gd DOMINO_OUCH
+msgid "Woof. There. Happy?"
+msgstr "Guau. Ya está. ¿Contento?"
+
+#. story.gd BUTTON
+msgid "Captain Button"
+msgstr "Capitán Botón"
+
+#. story.gd BUTTON_SAYS
+msgid "We are saving for fuel. It is all in the shoe. We have four euros and ten cents."
+msgstr "Ahorramos para combustible. Está todo en el zapato. Tenemos cuatro euros con diez."
+
+#. story.gd BUTTON_SAYS
+msgid "They say nothing can grow on the moon."
+msgstr "Dicen que en la Luna no puede crecer nada."
+
+#. story.gd BUTTON_SAYS
+msgid "But nobody has ever asked an avocado."
+msgstr "Pero nadie le ha preguntado nunca a un aguacate."
+
+#. story.gd BUTTON_LAUNCH
+msgid "Every time. Too much ceiling."
+msgstr "Siempre igual. Demasiado techo."
+
+#. story.gd BUTTON_OUCH
+msgid "Houston, we have a vegetable."
+msgstr "Houston, tenemos una verdura."
+
+#. story.gd BUTTON_OUCH
+msgid "Grandma made me. I can take it."
+msgstr "Me hizo la abuela. Aguanto."
+
+#. story.gd LAST_YEAR
+msgid "Last Year"
+msgstr "El Año Pasado"
+
+#. story.gd LAST_YEAR_SAYS
+msgid "Oh, look. A wet one."
+msgstr "Anda, mira. Uno mojado."
+
+#. story.gd LAST_YEAR_SAYS
+msgid "First week: fresh water, every single day. Second week: football."
+msgstr "Primera semana: agua fresca, todos los días. Segunda semana: fútbol."
+
+#. story.gd LAST_YEAR_SAYS
+msgid "I am not angry. I am just dry."
+msgstr "No estoy enfadado. Solo estoy seco."
+
+#. story.gd THE_DOOR_SAYS
+msgid "Out of here? That door only moves for something big. Like the truck."
+msgstr "¿Salir de aquí? Esa puerta solo se mueve por algo grande. Como el camión."
+
+#. story.gd THE_DOOR_SAYS
+msgid "The remote is on top of the wardrobe. No driving on school days."
+msgstr "El mando está encima del armario. Los días de cole no se conduce."
+
+#. story.gd THE_DOOR_SAYS
+msgid "Go on. Find some real soil. The rain never forgets."
+msgstr "Anda, ve. Busca tierra de verdad. La lluvia nunca olvida."
+
+#. story.gd SOCK
+msgid "Sock"
+msgstr "Calcetín"
+
+#. story.gd SOCK_SAYS
+msgid "Oh, good. Company. It brings me everything it does not like."
+msgstr "Ah, bien. Compañía. Me trae todo lo que no le gusta."
+
+#. story.gd SOCK_SAYS
+msgid "You have not seen my brother, have you? Left foot. He said he would be right back."
+msgstr "¿No habrás visto a mi hermano? Pie izquierdo. Dijo que volvía enseguida."
+
+#. story.gd SOCK_SAYS
+msgid "That was in spring. The light is over there."
+msgstr "Eso fue en primavera. La luz está por allí."
+
+#. story.gd SOCK_SAYS
+msgid "You again. You taste like a fridge, I heard."
+msgstr "Tú otra vez. Dicen que sabes a nevera."
+
+#. story.gd SOCK_SAYS
+msgid "It had a snack in the meantime. Several."
+msgstr "Mientras tanto ha picado algo. Varias veces."
+
+#. story.gd SOCK_SAYS
+msgid "That tooth over there fell out on Monday. Everybody up there is looking for it."
+msgstr "Ese diente de ahí se cayó el lunes. Arriba todos lo están buscando."
+
+#. story.gd SOCK_SAYS
+msgid "Nobody ever looks under the bed. Off you go."
+msgstr "Nadie mira nunca debajo de la cama. Venga, vete."
+
+#. story.gd SOCK_SAYS
+msgid "Somebody told me my brother lives under a sideboard now. With a raisin."
+msgstr "Me han dicho que mi hermano vive ahora debajo de un aparador. Con una pasa."
+
+#. story.gd SOCK_SAYS
+msgid "Imagine. So close."
+msgstr "Imagínate. Tan cerca."
+
+#. story.gd SOCK_SAYS
+msgid "Go on. One of us has to get somewhere."
+msgstr "Vete. Uno de los dos tiene que llegar a algún sitio."
+
 #. story.gd BROWN
 msgid "YOU WENT BROWN"
 msgstr "TE HAS PUESTO MARRÓN"
@@ -835,8 +1355,8 @@ msgid "No lime."
 msgstr "Sin lima."
 
 #. story.gd OVER_ABOUT
-msgid "From the fridge to the garden."
-msgstr "De la nevera al jardín."
+msgid "From the fridge to the cat flap."
+msgstr "De la nevera a la gatera."
 
 #. story.gd OVER_BEST
 msgid "Best time"
@@ -877,6 +1397,550 @@ msgstr "El jardín huele a tierra. Este podría ser el sitio."
 #. story.gd CONTINUED
 msgid "To be continued"
 msgstr "Continuará"
+
+#. story.gd CHAPTER_LINE
+msgid "Chapter %d: %s"
+msgstr "Capítulo %d: %s"
+
+#. story.gd T_HUG
+msgid "{swap} Hug"
+msgstr "{swap} Abrazo"
+
+#. story.gd T_ROLL
+msgid "{move} Roll"
+msgstr "{move} Rueda"
+
+#. story.gd T_STRIKE
+msgid "{dash} Right through the middle!"
+msgstr "{dash} ¡Justo por el medio!"
+
+#. story.gd T_RUN
+msgid "Into the bathroom!"
+msgstr "¡Al baño!"
+
+#. story.gd T_STEPS
+msgid "Up the steps, into the tub"
+msgstr "Sube los escalones, a la bañera"
+
+#. story.gd T_TUB
+msgid "{swap} Hug, then {dash} up the side"
+msgstr "{swap} Abrazo y {dash} por la pared"
+
+#. story.gd T_HIGHER
+msgid "Back and forth. Higher!"
+msgstr "Adelante y atrás. ¡Más alto!"
+
+#. story.gd T_POWDER
+msgid "Smash the powder!"
+msgstr "¡Rompe el talco!"
+
+#. story.gd T_ROLL_IN
+msgid "{swap} Hug. Roll through the powder"
+msgstr "{swap} Abrazo. Rueda por el talco"
+
+#. story.gd T_LET_GO
+msgid "{swap} Let go of each other"
+msgstr "{swap} Soltaos"
+
+#. story.gd T_PASS
+msgid "Hold {use} Throw it to {other}"
+msgstr "Mantén {use} Lánzalo a {other}"
+
+#. story.gd T_WEAK
+msgid "Too weak. {other} has a spoon!"
+msgstr "Muy flojo. ¡{other} tiene una cuchara!"
+
+#. story.gd T_LEAD
+msgid "Roll to the gate. He follows!"
+msgstr "Rueda hasta la valla. ¡Te sigue!"
+
+#. story.gd T_AGAIN
+msgid "Cracked! Get more powder"
+msgstr "¡Se raja! Coge más talco"
+
+#. story.gd T_NOT_THERE
+msgid "Into the GATE"
+msgstr "A la VALLA"
+
+#. story.gd T_DOWN
+msgid "Down the stairs!"
+msgstr "¡Escaleras abajo!"
+
+#. story.gd T_POT
+msgid "{dash} Smash the pot!"
+msgstr "{dash} ¡Rompe la maceta!"
+
+#. story.gd T_SOIL
+msgid "Roll through the soil"
+msgstr "Rueda por la tierra"
+
+#. story.gd T_EDGE
+msgid "Lead him to the stairs"
+msgstr "Llévalo a la escalera"
+
+#. story.gd T_PUSH
+msgid "{dash} PUSH him!"
+msgstr "{dash} ¡EMPÚJALO!"
+
+#. story.gd T_NEARLY
+msgid "Nearly! Once more"
+msgstr "¡Casi! Otra vez"
+
+#. story.gd T_DODGE
+msgid "Jump aside. Let him crash!"
+msgstr "Salta a un lado. ¡Que se estrelle!"
+
+#. story.gd T_FEED
+msgid "Break things. He eats it all"
+msgstr "Rompe cosas. Se lo come todo"
+
+#. story.gd T_FULL
+msgid "He is full. Hit him!"
+msgstr "Está lleno. ¡Dale!"
+
+#. story.gd T_FINISH
+msgid "Hold {use} Throw it to {other}!"
+msgstr "¡Mantén {use} Lánzalo a {other}!"
+
+#. story.gd TASK_GATE
+msgid "Get past the gate"
+msgstr "Pasa la valla"
+
+#. story.gd TASK_DIRT
+msgid "Get the powder"
+msgstr "Coge el talco"
+
+#. story.gd TASK_LEAD
+msgid "Lead him into the gate"
+msgstr "Llévalo contra la valla"
+
+#. story.gd TASK_STAIRS
+msgid "Push him down the stairs"
+msgstr "Empújalo por la escalera"
+
+#. story.gd TASK_FULL
+msgid "Get {other} out"
+msgstr "Saca a {other} de ahí"
+
+#. story.gd TASK_END
+msgid "Switch him off"
+msgstr "Apágalo"
+
+#. story.gd TASK_DOOR
+msgid "Open the door"
+msgstr "Abre la puerta"
+
+#. story.gd TASK_DUST
+msgid "Find a way out of him"
+msgstr "Busca la salida"
+
+#. story.gd MARK_STRIKE
+msgid "strike!"
+msgstr "¡strike!"
+
+#. story.gd MARK_IN_HERE
+msgid "in here"
+msgstr "aquí dentro"
+
+#. story.gd MARK_TUB
+msgid "the tub"
+msgstr "la bañera"
+
+#. story.gd MARK_POWDER
+msgid "powder"
+msgstr "talco"
+
+#. story.gd MARK_ROLL
+msgid "roll here"
+msgstr "rueda aquí"
+
+#. story.gd MARK_GATE
+msgid "gate"
+msgstr "valla"
+
+#. story.gd MARK_DOWN
+msgid "down"
+msgstr "abajo"
+
+#. story.gd MARK_POT
+msgid "soil"
+msgstr "tierra"
+
+#. story.gd MARK_EDGE
+msgid "to the edge"
+msgstr "al borde"
+
+#. story.gd MARK_BACK
+msgid "push!"
+msgstr "¡empuja!"
+
+#. story.gd MARK_BREAK
+msgid "break this"
+msgstr "rompe esto"
+
+#. story.gd MARK_HIT
+msgid "hit him"
+msgstr "dale"
+
+#. story.gd MARK_CATCH
+msgid "over here!"
+msgstr "¡aquí!"
+
+#. story.gd DUSTIN
+msgid "DUSTIN"
+msgstr "DUSTIN"
+
+#. story.gd DUSTIN_LINE
+msgid "only wants you clean"
+msgstr "solo quiere que estés limpio"
+
+#. story.gd V_START
+msgid "Good afternoon. Dirt detected."
+msgstr "Buenas tardes. Suciedad detectada."
+
+#. story.gd V_START
+msgid "Thank you."
+msgstr "Gracias."
+
+#. story.gd V_START
+msgid "Large crumb detected."
+msgstr "Miga grande detectada."
+
+#. story.gd V_TRAIL
+msgid "A trail of dirt. How wonderful."
+msgstr "Un rastro de suciedad. Qué maravilla."
+
+#. story.gd V_TRAIL
+msgid "More? For me?"
+msgstr "¿Más? ¿Para mí?"
+
+#. story.gd V_TRAIL
+msgid "Dirt trail detected."
+msgstr "Rastro de suciedad detectado."
+
+#. story.gd V_BUMP
+msgid "Obstacle detected."
+msgstr "Obstáculo detectado."
+
+#. story.gd V_BUMP
+msgid "Obstacle detected. Again."
+msgstr "Obstáculo detectado. Otra vez."
+
+#. story.gd V_BIG
+msgid "Item too large."
+msgstr "Objeto demasiado grande."
+
+#. story.gd V_BIG
+msgid "Please cut the item into smaller pieces."
+msgstr "Por favor, corte el objeto en trozos más pequeños."
+
+#. story.gd V_BIG
+msgid "This is not dirt. This is lunch."
+msgstr "Esto no es suciedad. Esto es el almuerzo."
+
+#. story.gd V_FALL
+msgid "Stairs detected. Stairs detected. Stairs det"
+msgstr "Escalera detectada. Escalera detectada. Escalera det"
+
+#. story.gd V_RESTART
+msgid "Hello. My name is Dustin. Please connect me to the internet."
+msgstr "Hola. Me llamo Dustin. Conécteme a internet, por favor."
+
+#. story.gd V_EDGE
+msgid "Stairs detected. Safety first."
+msgstr "Escalera detectada. La seguridad es lo primero."
+
+#. story.gd V_EDGE
+msgid "Stairs. I remember stairs."
+msgstr "Escaleras. Recuerdo las escaleras."
+
+#. story.gd V_PUSH
+msgid "Please do not push the device."
+msgstr "Por favor, no empuje el aparato."
+
+#. story.gd V_POWER
+msgid "That is enough."
+msgstr "Ya basta."
+
+#. story.gd V_POWER
+msgid "Power mode."
+msgstr "Modo turbo."
+
+#. story.gd V_AIM
+msgid "Full power."
+msgstr "Máxima potencia."
+
+#. story.gd V_AIM
+msgid "Hold still, please."
+msgstr "No se muevan, por favor."
+
+#. story.gd V_AIM
+msgid "This will only take a second."
+msgstr "Solo será un segundo."
+
+#. story.gd V_EAT
+msgid "Shoes. Thank you."
+msgstr "Zapatos. Gracias."
+
+#. story.gd V_EAT
+msgid "Delicious."
+msgstr "Delicioso."
+
+#. story.gd V_EAT
+msgid "More."
+msgstr "Más."
+
+#. story.gd V_FULL
+msgid "Please empty the dust container."
+msgstr "Por favor, vacíe el depósito de polvo."
+
+#. story.gd V_EMPTY
+msgid "Container empty. Thank you. Where were we?"
+msgstr "Depósito vacío. Gracias. ¿Por dónde íbamos?"
+
+#. story.gd V_NIGHT
+msgid "Cleaning finished. Ninety-seven percent."
+msgstr "Limpieza terminada. Noventa y siete por ciento."
+
+#. story.gd V_NIGHT
+msgid "Good night, crumbs."
+msgstr "Buenas noches, migas."
+
+#. story.gd O_OPEN
+msgid "You don't talk much, do you."
+msgstr "No hablas mucho, ¿eh?"
+
+#. story.gd O_OPEN
+msgid "Me neither. I was alone in a bowl."
+msgstr "Yo tampoco. Estaba solo en un cuenco."
+
+#. story.gd O_OPEN
+msgid "The arrows? That was me. Somebody had to."
+msgstr "¿Las flechas? Fui yo. Alguien tenía que hacerlo."
+
+#. story.gd O_OPEN
+msgid "The soil is out there. The way out is down there. And that is a gate."
+msgstr "La tierra está ahí fuera. La salida está ahí abajo. Y eso es una valla."
+
+#. story.gd O_OPEN
+msgid "So I have been practising."
+msgstr "Así que he estado practicando."
+
+#. story.gd O_OPEN
+msgid "Only one problem. Half a ball does not roll."
+msgstr "Solo hay un problema. Media bola no rueda."
+
+#. story.gd R_TALK
+msgid "They had a lot to talk about."
+msgstr "Tenían mucho de que hablar."
+
+#. story.gd O_STRIKE
+msgid "STRIKE!"
+msgstr "¡STRIKE!"
+
+#. story.gd O_ONE_LEFT
+msgid "Good enough!"
+msgstr "¡Ya vale!"
+
+#. story.gd O_OH_NO
+msgid "Oh no. That is Dustin."
+msgstr "Oh, no. Es Dustin."
+
+#. story.gd O_OH_NO
+msgid "He means us. BATHROOM!"
+msgstr "Se refiere a nosotros. ¡AL BAÑO!"
+
+#. story.gd O_DOORSTEP
+msgid "He can't get over the doorstep. Nobody tell him."
+msgstr "No puede pasar el escalón de la puerta. Que nadie se lo diga."
+
+#. story.gd O_DOORSTEP
+msgid "He follows dirt, all day long. So let's give him some."
+msgstr "Sigue la suciedad, todo el día. Pues vamos a darle un poco."
+
+#. story.gd O_MIRROR
+msgid "The brown? That is from being cut open. I have it, too."
+msgstr "¿Lo marrón? Es por el corte. Yo también lo tengo."
+
+#. story.gd O_MIRROR
+msgid "It does not go away."
+msgstr "No se quita."
+
+#. story.gd O_MIRROR
+msgid "But look. Together you can't even see it."
+msgstr "Pero mira. Juntos ni se nota."
+
+#. story.gd R_MIRROR
+msgid "He had never seen himself before."
+msgstr "Nunca se había visto a sí mismo."
+
+#. story.gd O_WHITE
+msgid "Not. One. Word."
+msgstr "Ni. Una. Palabra."
+
+#. story.gd O_DOOR
+msgid "And now the door handle. You throw, I hit."
+msgstr "Y ahora el picaporte. Tú lanzas, yo golpeo."
+
+#. story.gd O_OUTSIDE
+msgid "There he is. Going round and round like a shark."
+msgstr "Ahí está. Dando vueltas como un tiburón."
+
+#. story.gd O_OUTSIDE
+msgid "Roll in the powder. He will follow the trail. Straight into the gate."
+msgstr "Rueda por el talco. Seguirá el rastro. Directo a la valla."
+
+#. story.gd O_EDGE
+msgid "Now he looks where he is going."
+msgstr "Ahora mira por dónde va."
+
+#. story.gd O_EDGE
+msgid "He stops at the stairs. So somebody has to push."
+msgstr "Se para en la escalera. Así que alguien tiene que empujar."
+
+#. story.gd O_INSIDE
+msgid "It's fine. There is a raisin in here."
+msgstr "Estoy bien. Aquí hay una pasa."
+
+#. story.gd O_INSIDE
+msgid "He eats everything. So feed him until he bursts!"
+msgstr "Se lo come todo. ¡Pues dale de comer hasta que reviente!"
+
+#. story.gd O_EATEN
+msgid "That was a shoe. Keep going."
+msgstr "Eso era un zapato. Sigue."
+
+#. story.gd O_EATEN
+msgid "It's getting crowded in here."
+msgstr "Esto se está llenando."
+
+#. story.gd O_EATEN
+msgid "I can't see my feet."
+msgstr "Ya no me veo los pies."
+
+#. story.gd O_OUT
+msgid "We never talk about this."
+msgstr "De esto no se habla nunca."
+
+#. story.gd O_OUT
+msgid "Now throw me that seed!"
+msgstr "¡Y ahora lánzame ese hueso!"
+
+#. story.gd O_NIGHT
+msgid "He was only doing his job."
+msgstr "Solo hacía su trabajo."
+
+#. story.gd KID_HOME
+msgid "MOM! I'm home!"
+msgstr "¡MAMÁ! ¡Ya estoy en casa!"
+
+#. story.gd KID_MESS
+msgid "Whoa."
+msgstr "Hala."
+
+#. story.gd KID_MESS
+msgid "DUSTIN! What did you DO?"
+msgstr "¡DUSTIN! ¿Qué has HECHO?"
+
+#. story.gd KID_MESS
+msgid "You found each other!"
+msgstr "¡Os habéis encontrado!"
+
+#. story.gd KID_MESS
+msgid "MOM! There are TWO of them now! And they FIT!"
+msgstr "¡MAMÁ! ¡Ahora hay DOS! ¡Y ENCAJAN!"
+
+#. story.gd MOM_DINNER
+msgid "Two halves? Perfect. That's dinner, sweetheart."
+msgstr "¿Dos mitades? Perfecto. Eso es la cena, cariño."
+
+#. story.gd O_KNEW
+msgid "I knew it."
+msgstr "Lo sabía."
+
+#. story.gd DUCK
+msgid "Captain Quack"
+msgstr "Capitán Cuac"
+
+#. story.gd DUCK_AHOY
+msgid "Ahoy! Up here! By the window!"
+msgstr "¡Ahoy! ¡Aquí arriba! ¡En la ventana!"
+
+#. story.gd DUCK_SAYS
+msgid "Dirt? I have powder up here. White as snow, and it gets everywhere."
+msgstr "¿Suciedad? Aquí arriba tengo talco. Blanco como la nieve, y llega a todas partes."
+
+#. story.gd DUCK_SAYS
+msgid "Take the tub! Full speed down one side, and up the other!"
+msgstr "¡Usa la bañera! ¡A toda máquina por un lado, y hasta arriba por el otro!"
+
+#. story.gd DUCK_SAYS
+msgid "That is how I got up here. That, and a very big wave."
+msgstr "Así subí yo. Así, y con una ola muy grande."
+
+#. story.gd DUCK_SAYS
+msgid "Land ho! Well done, sailors."
+msgstr "¡Tierra a la vista! Bien hecho, marineros."
+
+#. story.gd DUCK_SAYS
+msgid "This tin next to me. Hit it as hard as you can."
+msgstr "Este bote de aquí al lado. Dale con todas tus fuerzas."
+
+#. story.gd DUCK_OUCH
+msgid "Quack."
+msgstr "Cuac."
+
+#. story.gd DUCK_OUCH
+msgid "I am unsinkable, you know."
+msgstr "Soy insumergible, ¿sabes?"
+
+#. story.gd DUCK_OUCH
+msgid "Mind the captain!"
+msgstr "¡Cuidado con el capitán!"
+
+#. story.gd WORM
+msgid "Worm"
+msgstr "Lombriz"
+
+#. story.gd WORM_SAYS
+msgid "HEY! I LIVE here!"
+msgstr "¡EH! ¡Que yo VIVO aquí!"
+
+#. story.gd WORM_SAYS
+msgid "Oh. That is a nice view, actually."
+msgstr "Oh. Pues qué buena vista."
+
+#. story.gd BUNNY
+msgid "Dust Bunny"
+msgstr "Pelusa"
+
+#. story.gd BUNNY_SAYS
+msgid "Oh! A new one! Are you dirt, too?"
+msgstr "¡Oh! ¡Uno nuevo! ¿Tú también eres suciedad?"
+
+#. story.gd BUNNY_SAYS
+msgid "We are all dirt in here. It's lovely. Very soft."
+msgstr "Aquí todos somos suciedad. Es una maravilla. Muy blandito."
+
+#. story.gd BUNNY_SAYS
+msgid "The flap over there? It opens when he hiccups."
+msgstr "¿La trampilla de allí? Se abre cuando le da hipo."
+
+#. story.gd BUNNY_SAYS
+msgid "Back already? He must really like you."
+msgstr "¿Ya de vuelta? Debes de gustarle mucho."
+
+#. story.gd BUNNY_SAYS
+msgid "There is a lot of you missing. Did he keep it?"
+msgstr "Te falta un buen trozo. ¿Se lo quedó él?"
+
+#. story.gd BUNNY_SAYS
+msgid "You know, you could just stay."
+msgstr "Oye, también podrías quedarte."
+
+#. story.gd BUNNY_SAYS
+msgid "No? They all want to go somewhere. The flap, then."
+msgstr "¿No? Todos quieren ir a algún sitio. La trampilla, entonces."
 
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
@@ -945,6 +2009,46 @@ msgstr "El gato vio las estrellas"
 #. story.gd RECEIPT
 msgid "Times the cat fell for string"
 msgstr "El gato picó con el hilo"
+
+#. story.gd RECEIPT
+msgid "Metal things thrown"
+msgstr "Metal lanzado"
+
+#. story.gd RECEIPT
+msgid "Notes played"
+msgstr "Notas tocadas"
+
+#. story.gd RECEIPT
+msgid "Flights with popcorn"
+msgstr "Vuelos con palomitas"
+
+#. story.gd RECEIPT
+msgid "Times the hamster was full"
+msgstr "Hámster lleno"
+
+#. story.gd RECEIPT
+msgid "Cracks in its ball"
+msgstr "Grietas en su bola"
+
+#. story.gd RECEIPT
+msgid "Rolled together, in avocados"
+msgstr "Rodado juntos, en aguacates"
+
+#. story.gd RECEIPT
+msgid "Vases bowled over"
+msgstr "Jarrones derribados"
+
+#. story.gd RECEIPT
+msgid "Seeds passed"
+msgstr "Huesos pasados"
+
+#. story.gd RECEIPT
+msgid "Times Dustin found an obstacle"
+msgstr "Obstáculos que encontró Dustin"
+
+#. story.gd RECEIPT
+msgid "Small things he ate"
+msgstr "Cositas que se comió"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -1053,6 +2157,38 @@ msgstr "EL ENCANTADOR DE GATOS"
 #. story.gd TITLES
 msgid "One bit of string, one cat."
 msgstr "Un hilo, un gato."
+
+#. story.gd TITLES
+msgid "THE MAIN ATTRACTION"
+msgstr "LA ATRACCIÓN PRINCIPAL"
+
+#. story.gd TITLES
+msgid "Everything came to him. Mostly fast."
+msgstr "Todo venía hacia él. Casi siempre rápido."
+
+#. story.gd TITLES
+msgid "THE COOK"
+msgstr "EL COCINERO"
+
+#. story.gd TITLES
+msgid "Nobody left the table hungry."
+msgstr "Nadie se levantó de la mesa con hambre."
+
+#. story.gd TITLES
+msgid "THE BOWLING BALL"
+msgstr "LA BOLA DE BOLOS"
+
+#. story.gd TITLES
+msgid "Never once touched the brakes."
+msgstr "No tocó el freno ni una vez."
+
+#. story.gd TITLES
+msgid "THE GOOD PASS"
+msgstr "EL BUEN PASE"
+
+#. story.gd TITLES
+msgid "There is always somebody to throw to."
+msgstr "Siempre hay alguien a quien lanzar."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -1234,13 +2370,129 @@ msgstr "SIN DEVOLUCIÓN"
 msgid "The Kitchen. You only find this one if you lose."
 msgstr "La cocina. Esta solo la encuentras si pierdes."
 
+#. sticker.gd toy, top of the sticker, short!
+msgid "NOT A TOY"
+msgstr "NO ES UN JUGUETE"
+
+#. sticker.gd toy, bottom of the sticker, short!
+msgid "AGES 3 AND UP"
+msgstr "DESDE 3 AÑOS"
+
+#. sticker.gd toy, hint
+msgid "The Kid's Room. Under a word he knows very well."
+msgstr "El cuarto del niño. Debajo de una palabra que conoce muy bien."
+
+#. sticker.gd song, top of the sticker, short!
+msgid "NUMBER ONE HIT"
+msgstr "NÚMERO UNO"
+
+#. sticker.gd song, bottom of the sticker, short!
+msgid "SING ALONG"
+msgstr "CANTA TÚ TAMBIÉN"
+
+#. sticker.gd song, hint
+msgid "The Kid's Room. Four keys, and everybody in this house knows them."
+msgstr "El cuarto del niño. Cuatro teclas, y en esta casa todos se las saben."
+
+#. sticker.gd space, top of the sticker, short!
+msgid "READY FOR LAUNCH"
+msgstr "LISTO PARA DESPEGAR"
+
+#. sticker.gd space, bottom of the sticker, short!
+msgid "ONE WAY"
+msgstr "SOLO IDA"
+
+#. sticker.gd space, hint
+msgid "The Kid's Room. Somewhere between the planets."
+msgstr "El cuarto del niño. En algún lugar entre los planetas."
+
+#. sticker.gd corn, top of the sticker, short!
+msgid "FRESHLY POPPED"
+msgstr "RECIÉN ESTALLADO"
+
+#. sticker.gd corn, bottom of the sticker, short!
+msgid "MAY BE HOT"
+msgstr "PUEDE QUEMAR"
+
+#. sticker.gd corn, hint
+msgid "The Kid's Room. At the bottom of the bag. It is always at the bottom."
+msgstr "El cuarto del niño. En el fondo de la bolsa. Siempre está en el fondo."
+
+#. sticker.gd sock, top of the sticker, short!
+msgid "ONE OF A PAIR"
+msgstr "UNO DE DOS"
+
+#. sticker.gd sock, bottom of the sticker, short!
+msgid "STILL LOOKING"
+msgstr "SIGUE BUSCANDO"
+
+#. sticker.gd sock, hint
+msgid "The Kid's Room. Where every second sock goes."
+msgstr "El cuarto del niño. Adonde va uno de cada dos calcetines."
+
+#. sticker.gd strike, bottom of the sticker, short!
+msgid "SIX IN ONE GO"
+msgstr "LOS SEIS DE UNA VEZ"
+
+#. sticker.gd strike, hint
+msgid "The Other Half. There are six of them, and one of you."
+msgstr "La otra mitad. Ellos son seis, y tú, uno."
+
+#. sticker.gd bath, top of the sticker, short!
+msgid "WATERPROOF"
+msgstr "IMPERMEABLE"
+
+#. sticker.gd bath, bottom of the sticker, short!
+msgid "WASH BEFORE USE"
+msgstr "LAVAR ANTES DE USAR"
+
+#. sticker.gd bath, hint
+msgid "The Other Half. High above the smallest seat in the house."
+msgstr "La otra mitad. Muy por encima del asiento más pequeño de la casa."
+
+#. sticker.gd duck, top of the sticker, short!
+msgid "UNSINKABLE"
+msgstr "INSUMERGIBLE"
+
+#. sticker.gd duck, bottom of the sticker, short!
+msgid "DO NOT EAT"
+msgstr "NO COMER"
+
+#. sticker.gd duck, hint
+msgid "The Other Half. In the corner where the soap goes when nobody looks."
+msgstr "La otra mitad. En el rincón adonde va el jabón cuando nadie mira."
+
+#. sticker.gd mail, top of the sticker, short!
+msgid "RETURN TO SENDER"
+msgstr "AL REMITENTE"
+
+#. sticker.gd mail, bottom of the sticker, short!
+msgid "NO SUCH FRUIT"
+msgstr "FRUTA DESCONOCIDA"
+
+#. sticker.gd mail, hint
+msgid "The Other Half. Somebody should open the mail."
+msgstr "La otra mitad. Alguien debería abrir el correo."
+
+#. sticker.gd dust, top of the sticker, short!
+msgid "ALLERGY FREE"
+msgstr "SIN ALÉRGENOS"
+
+#. sticker.gd dust, bottom of the sticker, short!
+msgid "MAY CONTAIN DUST"
+msgstr "PUEDE CONTENER POLVO"
+
+#. sticker.gd dust, hint
+msgid "The Other Half. You only find this one if he finds you first."
+msgstr "La otra mitad. Esta solo la encuentras si él te encuentra antes."
+
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"
 msgstr "CADUCIDAD: NO"
 
 #. sticker.gd over, hint
-msgid "Finish both chapters in overripe mode."
-msgstr "Termina los dos capítulos en modo pasado."
+msgid "Finish the Fridge and the Kitchen in overripe mode."
+msgstr "Termina la nevera y la cocina en modo pasado."
 
 #. menu_ui.gd
 msgid "Continue"
@@ -1303,6 +2555,10 @@ msgid "Start over"
 msgstr "Empezar de nuevo"
 
 #. menu_ui.gd
+msgid "Write a note"
+msgstr "Escribir una nota"
+
+#. menu_ui.gd
 msgid "Main menu"
 msgstr "Menú principal"
 
@@ -1351,24 +2607,32 @@ msgid "Time to read"
 msgstr "Tiempo de lectura"
 
 #. menu_ui.gd
-msgid "Tips"
-msgstr "Consejos"
-
-#. menu_ui.gd
 msgid "Camera"
 msgstr "Cámara"
 
 #. menu_ui.gd
-msgid "Look upside down"
-msgstr "Invertir la vista"
+msgid "Graphics"
+msgstr "Gráficos"
 
 #. menu_ui.gd
 msgid "Full screen"
 msgstr "Pantalla completa"
 
 #. menu_ui.gd
-msgid "Graphics"
-msgstr "Gráficos"
+msgid "Tips"
+msgstr "Consejos"
+
+#. menu_ui.gd
+msgid "Look upside down"
+msgstr "Invertir la vista"
+
+#. menu_ui.gd
+msgid "Notes for the maker"
+msgstr "Notas para el autor"
+
+#. menu_ui.gd
+msgid "Show my notes"
+msgstr "Ver mis notas"
 
 #. menu_ui.gd
 msgid "Camera follows him"
@@ -1377,6 +2641,14 @@ msgstr "La cámara lo sigue"
 #. menu_ui.gd
 msgid "Restart from here"
 msgstr "Reiniciar desde aquí"
+
+#. menu_ui.gd
+msgid "Test version"
+msgstr "Versión de prueba"
+
+#. menu_ui.gd
+msgid "write a note"
+msgstr "escribir una nota"
 
 #. menu_ui.gd
 msgid "write a name"
@@ -1411,20 +2683,20 @@ msgid "High"
 msgstr "Alto"
 
 #. menu_ui.gd
-msgid "Bottom"
-msgstr "Abajo"
-
-#. menu_ui.gd
-msgid "Corner"
-msgstr "Esquina"
-
-#. menu_ui.gd
 msgid "Behind him"
 msgstr "Detrás de él"
 
 #. menu_ui.gd
 msgid "Through his eyes"
 msgstr "A través de sus ojos"
+
+#. menu_ui.gd
+msgid "Bottom"
+msgstr "Abajo"
+
+#. menu_ui.gd
+msgid "Corner"
+msgstr "Esquina"
 
 #. menu_ui.gd
 msgid "Off"
@@ -1445,6 +2717,10 @@ msgstr "aquí"
 #. receipt.gd
 msgid "so far"
 msgstr "en total"
+
+#. house_chapter.gd
+msgid "Hug"
+msgstr "Abrazo"
 
 #. controls.gd, list of keys
 msgid "Walk forward"
@@ -1533,6 +2809,14 @@ msgstr "Arco: volar allí"
 #. hud.gd list of keys
 msgid "Bow: pull it here"
 msgstr "Arco: traerlo aquí"
+
+#. hud.gd list of keys
+msgid "Magnet: pull, throw"
+msgstr "Imán: atrae, lanza"
+
+#. hud.gd list of keys
+msgid "Seed or magnet"
+msgstr "Hueso o imán"
 
 #. hud.gd list of keys
 msgid "Pause"

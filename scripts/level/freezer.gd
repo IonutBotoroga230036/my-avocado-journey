@@ -20,7 +20,7 @@ const POPSICLE := Vector3(14.6, 60.0, -4.6)
 const DIAL := Vector3(18.0, 65.8, 1.2)
 const PEAS := Vector3(-3.0, 67.2, -4.9)
 const CHILL := 1.5  ## seconds of lying still
-const PEA_LAYER := 0b100000
+const PEA_LAYER := 0b1000000  ## only the peas and the ball that kicks them. He must never be on it, or that ball kicks him.
 
 const ICE := 1
 const ICE2 := 2
@@ -44,6 +44,7 @@ var _breath := 0.0
 var _drips: GPUParticles3D
 var _glow: OmniLight3D
 var _stick: MeshInstance3D
+var joke: Array[Label3D] = []  ## the question and the answer on it
 var polite := false  ## somebody is talking, so standing still is fine
 var _still := 0.0
 var _patience := 7.0  ## how long he can stand still
@@ -211,7 +212,7 @@ func _place_popsicle() -> void:
 	_stick.rotation = Vector3(-0.16, 0.0, 0.07)
 	_stick.visible = false
 	popsicle.add_child(_stick)
-	for i in 2:
+	for i in 2:  # you tilt your head to the left to read it: the question first, and the answer below it
 		var words := Label3D.new()
 		words.text = tr(Story.JOKE[i])
 		words.font = Ui.bold()
@@ -221,9 +222,11 @@ func _place_popsicle() -> void:
 		words.width = 760
 		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		words.modulate = Color("6b3f22")
-		words.position = Vector3(0.09 - i * 0.2, -0.05, 0.09)
+		words.position = Vector3(-0.1 + i * 0.2, -0.05, 0.09)
 		words.rotation.z = PI * 0.5
+		words.visible = i == 0
 		_stick.add_child(words)
+		joke.append(words)
 	var body := StaticBody3D.new()
 	body.name = "Body"
 	body.collision_layer = 1
@@ -507,6 +510,7 @@ func finish_thaw() -> void:
 		plug.queue_free()
 	_drips.emitting = false
 	show_popsicle(2)
+	joke[1].visible = true
 	knob.rotation.z = deg_to_rad(104.0)
 	var ground := _level.shelf_board(6)
 	if ground:

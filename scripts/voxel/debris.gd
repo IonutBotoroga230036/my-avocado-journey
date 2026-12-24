@@ -6,6 +6,7 @@ const MAX := 2400
 const GRAVITY := 22.0
 
 ## Inside of the room, set by the level so cubes bounce off the walls.
+var floors := Callable()  ## a house with more than one: how high is it under this place?
 var bounds := AABB(Vector3(-14, 0, -11), Vector3(28, 40, 22))
 
 var _mm: MultiMesh
@@ -37,7 +38,7 @@ func _ready() -> void:
 	_mm.use_colors = true
 	_mm.mesh = box
 	_mm.instance_count = MAX
-	_mm.custom_aabb = AABB(Vector3(-40, -5, -40), Vector3(80, 100, 80))
+	_mm.custom_aabb = AABB(Vector3(-220, -70, -620), Vector3(440, 220, 900))  # the whole house, and what is hidden far away from it
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = _mm
 	mi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -110,8 +111,9 @@ func _process(delta: float) -> void:
 		var p := _pos[i] + v * delta
 		var half := s * 0.5
 		var rest := false
-		if p.y < half + lo.y and p.y > lo.y - 1.5:
-			p.y = half + lo.y
+		var ground: float = floors.call(p) if floors.is_valid() else lo.y
+		if p.y < half + ground and p.y > ground - 1.5:
+			p.y = half + ground
 			if v.y < -2.5:
 				v = Vector3(v.x * 0.6, v.y * -0.36, v.z * 0.6)
 				_spin[i] *= 0.6

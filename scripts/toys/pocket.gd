@@ -7,12 +7,16 @@ extends Toy
 ## not take the seed along, so every power means leaving it behind.
 
 signal changed(what: PocketItem)
+@warning_ignore("unused_signal")
+signal popped  ## the kernel in his belly went off
 
 const REACH := 2.7
 
 var inside: PocketItem
 var nearest: Node3D  ## what the swap key would put in right now: something for the pocket, or the seed
 var fire: Flames
+var last: PocketItem  ## what he had in there before, if it is something that comes back
+var goals: Array[Node3D] = []  ## whoever aims close to one of these hits it
 
 var _holder: Node3D  ## moves with his belly
 var _shown: MeshInstance3D
@@ -72,10 +76,19 @@ func swap() -> void:
 		if inside:
 			_spit_out(hero.facing() * 3.0 + Vector3.UP * 4.0)
 			Sfx.play("cork", 0.5, 1.2)
+		elif is_instance_valid(last) and last.is_there():
+			last.come_back(self)
+			Sfx.play("call", 0.7, 1.3)
 		else:
 			Sfx.play("tink", 0.4, 0.8)
 		return
-	var next := nearest
+	take(nearest)
+
+
+## Whatever is in there comes out, and this goes in.
+func take(next: Node3D) -> void:
+	if next == inside:
+		return
 	var way := next.global_position - hero.global_position
 	way.y = 0.0
 	way = way.normalized() * 2.4 + Vector3.UP * 4.5
@@ -95,6 +108,8 @@ func swap() -> void:
 
 func put_in(what: PocketItem) -> void:
 	inside = what
+	if what.returns:
+		last = what
 	inside.go_in(self)
 	hero.model.panic = false  # he left it there himself
 	hero.model.squash(0.3)
@@ -131,6 +146,17 @@ func swell(by: float) -> void:
 
 func buttons(delta: float, wish: Vector3, on_floor: bool) -> bool:
 	return inside != null and inside.buttons(delta, wish, on_floor)
+
+
+func better_aim(aim: Vector3) -> Vector3:
+	var eye := hero.camera_rig.camera
+	for g in goals:
+		if is_instance_valid(g):
+			var to := g.global_position - eye.global_position
+			var along := to.dot(-eye.global_basis.z)
+			if along > 1.0 and (to + eye.global_basis.z * along).length() < 0.7 + along * 0.05:
+				return g.global_position
+	return aim
 
 
 func eyes_aside() -> Vector3:

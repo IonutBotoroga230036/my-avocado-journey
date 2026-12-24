@@ -45,6 +45,14 @@ def popcorn():
 
 
 @model
+def popcorn_small():
+    """The same with half as many voxels in every direction, for when it is everywhere."""
+    m = Model(20, 18, 17); w = (252, 246, 226)
+    for x, y, z, r in ((14, 14, 16, 9), (26, 14, 18, 9), (20, 24, 16, 9.5), (12, 22, 20, 6.5), (29, 23, 14, 6.5), (20, 12, 25, 7), (19, 17, 8, 7)): m.ball(x / 2, y / 2, z / 2, r / 2, r * .46, r * .475, w)
+    m.speckle(w, (244, 226, 176), .07); m.ball(10, 3, 8, 2.3, 2.2, 2.2, (226, 160, 60)); return m
+
+
+@model
 def cube():
     m = Model(20, 20, 20); ice = (178, 222, 246); m.box(0, 0, 0, 20, 20, 20, ice); m.speckle(ice, (214, 240, 252), .3); m.bevel(); return m
 

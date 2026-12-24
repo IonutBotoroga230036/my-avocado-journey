@@ -46,6 +46,8 @@ enum Tool { SEED, BOW }
 @export var charge_time := 0.75
 @export_group("Freshness")
 @export var browning := 0.22  ## lost every second, just from being cut open
+const STAIRS := 0b100000  ## the layer of steps that only exist for him
+const MASK := 0b11 | STAIRS  ## what stops him: the room, things and those steps
 const OVERRIPE_BROWNING := 0.10  ## not more than this when nothing can bring it back
 @export var bite_every := 13.0  ## one missing chunk per this much freshness
 @export var lime_power := 26.0
@@ -73,6 +75,7 @@ var fast := 1.0  ## how fast he walks, 1 is normal
 var icy := false  ## wherever he walks, it is ice
 var fall_limit := 40.0  ## he never falls faster than this
 var arms_up := false  ## he holds on to something above him
+var rungs: Array[Node3D] = []  ## tacks in a wall that he can climb like a ladder, see pocket_magnet.gd
 
 var _dash_left := 0.0
 var _dash_wait := 0.0
@@ -106,7 +109,7 @@ var _arc: MeshInstance3D
 
 func _ready() -> void:
 	collision_layer = 0b100
-	collision_mask = 0b11
+	collision_mask = MASK
 	floor_max_angle = deg_to_rad(62.0)
 	floor_snap_length = 0.25
 	safe_margin = 0.02
@@ -525,7 +528,7 @@ func _land_slam() -> void:
 	velocity = Vector3.UP * 5.0
 	Stats.add("slams")
 	_feel_the_floor()
-	if _under == "jelly":  # nothing breaks, everything bounces
+	if _under in ["jelly", "mattress"]:  # nothing breaks, everything bounces
 		velocity = Vector3.UP * 21.0
 		_boing(1.6)
 		slammed.emit()
@@ -541,7 +544,7 @@ func _land_slam() -> void:
 
 ## Rugs, towels, slippers: nobody hears him there.
 func is_on_something_soft() -> bool:
-	return _under == "soft" or (seed_body.level != null and seed_body.level.is_soft(global_position))
+	return _under in ["soft", "mattress"] or (seed_body.level != null and seed_body.level.is_soft(global_position))
 
 
 ## Butter and ice slide, jelly bounces.
@@ -559,6 +562,10 @@ func _feel_the_floor() -> void:
 				_squeak = 0.8
 				b.wobble(0.8)
 				Sfx.play_at("squeak", b.global_position)
+	if _under == "mattress" and _slam == 0 and _fall < -8.0:  # from high enough a bed is a trampoline
+		velocity.y = minf(-_fall * 0.86, 17.5)
+		_jumps = 1
+		_boing(0.7)
 	if _under == "jelly" and _slam == 0:
 		velocity.y = maxf(11.5, minf(-_fall * 0.95, 19.0))
 		_jumps = 1
@@ -576,23 +583,42 @@ func _boing(strength: float) -> void:
 
 ## Walks over anything lower than his knees.
 func _step_up(dir: Vector3) -> void:
-	var over := global_position + dir * 0.5
-	var stand := _top_at(over + Vector3.UP * 0.62, over + Vector3.UP * 0.04, dir)
-	if stand != Vector3.INF:
-		global_position.y = stand.y
-		global_position += dir * 0.06
+	for ahead: float in [0.5, 0.72]:  # the second one for two small steps right behind each other
+		var over := global_position + dir * ahead
+		var stand := _top_at(over + Vector3.UP * 0.62, over + Vector3.UP * 0.04, dir)
+		if stand != Vector3.INF:
+			global_position.y = stand.y
+			global_position += dir * 0.06
+			return
 
 
 ## Grabs the edge in front of him if there is one within reach and room to stand on it.
 func try_climb(dir: Vector3) -> bool:
 	if dir.length() < 0.5 or not can.climb:
 		return false
+	var rung := _rung_above(dir)
+	if rung != Vector3.INF:
+		return climb_to(rung, dir)
 	for ahead: float in [0.6, 0.85]:
 		var over := global_position + dir * ahead
 		var stand := _top_at(over + Vector3.UP * (arm_reach + 0.1), over + Vector3.UP * 0.35, dir)
 		if stand != Vector3.INF:
 			return climb_to(stand, dir)
 	return false
+
+
+## The highest tack his arms can reach.
+func _rung_above(dir: Vector3) -> Vector3:
+	var best := Vector3.INF
+	for b in rungs:
+		var stand := b.global_position + b.global_basis.z * 0.5 + Vector3.UP * 0.03
+		var to := stand - global_position
+		var flat := Vector3(to.x, 0, to.z)
+		if to.y < 0.4 or to.y > arm_reach + 0.1 or flat.length() > 1.5 or (flat.length() > 0.5 and flat.normalized().dot(dir) < 0.1):
+			continue
+		if (best == Vector3.INF or stand.y > best.y) and _has_room(stand):
+			best = stand
+	return best
 
 
 ## The closest place to stand above a point on a wall. INF when there is none.
@@ -624,17 +650,25 @@ func _top_at(from: Vector3, to: Vector3, dir: Vector3) -> Vector3:
 	if b and b.anchor == VoxelBody.Anchor.LOOSE and b.mass < 1.5:
 		return Vector3.INF  # too small to hold him
 	var stand: Vector3 = top.position + dir * 0.12
+	return stand + Vector3.UP * 0.03 if _has_room(stand) else Vector3.INF
+
+
+## Nothing where his body and his head would be. Tacks do not count.
+func _has_room(stand: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
 	var head := PhysicsShapeQueryParameters3D.new()
 	var ball := SphereShape3D.new()
 	ball.radius = 0.3
 	head.shape = ball
 	head.collision_mask = collision_mask
 	head.exclude = [get_rid()]
+	for r in rungs:
+		head.exclude += [(r as CollisionObject3D).get_rid(), (r.get_parent() as CollisionObject3D).get_rid()]
 	for up: float in [0.42, 1.25]:
 		head.transform.origin = stand + Vector3.UP * up
 		if not space.intersect_shape(head, 1).is_empty():
-			return Vector3.INF
-	return stand + Vector3.UP * 0.03
+			return false
+	return true
 
 
 func climb_to(stand: Vector3, dir: Vector3) -> bool:
@@ -737,12 +771,12 @@ func _look_after_seed(delta: float) -> void:
 	var middle := global_position + Vector3.UP * 0.8
 	var gap := seed_body.global_position.distance_to(middle)
 	if seed_body.can_be_caught() and not (toy and toy.fills_belly()):
-		if gap < 1.15:
+		if gap < (1.6 if seed_body.is_coming() else 1.15):
 			_catch_seed()
 			return
 		if gap < 3.0 and seed_body.since_thrown > 0.6 and seed_body.wants_home:
 			seed_body.apply_central_force((middle - seed_body.global_position).normalized() * 34.0)
-	if can.call and Input.is_action_pressed("call") and (seed_body.is_loose() or seed_body.is_frozen()) and seed_body.since_thrown > 0.4 and velocity.length() < 3.0:
+	if can.call and Input.is_action_pressed("call") and (seed_body.is_loose() or seed_body.is_frozen()) and seed_body.since_thrown > 0.4 and velocity.length() < 3.0 and not seed_body.is_coming():
 		call_progress = minf(call_progress + delta / 0.8, 1.0)
 		if call_progress >= 1.0:
 			call_progress = 0.0

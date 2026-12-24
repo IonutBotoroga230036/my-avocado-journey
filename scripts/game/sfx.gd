@@ -5,14 +5,18 @@ extends Node
 signal heard(what: String, at: Vector3, volume: float)  ## someone in this kitchen has very good ears. INF: wherever the avocado is
 
 const DIR := "res://assets/audio/"
-const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow"]
+const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow", "robot"]
 const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore", "yawn"]  ## these follow the cat slider
 const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "pop", "door", "knife", "hum", "crinkle", "mumble", "power", "slide", "print", "register", "throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
 	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small", "fridge_hum", "squeak", "beep", "yawn", "tick", "birds", "rip", "whoosh",
 	"peas", "splash", "power_down", "cork", "sticker", "heel", "slipper", "toaster", "blast", "fire", "caw", "flap", "squish", "rolling", "ding", "spring",
-	"music_sneak", "music_home", "music_fridge", "music_cat", "music_ice"]
+	"plop", "skid", "clang", "shing", "wobble", "toy_note", "sizzle", "tock", "sniff", "nom", "hamster", "squeal", "grumble", "spit", "inhale", "crack", "engine", "wind_up", "school",
+	"music_sneak", "music_home", "music_fridge", "music_cat", "music_ice", "music_room", "music_hamster", "reunion",
+	"vacuum", "boot", "good_night", "powder", "gulp", "strike", "music_two", "music_vacuum"]
+const IN_TUNE := ["toy_note"]  ## everything else is a bit different every time
 
 var _streams := {}
+var _loops := {}
 var _near: Array[AudioStreamPlayer3D] = []
 var _flat: Array[AudioStreamPlayer] = []
 var _last := {}
@@ -57,12 +61,16 @@ func _ready() -> void:
 	Save.apply()
 
 
+## A copy that goes round and round. The original must never loop: play() uses it, and then nothing
+## would ever stop it again.
 func _looping(n: String) -> AudioStreamWAV:
-	var s: AudioStreamWAV = _streams[n][0]
-	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	s.loop_begin = 0
-	s.loop_end = int(s.get_length() * s.mix_rate)
-	return s
+	if not _loops.has(n):
+		var s: AudioStreamWAV = (_streams[n][0] as AudioStreamWAV).duplicate()
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_begin = 0
+		s.loop_end = int(s.get_length() * s.mix_rate)
+		_loops[n] = s
+	return _loops[n]
 
 
 func _looper(n: String, bus: String) -> AudioStreamPlayer:
@@ -97,7 +105,7 @@ func play_at(n: String, at: Vector3, volume := 1.0, pitch := 1.0) -> void:
 			p.bus = "Cat" if n in CAT else "Effects"
 			p.global_position = at
 			p.volume_db = linear_to_db(clampf(volume, 0.05, 1.5))
-			p.pitch_scale = pitch * randf_range(0.93, 1.07)
+			p.pitch_scale = pitch * (1.0 if n in IN_TUNE else randf_range(0.93, 1.07))
 			p.play()
 			return
 
@@ -166,6 +174,16 @@ func music(on: bool) -> void:
 		_fade = create_tween()
 		_fade.tween_property(_music, "volume_db", -40.0, 1.2)
 		_fade.tween_callback(_music.stop)
+
+
+## Everything stops, except the music. For moments when nothing of the last scene should be left.
+func quiet() -> void:
+	purr(false)
+	reel(false)
+	for p in _near:
+		p.stop()
+	for p in _flat:
+		p.stop()
 
 
 func purr(on: bool) -> void:

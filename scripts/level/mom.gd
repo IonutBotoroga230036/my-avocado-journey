@@ -26,10 +26,13 @@ const GRIP := Vector3(0, -1.6, 0.55)  ## from the wrist to the thing in her hand
 ## What she wears. Every outfit recolours these: jumper, its pattern, trousers, their pattern, shoes, soles.
 const CLOTHES := {
 	"jumper": [Color8(232, 176, 72), Color8(212, 152, 54), Color8(72, 98, 142), Color8(60, 82, 124), Color8(126, 78, 52), Color8(240, 236, 226)],
-	"pyjamas": [Color8(150, 196, 214), Color8(232, 242, 246), Color8(150, 196, 214), Color8(170, 210, 226), Color8(236, 150, 168), Color8(250, 236, 240)]}
+	"pyjamas": [Color8(150, 196, 214), Color8(232, 242, 246), Color8(150, 196, 214), Color8(170, 210, 226), Color8(236, 150, 168), Color8(250, 236, 240)],
+	"school": [Color8(250, 208, 84), Color8(238, 186, 56), Color8(82, 118, 172), Color8(68, 100, 152), Color8(212, 66, 56), Color8(248, 246, 240)]}
 
 @export var outfit := "jumper"
 
+var size := 1.0  ## Mom is 1. Everybody else in this family is smaller
+var shoulders := SHOULDER.x
 var pace := 0.0  ## how fast she walks, in units per second
 var look_at_point := Vector3.INF
 var watch: Node3D  ## her eyes stay on this, wherever it goes
@@ -40,6 +43,7 @@ var eyes_open := 1.0
 var brows := 0.0  ## up is surprised, down is thinking
 var crouch := 0.0  ## 0 stands, 1 squats down
 var lean := 0.0  ## bends forward
+var most_turn := Vector2(1.1, 0.85)  ## how far the head goes along when she looks to the side, and down. The eyes do the rest
 ## For each hand: 0 = it hangs, 1 = it is exactly at `hand_at`, and whatever is in `grip` with it.
 var reach: Array[float] = [0.0, 0.0]
 var hand_at: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
@@ -71,6 +75,7 @@ var _blink := 1.5
 var _amount := 0.0
 var _note := 0.0
 var _turn := Vector2.ZERO
+var _eyes := Vector2.ZERO  ## what is left for them to do
 var _foot := 0
 
 
@@ -95,7 +100,7 @@ func _ready() -> void:
 		_mesh(shin, "foot", BODY, Vector3(6, SHIN / BODY + 5.0, 8))
 		_thighs.append(thigh)
 		_shins.append(shin)
-		var upper := _node(_waist, Vector3(s * SHOULDER.x, SHOULDER.y, SHOULDER.z))
+		var upper := _node(_waist, Vector3(s * shoulders, SHOULDER.y, SHOULDER.z))
 		_mesh(upper, "upper_arm", BODY, Vector3(6.5, 28, 6.5))
 		var lower := _node(upper, Vector3(0, -UPPER, 0))
 		_mesh(lower, "forearm", BODY, Vector3(6, 27, 6))
@@ -112,6 +117,11 @@ func _ready() -> void:
 	step(0.0)
 
 
+## Where a piece of the body is kept.
+func _file(what: String) -> String:
+	return DIR % what
+
+
 func _node(parent: Node3D, at: Vector3) -> Node3D:
 	var n := Node3D.new()
 	n.position = at
@@ -120,8 +130,8 @@ func _node(parent: Node3D, at: Vector3) -> Node3D:
 
 
 ## `middle` is the point of the model, in voxels, that sits on the node.
-func _mesh(parent: Node3D, part: String, size: float, middle: Vector3, mirrored := false) -> MeshInstance3D:
-	var g := VoxelGrid.load_vox(DIR % part)
+func _mesh(parent: Node3D, part: String, big: float, middle: Vector3, mirrored := false) -> MeshInstance3D:
+	var g := VoxelGrid.load_vox(_file(part))
 	if mirrored:
 		var flipped := g.duplicate_grid()
 		for z in g.nz:
@@ -133,9 +143,9 @@ func _mesh(parent: Node3D, part: String, size: float, middle: Vector3, mirrored 
 	var mi := MeshInstance3D.new()
 	mi.material_override = VoxelBody.MATERIAL
 	mi.set_meta("grid", g)
-	mi.set_meta("size", size)
+	mi.set_meta("size", big)
 	mi.set_meta("middle", middle)
-	mi.mesh = VoxelMesher.whole_mesh(g, size, -middle * size)
+	mi.mesh = VoxelMesher.whole_mesh(g, big, -middle * big)
 	parent.add_child(mi)
 	return mi
 
@@ -154,7 +164,7 @@ func _build_face() -> void:
 		_mesh(b, "brow", HEAD, Vector3(3.5, 1, 0)).scale.x = s
 		_brows.append(b)
 	for m: String in ["mouth_smile", "mouth_flat", "mouth_open", "mouth_hum"]:
-		var g := VoxelGrid.load_vox(DIR % m)
+		var g := VoxelGrid.load_vox(_file(m))
 		var n := _node(head, Vector3(0, 5.8, 10.9) * HEAD)
 		n.rotation.x = 0.16
 		_mesh(n, m, HEAD, Vector3(g.nx * 0.5, g.ny * 0.5, 0))
@@ -183,8 +193,8 @@ func dress(what: String) -> void:
 					changed = true
 					break
 		if changed:
-			var size: float = mi.get_meta("size")
-			mi.mesh = VoxelMesher.whole_mesh(g, size, -(mi.get_meta("middle") as Vector3) * size, pal)
+			var big: float = mi.get_meta("size")
+			mi.mesh = VoxelMesher.whole_mesh(g, big, -(mi.get_meta("middle") as Vector3) * big, pal)
 
 
 ## "flat", "hold" or "fist".
@@ -201,8 +211,8 @@ func palm_place(side: int) -> Vector3:
 ## Call every frame.
 func step(delta: float) -> void:
 	_time += delta
-	_amount = move_toward(_amount, clampf(pace / 9.0, 0.0, 1.0), delta * 2.5)
-	_phase += pace * delta * STRIDE
+	_amount = move_toward(_amount, clampf(pace / 9.0 / size, 0.0, 1.0), delta * 2.5)
+	_phase += pace * delta * STRIDE / size
 	var foot := int(floorf(_phase / PI + 0.5))
 	if foot != _foot:
 		_foot = foot
@@ -230,8 +240,10 @@ func _move_head(delta: float) -> void:
 		look_at_point = watch.global_position
 	if look_at_point != Vector3.INF:
 		var to := _neck.global_basis.orthonormalized().inverse() * (look_at_point - head.global_position - global_basis.y * 1.6)
-		want.x = clampf(atan2(to.x, to.z), -1.1, 1.1)
-		want.y = clampf(-atan2(to.y, Vector2(to.x, to.z).length()), -0.7, 0.85)
+		want = Vector2(atan2(to.x, to.z), -atan2(to.y, Vector2(to.x, to.z).length()))
+	var all := want
+	want = Vector2(clampf(want.x, -most_turn.x, most_turn.x), clampf(want.y, -0.7, most_turn.y))
+	_eyes = _eyes.lerp((all - want).limit_length(0.6), 1.0 - exp(-7.0 * delta)) if delta > 0.0 else (all - want).limit_length(0.6)
 	_turn = _turn.lerp(want, 1.0 - exp(-5.0 * delta)) if delta > 0.0 else want
 	_neck.rotation = Vector3(_turn.y * 0.35, _turn.x * 0.35, 0)
 	head.rotation = Vector3(_turn.y * 0.65 + sin(_time * 1.1) * 0.012, _turn.x * 0.65, sin(_time * 0.7) * 0.02 + (sin(_time * 3.0) * 0.05 if humming else 0.0))
@@ -245,8 +257,8 @@ func _move_face(delta: float) -> void:
 	for i in 2:
 		_lids[i].visible = open < 0.95
 		_lids[i].scale.y = maxf(1.0 - open, 0.05)
-		_pupils[i].position.x = clampf(_turn.x * 1.4, -1.2, 1.2) * HEAD
-		_pupils[i].position.y = (3.6 + clampf(-_turn.y * 1.6, -1.0, 1.0)) * HEAD
+		_pupils[i].position.x = clampf(_turn.x * 1.4 + _eyes.x * 2.0, -1.2, 1.2) * HEAD
+		_pupils[i].position.y = (3.6 + clampf(-_turn.y * 1.6 - _eyes.y * 2.0, -1.0, 1.0)) * HEAD
 		_brows[i].position.y = (BROW + brows * 1.6) * HEAD
 		_brows[i].rotation.z = (-0.16 if i == 0 else 0.16) * minf(brows, 0.0) * -1.0
 	var now := mouth
@@ -270,29 +282,30 @@ func _move_arm(side: int) -> void:
 	var from := _uppers[side].global_position
 	var body := global_basis.orthonormalized()
 	var swing := sin(_phase + side * PI + PI) * 1.9 * _amount
-	var hang := from + body * Vector3(s * 0.28, -UPPER - LOWER + 0.35, 0.5 + swing)
+	var hang := from + body * Vector3(s * 0.28, -UPPER - LOWER + 0.35, 0.5 + swing) * size
 	var on := smoothstep(0.0, 1.0, reach[side])
 	var palm_way := (body * Vector3(-s, 0, 0.15)).slerp((body * palm[side]).normalized(), on) if on > 0.0 else body * Vector3(-s, 0, 0.15)
 	var hand := Basis.IDENTITY
 	var to := hang.lerp(hand_at[side], on)
 	if fingers[side] != Vector3.ZERO:  # the hand turns in the wrist
 		hand = _hanging(body * fingers[side], body * palm[side])
-		to = hang.lerp(hand_at[side] - hand * GRIP, on)
+		to = hang.lerp(hand_at[side] - hand * GRIP * size, on)
 	var way := from.direction_to(to)
 	if fingers[side] == Vector3.ZERO:  # hand_at is where the palm goes, so the wrist stops a bit before that
-		to -= way * PALM * on
-	var gap := clampf(from.distance_to(to), 0.6, (UPPER + LOWER) * 0.995)
+		to -= way * PALM * size * on
+	var gap := clampf(from.distance_to(to) / size, 0.6, (UPPER + LOWER) * 0.995)
 	var bend := acos(clampf((UPPER * UPPER + gap * gap - LOWER * LOWER) / (2.0 * UPPER * gap), -1.0, 1.0))
 	var pole := (body * elbow[side]).slide(way).normalized()
 	if pole.length() < 0.5:
 		pole = body * Vector3.BACK
-	var elbow_at := from + (way * cos(bend) + pole * sin(bend)) * UPPER
-	_uppers[side].global_basis = _hanging(from.direction_to(elbow_at), body.z)
-	var wrist := from + way * gap
-	_lowers[side].global_basis = _hanging(elbow_at.direction_to(wrist), palm_way)
+	var elbow_at := from + (way * cos(bend) + pole * sin(bend)) * UPPER * size
+	var big := Vector3.ONE * size
+	_uppers[side].global_basis = _hanging(from.direction_to(elbow_at), body.z).scaled(big)
+	var wrist := from + way * gap * size
+	_lowers[side].global_basis = _hanging(elbow_at.direction_to(wrist), palm_way).scaled(big)
 	_hands[side].rotation = Vector3.ZERO
 	if fingers[side] != Vector3.ZERO:
-		_hands[side].global_basis = _lowers[side].global_basis.orthonormalized().slerp(hand, on)
+		_hands[side].global_basis = _lowers[side].global_basis.orthonormalized().slerp(hand, on).scaled(big)
 
 
 ## Down points along `way`, the front as well as it can towards `front`.

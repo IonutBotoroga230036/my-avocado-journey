@@ -200,7 +200,7 @@ voxel_size = 0.15
 heavy = true
 
 [node name="CatBowl" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -35.6, 0, 17.6)
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -36.2, 0, 15.0)
 script = ExtResource("2")
 model = "res://assets/props/fine/cat_bowl.vox"
 voxel_size = 0.15
@@ -208,7 +208,7 @@ anchor = 3
 sound = "glass"
 
 [node name="CatWater" type="Node3D" parent="."]
-transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -35.4, 0, 22.2)
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -31.4, 0, 16.6)
 script = ExtResource("2")
 model = "res://assets/props/fine/cat_bowl.vox"
 voxel_size = 0.13
@@ -216,12 +216,28 @@ anchor = 3
 sound = "glass"
 
 [node name="FoodBag" type="Node3D" parent="."]
-transform = Transform3D(0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, 0.34202, -36.6, 0, 27.4)
+transform = Transform3D(0.10453, 0, 0.99452, 0, 1, 0, -0.99452, 0, 0.10453, -36.8, 0, -14.4)
 script = ExtResource("2")
 model = "res://assets/props/fine/food_bag.vox"
 voxel_size = 0.14
 anchor = 3
 sound = "paper"
+
+[node name="HallDoor" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39.7, 11.85, 24.4)
+script = ExtResource("2")
+model = "res://assets/props/room/door_hall.vox"
+voxel_size = 0.15
+anchor = 2
+toughness = 60.0
+
+[node name="HallDoorFrame" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39.0, 12.6, 24.4)
+script = ExtResource("2")
+model = "res://assets/props/room/door_frame.vox"
+voxel_size = 0.15
+anchor = 2
+toughness = 60.0
 
 [node name="Portrait" type="Node3D" parent="."]
 transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39, 17.4, 8.0)
@@ -252,23 +268,15 @@ model = "res://assets/props/fine/photo_cat.vox"
 voxel_size = 0.15
 anchor = 2
 
-[node name="CorkBoard" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39, 17.0, 22.0)
-script = ExtResource("2")
-model = "res://assets/props/fine/cork_board.vox"
-voxel_size = 0.15
-anchor = 2
-sound = "paper"
-
 [node name="BoxBig" type="Node3D" parent="."]
-transform = Transform3D(0.98769, 0, 0.15643, 0, 1, 0, -0.15643, 0, 0.98769, -29.4, 0, 27.0)
+transform = Transform3D(0.98769, 0, 0.15643, 0, 1, 0, -0.15643, 0, 0.98769, -26.8, 0, 27.4)
 script = ExtResource("2")
 model = "res://assets/props/fine/box_big.vox"
 voxel_size = 0.15
 sound = "paper"
 
 [node name="BoxMid" type="Node3D" parent="."]
-transform = Transform3D(0.95106, 0, -0.30902, 0, 1, 0, 0.30902, 0, 0.95106, -29.2, 5.4, 27.2)
+transform = Transform3D(0.95106, 0, -0.30902, 0, 1, 0, 0.30902, 0, 0.95106, -26.6, 5.4, 27.6)
 script = ExtResource("2")
 model = "res://assets/props/fine/box_mid.vox"
 voxel_size = 0.15
@@ -277,7 +285,7 @@ sound = "paper"
 loot = "lime"
 
 [node name="BoxOpen" type="Node3D" parent="."]
-transform = Transform3D(0.97815, 0, -0.20791, 0, 1, 0, 0.20791, 0, 0.97815, -21.4, 0, 27.4)
+transform = Transform3D(0.97815, 0, -0.20791, 0, 1, 0, 0.20791, 0, 0.97815, -19.4, 0, 27.6)
 script = ExtResource("2")
 model = "res://assets/props/fine/box_open.vox"
 voxel_size = 0.15
@@ -286,7 +294,7 @@ sound = "paper"
 loot = "lime"
 
 [node name="BagA" type="Node3D" parent="."]
-transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -24.4, 0, 21.4)
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -22.8, 0, 21.8)
 script = ExtResource("2")
 model = "res://assets/props/fine/paper_bag.vox"
 voxel_size = 0.13
@@ -295,7 +303,7 @@ sound = "paper"
 loot = "lime"
 
 [node name="CanFloorA" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -28.4, 0, 20.6)
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -26.6, 0, 21.4)
 script = ExtResource("2")
 model = "res://assets/props/fine/can_red.vox"
 voxel_size = 0.12
@@ -303,7 +311,7 @@ anchor = 3
 sound = "metal"
 
 [node name="CanFloorB" type="Node3D" parent="."]
-transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, -17.0, 0, 26.0)
+transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, -15.6, 0, 25.0)
 script = ExtResource("2")
 model = "res://assets/props/fine/can_blue.vox"
 voxel_size = 0.12
@@ -398,6 +406,14 @@ model = "res://assets/props/fine/back_door.vox"
 voxel_size = 0.15
 anchor = 2
 
+[node name="MomList" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 24.0, 9.0, 31.5)
+script = ExtResource("2")
+model = "res://assets/props/room/mom_list.vox"
+voxel_size = 0.1
+anchor = 2
+sound = "paper"
+
 [node name="Doormat" type="Node3D" parent="."]
 transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 12.6, 0, 27.6)
 script = ExtResource("2")
@@ -476,12 +492,20 @@ anchor = 2
 sound = "paper"
 
 [node name="KeyRack" type="Node3D" parent="."]
-transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 39, 15.6, 26.6)
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 39, 20.4, 28.2)
 script = ExtResource("2")
 model = "res://assets/props/fine/key_rack.vox"
 voxel_size = 0.15
 anchor = 2
 sound = "metal"
+
+[node name="CorkBoard" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 39, 15.6, 24.2)
+script = ExtResource("2")
+model = "res://assets/props/fine/cork_board.vox"
+voxel_size = 0.15
+anchor = 2
+sound = "paper"
 
 [node name="HerbA" type="Node3D" parent="."]
 transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 37.5, 12.6, 6.0)
@@ -700,6 +724,14 @@ transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 12.0, 9.0, -2.8)
 script = ExtResource("2")
 model = "res://assets/props/fine/cake_dome.vox"
 voxel_size = 0.1
+anchor = 3
+sound = "glass"
+
+[node name="GuacBowl" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 16.1, 9.0, -3.5)
+script = ExtResource("2")
+model = "res://assets/props/film/bowl_empty.vox"
+voxel_size = 0.072
 anchor = 3
 sound = "glass"
 

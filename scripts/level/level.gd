@@ -12,6 +12,7 @@ const CAT_HEIGHT := 4.6
 var bodies: Array[VoxelBody] = []
 var bounds := AABB(Vector3(-10, 0, -10), Vector3(20, 10, 20))  ## the space inside the walls
 var walk := AStarGrid2D.new()
+var fat := 1.15  ## half the width of who walks here
 
 var _walk_dirty := false
 var _walk_wait := 0.0
@@ -26,6 +27,28 @@ func floor_at(_at: Vector3) -> float:
 ## ...and below this.
 func ceiling_at(_at: Vector3) -> float:
 	return bounds.end.y
+
+
+## The camera may stand almost anywhere, walls are invisible from behind. Only round rooms need more care.
+func keep_camera(at: Vector3, _from: Vector3) -> Vector3:
+	return at
+
+
+## True where there are other rooms behind the walls. Then the camera comes closer instead of
+## standing in one of them, and only slowly moves away again.
+func pulls_camera() -> bool:
+	return false
+
+
+## Is this somewhere between the walls?
+func has_inside(at: Vector3) -> bool:
+	return bounds.grow(0.6).has_point(at)
+
+
+## The nearest place that is.
+func back_inside(at: Vector3) -> Vector3:
+	var inside := bounds.grow(-2.0)
+	return at.clamp(inside.position, inside.end)
 
 
 ## True where steps make no sound.
@@ -68,6 +91,32 @@ func _add_room_part(made: Array, at: Vector3, side: int, polish := {}, voxel := 
 	b.setup(made[0], voxel, VoxelBody.Anchor.ROOM)
 	b.position = at
 	return add_body(b, parent)
+
+
+## A wall is one solid box for whoever runs into it. This makes openings in it, `holes` as in
+## HouseWalls.wall(): along the wall, and up.
+func _open_up(b: VoxelBody, holes: Array[Rect2i]) -> void:
+	var across := b.grid.nx > b.grid.nz
+	var long := b.grid.nx if across else b.grid.nz
+	var pieces: Array[Rect2i] = []
+	var from := 0
+	for h in holes:
+		pieces.append(Rect2i(from, 0, h.position.x - from, b.grid.ny))
+		if h.position.y > 0:
+			pieces.append(Rect2i(h.position.x, 0, h.size.x, h.position.y))
+		pieces.append(Rect2i(h.position.x, h.end.y, h.size.x, b.grid.ny - h.end.y))
+		from = h.end.x
+	pieces.append(Rect2i(from, 0, long - from, b.grid.ny))
+	var shapes: Array[Shape3D] = []
+	var places: Array[Transform3D] = []
+	for p in pieces:
+		if p.size.x <= 0 or p.size.y <= 0:
+			continue
+		var box := BoxShape3D.new()
+		box.size = (Vector3(p.size.x, p.size.y, 3) if across else Vector3(3, p.size.y, p.size.x)) * b.voxel
+		shapes.append(box)
+		places.append(Transform3D(Basis.IDENTITY, b.origin + (Vector3(p.position.x, p.position.y, 0) if across else Vector3(0, p.position.y, p.position.x)) * b.voxel + box.size * 0.5))
+	b._set_shapes(shapes, places)
 
 
 func _add_blocker(at: Vector3, size: Vector3) -> void:
@@ -118,6 +167,7 @@ func finish_building() -> void:
 	for b in bodies:
 		b.finish_job()
 	Debris.bounds = AABB(bounds.position, bounds.size + Vector3.UP * 40.0)
+	Debris.floors = Callable()
 
 
 func living_bodies() -> Array[VoxelBody]:
@@ -164,7 +214,6 @@ func _physics_process(delta: float) -> void:
 
 
 func refresh_walk_map() -> void:
-	const FAT := 1.15  # half the width of a cat
 	walk.fill_solid_region(walk.region, false)
 	for b in living_bodies():
 		if b.anchor != VoxelBody.Anchor.FLOOR:
@@ -174,8 +223,8 @@ func refresh_walk_map() -> void:
 			var box := b.global_transform * AABB(lo, Vector3(b.boxes[i + 3], b.boxes[i + 4], b.boxes[i + 5]) * b.voxel)
 			if box.end.y < 0.8 or box.position.y > CAT_HEIGHT:
 				continue
-			for z in range(ceili(box.position.z - FAT), floori(box.end.z + FAT) + 1):
-				for x in range(ceili(box.position.x - FAT), floori(box.end.x + FAT) + 1):
+			for z in range(ceili(box.position.z - fat), floori(box.end.z + fat) + 1):
+				for x in range(ceili(box.position.x - fat), floori(box.end.x + fat) + 1):
 					if walk.is_in_boundsv(Vector2i(x, z)):
 						walk.set_point_solid(Vector2i(x, z), true)
 

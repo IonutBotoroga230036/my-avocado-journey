@@ -5,6 +5,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform float edge : hint_range(0.0, 1.0) = 0.13;
 uniform float brown : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 dust : source_color = vec4(1.0, 1.0, 1.0, 0.0); // what he rolled through, and how much of it sticks to him
 uniform float near_cut = 0.0; // he looks through his own eyes: nothing closer than this
 instance uniform float flash : hint_range(0.0, 1.0) = 0.0;
 
@@ -20,6 +21,7 @@ void fragment() {
 	float b = smoothstep(UV2.x - 0.10, UV2.x + 0.10, brown * 1.1) * step(0.001, brown);
 	vec3 rotten = c * mix(vec3(0.75, 0.55, 0.5), vec3(0.50, 0.27, 0.11), flesh);
 	c = mix(c, rotten, b * 0.92);
+	c = mix(c, dust.rgb, step(fract(UV2.x * 7.31), dust.a) * 0.9);
 	c *= 1.0 - edge * line;
 	ALBEDO = mix(c, vec3(1.0), flash);
 	ROUGHNESS = 0.7;

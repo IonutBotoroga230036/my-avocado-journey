@@ -119,7 +119,7 @@ func take_away() -> void:
 	hero.camera_rig.distance = _far
 	hero.camera_rig.height = _high
 	hero.collision_layer = 0b100
-	hero.collision_mask = 0b11
+	hero.collision_mask = Avocado.MASK
 	hero.model.rotation = Vector3(0, hero._facing, 0)
 	super()
 

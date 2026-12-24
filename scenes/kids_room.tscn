@@ -1,0 +1,617 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/kids_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/voxel/voxel_prop.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/kids_room_light.tscn" id="3"]
+
+[node name="KidsRoom" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Light" parent="." instance=ExtResource("3")]
+
+[node name="Dollhouse" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -34.6, 0, 12.5)
+script = ExtResource("2")
+model = "res://assets/props/room/dollhouse.vox"
+voxel_size = 0.075
+toughness = 1.6
+
+[node name="DollBed" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -36.3, 3.84, 16.2)
+script = ExtResource("2")
+model = "res://assets/props/room/doll_bed.vox"
+voxel_size = 0.06
+
+[node name="DollTub" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -35.9, 3.84, 8.9)
+script = ExtResource("2")
+model = "res://assets/props/room/doll_tub.vox"
+voxel_size = 0.06
+sound = "glass"
+
+[node name="DollTable" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -34.6, 0.4, 15.3)
+script = ExtResource("2")
+model = "res://assets/props/room/doll_table.vox"
+voxel_size = 0.06
+
+[node name="DollPlate" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -34.6, 1.48, 15.3)
+script = ExtResource("2")
+model = "res://assets/props/room/doll_plate.vox"
+voxel_size = 0.06
+anchor = 3
+sound = "glass"
+
+[node name="DollChairA" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -34.6, 0.4, 16.9)
+script = ExtResource("2")
+model = "res://assets/props/room/doll_chair.vox"
+voxel_size = 0.06
+anchor = 3
+
+[node name="DollStove" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -36.4, 0.4, 9.2)
+script = ExtResource("2")
+model = "res://assets/props/room/doll_stove.vox"
+voxel_size = 0.06
+sound = "metal"
+
+[node name="Door" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39.5, 11.85, -18.9)
+script = ExtResource("2")
+model = "res://assets/props/room/door_room.vox"
+voxel_size = 0.15
+anchor = 2
+toughness = 1.2
+
+[node name="DoorFrame" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39.0, 12.6, -18.9)
+script = ExtResource("2")
+model = "res://assets/props/room/door_frame.vox"
+voxel_size = 0.15
+anchor = 2
+toughness = 2.0
+
+[node name="PosterProject" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -39.0, 19.0, 3.6)
+script = ExtResource("2")
+model = "res://assets/props/room/poster_project.vox"
+voxel_size = 0.12
+anchor = 2
+sound = "paper"
+
+[node name="ToyChest" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -32.2, 0, 28.2)
+script = ExtResource("2")
+model = "res://assets/props/room/toy_chest.vox"
+voxel_size = 0.15
+heavy = true
+
+[node name="Ball" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -26.0, 0, -9.0)
+script = ExtResource("2")
+model = "res://assets/props/room/ball_big.vox"
+voxel_size = 0.085
+anchor = 3
+sound = "paper"
+
+[node name="PosterMoon" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -24.6, 14.6, 31.5)
+script = ExtResource("2")
+model = "res://assets/props/room/poster_moon.vox"
+voxel_size = 0.12
+anchor = 2
+sound = "paper"
+
+[node name="Bed" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -4.0, 0, 25.5)
+script = ExtResource("2")
+model = "res://assets/props/room/bed.vox"
+voxel_size = 0.15
+toughness = 1.3
+heavy = true
+
+[node name="Blanket" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -6.25, 0.55, 24.7)
+script = ExtResource("2")
+model = "res://assets/props/room/blanket.vox"
+voxel_size = 0.15
+toughness = 1.2
+sound = "paper"
+
+[node name="Pillow" type="Node3D" parent="."]
+transform = Transform3D(0.99863, 0, 0.05234, 0, 1, 0, -0.05234, 0, 0.99863, 5.3, 5.75, 25.6)
+script = ExtResource("2")
+model = "res://assets/props/room/pillow.vox"
+voxel_size = 0.15
+sound = "paper"
+
+[node name="Puppy" type="Node3D" parent="."]
+transform = Transform3D(-0.90631, 0, -0.42262, 0, 1, 0, 0.42262, 0, -0.90631, 0.6, 6.03, 24.0)
+script = ExtResource("2")
+model = "res://assets/props/room/puppy.vox"
+voxel_size = 0.055
+toughness = 60.0
+sound = "paper"
+
+[node name="BedBooks" type="Node3D" parent="."]
+transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, -10.6, 0, 16.6)
+script = ExtResource("2")
+model = "res://assets/props/fine/books.vox"
+voxel_size = 0.15
+sound = "paper"
+
+[node name="Chair" type="Node3D" parent="."]
+transform = Transform3D(-0.10453, 0, 0.99452, 0, 1, 0, -0.99452, 0, -0.10453, -22.6, 0, 26.2)
+script = ExtResource("2")
+model = "res://assets/props/fine/chair.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="Nightstand" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 13.4, 0, 27.9)
+script = ExtResource("2")
+model = "res://assets/props/room/nightstand.vox"
+voxel_size = 0.15
+toughness = 1.2
+
+[node name="TackTin" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 12.0, 6.6, 26.8)
+script = ExtResource("2")
+model = "res://assets/props/room/tack_tin.vox"
+voxel_size = 0.07
+
+[node name="AlarmClock" type="Node3D" parent="."]
+transform = Transform3D(-0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, -0.98481, 15.2, 6.6, 29.2)
+script = ExtResource("2")
+model = "res://assets/props/fine/egg_timer.vox"
+voxel_size = 0.1
+anchor = 3
+sound = "metal"
+
+[node name="ShelfLong" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -1.0, 18.0, 31.5)
+script = ExtResource("2")
+model = "res://assets/props/room/shelf_long.vox"
+voxel_size = 0.15
+anchor = 2
+toughness = 1.6
+
+[node name="Rocket" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -11.4, 19.05, 29.3)
+script = ExtResource("2")
+model = "res://assets/props/room/rocket.vox"
+voxel_size = 0.06
+toughness = 1.4
+sound = "metal"
+
+[node name="Astronaut" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -6.4, 19.05, 29.2)
+script = ExtResource("2")
+model = "res://assets/props/room/astronaut.vox"
+voxel_size = 0.06
+toughness = 60.0
+sound = "paper"
+
+[node name="ShelfBooks" type="Node3D" parent="."]
+transform = Transform3D(0.10453, 0, 0.99452, 0, 1, 0, -0.99452, 0, 0.10453, -1.6, 19.05, 29.4)
+script = ExtResource("2")
+model = "res://assets/props/fine/books.vox"
+voxel_size = 0.11
+anchor = 3
+sound = "paper"
+
+[node name="Shoe" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 7.4, 19.05, 29.2)
+script = ExtResource("2")
+model = "res://assets/props/room/shoe.vox"
+voxel_size = 0.066
+toughness = 0.8
+sound = "glass"
+
+[node name="Bookshelf" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 28.5, 0, 28.3)
+script = ExtResource("2")
+model = "res://assets/props/room/bookshelf.vox"
+voxel_size = 0.15
+toughness = 1.4
+heavy = true
+
+[node name="Lunchbox" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 23.0, 20.1, 28.0)
+script = ExtResource("2")
+model = "res://assets/props/room/lunchbox.vox"
+voxel_size = 0.1
+toughness = 2.0
+sound = "metal"
+
+[node name="BooksOnTop" type="Node3D" parent="."]
+transform = Transform3D(-0.08716, 0, 0.99619, 0, 1, 0, -0.99619, 0, -0.08716, 29.6, 20.1, 28.6)
+script = ExtResource("2")
+model = "res://assets/props/fine/books.vox"
+voxel_size = 0.12
+anchor = 3
+sound = "paper"
+
+[node name="ToyPiano" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -23.6, 0, 20.4)
+script = ExtResource("2")
+model = "res://assets/props/room/toy_piano.vox"
+voxel_size = 0.12
+toughness = 1.6
+
+[node name="Sill" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 39.0, 12.225, 2.0)
+script = ExtResource("2")
+model = "res://assets/props/room/sill_deep.vox"
+voxel_size = 0.15
+anchor = 2
+toughness = 2.4
+sound = "stone"
+
+[node name="Radiator" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 38.1, 0, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/radiator.vox"
+voxel_size = 0.15
+toughness = 2.0
+sound = "metal"
+
+[node name="CurtainNorth" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 38.95, 18.6, -15.8)
+script = ExtResource("2")
+model = "res://assets/props/room/curtain_stars.vox"
+voxel_size = 0.16
+anchor = 2
+sound = "paper"
+
+[node name="CurtainSouth" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 38.95, 18.6, 20.2)
+script = ExtResource("2")
+model = "res://assets/props/room/curtain_stars.vox"
+voxel_size = 0.16
+anchor = 2
+sound = "paper"
+
+[node name="CurtainRod" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 39.0, 25.4, 2.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/curtain_rod.vox"
+voxel_size = 0.15
+anchor = 2
+
+[node name="SillPlant" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 37.2, 12.6, -11.4)
+script = ExtResource("2")
+model = "res://assets/props/fine/herb_b.vox"
+voxel_size = 0.13
+anchor = 3
+sound = "plant"
+
+[node name="SillPlantB" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, 36.9, 12.6, 11.2)
+script = ExtResource("2")
+model = "res://assets/props/room/cactus_dead.vox"
+voxel_size = 0.11
+anchor = 3
+sound = "plant"
+
+[node name="Desk" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 26.5, 0, -25.8)
+script = ExtResource("2")
+model = "res://assets/props/room/desk.vox"
+voxel_size = 0.15
+toughness = 1.3
+heavy = true
+
+[node name="DeskLamp" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 34.4, 9.0, -27.6)
+script = ExtResource("2")
+model = "res://assets/props/room/desk_lamp.vox"
+voxel_size = 0.085
+sound = "metal"
+
+[node name="Notebook" type="Node3D" parent="."]
+transform = Transform3D(0.99452, 0, -0.10453, 0, 1, 0, 0.10453, 0, 0.99452, 25.6, 9.0, -24.4)
+script = ExtResource("2")
+model = "res://assets/props/room/notebook.vox"
+voxel_size = 0.1
+sound = "paper"
+
+[node name="Globe" type="Node3D" parent="."]
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, 17.8, 9.0, -23.6)
+script = ExtResource("2")
+model = "res://assets/props/room/globe.vox"
+voxel_size = 0.13
+anchor = 3
+
+[node name="PencilCup" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 30.4, 9.0, -28.8)
+script = ExtResource("2")
+model = "res://assets/props/room/pencil_cup.vox"
+voxel_size = 0.085
+anchor = 3
+sound = "metal"
+
+[node name="Scissors" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 31.6, 9.0, -23.0)
+script = ExtResource("2")
+model = "res://assets/props/room/scissors.vox"
+voxel_size = 0.075
+anchor = 3
+sound = "metal"
+
+[node name="DeskBooks" type="Node3D" parent="."]
+transform = Transform3D(-0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, -0.17365, 19.4, 9.0, -28.6)
+script = ExtResource("2")
+model = "res://assets/props/fine/books.vox"
+voxel_size = 0.12
+anchor = 3
+sound = "paper"
+
+[node name="PinBoard" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 24.4, 19.6, -31.5)
+script = ExtResource("2")
+model = "res://assets/props/room/pin_board.vox"
+voxel_size = 0.14
+anchor = 2
+sound = "paper"
+
+[node name="DrawingHamster" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 11.8, 15.6, -31.5)
+script = ExtResource("2")
+model = "res://assets/props/room/drawing_hamster.vox"
+voxel_size = 0.12
+anchor = 2
+sound = "paper"
+
+[node name="Dresser" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -1.0, 0, -26.8)
+script = ExtResource("2")
+model = "res://assets/props/room/dresser.vox"
+voxel_size = 0.15
+toughness = 1.3
+heavy = true
+
+[node name="CageTray" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.4, 8.1, -27.0)
+script = ExtResource("2")
+model = "res://assets/props/room/cage_tray.vox"
+voxel_size = 0.12
+toughness = 2.4
+sound = "glass"
+
+[node name="CageBars" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.4, 9.6, -27.0)
+script = ExtResource("2")
+model = "res://assets/props/room/cage_bars.vox"
+voxel_size = 0.12
+toughness = 2.6
+sound = "metal"
+
+[node name="CageHouse" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.6, 9.299999999999999, -28.2)
+script = ExtResource("2")
+model = "res://assets/props/room/cage_house.vox"
+voxel_size = 0.1
+
+[node name="MoonLamp" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 6.9, 8.1, -29.0)
+script = ExtResource("2")
+model = "res://assets/props/room/moon_lamp.vox"
+voxel_size = 0.085
+sound = "glass"
+
+[node name="Wardrobe" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -26.0, 0, -28.35)
+script = ExtResource("2")
+model = "res://assets/props/room/wardrobe.vox"
+voxel_size = 0.15
+toughness = 1.4
+heavy = true
+
+[node name="Laundry" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -14.6, 0, -28.7)
+script = ExtResource("2")
+model = "res://assets/props/fine/laundry_basket.vox"
+voxel_size = 0.11
+sound = "paper"
+surface = "soft"
+
+[node name="Suitcase" type="Node3D" parent="."]
+transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, -31.0, 24.0, -29.2)
+script = ExtResource("2")
+model = "res://assets/props/room/suitcase.vox"
+voxel_size = 0.09
+anchor = 3
+
+[node name="BlockA" type="Node3D" parent="."]
+transform = Transform3D(0.99756, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.99756, -19.0, 0, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_a.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="BlockV" type="Node3D" parent="."]
+transform = Transform3D(0.99452, 0, -0.10453, 0, 1, 0, 0.10453, 0, 0.99452, -19.0, 2.1, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_v.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="BlockO" type="Node3D" parent="."]
+transform = Transform3D(0.99863, 0, 0.05234, 0, 1, 0, -0.05234, 0, 0.99863, -19.0, 4.2, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_o.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="BlockC" type="Node3D" parent="."]
+transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, -19.1, 6.3, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_c.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="BlockA2" type="Node3D" parent="."]
+transform = Transform3D(0.99756, 0, -0.06976, 0, 1, 0, 0.06976, 0, 0.99756, -19.0, 8.4, 3.1)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_a.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="BlockD" type="Node3D" parent="."]
+transform = Transform3D(0.99452, 0, 0.10453, 0, 1, 0, -0.10453, 0, 0.99452, -19.0, 10.5, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_d.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="BlockO2" type="Node3D" parent="."]
+transform = Transform3D(0.99863, 0, -0.05234, 0, 1, 0, 0.05234, 0, 0.99863, -19.0, 12.6, 3.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/block_o.vox"
+voxel_size = 0.15
+anchor = 3
+
+[node name="Pin1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 20.0, 0.15, 2.0)
+script = ExtResource("2")
+model = "res://assets/props/toys/pin.vox"
+voxel_size = 0.07
+anchor = 3
+
+[node name="Pin2" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 22.2, 0.15, 0.6)
+script = ExtResource("2")
+model = "res://assets/props/toys/pin.vox"
+voxel_size = 0.07
+anchor = 3
+
+[node name="Pin3" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 22.2, 0.15, 3.4)
+script = ExtResource("2")
+model = "res://assets/props/toys/pin.vox"
+voxel_size = 0.07
+anchor = 3
+
+[node name="Pin4" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 24.4, 0.15, -0.8)
+script = ExtResource("2")
+model = "res://assets/props/toys/pin.vox"
+voxel_size = 0.07
+anchor = 3
+
+[node name="Pin5" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 24.4, 0.15, 2.0)
+script = ExtResource("2")
+model = "res://assets/props/toys/pin.vox"
+voxel_size = 0.07
+anchor = 3
+
+[node name="Pin6" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 24.4, 0.15, 4.8)
+script = ExtResource("2")
+model = "res://assets/props/toys/pin.vox"
+voxel_size = 0.07
+anchor = 3
+
+[node name="CarRed" type="Node3D" parent="."]
+transform = Transform3D(-0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, -0.17365, -24.6, 0, 9.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/toy_car.vox"
+voxel_size = 0.085
+anchor = 3
+sound = "metal"
+
+[node name="CarB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 12.0, 0.15, -7.8)
+script = ExtResource("2")
+model = "res://assets/props/fine/toy_car.vox"
+voxel_size = 0.08
+anchor = 3
+sound = "metal"
+
+[node name="CarC" type="Node3D" parent="."]
+transform = Transform3D(-0.0349, 0, 0.99939, 0, 1, 0, -0.99939, 0, -0.0349, -1.9, 0.15, 3.6)
+script = ExtResource("2")
+model = "res://assets/props/fine/toy_car.vox"
+voxel_size = 0.08
+anchor = 3
+sound = "metal"
+
+[node name="CarD" type="Node3D" parent="."]
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, 31.0, 0, -8.6)
+script = ExtResource("2")
+model = "res://assets/props/fine/toy_car.vox"
+voxel_size = 0.08
+anchor = 3
+sound = "metal"
+
+[node name="LensBooks" type="Node3D" parent="."]
+transform = Transform3D(-0.0349, 0, 0.99939, 0, 1, 0, -0.99939, 0, -0.0349, 8.6, 0.15, -3.6)
+script = ExtResource("2")
+model = "res://assets/props/fine/books.vox"
+voxel_size = 0.13
+toughness = 60.0
+sound = "paper"
+
+[node name="Magnifier" type="Node3D" parent="."]
+transform = Transform3D(0.46947, 0, -0.88295, 0, 1, 0, 0.88295, 0, 0.46947, 9.0, 0.15, -2.2)
+script = ExtResource("2")
+model = "res://assets/props/room/magnifier.vox"
+voxel_size = 0.08
+toughness = 60.0
+sound = "metal"
+
+[node name="CrayonRed" type="Node3D" parent="."]
+transform = Transform3D(0.91355, 0, 0.40674, 0, 1, 0, -0.40674, 0, 0.91355, -10.4, 0, -9.8)
+script = ExtResource("2")
+model = "res://assets/props/room/crayon_red.vox"
+voxel_size = 0.09
+anchor = 3
+
+[node name="CrayonBlue" type="Node3D" parent="."]
+transform = Transform3D(0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, 0.34202, 30.6, 0, 14.0)
+script = ExtResource("2")
+model = "res://assets/props/room/crayon_blue.vox"
+voxel_size = 0.09
+anchor = 3
+
+[node name="CrayonGreen" type="Node3D" parent="."]
+transform = Transform3D(0.97815, 0, -0.20791, 0, 1, 0, 0.20791, 0, 0.97815, 16.0, 0, 16.4)
+script = ExtResource("2")
+model = "res://assets/props/room/crayon_green.vox"
+voxel_size = 0.09
+anchor = 3
+
+[node name="CrayonYellow" type="Node3D" parent="."]
+transform = Transform3D(0.76604, 0, -0.64279, 0, 1, 0, 0.64279, 0, 0.76604, -14.6, 0, 11.4)
+script = ExtResource("2")
+model = "res://assets/props/room/crayon_yellow.vox"
+voxel_size = 0.09
+anchor = 3
+
+[node name="KernelBag" type="Node3D" parent="."]
+transform = Transform3D(-0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, -0.86603, 14.4, 0.15, 8.4)
+script = ExtResource("2")
+model = "res://assets/props/room/kernel_bag.vox"
+voxel_size = 0.09
+sound = "paper"
+
+[node name="Slippers" type="Node3D" parent="."]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, 12.6, 0, 20.4)
+script = ExtResource("2")
+model = "res://assets/props/fine/slippers.vox"
+voxel_size = 0.11
+anchor = 3
+sound = "paper"
+surface = "soft"
+
+[node name="Mobile" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 9.0, 28.05, 0.0)
+script = ExtResource("2")
+model = "res://assets/props/room/mobile.vox"
+voxel_size = 0.12
+anchor = 1

@@ -8,6 +8,7 @@ sys.argv = [sys.argv[0]] + (sys.argv[1:] or ["../assets/props/hats"])
 import build_kitchen_props as K
 from build_kitchen_props import Model, RED, RED2, YELLOW, YELLOW2, BLUE, BLUE2, LEAF, LEAF2, LEAF3, WHITE, PAPER, BLACK, DARK, STEEL, STEEL2, STEEL3, PINK, PINK2, CREAM, OAK2, OAK3
 
+ORANGE_ = (238, 140, 52)
 GOLD, GOLD2 = (244, 196, 70), (214, 160, 44)
 HATS = {}
 def hat(f): HATS[f.__name__] = f; return f
@@ -72,6 +73,65 @@ def ears():
     for s in (-1, 1):
         cx = 11.5 + s * 6.6; h = m.Y - 6.4; m.where((np.abs(m.X - cx) < 4.2 - h * .5) & (h > 0) & (h < 8.4) & (np.abs(m.Z - 4.5) < 2), (52, 50, 62)); m.where((np.abs(m.X - cx) < 2.4 - h * .42) & (h > .6) & (h < 6) & (m.Z > 5.2) & (m.Z < 7), PINK)
     return m
+@hat
+def block():
+    """For ages 3 and up. He is one day old."""
+    m = Model(17, 16, 17); m.box(1, 0, 1, 16, 15, 16, (240, 214, 164)); e = lambda q, w: (q < 1 + w) | (q > 16 - w)
+    for A, B in ((m.X, m.Y + 1), (m.Z, m.Y + 1), (m.X, m.Z)): m.paint(e(A, 1.8) & (e(B, 1.8)), RED)
+    for A, D in ((m.X, m.Z), (m.Z, m.X)):
+        face = (D < 2) | (D > 15); m.paint(face & (e(A, 1.8) | (m.Y < 1.8) | (m.Y > 13.2)), RED)
+        q = np.abs(A - 8.5); m.paint(face & (m.Y > 3) & (m.Y < 12) & (np.abs(q - (12 - m.Y) * .42) < 1.05), BLUE); m.paint(face & (m.Y > 5.6) & (m.Y < 7.4) & (q < 2.6), BLUE)
+    top = m.Y > 14; m.paint(top & (e(m.X, 1.8) | e(m.Z, 1.8)), RED); m.paint(top & (np.hypot(m.X - 8.5, m.Z - 8.5) < 3.4), YELLOW); return m
+@hat
+def headphones():
+    m = Model(27, 14, 11); r = np.hypot((m.X - 13.5) / 11, (m.Y - 3) / 10); m.where((r < 1) & (r > .83) & (m.Y > 3) & (np.abs(m.Z - 5.5) < 2), DARK); m.where((r <= .83) & (r > .73) & (m.Y > 6) & (np.abs(m.Z - 5.5) < 1.6), RED2)
+    for s in (-1, 1):
+        cx = 13.5 + s * 10; c = np.hypot(m.Y - 4.6, m.Z - 5.5); m.where((c < 4.6) & (np.abs(m.X - cx) < 2.2), RED); m.where((c < 2.8) & (np.abs(m.X - cx - s * 2.2) < 1), YELLOW); m.where((c < 4.2) & (np.abs(m.X - cx + s * 2.2) < 1), DARK)
+    return m
+@hat
+def sock():
+    """One of a pair. The other one is still looking."""
+    m = Model(25, 27, 15); r = np.hypot(m.X - 9.5, m.Z - 7.5); m.where((r < 7) & (r > 5) & (m.Y < 13), WHITE); m.where((r < 7.6) & (r > 5) & (m.Y < 4), RED)
+    m.ball(10, 14.5, 7.5, 6.6, 5.6, 6.4, WHITE); m.ball(14, 18, 7.5, 5.4, 4.6, 5, WHITE); m.ball(18.4, 16.4, 7.5, 4.6, 4.4, 4.6, WHITE); m.ball(20.4, 12.6, 7.5, 3.9, 4.6, 4, WHITE); a = m.Y + m.X * .7
+    m.paint((m.Y > 4) & (m.X < 19) & (np.sin(a * .95) > .35), BLUE); m.paint((m.X > 17.6) & (m.Y < 13.4), RED); m.paint((m.X < 7.4) & (m.Y > 13) & (m.Y < 18), RED); return m
+@hat
+def rocket():
+    m = Model(21, 31, 21); h = np.clip((m.Y - 4) / 24, 0, 1); r = np.hypot(m.X - 10.5, m.Z - 10.5); wide = 5.4 * np.sin(np.pi * (.30 + .70 * h)) ** .75
+    m.where((r < wide) & (m.Y > 4) & (m.Y < 28), (244, 244, 248)); m.paint(m.Y > 21, RED); m.paint((m.Y > 7) & (m.Y < 9), RED)
+    for i in range(3):
+        t = i * 2.094 + .52; along = (m.X - 10.5) * np.cos(t) + (m.Z - 10.5) * np.sin(t); across = np.abs(-(m.X - 10.5) * np.sin(t) + (m.Z - 10.5) * np.cos(t)); m.where((across < 1) & (along > 2) & (along < 9.4 - np.abs(m.Y - 4) * .55) & (m.Y < 13), RED2)
+    m.where((np.hypot(m.X - 10.5, m.Y - 16) < 2.6) & (m.Z > 10) & (r < wide + .8), BLUE); m.where((r < 2.6) & (m.Y > 2) & (m.Y <= 4), DARK); m.where((r < 2.2 - (2 - m.Y) * .5) & (m.Y <= 2), (255, 176, 60, 1)); return m
+@hat
+def popcorn():
+    m = Model(23, 19, 21); A, B = (255, 250, 236), (244, 228, 188)
+    for x, y, z, q in ((11.5, 6, 10.5, 5.6), (6, 7, 8, 4.4), (17, 7, 9, 4.6), (9, 12, 13, 4.4), (14, 13, 9, 4.6), (12, 7, 16, 4), (8, 5, 14.6, 3.6), (15.6, 6, 14, 3.8), (11, 15.4, 9.6, 3.2)): m.ball(x, y, z, q, q * .92, q, A)
+    m.speckle(A, B, .16); m.paint((np.hypot(m.X - 11.5, m.Z - 10.5) < 3.4) & (m.Y < 3), YELLOW2); m.paint((m.Y > 9) & (m.Y < 11) & (np.hypot(m.X - 11, m.Z - 11) < 6), B); return m
+@hat
+def pin():
+    """All six, in one go."""
+    m = Model(13, 30, 13); r = np.interp(m.Y, [0, 2, 9, 16, 20, 24, 28, 30], [3.6, 4.6, 6.4, 4.2, 2.7, 3.7, 3.4, 1.6]); m.where(np.hypot(m.X - 6.5, m.Z - 6.5) < r, (252, 248, 240)); m.paint((m.Y > 16) & (m.Y < 18), RED); m.paint((m.Y > 19.4) & (m.Y < 21.4), RED); m.speckle((252, 248, 240), (238, 232, 220), .1); return m
+@hat
+def shower():
+    m = Model(25, 17, 25); C, D = (150, 206, 222), (246, 250, 252); dome(m, 12.5, 11.0, 14.5, C); a = np.arctan2(m.Z - 12.5, m.X - 12.5); m.paint(np.sin(a * 11) * np.sin(m.Y * 1.1) > .62, D); r = np.hypot(m.X - 12.5, m.Z - 12.5); m.where((r < 12.2 + .5 * np.sin(a * 12)) & (r > 9.4) & (m.Y < 3), D); m.paint((m.Y > 1) & (m.Y < 2) & (r > 9), (236, 146, 122)); return m
+@hat
+def ducky():
+    """A captain on a captain."""
+    m = Model(21, 20, 23); m.ball(10.5, 5.6, 10.5, 7.6, 5.8, 9.4, YELLOW); m.line((10.5, 7, 2.6), (10.5, 11.4, .8), 2.0, YELLOW); m.ball(10.5, 13.4, 15.6, 5.2, 5.4, 5.2, YELLOW); m.ball(10.5, 12.2, 20.6, 2.6, 1.4, 2.4, ORANGE_)
+    for x in (7.6, 13.4): m.ball(x, 15, 19.4, 1.0, 1.4, 1.0, BLACK)
+    for x in (3.4, 17.6): m.ball(x, 6.4, 9.6, 1.6, 2.8, 5, YELLOW2)
+    return m
+@hat
+def post():
+    """Not a letter. But he has been licked by a cat, so almost."""
+    m = Model(25, 18, 25); N, N2 = (44, 72, 128), (34, 56, 102); m.tube(12.5, 11.5, 9.4, 0, 8, N); m.tube(12.5, 11.5, 7.6, 0, 7, None); m.tube(12.5, 11.5, 11.0, 8, 12, N2, 10.0); m.paint((m.Y < 2), BLACK); m.where((m.Z > 17) & (m.Y < 2) & (np.hypot(m.X - 12.5, (m.Z - 15.5) * 1.05) < 9.4), BLACK)
+    m.box(8, 3, 20, 17, 9, 21, PAPER); m.line((8.5, 8.5, 21), (12.5, 5.5, 21), .6, (190, 184, 170)); m.line((16.5, 8.5, 21), (12.5, 5.5, 21), .6, (190, 184, 170)); m.box(11, 5, 21, 14, 7, 22, RED); return m
+@hat
+def fluff():
+    """It moved in by itself."""
+    m = Model(21, 24, 17); A, B = (164, 160, 156), (138, 134, 131); m.ball(10.5, 5.6, 8.5, 8.6, 6.0, 7.4, A)
+    for x, s in ((6.6, -1), (14.4, 1)): m.line((x, 9, 8.5), (x + s * 2.6, 21, 7.6), 2.0, A); m.line((x, 11, 9.8), (x + s * 2.3, 19, 9.2), .8, PINK)
+    for x in (7.6, 13.4): m.ball(x, 7, 15.2, 1.2, 1.6, 1.0, BLACK)
+    r = np.random.default_rng(3); m.speckle(A, B, .34); m.speckle(A, (190, 186, 182), .2); return m
 @hat
 def halo():
     m = Model(21, 15, 21); r = np.hypot(np.hypot(m.X - 10.5, m.Z - 10.5) - 8, m.Y - 13); m.where(r < 1.7, (255, 226, 120, 1)); return m

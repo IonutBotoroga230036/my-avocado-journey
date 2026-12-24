@@ -38,21 +38,22 @@ props = [
     # ------------------------------------------------ west wall: this side belongs to the cat
     ("CatBed", "cat_bed", (-32.0, 0, 8.0), 0, dict(sound="paper", surface="soft")),
     ("CatTree", "cat_tree", (-34.6, 0, -7.4), WEST, dict(heavy)),
-    ("CatBowl", "cat_bowl", (-35.6, 0, 17.6), 0, soft(0.15, "glass")),
-    ("CatWater", "cat_bowl", (-35.4, 0, 22.2), 40, soft(0.13, "glass")),
-    ("FoodBag", "food_bag", (-36.6, 0, 27.4), 70, soft(0.14, "paper")),
+    ("CatBowl", "cat_bowl", (-36.2, 0, 15.0), 0, soft(0.15, "glass")),
+    ("CatWater", "cat_bowl", (-31.4, 0, 16.6), 40, soft(0.13, "glass")),
+    ("FoodBag", "food_bag", (-36.8, 0, -14.4), 84, soft(0.14, "paper")),
+    ("HallDoor", "room/door_hall", (-39.7, 11.85, 24.4), WEST, wall(toughness=60.0)),  # to the living room and the rest of the house
+    ("HallDoorFrame", "room/door_frame", (-39.0, 12.6, 24.4), WEST, wall(toughness=60.0)),
     ("Portrait", "cat_portrait", (-39, 17.4, 8.0), WEST, wall()),
     ("NightLight", "night_light", (-39, 5.2, 0.6), WEST, wall("glass", voxel=0.12)),
     ("PhotoFamily", "photo_family", (-39, 21.6, -10.8), WEST, wall()),
     ("PhotoCat", "photo_cat", (-39, 21.0, -3.6), WEST, wall()),
-    ("CorkBoard", "cork_board", (-39, 17.0, 22.0), WEST, wall("paper")),
     # ------------------------------------------------ south wall: groceries, toys, the way out
-    ("BoxBig", "box_big", (-29.4, 0, 27.0), 9, dict(sound="paper")),
-    ("BoxMid", "box_mid", (-29.2, 5.4, 27.2), -18, dict(anchor=LOOSE, sound="paper", loot="lime")),
-    ("BoxOpen", "box_open", (-21.4, 0, 27.4), -12, dict(anchor=LOOSE, sound="paper", loot="lime")),
-    ("BagA", "paper_bag", (-24.4, 0, 21.4), 20, soft(0.13, "paper", loot="lime")),
-    ("CanFloorA", "can_red", (-28.4, 0, 20.6), 0, soft(0.12, "metal")),
-    ("CanFloorB", "can_blue", (-17.0, 0, 26.0), 30, soft(0.12, "metal")),
+    ("BoxBig", "box_big", (-26.8, 0, 27.4), 9, dict(sound="paper")),
+    ("BoxMid", "box_mid", (-26.6, 5.4, 27.6), -18, dict(anchor=LOOSE, sound="paper", loot="lime")),
+    ("BoxOpen", "box_open", (-19.4, 0, 27.6), -12, dict(anchor=LOOSE, sound="paper", loot="lime")),
+    ("BagA", "paper_bag", (-22.8, 0, 21.8), 20, soft(0.13, "paper", loot="lime")),
+    ("CanFloorA", "can_red", (-26.6, 0, 21.4), 0, soft(0.12, "metal")),
+    ("CanFloorB", "can_blue", (-15.6, 0, 25.0), 30, soft(0.12, "metal")),
     ("PrintAvocado", "print_avocado", (-27.0, 18.6, 31.5), SOUTH, wall()),
     ("Drawing", "child_drawing", (-14.6, 16.4, 31.5), SOUTH, wall("paper")),
     ("DrawingCat", "drawing_cat", (-5.6, 14.6, 31.5), SOUTH, wall("paper")),
@@ -62,6 +63,7 @@ props = [
     ("BoxCorner", "box_mid", (0.4, 0, 27.6), 25, dict(anchor=LOOSE, sound="paper", loot="lime")),
     ("Broom", "broom", (3.0, 9.15, 31.5), SOUTH, wall()),
     ("BackDoor", "back_door", (12.6, 12.45, 31.5), SOUTH, wall()),
+    ("MomList", "room/mom_list", (24.0, 9.0, 31.5), SOUTH, wall("paper", voxel=0.10)),
     ("Doormat", "doormat", (12.6, 0, 27.6), 0, dict(sound="paper", surface="soft")),
     ("Boots", "boots", (22.4, 0, 28.2), 200, soft(0.14, "paper")),
     ("CoatRack", "coat_rack", (28.6, 15.4, 31.5), SOUTH, wall("paper")),
@@ -73,7 +75,8 @@ props = [
     ("Sill", "sill", (39, 12.3, 1.95), EAST, wall(toughness=1.3)),
     ("CurtainRod", "curtain_rod", (39, 25.3, 1.95), EAST, wall()),
     ("Calendar", "calendar", (39, 16.4, -20.8), EAST, wall("paper")),
-    ("KeyRack", "key_rack", (39, 15.6, 26.6), EAST, wall("metal")),
+    ("KeyRack", "key_rack", (39, 20.4, 28.2), EAST, wall("metal")),
+    ("CorkBoard", "cork_board", (39, 15.6, 24.2), EAST, wall("paper")),
     ("HerbA", "herb_a", (37.5, W, 6.0), 20, soft(0.12, "plant")), ("HerbB", "herb_b", (37.5, W, 9.6), 90, soft(0.12, "plant")), ("HerbC", "herb_c", (37.5, W, 13.2), 0, soft(0.12, "plant")),
     ("BooksC", "books", (35.4, 0, -15.8), 6, dict(anchor=LOOSE, sound="paper")),
     ("StepLadder", "step_ladder", (28.2, 0, -20.4), 0, dict(toughness=1.2)),
@@ -102,6 +105,7 @@ props = [
     ("MugTable", "mug", (11.2, T, 3.0), 40, soft(0.10, "glass")),
     ("PlatesTable", "plates", (17.0, T, 3.0), 0, soft(0.10, "glass")),
     ("CakeDome", "cake_dome", (12.0, T, -2.8), 0, soft(0.10, "glass")),
+    ("GuacBowl", "film/bowl_empty", (16.1, T, -3.5), 90, soft(0.072, "glass")),  # it was full yesterday, and there was a spoon in it. See opening_film.gd
     # ------------------------------------------------ on the counters
     ("Towel", "towel", (-23.6, C, -25.7), 6, soft(0.10, "paper", surface="soft")),
     ("Microwave", "microwave", (-22.9, C, -29.5), 0, soft(0.11, "metal")),
@@ -138,7 +142,7 @@ if __name__ == "__main__":
         a = math.radians(yaw); c, s = round(math.cos(a), 5), round(math.sin(a), 5)
         L += [f'[node name="{name}" type="Node3D" parent="."]',
               f'transform = Transform3D({c}, 0, {s}, 0, 1, 0, {-s}, 0, {c}, {p[0]}, {p[1]}, {p[2]})',
-              'script = ExtResource("2")', f'model = "res://assets/props/fine/{model}.vox"', f'voxel_size = {o.get("voxel", 0.15)}']
+              'script = ExtResource("2")', f'model = "res://assets/props/{model if "/" in model else "fine/" + model}.vox"', f'voxel_size = {o.get("voxel", 0.15)}']
         if o.get("anchor", 0): L.append(f'anchor = {o["anchor"]}')
         if o.get("toughness", 1.0) != 1.0: L.append(f'toughness = {o["toughness"]}')
         if o.get("heavy"): L.append('heavy = true')

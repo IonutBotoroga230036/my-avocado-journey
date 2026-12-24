@@ -487,6 +487,7 @@ func _lose() -> void:
 	Engine.time_scale = 1.0
 	await films.carried_off()
 	films.finish()
+	Playtest.write("caught by the cat")
 	if stash == null:
 		stash = Stash.new()
 		add_child(stash)
@@ -711,3 +712,10 @@ func _leave() -> void:
 	_show_receipt()
 	if overripe:
 		_overripe_is_done()
+
+
+func _after_the_end() -> void:
+	if overripe:  # that run ends here, for now
+		super()
+	else:
+		_next(3)

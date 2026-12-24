@@ -624,12 +624,19 @@ func _popsicle_melts() -> void:
 	await _read()
 	if _skip:
 		return
-	_glide(at + front * 2.5 + Vector3.UP * 1.9, at + Vector3.UP * 1.45, 1.4, 46.0)
-	for line: String in Story.JOKE:
-		_say("\u201c%s\u201d" % tr(line), Story.POP)
+	var stick := ice.joke[0].global_position + ice.joke[0].global_basis.y.normalized() * -0.1
+	var ahead := ice.joke[0].global_basis.z.normalized()
+	_glide(stick + ahead * 2.5, stick, 1.3, 46.0, PI * 0.5 + 0.05)  # everybody tilts their head to read a stick
+	await _wait(1.1)
+	for i in Story.JOKE.size():
+		if i == 1:
+			await _wait(0.5)
+			ice.joke[1].visible = true
+			Sfx.play("tick", 0.8, 0.8)
+		_say("\u201c%s\u201d" % tr(Story.JOKE[i]), Story.POP)
 		await _read()
 		await _wait(0.4)
-	_glide(at + front * 3.4 + Vector3.UP * 1.8, at + Vector3.UP * 0.15, 1.2, 42.0)
+	_glide(at + front * 3.4 + Vector3.UP * 1.8, at + Vector3.UP * 0.15, 1.0, 42.0)
 	_say(Story.POP_LAUGHS, Story.POP)
 	await _read()
 	_say(Story.POP_BYE, Story.POP)

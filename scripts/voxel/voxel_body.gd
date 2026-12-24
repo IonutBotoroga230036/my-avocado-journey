@@ -24,6 +24,7 @@ static var _shape_cache := {}
 static var _loose: Array[VoxelBody] = []
 static var destroyed_total := 0
 static var most_loose := 70  ## more loose things than this, and the smallest one falls apart
+static var lowest := -12.0  ## whatever falls deeper than this has left the world
 
 var grid: VoxelGrid
 var voxel := 0.15
@@ -151,9 +152,10 @@ func _register_loose() -> void:
 		# Too many pieces lying around: the smallest one quietly falls apart.
 		var smallest := _loose[0]
 		for b in _loose:
-			if b.count < smallest.count and b != self:
+			if b.count < smallest.count and b != self and not b.has_meta("sharp"):
 				smallest = b
-		smallest.crumble.call_deferred()
+		if not smallest.has_meta("sharp"):
+			smallest.crumble.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -162,7 +164,7 @@ func _physics_process(delta: float) -> void:
 	_chip_wait -= delta
 	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
 		finish_job()
-	if global_position.y < -12.0:
+	if anchor == Anchor.LOOSE and global_position.y < lowest:
 		queue_free()
 
 

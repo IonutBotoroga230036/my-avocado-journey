@@ -12,7 +12,7 @@ const CHOP := Vector3(12.65, 9.95, -2.4)  ## where the handle of the knife is wh
 const MIDDLE := Vector3(14.5, 9.97, -2.4)  ## of the avocado, on the board
 const MIDDLE_OF_HIM := Vector3(0, 0.57, -0.075)  ## of the cut side of a half, seen from its feet
 const GROWN := 1.52  ## in here the halves are as big as the whole one was
-const SHELF := Vector3(-31.2, 14.4, -27.2)  ## inside the fridge
+const SHELF := Vector3(-30.6, 14.4, -26.4)  ## inside the fridge
 const DRAWER := Vector3(-31.4, 1.65, -27.1)
 const DARK := Color(0.02, 0.02, 0.03)
 const HINGE_OPEN := Vector3(-36.6, 0, -24.75)
@@ -86,6 +86,7 @@ func _setup() -> void:
 		var b := kitchen.body(in_the_way)
 		if b:
 			b.queue_free()
+	kitchen.before_thursday()
 	_fill_the_fridge()
 	for lamp: Array in [[Vector3(12.0, 16.0, 0.5), 3.0, 34.0], [Vector3(4.0, 12.0, 20.0), 3.2, 30.0], [Vector3(-24.0, 16.0, -10.0), 2.6, 30.0]]:
 		var l := OmniLight3D.new()
@@ -328,7 +329,7 @@ func _open_door(k: float) -> void:
 		mom.keep[1] = null
 		mom.reach[1] = 1.0
 		mom.hand_at[1] = hinge + way * 8.55 + Vector3.UP * (14.2 - mom.crouch * 4.4)
-		mom.fingers[1] = her * (way.rotated(Vector3.UP, PI * 0.5) + Vector3.UP * 0.2)
+		mom.fingers[1] = her * (way.rotated(Vector3.UP, -PI * 0.5) + Vector3.UP * 0.25)  # around the edge, away from her
 		mom.palm[1] = her * -way
 
 
@@ -504,41 +505,50 @@ func _look_at_her(seconds: float) -> void:
 func _cold() -> void:
 	hud.say("")
 	await hud.fade(true, 0.2, DARK)
-	mom.position = Vector3(-31.2, 0, -18.2)
+	# She stands far enough away for the door, and bends her knees to see what is on this shelf.
+	mom.position = Vector3(-31.2, 0, -15.4)
 	mom.rotation.y = PI
-	mom.lean = 0.42
-	mom.crouch = 0.22
-	mom.watch = avo
-	mom.elbow = [Vector3(-1.0, -0.4, 0.0), Vector3(1.0, -0.4, -0.7)]
-	mom.shape_hand(1, "hold")
-	_door_hand = true
+	mom.crouch = 0.50
+	mom.lean = 0.0
+	mom.watch = null
+	mom.look_at_point = SHELF + Vector3(-0.8, 1.2, 0)
+	mom.most_turn = Vector2(0.6, 0.4)
+	mom.mouth = Mom.Mouth.SMILE
+	mom.brows = 0.4
+	mom.reach[1] = 0.0
+	mom.fingers[1] = Vector3.ZERO
+	mom.shape_hand(1, "flat")
+	mom.elbow = [Vector3(-0.7, -1.0, -0.2), Vector3(0.8, -1.0, -0.5)]
+	_door_hand = false  # nobody can see that hand from in here
 	_open_door(0.0)
 	var palm := _palm_way(0, "glass")
-	_hand_is(0, "glass", Vector3(-29.6, 15.6, -21.4), "hold")
+	_hand_is(0, "glass", Vector3(-29.0, 14.7, -18.4), "hold")
 	_give(avo, 0, Basis(Vector3.UP, 0.25), palm * 0.32)
 	cat.position = Vector3(-24.0, 0, -14.0)
 	cat.rotation.y = PI * 0.3
 	_bulb.position = Vector3(-32.6, 16.7, -29.4)
-	_cut(Vector3(-33.0, 15.75, -30.5), Vector3(-31.0, 16.1, -21.0), 60.0, 30.0)
+	_cut(Vector3(-32.9, 15.7, -30.5), Vector3(-31.1, 15.95, -21.0), 58.0, 30.0)
 	await _wait(0.3)
 	hud.fade(false, 0.1)
 	Sfx.play("door", 0.9)
 	_move(_open_door, 1.0, Tween.EASE_OUT)
-	await _wait(0.8)
+	await _wait(0.75)
 	if _skip: return
+	_move(func(k: float) -> void: mom.lean = 0.24 * k, 0.9)
 	var place := SHELF + Vector3.UP * 0.86
-	await _hand_to(0, "glass", place - palm * 0.32 + Vector3.UP * 0.35, 0.9)
+	await _hand_to(0, "glass", place - palm * 0.32 + Vector3(0, 0.35, 0.4), 1.0)
 	if _skip: return
-	await _hand_to(0, "glass", place - palm * 0.32, 0.25)
+	await _hand_to(0, "glass", place - palm * 0.32, 0.3)
 	if _skip: return
 	_put_down(avo, Transform3D(Basis(Vector3.UP, 0.25), place))
-	mom.mouth = Mom.Mouth.SMILE
-	mom.shape_hand(0, "flat")
-	await _hand_to(0, "glass", place - palm * 0.95 + Vector3(0, 0.3, 0.5), 0.3)
+	await _wait(0.15)
+	await _hand_to(0, "glass", place - palm * 1.05 + Vector3(0, 0.15, 1.5), 0.35)
 	if _skip: return
 	# A little pat on the head. She does that to vegetables.
-	var tip := SHELF + Vector3(0.05, 1.50, 0.15)
-	await _hand_to(0, "pat", tip + Vector3.UP * 0.75, 0.4)
+	mom.shape_hand(0, "flat")
+	mom.eyes_open = 0.0
+	var tip := SHELF + Vector3(0.05, 1.50, 0.75)
+	await _hand_to(0, "pat", tip + Vector3(0, 0.75, 0.3), 0.45)
 	for i in 2:
 		if _skip: return
 		await _hand_to(0, "pat", tip, 0.13)
@@ -546,10 +556,12 @@ func _cold() -> void:
 		await _hand_to(0, "pat", tip + Vector3.UP * 0.5, 0.17)
 		avo.scale = Vector3.ONE
 	if _skip: return
+	mom.eyes_open = 1.0
 	_drop_hand(0, 0.8)
-	_move(func(k: float) -> void: mom.lean = 0.42 * (1.0 - k), 0.9)
-	await _wait(0.4)
+	_move(func(k: float) -> void: mom.lean = 0.24 * (1.0 - k), 0.8)
+	await _wait(0.6)
 	await _shut_the_door()
+	mom.most_turn = Vector2(1.1, 0.85)
 	Sfx.music(false)
 	_say(Story.OPENING_2)
 	await _read()
@@ -717,8 +729,8 @@ func _fall_apart(k: float) -> void:
 
 func _toast_time() -> void:
 	mom.watch = _other
-	_cut(Vector3(13.0, 13.0, 1.6), Vector3(14.7, 10.2, -2.6), 40.0, 5.5)
-	_glide(Vector3(13.1, 12.5, 1.4), Vector3(14.8, 10.5, -2.7), 3.4, 40.0)
+	_cut(Vector3(13.0, 13.0, 1.8), Vector3(14.7, 9.9, -2.5), 41.0, 5.5)
+	_glide(Vector3(13.1, 12.6, 1.6), Vector3(14.7, 9.8, -2.4), 3.4, 41.0)
 	mom.elbow[1] = Vector3(1.0, -0.1, -0.3)
 	_fall_apart(1.0)
 	var at := MIDDLE + Vector3(0, -0.05, -0.88)
@@ -733,6 +745,8 @@ func _toast_time() -> void:
 	_say(Story.OPENING_4)
 	await _hand_to(1, "claw", Vector3(18.6, 14.4, -5.2), 1.0, Tween.EASE_IN)
 	Sfx.play_at("toaster", Vector3(8.6, 10, -4.2), 0.9)
+	if _skip: return
+	await _two_spoonfuls()
 	await _read()
 	if _skip: return
 	# The one who stayed can watch. And whoever looks at the table instead of at her finds the other
@@ -781,12 +795,32 @@ func _toast_time() -> void:
 	mom.eyes_open = 1.0
 
 
+## That is all it took. It will matter later, see landing_film.gd.
+func _two_spoonfuls() -> void:
+	var shot := SpoonShot.new()
+	add_child(shot)
+	for i in 2:
+		var v := shot.view(i)
+		_cut(v[0], v[1], SpoonShot.FOV)
+		_focus(0.0)
+		if i == 0:
+			await _wait(0.12)
+		shot.dig(i, 1.25)
+		Sfx.play("stick", 0.4, 0.7)
+		await _wait(1.2)
+		if _skip:
+			break
+	shot.queue_free()
+
+
 ## Mom needs it again tomorrow, for the guacamole. Nobody says a word about it.
 func _put_the_rest_away() -> void:
 	const BOWL := Vector3(16.6, TABLE, -1.5)
 	_thing("film/bowl", 0.072, BOWL)
-	var spoon := _thing("toys/spoon", 0.075, BOWL + Vector3(0.95, 1.5, -0.35))
-	spoon.rotation = Vector3(-1.05, 0.9, 0.2)
+	var spoon := _thing("film/teaspoon", HeroModel.SPOON_VOXEL * GROWN, BOWL + Vector3(1.05, 2.75, -0.45))
+	spoon.rotation = Vector3(PI - 0.42, 0.9, 0.0)  # head down, like spoons in bowls
+	for i in 2:
+		_other.spoon_out(i, 0.12)
 	# It leans on the edge with its back to us, so what is left of the name can be read.
 	var lean := Basis(Vector3.UP, 0.30) * Basis(Vector3.RIGHT, -0.38) * Basis(Vector3.BACK, 0.16)
 	_other.global_transform = Transform3D(lean.scaled(Vector3.ONE * GROWN), BOWL + Vector3(-0.2, 0.92, 0.15))
@@ -798,18 +832,27 @@ func _tomorrow() -> void:
 	hud.say("")
 	await hud.fade(true, 0.2, DARK)
 	_held.clear()
+	if _mine == null:  # only in tests, when the film starts here
+		_lay_the_table()
+		_split()
+		avo.visible = false
+		_other.visible = false
+		kitchen.let_the_sun_in()
+		mom.dress("pyjamas")
 	_toast.visible = false
 	_bitten.visible = false
-	mom.position = Vector3(-31.0, 0, -18.6)
+	mom.position = Vector3(-29.8, 0, -16.2)
 	mom.rotation.y = PI
-	mom.lean = 0.1
-	mom.elbow = [Vector3(-1.0, -0.9, -0.1), Vector3(1.0, -0.4, -0.7)]
+	mom.lean = 0.06
+	mom.elbow = [Vector3(-0.8, -1.0, -0.2), Vector3(0.5, -1.0, -0.5)]
+	mom.most_turn = Vector2(0.7, 0.42)
 	mom.shape_hand(1, "hold")
 	_door_hand = true
 	_open_door(1.0)
-	_hand_is(0, "plate", Vector3(-30.0, 14.6, -22.8), "hold")
-	var by := _palm_way(0, "plate") * 0.42 + Vector3.DOWN * 0.72
-	_give(_mine, 0, Basis(Vector3.UP, -2.2).scaled(Vector3.ONE * GROWN), by)
+	const HELD := Vector3(-28.0, 15.2, -21.4)
+	_hand_is(0, "plate", HELD, "hold")
+	var by := _palm_way(0, "plate") * 0.42 + Vector3(0.12, -0.42, 0)
+	_give(_mine, 0, Basis(Vector3.UP, -2.05).scaled(Vector3.ONE * GROWN), by)
 	mom.watch = _mine
 	mom.brows = 0.4
 	mom.mouth = Mom.Mouth.SMILE
@@ -820,8 +863,8 @@ func _tomorrow() -> void:
 	cat.rotation.y = 0.9
 	cat.look_at_point = _mine.global_position
 	# Down she goes, all the way to the bottom.
-	_cut(Vector3(-17.4, 17.4, -12.8), Vector3(-30.4, 16.9, -20.6), 48.0, 26.0)
-	_glide(Vector3(-19.4, 8.6, -13.2), Vector3(-30.6, 7.4, -21.4), 4.4, 48.0)
+	_cut(Vector3(-14.6, 17.0, -18.6), Vector3(-30.0, 17.5, -19.8), 47.0, 15.0)
+	_glide(Vector3(-15.6, 11.6, -18.0), Vector3(-30.2, 11.4, -20.4), 4.4, 47.0)
 	hud.fade(false, 0.3)
 	mom.talking = true
 	_say(Story.MOM_TOMORROW, Story.MOM)
@@ -829,14 +872,17 @@ func _tomorrow() -> void:
 	mom.talking = false
 	_move(func(k: float) -> void:
 		mom.crouch = k * 1.05
-		mom.lean = lerpf(0.1, 0.36, k)
+		mom.lean = lerpf(0.06, -0.12, k)
 		_open_door(1.0)
-		mom.hand_at[0] = Vector3(-30.0, 14.6, -22.8).lerp(Vector3(-30.4, 4.8, -23.2), k), 1.5)
+		mom.hand_at[0] = HELD.lerp(Vector3(-28.2, 9.4, -22.6), k), 1.5)
 	await _wait(1.5)
 	await _read()
 	if _skip: return
 	hud.say("")
-	# The same shelf as always. A new face.
+	# The same shelf as always. A new face. She comes closer for this, but down here nobody sees that.
+	mom.position = Vector3(-31.0, 0, -18.6)
+	mom.lean = 0.36
+	_open_door(1.0)
 	_bulb.position = Vector3(-31.6, 4.9, -28.0)
 	_cut(Vector3(-30.3, 2.9, -30.3), Vector3(-31.8, 3.3, -22.0), 58.0, 30.0)
 	by = _palm_way(0, "claw") * 0.40 + Vector3.DOWN * 1.28

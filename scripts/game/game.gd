@@ -46,6 +46,7 @@ func _ready() -> void:
 	Controls.setup()
 	Engine.time_scale = 1.0
 	VoxelBody.most_loose = 70
+	VoxelBody.lowest = -12.0
 	hero.seed_body = seed_body
 	hero.camera_rig = eye
 	seed_body.level = level
@@ -59,12 +60,14 @@ func _ready() -> void:
 	level.loot_dropped.connect(func(_what: String, at: Vector3) -> void: Lime.drop.call_deferred(self, hero, at))
 	hero.browned.connect(_lose)
 	hero.seed_lost.connect(hud.hurt_flash)
+	hero.seed_lost.connect(Playtest.write.bind("lost the seed"))
 	hero.bow.empty.connect(func() -> void:
 		hud.no_toothpicks()
 		_tell("empty", Story.NO_TOOTHPICKS, 4.0, 2))
 	_setup()
 	if Stats.chapter != number:  # started straight from the editor
 		Stats.begin(number)
+	Playtest.write("chapter", "%d from %d%s" % [number, checkpoint, " overripe" if overripe else ""])
 	# He does not get any younger: every chapter takes a bit off the top.
 	hero.best_freshness = 100.0 if overripe else float((Story.CHAPTERS[number - 1] as Dictionary).get("best", 100.0))
 	hero.start_with(rot if overripe else 100.0)
@@ -129,12 +132,14 @@ func _camera(from: Vector3, look: Vector3, fov := 50.0) -> void:
 	eye.camera.look_at_from_position(from, look)
 
 
-func _glide(from: Vector3, look: Vector3, seconds: float, fov := 50.0) -> void:
+## `roll` tilts the head: a quarter turn to the left is PI / 2.
+func _glide(from: Vector3, look: Vector3, seconds: float, fov := 50.0, roll := 0.0) -> void:
 	if _shot:
 		_shot.kill()
 	eye.active = false
 	var a := eye.camera.global_transform
 	var b := Transform3D(Basis.IDENTITY, from).looking_at(look)
+	b = b.rotated_local(Vector3.BACK, roll)
 	var f := eye.camera.fov
 	_shot = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_shot.tween_method(func(k: float) -> void:
@@ -237,9 +242,10 @@ func _watch_skip(delta: float) -> void:
 		_hold = 0.0
 		_armed = false
 	elif _armed and Input.is_action_pressed("skip"):
-		_hold += delta / SKIP_TIME
+		_hold += delta / Engine.time_scale / SKIP_TIME  # slow motion does not make it slower
 		if _hold >= 1.0 and not _skip:
 			_skip = true
+			Playtest.write("skipped a film")
 			Sfx.play("ui")
 	else:
 		_armed = false
@@ -295,6 +301,7 @@ func _lose() -> void:
 	if stage != Stage.PLAY:
 		return
 	stage = Stage.LOST
+	Playtest.write("went brown")
 	hud.fighting = false
 	Engine.time_scale = 0.35
 	Sfx.music(false)
@@ -321,6 +328,7 @@ func _show_receipt() -> void:
 	_count()
 	rot = hero.freshness
 	stage = Stage.DONE
+	Playtest.write("finished", JSON.stringify(Stats.now))
 	receipt = Receipt.new()
 	add_child(receipt)
 	receipt.fill("%d  %s" % [number, tr(Story.CHAPTERS[number - 1].name)] + ("  " + tr(Story.OVER) if overripe else ""), Stats.now, Stats.journey())
@@ -402,6 +410,8 @@ func _to_menu() -> void:
 
 func _pause(on: bool) -> void:
 	get_tree().paused = on
+	if on:
+		Playtest.write("paused")
 	if on:
 		menu.open("pause")
 	else:

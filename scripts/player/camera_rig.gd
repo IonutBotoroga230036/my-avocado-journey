@@ -33,6 +33,7 @@ var _pivot := Vector3.ZERO
 var _length := 6.0
 var _low := 0.0  ## the camera stays between these two heights
 var _high := 100.0
+var _share := 1.0  ## how much of the way back it can go, before there is a wall
 var _trauma := 0.0
 var _time := 0.0
 var _look_wait := 0
@@ -106,6 +107,7 @@ func snap() -> void:
 	_tilt = Vector3.UP
 	inside = 1.0 if _wants_inside() else 0.0
 	_length = distance
+	_share = 1.0
 	if level and target:
 		_low = level.floor_at(_pivot)
 		_high = level.ceiling_at(_pivot)
@@ -170,6 +172,13 @@ func _process(delta: float) -> void:
 		_low = lerpf(_low, level.floor_at(want), 1.0 - exp(-9.0 * delta))
 		_high = lerpf(_high, level.ceiling_at(want), 1.0 - exp(-9.0 * delta))
 		at.y = clampf(at.y, _low + 0.25, maxf(_high - 0.4, _low + 0.3))
+		var may := level.keep_camera(at, _pivot)
+		if level.pulls_camera():
+			var share := clampf(_pivot.distance_to(may) / maxf(_pivot.distance_to(at), 0.01), 0.0, 1.0)
+			_share = share if share < _share else lerpf(_share, share, 1.0 - exp(-4.0 * delta))
+			at = _pivot.lerp(at, _share)
+		else:
+			at = may
 	if inside > 0.0:
 		at = at.lerp(_eyes(delta), smoothstep(0.0, 1.0, inside))
 	camera.global_transform = Transform3D(look, at)
@@ -189,7 +198,9 @@ func _process(delta: float) -> void:
 func _eyes(delta: float) -> Vector3:
 	var hero := target as Avocado
 	var body := hero.model.get_global_transform_interpolated()
-	_tilt = _tilt.slerp(body.basis.y.normalized(), 1.0 - exp(-10.0 * delta)).normalized()
+	var up := body.basis.y.normalized()
+	var k := 1.0 - exp(-10.0 * delta)
+	_tilt = (_tilt.lerp(up, k) if _tilt.dot(up) > 0.9 else _tilt.slerp(up, k)).normalized()  # slerp does not like two that are almost the same
 	var jump := body.origin.y - _eye_y
 	_eye_y = body.origin.y
 	if hero.is_on_floor() and absf(jump) > 0.04 and absf(jump) < 0.8:

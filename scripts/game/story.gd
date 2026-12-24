@@ -10,10 +10,19 @@ const TITLE := "MY AVOCADO JOURNEY"
 const CHAPTERS := [
 	{"name": "The Fridge", "scene": "res://scenes/chapter_1.tscn", "film": "res://scenes/opening.tscn", "best": 100},
 	{"name": "The Kitchen", "scene": "res://scenes/chapter_2.tscn", "best": 90},
-	{"name": "The Counter", "scene": "", "best": 75},
-	{"name": "The Garden", "scene": "", "best": 60},
+	{"name": "The Kid's Room", "scene": "res://scenes/chapter_3.tscn", "best": 85},
+	{"name": "The Other Half", "scene": "res://scenes/chapter_4.tscn", "best": 75},
+	{"name": "Guacamole", "scene": "", "best": 65},
+	{"name": "The Garden", "scene": "", "best": 55},
 	{"name": "Soil", "scene": ""},
 ]
+
+# Only for test players, see playtest.gd.
+const TEST_ASK := "What is going on?"
+const TEST_KINDS := {"fun": "This is fun", "stuck": "I am stuck", "why": "I don't get it", "bug": "Something is broken"}
+const TEST_WORDS := "Write as much or as little as you like. A picture of this moment comes with it."
+const TEST_KEEP := "Keep it"
+const TEST_NEVER := "Never mind"
 
 const MUSIC_ON := "Music on"
 const MUSIC_OFF := "Music off"
@@ -35,6 +44,13 @@ const NAMES := ["Avo", "Pit", "Hass", "Pablo", "Guac", "Bernard", "Avogadro", "S
 static func hero_name() -> String:
 	var n := str(Save.read("progress", "name"))
 	return n if n != "" else "Avocado"
+
+
+## The knife went through his name. This is what the other half got.
+static func other_name() -> String:
+	var n := hero_name()
+	var rest := n.substr(n.length() / 2).strip_edges()
+	return rest.left(1).to_upper() + rest.substr(1) if rest != "" else n
 
 # Chapter 1, opening scene.
 const OPENING_1 := "Tuesday. Mom came home from the store."
@@ -222,6 +238,128 @@ const RAISIN_SAYS := [
 const TASK_STASH := "Find the way out"
 const PICKED_UP := "It got bored of him."
 
+# Chapter 3. Somebody seven years old.
+const KID := "The kid"
+const TASK_SEED := "Get your seed back"
+const TASK_REMOTE := "Get the remote from the wardrobe"
+const TASK_HAMSTER := "It has your seed. Feed it"
+const TASK_TRUCK := "Get on the truck"
+const TASK_CHEEK := "Get out of its cheek"
+const THINGS := {"Fridge magnet": "magnet", "Popcorn kernel": "popcorn"}
+const MARK_PULL := "pull"
+const MARK_THROW := "throw it here"
+const MARK_PSST := "psst!"
+const MARK_TACKS := "tacks"
+const MARK_LADDER := "make a ladder"
+const MARK_BANK := "savings"
+const MARK_POPCORN := "popcorn"
+const MARK_HOT := "hot light"
+const MARK_WARDROBE := "up there"
+const MARK_WAIT := "wait here"
+const MARK_MAGNET := "magnet"
+const MARK_PUSH := "push"
+const MARK_CHEEK := "in its cheek"
+const MARK_FEED := "feed it!"
+const MARK_FULL := "full"
+const MAGNET := "FRIDGE MAGNET"
+const MAGNET_LINE := "as if it was made for him"
+const MARK_GET_ON := "get on"
+const MARK_STICK := "red stick"
+const K_FIND := "{swap} Put it in the hole"
+const K_PULL := "Hold {use} Pull metal"
+const K_FLING := "Aim, then let go"
+const K_TACKS := "Hold {use} Pull the tacks"
+const K_WALL := "Throw them into the wall"
+const K_CLIMB := "Now climb!"
+const K_SHOE := "Throw something at the shoe"
+const K_BANK := "Coins! Metal, too"
+const K_BIG := "Too big to pull? Hold {use} Fly there"
+const K_FLY := "Hold {use} Fly"
+const K_CALL := "Hold {call} Call the seed"
+const K_STUCK := "It is stuck. Go and get it"
+const K_SWAP := "One hole! {swap} Seed or magnet"
+const K_KERNEL := "{swap} Take a kernel"
+const K_WARM := "Cold. Take it to the hot light"
+const WARMING := "Stay! It gets warm"
+const K_HOT := "HOT! Run to the wardrobe"
+const K_WAIT := "Here. Wait until it pops"
+const K_FLOAT := "{move} Float up there"
+const K_RADIATOR := "Ow! The heating is on"
+const HAMSTER := "THE HAMSTER"
+const HAMSTER_LINE := "has room for one more"
+const K_FEED := "It eats everything. Make it popcorn!"
+const K_THROW_IT := "Hold {use} Throw it. Quick!"
+const K_COLD := "Too cold. Heat it up first"
+const K_BELLY := "Jump on its belly!"
+const K_FULL := "It is full for now. Dodge!"
+const K_HUNGRY := "Its tummy rumbles. Feed it!"
+const K_BALL := "Popcorn does not get in there"
+const K_MAGNET := "{swap} Magnet. Throw metal!"
+const K_CRACK := "It cracks! More metal"
+const K_FURIOUS := "It wants MORE popcorn"
+const K_BREATH := "Run! Or feed it now"
+const K_KICK := "Kick the popcorn into its throat"
+const K_STICK := "Hold {use} Hit the red stick"
+const K_YOUR_SEED := "Hold {call} Your seed! Quick!"
+const K_HOLD_ON := "Hold on tight!"
+const K_GET_ON := "It needs a driver"
+# What the films say.
+const R_OUTSIDE := "Outside smelled of soil. For about two seconds."
+const KID_LEGS := "MOM! It has LEGS!"
+const MOM_DEAR := "That's nice, dear. Shoes off."
+const KID_SEED := "This is how you make a tree. We did it at school."
+const KID_WATER := "It needs sun. And fresh water, every single day."
+const KID_BEFORE := "The other two dried up. I forgot the water. Only a bit."
+const KID_PROMISE := "But this time I will never, ever for..."
+const MOM_SCHOOL := "SCHOOL! SHOES!"
+const KID_COMING := "COMING!"
+const KID_SLEEP := "You have legs, so you get a bed. I am back at four!"
+const R_EIGHT := ["At eight he had promised.", "By nine he had forgotten all about the water."]
+const R_PLAN := ["The door was shut.", "The truck was strong enough for a door. It looked like it had done it before.", "And the remote was up there. Of course it was."]
+const R_BALL := "It went where no popcorn could follow."
+const R_ONE_MORE := "It did have room for one more."
+const R_BREAKFAST := ["It had never been hungry. It had just never been full.", "Now it was."]
+const R_SPAT := "He tasted of fridge."
+const R_LANDING := ["Somebody was waiting on the landing.", "On his back was the rest of the name."]
+const OTHER_TOAST := "I heard it was a very good toast."
+
+# The one on the bed. He has been here the longest.
+const DOMINO := "Domino"
+const DOMINO_PSST := "Psst! Green one! Up here, on the bed."
+const DOMINO_SAYS := [
+	["So you are the one with the legs. I have heard all about you. For ten minutes.",
+	"Don't be mad at the kid. He means well. He just forgets things. Mostly plants.",
+	"Your seed is over there, in the window. Up the wall, along the shelf, over the books.",
+	"There are tacks on the nightstand. And you are magnetic today. You see where I am going with this."],
+	["You are not the first avocado in here, you know.", "There was one last night. Green feet. It painted arrows on everything."]]
+const DOMINO_OUCH := ["Hey. I am a good boy.", "I have been through the washing machine. This is nothing.", "Woof. There. Happy?"]
+# The one who is waiting for the rocket.
+const BUTTON := "Captain Button"
+const BUTTON_SAYS := [
+	["We are saving for fuel. It is all in the shoe. We have four euros and ten cents.",
+	"They say nothing can grow on the moon.",
+	"But nobody has ever asked an avocado."]]
+const BUTTON_LAUNCH := "Every time. Too much ceiling."
+const BUTTON_OUCH := ["Houston, we have a vegetable.", "Grandma made me. I can take it."]
+# What is left of the last two school projects.
+const LAST_YEAR := "Last Year"
+const LAST_YEAR_SAYS := [
+	["Oh, look. A wet one.",
+	"First week: fresh water, every single day. Second week: football.",
+	"I am not angry. I am just dry."]]
+const THE_DOOR_SAYS := [
+	["Out of here? That door only moves for something big. Like the truck.",
+	"The remote is on top of the wardrobe. No driving on school days.",
+	"Go on. Find some real soil. The rain never forgets."]]
+
+# Under the bed.
+const SOCK := "Sock"
+const SOCK_SAYS := [
+	["Oh, good. Company. It brings me everything it does not like.", "You have not seen my brother, have you? Left foot. He said he would be right back.", "That was in spring. The light is over there."],
+	["You again. You taste like a fridge, I heard.", "It had a snack in the meantime. Several."],
+	["That tooth over there fell out on Monday. Everybody up there is looking for it.", "Nobody ever looks under the bed. Off you go."],
+	["Somebody told me my brother lives under a sideboard now. With a raisin.", "Imagine. So close.", "Go on. One of us has to get somewhere."]]
+
 # Endings.
 const BROWN := "YOU WENT BROWN"
 const BROWN_LINE := "It happens to the best of us."
@@ -229,7 +367,7 @@ const AGAIN := "{restart} Try again"
 
 # Overripe: one life, no lime.
 const OVER := "Overripe"
-const OVER_ABOUT := ["One life.", "No lime.", "From the fridge to the garden."]
+const OVER_ABOUT := ["One life.", "No lime.", "From the fridge to the cat flap."]
 const OVER_BEST := "Best time"
 const OVER_LOST := "GUACAMOLE"
 const OVER_LINES := ["Everybody has to go one day.", "He had a good run.", "So close to the soil.", "At least he was tasty."]
@@ -237,6 +375,110 @@ const OVER_AGAIN := "{restart} Once more, from the beginning"
 const LEMON_OVER := "You look terrible. No lime this time, kid."
 const OUTSIDE := "The garden smells of soil. This could be the place."
 const CONTINUED := "To be continued"
+const CHAPTER_LINE := "Chapter %d: %s"
+
+# Chapter 4. The whole afternoon in a few words, and the key that does it.
+const T_HUG := "{swap} Hug"
+const T_ROLL := "{move} Roll"
+const T_STRIKE := "{dash} Right through the middle!"
+const T_RUN := "Into the bathroom!"
+const T_STEPS := "Up the steps, into the tub"
+const T_TUB := "{swap} Hug, then {dash} up the side"
+const T_HIGHER := "Back and forth. Higher!"
+const T_POWDER := "Smash the powder!"
+const T_ROLL_IN := "{swap} Hug. Roll through the powder"
+const T_LET_GO := "{swap} Let go of each other"
+const T_PASS := "Hold {use} Throw it to {other}"
+const T_WEAK := "Too weak. {other} has a spoon!"
+const T_LEAD := "Roll to the gate. He follows!"
+const T_AGAIN := "Cracked! Get more powder"
+const T_NOT_THERE := "Into the GATE"
+const T_DOWN := "Down the stairs!"
+const T_POT := "{dash} Smash the pot!"
+const T_SOIL := "Roll through the soil"
+const T_EDGE := "Lead him to the stairs"
+const T_PUSH := "{dash} PUSH him!"
+const T_NEARLY := "Nearly! Once more"
+const T_DODGE := "Jump aside. Let him crash!"
+const T_FEED := "Break things. He eats it all"
+const T_FULL := "He is full. Hit him!"
+const T_FINISH := "Hold {use} Throw it to {other}!"
+const TASK_GATE := "Get past the gate"
+const TASK_DIRT := "Get the powder"
+const TASK_LEAD := "Lead him into the gate"
+const TASK_STAIRS := "Push him down the stairs"
+const TASK_FULL := "Get {other} out"
+const TASK_END := "Switch him off"
+const TASK_DOOR := "Open the door"
+const TASK_DUST := "Find a way out of him"
+const MARK_STRIKE := "strike!"
+const MARK_IN_HERE := "in here"
+const MARK_TUB := "the tub"
+const MARK_POWDER := "powder"
+const MARK_ROLL := "roll here"
+const MARK_GATE := "gate"
+const MARK_DOWN := "down"
+const MARK_POT := "soil"
+const MARK_EDGE := "to the edge"
+const MARK_BACK := "push!"
+const MARK_BREAK := "break this"
+const MARK_HIT := "hit him"
+const MARK_CATCH := "over here!"
+# The one with the brush. Somebody seven years old gave him the name, and the eyes.
+const DUSTIN := "DUSTIN"
+const DUSTIN_LINE := "only wants you clean"
+const V_START := ["Good afternoon. Dirt detected.", "Thank you.", "Large crumb detected."]
+const V_TRAIL := ["A trail of dirt. How wonderful.", "More? For me?", "Dirt trail detected."]
+const V_BUMP := ["Obstacle detected.", "Obstacle detected. Again."]
+const V_BIG := ["Item too large.", "Please cut the item into smaller pieces.", "This is not dirt. This is lunch."]
+const V_FALL := "Stairs detected. Stairs detected. Stairs det"
+const V_RESTART := "Hello. My name is Dustin. Please connect me to the internet."
+const V_EDGE := ["Stairs detected. Safety first.", "Stairs. I remember stairs."]
+const V_PUSH := "Please do not push the device."
+const V_POWER := ["That is enough.", "Power mode."]
+const V_AIM := ["Full power.", "Hold still, please.", "This will only take a second."]
+const V_EAT := ["Shoes. Thank you.", "Delicious.", "More."]
+const V_FULL := "Please empty the dust container."
+const V_EMPTY := "Container empty. Thank you. Where were we?"
+const V_NIGHT := ["Cleaning finished. Ninety-seven percent.", "Good night, crumbs."]
+# The one with the spoon.
+const O_OPEN := ["You don't talk much, do you.", "Me neither. I was alone in a bowl.", "The arrows? That was me. Somebody had to.", "The soil is out there. The way out is down there. And that is a gate.", "So I have been practising.", "Only one problem. Half a ball does not roll."]
+const R_TALK := "They had a lot to talk about."
+const O_STRIKE := "STRIKE!"
+const O_ONE_LEFT := "Good enough!"
+const O_OH_NO := ["Oh no. That is Dustin.", "He means us. BATHROOM!"]
+const O_DOORSTEP := ["He can't get over the doorstep. Nobody tell him.", "He follows dirt, all day long. So let's give him some."]
+const O_MIRROR := ["The brown? That is from being cut open. I have it, too.", "It does not go away.", "But look. Together you can't even see it."]
+const R_MIRROR := "He had never seen himself before."
+const O_WHITE := "Not. One. Word."
+const O_DOOR := "And now the door handle. You throw, I hit."
+const O_OUTSIDE := ["There he is. Going round and round like a shark.", "Roll in the powder. He will follow the trail. Straight into the gate."]
+const O_EDGE := ["Now he looks where he is going.", "He stops at the stairs. So somebody has to push."]
+const O_INSIDE := ["It's fine. There is a raisin in here.", "He eats everything. So feed him until he bursts!"]
+const O_EATEN := ["That was a shoe. Keep going.", "It's getting crowded in here.", "I can't see my feet."]
+const O_OUT := ["We never talk about this.", "Now throw me that seed!"]
+const O_NIGHT := "He was only doing his job."
+# Four o'clock.
+const KID_HOME := "MOM! I'm home!"
+const KID_MESS := ["Whoa.", "DUSTIN! What did you DO?", "You found each other!", "MOM! There are TWO of them now! And they FIT!"]
+const MOM_DINNER := "Two halves? Perfect. That's dinner, sweetheart."
+const O_KNEW := "I knew it."
+# In the bathroom. She has been the captain for six years.
+const DUCK := "Captain Quack"
+const DUCK_AHOY := "Ahoy! Up here! By the window!"
+const DUCK_SAYS := [
+	["Dirt? I have powder up here. White as snow, and it gets everywhere.", "Take the tub! Full speed down one side, and up the other!", "That is how I got up here. That, and a very big wave."],
+	["Land ho! Well done, sailors.", "This tin next to me. Hit it as hard as you can."]]
+const DUCK_OUCH := ["Quack.", "I am unsinkable, you know.", "Mind the captain!"]
+# Under the plant on the stairs. Nobody knew.
+const WORM := "Worm"
+const WORM_SAYS := ["HEY! I LIVE here!", "Oh. That is a nice view, actually."]
+# Inside of him. It is very soft in there.
+const BUNNY := "Dust Bunny"
+const BUNNY_SAYS := [
+	["Oh! A new one! Are you dirt, too?", "We are all dirt in here. It's lovely. Very soft.", "The flap over there? It opens when he hiccups."],
+	["Back already? He must really like you.", "There is a lot of you missing. Did he keep it?"],
+	["You know, you could just stay.", "No? They all want to go somewhere. The flap, then."]]
 
 # The receipt at the end of every chapter. Each line: what Stats counts, what it is called.
 const SHOP := "MOM'S GROCERIES"
@@ -257,6 +499,16 @@ const RECEIPT := [
 	["slams", "Slams"],
 	["dizzy", "Times the cat saw stars"],
 	["tricks", "Times the cat fell for string"],
+	["flung", "Metal things thrown"],
+	["notes", "Notes played"],
+	["popcorn", "Flights with popcorn"],
+	["fed", "Times the hamster was full"],
+	["cracked", "Cracks in its ball"],
+	["rolled", "Rolled together, in avocados"],
+	["bowled", "Vases bowled over"],
+	["passed", "Seeds passed"],
+	["crashed", "Times Dustin found an obstacle"],
+	["sucked", "Small things he ate"],
 	["hurt", "Times you got hurt"],
 	["limes", "Limes eaten"],
 	["browned", "Times gone brown"],
@@ -282,6 +534,10 @@ const TITLES := [
 	["THE MOUNTAINEER", "Rarely seen on the ground.", "climbs", 5.0],
 	["THE TRAPEZE ARTIST", "Lives on a string.", "strings", 9.0],
 	["THE CAT WHISPERER", "One bit of string, one cat.", "tricks", 0.9],
+	["THE MAIN ATTRACTION", "Everything came to him. Mostly fast.", "flung", 1.1],
+	["THE COOK", "Nobody left the table hungry.", "fed", 0.34],
+	["THE BOWLING BALL", "Never once touched the brakes.", "rolled", 95],
+	["THE GOOD PASS", "There is always somebody to throw to.", "passed", 0.8],
 	["THE JUMPING BEAN", "Technically still an avocado.", "jumps", 24.0],
 	["ALMOST GUACAMOLE", "Took every hit and kept going.", "hurt", 2.4],
 	["A VERY FINE AVOCADO", "Ripe, calm and in one piece."],

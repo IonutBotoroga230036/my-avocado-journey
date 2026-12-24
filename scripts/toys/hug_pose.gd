@@ -2,6 +2,8 @@ class_name HugPose
 extends SkeletonModifier3D
 ## Both arms forward, around whoever is standing in front of him. Legs pulled in a little.
 
+var fold := 0.75  ## how far the hands reach around
+
 var _upper := PackedInt32Array()
 var _lower := PackedInt32Array()
 var _thigh := PackedInt32Array()
@@ -23,6 +25,6 @@ func _process_modification_with_delta(_delta: float) -> void:
 		sk.set_bone_global_pose(_upper[s], arm)
 		sk.set_bone_pose_rotation(_lower[s], sk.get_bone_rest(_lower[s]).basis.get_rotation_quaternion())
 		var low := sk.get_bone_global_pose(_lower[s])
-		low.basis = Basis(Vector3.UP, -side * 0.75) * low.basis
+		low.basis = Basis(Vector3.UP, -side * fold) * low.basis
 		sk.set_bone_global_pose(_lower[s], low)
 		sk.set_bone_pose_scale(_thigh[s], Vector3.ONE * 0.75)

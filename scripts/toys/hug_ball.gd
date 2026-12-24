@@ -23,6 +23,7 @@ var _wait := 0.0
 var _through := 0.0
 var _noise: AudioStreamPlayer3D
 var _dust := 0.0
+var _still := 0.0  ## seconds the keys have done nothing
 
 
 func _ready() -> void:
@@ -49,6 +50,7 @@ func _ready() -> void:
 	for i in 2:
 		var h := HeroModel.new()
 		h.is_the_other = i == 1
+		h.spooned = i == 1
 		add_child(h)
 		h.position = Vector3(0, -0.98, 0.10 if i == 0 else -0.10)
 		h.rotation = Vector3(0.03, 0.0 if i == 0 else PI, 0)
@@ -58,6 +60,8 @@ func _ready() -> void:
 			one = h
 		else:
 			two = h
+			two.dress_as_the_other()
+			two.has_spoon = false  # it would only get in the way
 
 
 func go(at: Vector3, speed: Vector3, yaw: float) -> void:
@@ -96,9 +100,17 @@ func on_ground() -> bool:
 
 ## What the keys do. `wish` is flat and at most one long.
 func drive(delta: float, wish: Vector3) -> void:
-	if global_position.y < -3.0:  # should never happen
-		global_position.y = 2.0
+	if global_position.y < VoxelBody.lowest + 2.0:  # should never happen
+		global_position = _level().safe_place(global_position) if _level() else Vector3(global_position.x, 2.0, global_position.z)
 		linear_velocity = Vector3.ZERO
+	var level := _level()
+	_still = _still + delta if wish.length() > 0.5 and linear_velocity.length() < 0.6 else 0.0
+	if level and (not level.has_inside(global_position) or _still > 1.0):  # squeezed into a wall
+		var room := level.back_inside(global_position)
+		if _still <= 1.0 or room.distance_to(global_position) > 1.2:
+			global_position = room
+			linear_velocity = Vector3.UP * 4.0
+		_still = 0.0
 	boost -= delta
 	ground += delta
 	var flat := Vector3(linear_velocity.x, 0, linear_velocity.z)
@@ -123,6 +135,11 @@ func drive(delta: float, wish: Vector3) -> void:
 		Debris.puff(global_position + Vector3.DOWN * RADIUS * 0.8, Color("e6dfd0"), 2, 0.07, 1.5, -flat * 0.12)
 
 
+func _level() -> Level:
+	var game := get_tree().get_first_node_in_group("game") as Game
+	return game.level if game else null
+
+
 func jump() -> bool:
 	if not on_ground():
 		return false
@@ -136,6 +153,7 @@ func dash(way: Vector3) -> void:
 	var flat := Vector3(linear_velocity.x, 0, linear_velocity.z)
 	var speed := clampf(flat.length() + 13.0, 20.0, 34.0)
 	linear_velocity = way * speed + Vector3.UP * linear_velocity.y
+	_before = linear_velocity  # it counts, even when it already touches what it is about to hit
 
 
 ## Knows what was hit and how fast it was, before the physics took the speed away.
@@ -147,7 +165,14 @@ func _integrate_forces(physics: PhysicsDirectBodyState3D) -> void:
 		var normal := physics.get_contact_local_normal(i)
 		if normal.y > 0.5:
 			ground = 0.0
-		var other := physics.get_contact_collider_object(i) as VoxelBody
+		var what := physics.get_contact_collider_object(i)
+		if what and what.has_method("hit_by_ball") and _wait <= 0.0:
+			_wait = 0.2
+			what.call_deferred("hit_by_ball", self, physics.get_contact_collider_position(i), _before)
+			if absf(normal.y) < 0.6:
+				physics.linear_velocity = _before.bounce(normal) * 0.55 + Vector3.UP * 3.0
+			break
+		var other := what as VoxelBody
 		if other == null or _wait > 0.0:
 			continue
 		var hard := absf(_before.dot(normal))

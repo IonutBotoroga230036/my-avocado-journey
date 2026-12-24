@@ -65,6 +65,10 @@ const LAPS: Array[Vector3] = [Vector3(-22, 0, -13), Vector3(-2, 0, -15.5), Vecto
 const MOODS := {"SunBounce": Vector2(0.0, 1.5), "WindowBounce": Vector2(0.0, 1.1), "FridgeLight": Vector2(4.6, 2.0), "CabinetLight": Vector2(3.4, 1.3),
 	"HoodLight": Vector2(3.4, 1.3), "CurtainGlow": Vector2(1.5, 0.0), "Moon": Vector2(0.6, 0.0), "NightLight": Vector2(2.6, 0.2)}
 const FOLDS := 7  ## of the curtain, on each side
+## From the foot of the table to the door on the other side, with some distance to the cat.
+const TRAIL: Array[Vector3] = [Vector3(14.4, 0, -7.4), Vector3(5.0, 0, -5.2), Vector3(-5.0, 0, -4.4), Vector3(-14.5, 0, -2.0), Vector3(-19.8, 0, 5.0), Vector3(-22.4, 0, 12.6), Vector3(-28.6, 0, 19.2), Vector3(-33.0, 0, 21.8), Vector3(-38.0, 0, 23.6)]
+
+var _trail: Node3D
 
 ## 0 with the curtains closed, 1 with the morning sun in the room.
 var daylight := 1.0:
@@ -118,6 +122,7 @@ func _ready() -> void:
 	_write_date()
 	_hang_curtains()
 	_tie_curtains()
+	_leave_a_trail()
 	dim(false)
 	finish_building()
 	start_walk_map()
@@ -492,6 +497,61 @@ func _wall_color(along: int, y: int, splash: bool) -> int:
 
 func _brick(along: int, y: int) -> int:
 	return MORTAR if y % 8 == 0 or (along + (y / 8 % 2) * 10) % 20 == 0 else BRICK
+
+
+## Somebody climbed out of the bowl on the table last night. He went around the cat, and under the door.
+func _leave_a_trail() -> void:
+	_trail = Node3D.new()
+	add_child(_trail)
+	var pal := VoxelGrid.make_palette({1: Color8(150, 170, 72), 2: Color8(124, 140, 50), 3: Color8(174, 188, 98)})
+	var way := Curve3D.new()
+	for i in TRAIL.size():
+		var smooth := (TRAIL[mini(i + 1, TRAIL.size() - 1)] - TRAIL[maxi(i - 1, 0)]) * 0.17
+		way.add_point(TRAIL[i], -smooth, smooth)
+	var steps := int(way.get_baked_length() / 0.85)
+	for kind in 3:  # the further he went, the less was left on his feet
+		var g := VoxelGrid.create(Vector3i(5, 1, 8), pal)
+		for z in 8:
+			for x in 5:
+				if Vector2((x - 2.0) / 2.6, (z - 3.5) / 4.0).length() < 1.0 and randf() < [1.0, 0.74, 0.46][kind]:
+					g.cells[g.index(x, 0, z)] = [1, 1, 1, 2, 3].pick_random()
+		var many := MultiMesh.new()
+		many.transform_format = MultiMesh.TRANSFORM_3D
+		many.mesh = VoxelMesher.whole_mesh(g, 0.062)
+		var places: Array[Transform3D] = []
+		for i in steps:
+			if mini(i * 3 / steps, 2) != kind:
+				continue
+			var at := way.sample_baked(i * 0.85)
+			var ahead := (way.sample_baked(i * 0.85 + 0.4) - at).normalized()
+			var side := ahead.cross(Vector3.UP) * (0.24 if i % 2 else -0.24)
+			places.append(Transform3D(Basis.looking_at(ahead.rotated(Vector3.UP, randf_range(-0.2, 0.2)), Vector3.UP), at + side + Vector3.UP * 0.012))
+		many.instance_count = places.size()
+		for i in places.size():
+			many.set_instance_transform(i, places[i])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = many
+		mi.material_override = VoxelBody.MATERIAL
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_trail.add_child(mi)
+	var smear := VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/room/smear_guac.vox"), 0.07)
+	for spot: Array in [[Vector3(15.7, 9.0, -4.7), 0.4], [TRAIL[0], 2.0], [TRAIL[-1], 1.4]]:
+		var mi := MeshInstance3D.new()
+		mi.mesh = smear
+		mi.material_override = VoxelBody.MATERIAL
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.transform = Transform3D(Basis(Vector3.UP, spot[1]) * Basis(Vector3.RIGHT, -PI * 0.5), spot[0] + Vector3.UP * 0.01)
+		_trail.add_child(mi)
+
+
+## The opening film plays two days earlier. Nobody has made guacamole yet, and nobody has walked away
+## from it.
+func before_thursday() -> void:
+	_trail.queue_free()
+	for n in ["GuacBowl", "MomList"]:
+		var b := body(n)
+		if b:
+			b.queue_free()
 
 
 ## Pencil lines next to the door. Somebody was measured here every birthday.

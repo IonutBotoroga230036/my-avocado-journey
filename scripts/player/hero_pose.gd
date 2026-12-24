@@ -6,6 +6,7 @@ var panic := 0.0  ## arms in the air, flailing
 var carry := 0.0  ## both arms up, holding the seed overhead
 var shoot := 0.0  ## one arm forward, holding the bow
 var tuck := 0.0  ## arms and legs pulled in, for the ground pound
+var point: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## where an arm points, as he sees it: -z is in front of him. The longer, the more
 var arms := Vector2.ONE  ## how far each arm has grown, left and right
 var legs := 1.0
 
@@ -39,6 +40,8 @@ func _process_modification_with_delta(delta: float) -> void:
 			var rest := sk.get_bone_global_rest(_upper[s]).basis.orthonormalized()
 			arm.basis = arm.basis.orthonormalized().slerp(Basis(Vector3.UP, -PI * 0.5) * rest, shoot)
 			sk.set_bone_global_pose(_upper[s], arm)
+		if point[s] != Vector3.ZERO:
+			_point(sk, s, Vector3(-point[s].x, point[s].y, -point[s].z))
 		if tuck > 0.01:
 			_raise(sk, s, side * deg_to_rad(20.0), 0.9 * side, tuck)
 			_bend(sk, _thigh[s], -1.5, tuck)
@@ -63,6 +66,18 @@ func _raise(sk: Skeleton3D, s: int, angle: float, elbow: float, weight: float) -
 	var low := sk.get_bone_global_pose(_lower[s])
 	low.basis = Basis(Vector3.BACK, elbow * weight) * low.basis
 	sk.set_bone_global_pose(_lower[s], low)
+
+
+## A straight arm. Bones point along their own y.
+func _point(sk: Skeleton3D, s: int, way: Vector3) -> void:
+	var weight := minf(way.length(), 1.0)
+	var arm := sk.get_bone_global_pose(_upper[s])
+	var now := arm.basis.y.normalized()
+	var turn := Quaternion.IDENTITY.slerp(Quaternion(now, way.normalized()), weight)
+	arm.basis = Basis(turn) * arm.basis
+	sk.set_bone_global_pose(_upper[s], arm)
+	var straight := sk.get_bone_rest(_lower[s]).basis.get_rotation_quaternion()
+	sk.set_bone_pose_rotation(_lower[s], sk.get_bone_pose_rotation(_lower[s]).slerp(straight, weight))
 
 
 func _bend(sk: Skeleton3D, bone: int, angle: float, weight: float) -> void:

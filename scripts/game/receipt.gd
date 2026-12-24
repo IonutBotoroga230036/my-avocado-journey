@@ -40,13 +40,14 @@ func _ready() -> void:
 
 ## `here` is this chapter, `journey` everything so far.
 func fill(heading: String, here: Dictionary, journey: Dictionary) -> void:
+	var whole := Game.overripe or Stats.chapter == Story.CHAPTERS.size()  # at the very end it is all on there
 	_two = absf(float(journey.get("time", 0.0)) - float(here.get("time", 0.0))) > 1.0
 	_lines = [[BIG, tr(Story.SHOP)], [SMALL, tr(Story.SHOP_LINE)], [RULE], [MID, "1 x %s" % Story.hero_name(), "", tr("half")],
 		[HEAD, heading, tr("here") if _two else "", tr("so far") if _two else ""], [RULE]]
 	for row: Array in Story.RECEIPT:
 		var a := float(here.get(row[0], 0.0))
 		var b := float(journey.get(row[0], 0.0))
-		if roundi(a) == 0 and roundi(b) == 0:
+		if roundi(a) == 0 and (roundi(b) == 0 or not whole):
 			continue
 		_lines.append([ROW, tr(row[1]), _number(a), _number(b)])
 	_lines.append([RULE])

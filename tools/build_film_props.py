@@ -105,6 +105,25 @@ def bowl():
     m.paint((m.Y > 13.2) & (m.Y < 15.2) & (r > out - 1.6), BLUE); m.paint((m.Y > 10.6) & (m.Y < 11.6) & (r > out - 1.6), SKY); return m
 
 
+@model
+def bowl_empty():
+    """The same bowl, one night later. Somebody climbed out of it."""
+    m = bowl(); r = np.hypot(m.X - 20, m.Z - 20); out = 10.0 + 9.4 * np.clip(m.Y / 18, 0, 1) ** .55; G, G2, G3 = (150, 176, 78), (128, 154, 58), (178, 196, 104); n = np.random.default_rng(5).random(m.X.shape)
+    m.where((r < out - 2.2) & (m.Y > 2) & (m.Y < 4.4), G); m.paint((r < out - 1.4) & (r > out - 3.4) & (m.Y < 9.5) & (n < .55), G2); a = np.arctan2(m.Z - 20, m.X - 20)
+    m.paint((np.abs(a) < .26) & (m.Y > 4) & (r > out - 3.4) & (n < .92), G); m.where((np.abs(m.Z - 17.5) < 1.6) & (m.Y > 16) & (m.X > 34), G); m.where((np.abs(m.Z - 23) < 1.6) & (m.Y > 16) & (m.X > 34), G); m.speckle(G, G3, .2); m.speckle(G, G2, .2); return m
+
+
+@model
+def teaspoon():
+    """The bowl is at the top, and hollow towards us. It is the last thing one half of him ever wanted to see."""
+    m = Model(22, 88, 14); across = np.interp(m.Y, [57, 66, 73, 80, 88], [9.2, 10.2, 10.5, 9.8, 8.4]); q = ((m.X - 11) / across) ** 2 + ((m.Y - 72.6) / 15.2) ** 2
+    deep = 9.0 - 6.6 * np.clip(1 - q, 0, 1) ** .62; m.where((q < 1) & (m.Z > deep) & (m.Z < deep + 2.0), STEEL2); m.paint((q < 1) & (q > .80), STEEL3); m.paint((q < .5) & (m.X < 9) & (m.Y > 72), STEEL); m.paint((q < .3) & (m.X < 8) & (m.Y > 75), STEEL3); m.paint((q < .7) & (m.X > 14) & (m.Y < 74), (134, 140, 150))
+    wide = np.interp(m.Y, [0, 2, 8, 22, 46, 56, 62], [2.6, 4.0, 4.6, 3.4, 1.9, 2.0, 3.0]); back = np.interp(m.Y, [0, 12, 30, 48, 56, 62], [9.6, 8.4, 6.8, 7.4, 9.4, 9.2])
+    m.where((m.Y < 60) & (np.abs(m.X - 11) < wide) & (np.abs(m.Z - back) < 1.25), STEEL2); m.paint((m.Y < 60) & (np.abs(m.X - 11) > wide - 1.1), (142, 148, 158)); m.paint((m.Y < 58) & (np.abs(m.X - 10.4) < .7) & (m.Y > 24), STEEL3); m.paint((m.Y < 24) & (m.Y > 3) & (np.abs(m.X - 11) < 1) & (m.Z > back), STEEL2)
+    for x, y in ((9, 12), (12, 12), (8, 11), (9, 11), (10, 11), (11, 11), (12, 11), (13, 11), (9, 10), (10, 10), (11, 10), (12, 10), (10, 9), (11, 9)): m.paint((m.X.astype(int) == x) & (m.Y.astype(int) == y) & (m.Z > 7), BRASS2)  # a heart, of all things
+    return m
+
+
 if __name__ == "__main__":
     os.makedirs(K.OUT, exist_ok=True)
     for name, f in MODELS.items():

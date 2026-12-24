@@ -28,8 +28,15 @@ const JOINTS := [["Root", 0.0], ["Spine1", 2.427], ["Spine2", 3.033], ["Head", 4
 const BITES: Array[Vector4] = [
 	Vector4(3, 15, 11, 6.5), Vector4(35, 15, 11, 6.5), Vector4(19, 55, 9, 6.5), Vector4(34, 29, 9, 6.0), Vector4(4, 29, 9, 6.0),
 	Vector4(18, 1, 9, 6.0), Vector4(24, 24, 1, 7.0), Vector4(4, 40, 7, 5.5), Vector4(13, 38, 2, 6.5), Vector4(33, 41, 7, 5.5)]
+# Two spoonfuls became toast: the middle of each in body voxels, how big, and which way it was pulled.
+const SPOONFULS := [[Vector3(7.5, 25.5, 19.0), Vector3(8.6, 11.5, 9.0), -0.22], [Vector3(21.5, 4.5, 19.0), Vector3(9.5, 6.2, 8.0), 0.12]]
+const FRESH_CUT := Color(0.82, 0.87, 0.53)
+const OLD_CUT := Color(0.66, 0.58, 0.32)
+const OLD_EDGE := Color(0.47, 0.31, 0.15)
+const SPOON_VOXEL := 0.0172
 
 var is_the_other := false  ## the half without a seed. Set this before it goes into the scene.
+var spooned := false  ## a piece of him became toast. Set this before, too, or call spoon_out()
 var pose: HeroPose
 var body: MeshInstance3D
 var belly_seed: MeshInstance3D
@@ -59,6 +66,15 @@ var bow_in_hand := false:  ## or on his back
 	set(value):
 		bow_in_hand = value
 		_show_bow()
+var has_spoon := false:  ## like a sword. It is the one that did it
+	set(value):
+		has_spoon = value
+		_show_bow()
+var spoon_in_hand := false:
+	set(value):
+		spoon_in_hand = value
+		_show_bow()
+var calm := 0.0  ## how far his eyelids hang down when nothing special is going on
 
 var _skeleton: Skeleton3D
 var _anim: AnimationPlayer
@@ -80,6 +96,8 @@ var _mood_time := 0.0
 var _rig: Node3D
 var _bow: MeshInstance3D
 var _bow_held: Node3D
+var _spoon: MeshInstance3D
+var _spoon_held: Node3D
 var _loaded: MeshInstance3D  ## the toothpick on the string
 var _hand: BoneAttachment3D
 var loaded := true
@@ -112,6 +130,9 @@ func _ready() -> void:
 	_material.shader = SHADER
 
 	_full = VoxelGrid.load_vox(BODY)
+	if spooned:
+		for i in SPOONFULS.size():
+			_take_spoonful(i, 1.0)
 	_grid = _full.duplicate_grid()
 	for y in _full.ny + 1:
 		_weights.append(_weights_at(BODY_ORIGIN.y + y * BODY_VOXEL))
@@ -160,6 +181,8 @@ func _ready() -> void:
 	_hand = BoneAttachment3D.new()  # knows about the arm poses, unlike the skeleton itself
 	_hand.bone_name = "Hand.L"
 	_skeleton.add_child(_hand)
+	if is_the_other:
+		_make_spoon(back)
 	_show_bow()
 	_update_seed()
 	_anim.play("Idle")
@@ -220,6 +243,28 @@ func _show_bow() -> void:
 	if _bow_held:
 		_bow.visible = has_bow and not bow_in_hand
 		_bow_held.visible = has_bow and bow_in_hand
+	if _spoon:
+		_spoon.visible = has_spoon and not spoon_in_hand
+		_spoon_held.visible = has_spoon and spoon_in_hand
+
+
+## Over his right shoulder, where he can reach it. The rest of his name stays readable.
+func _make_spoon(back: Node3D) -> void:
+	var g := VoxelGrid.load_vox("res://assets/props/film/teaspoon.vox")
+	var v := SPOON_VOXEL
+	_spoon = MeshInstance3D.new()
+	_spoon.mesh = VoxelMesher.whole_mesh(g, v / UNIT, Vector3(-g.nx * 0.5, -g.ny * 0.5, -g.nz * 0.5) * v / UNIT)
+	_spoon.material_override = VoxelBody.MATERIAL
+	_spoon.position = Vector3(-0.16, 0.42, -1.13)
+	_spoon.rotation = Vector3(-0.10, PI, 0.52)
+	back.add_child(_spoon)
+	_spoon_held = Node3D.new()
+	_spoon_held.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(_spoon_held)
+	var held := MeshInstance3D.new()
+	held.mesh = VoxelMesher.whole_mesh(g, v, Vector3(-g.nx * 0.5, -g.ny * 0.14, -g.nz * 0.5) * v)
+	held.material_override = VoxelBody.MATERIAL
+	_spoon_held.add_child(held)
 
 
 func _exit_tree() -> void:
@@ -270,6 +315,45 @@ func _rebuild() -> void:
 	_task = WorkerThreadPool.add_task(func() -> void: _result = _build_body(), true)
 
 
+## One spoonful less, for good. `age` 0 is right now, 1 is a day later. Returns what was taken.
+func _take_spoonful(which: int, age: float) -> VoxelGrid:
+	var s: Array = SPOONFULS[which]
+	var middle: Vector3 = s[0]
+	var size: Vector3 = s[1]
+	var turn := Basis(Vector3.BACK, s[2]).inverse()
+	_full = _full.duplicate_grid()
+	var colors := {10: FRESH_CUT.lerp(OLD_CUT, age), 11: FRESH_CUT.lightened(0.16).lerp(OLD_CUT.lightened(0.14), age), 12: Color(0.98, 0.96, 0.82).lerp(OLD_EDGE, age)}
+	for k: int in colors:
+		_full.palette[k] = Color((colors[k] as Color).srgb_to_linear(), 0.0)
+	var taken := VoxelGrid.create(Vector3i(_full.nx, _full.ny, _full.nz), _full.palette)
+	var reach := maxf(size.x, size.y) + 3.0
+	for z in range(maxi(0, int(middle.z - size.z) - 2), _full.nz):
+		for y in range(maxi(0, int(middle.y - reach)), mini(_full.ny, int(middle.y + reach) + 1)):
+			for x in range(maxi(0, int(middle.x - reach)), mini(_full.nx, int(middle.x + reach) + 1)):
+				var i := _full.index(x, y, z)
+				if _full.cells[i] == 0:
+					continue
+				var p := turn * (Vector3(x, y, z) + Vector3.ONE * 0.5 - middle)
+				var d := Vector3(p.x / size.x, p.y / size.y, p.z / size.z).length()
+				if d < 1.0:
+					taken.cells[i] = 11 if (x + y) % 3 == 0 else 10
+					_full.cells[i] = 0
+				elif d < 1.0 + 1.7 / size.x and _full.cells[i] != 1:  # the marks of a spoon run the way it was pulled
+					_full.cells[i] = 11 if posmod(floori(p.x + 40.0), 4) < 1 else 10
+				if _full.cells[i] > 1 and z >= _full.nz - 2 and d >= 1.0 and d < 1.0 + 2.1 / size.x:
+					_full.cells[i] = 12
+	return taken
+
+
+## The same while everybody is watching.
+func spoon_out(which: int, age := 0.0) -> VoxelGrid:
+	var taken := _take_spoonful(which, age)
+	_grid = _full.duplicate_grid()
+	_bitten.clear()
+	_rebuild()
+	return taken
+
+
 ## Takes a bite out of the side facing `from` (a direction in world space).
 func bite(from: Vector3) -> void:
 	var toward := (_skeleton.global_basis.inverse() * from).normalized()
@@ -313,10 +397,28 @@ func heal(bites: int) -> void:
 	_rebuild()
 
 
+## Where a voxel of his body is right now.
+func place_of(at: Vector3) -> Vector3:
+	return _skeleton.global_transform * (BODY_ORIGIN - Vector3.UP * ARMATURE_HEIGHT + at * BODY_VOXEL)
+
+
+## The middle of what is left of the sticker on his back.
+func label_place() -> Vector3:
+	return place_of(Vector3(8.6 if not is_the_other else _full.nx - 9.6, 21.0, 4.0))
+
+
+## In his hand the spoon looks this way: where the bowl is, as he sees it (-z is in front of him).
+func point_spoon(way: Vector3) -> void:
+	var up := way.normalized()
+	var side := up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.UP).normalized()
+	_spoon_held.basis = Basis(up.cross(side), up, side).orthonormalized()
+
+
 ## Before he wakes up he is just half an avocado.
 func undress() -> void:
 	pose.arms = Vector2.ZERO
 	pose.legs = 0.0
+	_rig.position.y = -LEG
 	show_face(0, false)
 
 
@@ -336,6 +438,20 @@ func bites_taken() -> int:
 
 func set_brown(amount: float) -> void:
 	_material.set_shader_parameter("brown", amount)
+
+
+## Powder, soil, whatever he rolled through. 0 is clean.
+func set_dust(color: Color, amount: float) -> void:
+	_material.set_shader_parameter("dust", Color(color, clampf(amount, 0.0, 1.0)))
+
+
+## The half that became toast, almost: two spoonfuls are missing, and he kept the spoon.
+func dress_as_the_other() -> void:
+	has_seed = false
+	has_spoon = true
+	calm = 0.45
+	wear("plain")
+	set_brown(0.14)
 
 
 func flash(strength := 1.0) -> void:
@@ -421,6 +537,8 @@ func _process(delta: float) -> void:
 		_bow_held.position = to_local(_hand.global_position)
 		_bow_held.rotation = Vector3(0.0, 0.0, lerpf(0.35, 0.12, pose.shoot)) if not hanging else Vector3(-0.9, 0.0, 0.2)
 		_loaded.visible = loaded and _shot <= 0.0 and not hanging
+	if _spoon_held and _spoon_held.visible:
+		_spoon_held.position = to_local(_hand.global_position)
 	overhead_seed.position = Vector3(0, lerpf(HEIGHT * 0.75, HEIGHT + 0.34, pose.carry), -0.05)
 	overhead_seed.rotation += Vector3(delta * 5.0 * charge, delta * 2.0, 0)
 	_animate_face(delta)
@@ -444,7 +562,7 @@ func _pretend(delta: float) -> void:
 
 func _animate_face(delta: float) -> void:
 	_blink -= delta
-	var closed := 1.0 if _blink < 0.0 else 0.0
+	var closed := 1.0 if _blink < 0.0 else (calm if _mood == Mood.HAPPY and not panic else 0.0)
 	if _blink < -0.11:
 		_blink = randf_range(1.6, 4.5)
 	if _mood_time > 0.0:

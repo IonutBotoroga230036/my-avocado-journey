@@ -30,6 +30,8 @@ var _trail: MeshInstance3D
 var _points: Array[Vector3] = []
 var _time := 0.0
 var _ghost := 0.0  ## seconds of flying through everything after being called
+var _calm := 0.0  ## seconds of lying still after that
+var _after: Node3D  ## and it follows whoever called, he may be on a truck
 
 
 func _ready() -> void:
@@ -107,6 +109,7 @@ func _release(from: Vector3, velocity: Vector3) -> void:
 	state = State.FREE
 	carrier = null
 	_ghost = 0.0
+	_calm = 0.0
 	visible = true
 	since_thrown = 0.0
 	_points.clear()
@@ -134,6 +137,16 @@ func steal(mouth: Node3D) -> void:
 	state = State.STOLEN
 	carrier = mouth
 	_ghost = 0.0
+	_set_physics(false)
+
+
+## Gone. Somebody has it in his cheek.
+func swallow() -> void:
+	state = State.STOLEN
+	carrier = null
+	visible = false
+	_ghost = 0.0
+	_ring.visible = false
 	_set_physics(false)
 
 
@@ -167,13 +180,20 @@ func hop_to(who: Node3D) -> void:
 	_before = Vector3.ZERO
 	charge = 0.0
 	since_thrown = 0.4
-	_ghost = time * 0.92
+	_ghost = time
+	_after = who
+	collision_layer = 0  # both, or whatever is in the way would still see it coming
 	collision_mask = 0
 	Sfx.play_at("jump2", global_position, 0.6)
 
 
 func is_loose() -> bool:
 	return state == State.FREE
+
+
+## Somebody has called it, and it is already in the air.
+func is_coming() -> bool:
+	return _ghost > 0.0
 
 
 func can_be_caught() -> bool:
@@ -194,12 +214,21 @@ func _physics_process(delta: float) -> void:
 		State.FREE:
 			if _ghost > 0.0:
 				_ghost -= delta
+				if is_instance_valid(_after):
+					var left := maxf(_ghost, 0.05)
+					linear_velocity = (_after.global_position + Vector3.UP * 0.8 - global_position) / left + Vector3.UP * 12.0 * left
 				if _ghost <= 0.0:
+					_after = null
+					collision_layer = 0b10000
 					collision_mask = 0b1011
+					_calm = 3.0
+			elif _calm > 0.0:  # it stays at his feet, and does not roll off whatever he stands on
+				_calm -= delta
+				linear_velocity = Vector3(linear_velocity.x * 0.9, linear_velocity.y, linear_velocity.z * 0.9)
+				angular_velocity *= 0.9
 			var p := global_position
-			if level and not level.bounds.grow(0.6).has_point(p):
-				var inside := level.bounds.grow(-2.0)
-				_release(p.clamp(inside.position, inside.end), Vector3.ZERO)
+			if level and not level.has_inside(p):
+				_release(level.back_inside(p), Vector3.ZERO)
 	if state in [State.FREE, State.FROZEN] or (state == State.STOLEN and carrier):
 		_draw_ring()
 	else:
@@ -216,9 +245,9 @@ func _integrate_forces(physics: PhysicsDirectBodyState3D) -> void:
 		var at := physics.get_contact_collider_position(i)
 		var normal := physics.get_contact_local_normal(i)
 		var hard := absf(_before.dot(normal))
-		if other is Cat and since_thrown < 3.0 and _smash_wait <= 0.0 and speed > 5.0:
+		if other and other.has_method("hit_by_seed") and since_thrown < 3.0 and _smash_wait <= 0.0 and speed > 5.0:
 			_smash_wait = 0.25
-			(other as Cat).hit_by_seed.call_deferred(at, speed, charge)
+			other.call_deferred("hit_by_seed", at, speed, charge)
 			physics.linear_velocity = normal * 5.0 + Vector3.UP * 5.5 + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1))
 			break
 		if other is VoxelBody and hard > 5.0 and _smash_wait <= 0.0:

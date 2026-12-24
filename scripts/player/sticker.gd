@@ -23,7 +23,17 @@ const LOOKS := {
 	"high": {"colors": [Color("dcefff"), Color("e3532f"), Color("fff5ea")], "top": "HIGH QUALITY", "bottom": "HANDLE WITH CARE", "hat": "propeller", "where": "The Kitchen. Closer to the ceiling than to the floor."},
 	"cat": {"colors": [Color("f4c9d2"), Color("4c4a5e"), Color("fff0f3")], "top": "CAT APPROVED", "bottom": "9 OUT OF 10", "hat": "ears", "where": "The Kitchen. Its second favourite place."},
 	"lost": {"colors": [Color("d8cfc0"), Color("8a4b35"), Color("fff1dc")], "top": "LOST PROPERTY", "bottom": "NO REFUNDS", "hat": "cap", "where": "The Kitchen. You only find this one if you lose."},
-	"over": {"colors": [Color("e8cf9a"), Color("5a3a1e"), Color("f7e3b8")], "top": "OVERRIPE", "bottom": "BEST BEFORE: NO", "hat": "halo", "where": "Finish both chapters in overripe mode."},
+	"toy": {"colors": [Color("fbe7b8"), Color("2c6fb7"), Color("fff6dc")], "top": "NOT A TOY", "bottom": "AGES 3 AND UP", "hat": "block", "where": "The Kid's Room. Under a word he knows very well."},
+	"song": {"colors": [Color("ffe08a"), Color("b3263a"), Color("fff1c4")], "top": "NUMBER ONE HIT", "bottom": "SING ALONG", "hat": "headphones", "where": "The Kid's Room. Four keys, and everybody in this house knows them."},
+	"space": {"colors": [Color("e8ecff"), Color("1f2a5c"), Color("ffe58a")], "top": "READY FOR LAUNCH", "bottom": "ONE WAY", "hat": "rocket", "where": "The Kid's Room. Somewhere between the planets."},
+	"corn": {"colors": [Color("fff4cf"), Color("d8452f"), Color("fff9e6")], "top": "FRESHLY POPPED", "bottom": "MAY BE HOT", "hat": "popcorn", "where": "The Kid's Room. At the bottom of the bag. It is always at the bottom."},
+	"sock": {"colors": [Color("dfe9f2"), Color("3e6f9e"), Color("ffffff")], "top": "ONE OF A PAIR", "bottom": "STILL LOOKING", "hat": "sock", "where": "The Kid's Room. Where every second sock goes."},
+	"strike": {"colors": [Color("fff0d0"), Color("c8332f"), Color("fffaf0")], "top": "STRIKE!", "bottom": "SIX IN ONE GO", "hat": "pin", "where": "The Other Half. There are six of them, and one of you."},
+	"bath": {"colors": [Color("e2f5fa"), Color("2f8aa6"), Color("ffffff")], "top": "WATERPROOF", "bottom": "WASH BEFORE USE", "hat": "shower", "where": "The Other Half. High above the smallest seat in the house."},
+	"duck": {"colors": [Color("fff4b8"), Color("e08a1e"), Color("fffbe2")], "top": "UNSINKABLE", "bottom": "DO NOT EAT", "hat": "ducky", "where": "The Other Half. In the corner where the soap goes when nobody looks."},
+	"mail": {"colors": [Color("f2ead6"), Color("2c4880"), Color("ffffff")], "top": "RETURN TO SENDER", "bottom": "NO SUCH FRUIT", "hat": "post", "where": "The Other Half. Somebody should open the mail."},
+	"dust": {"colors": [Color("dedad6"), Color("5b5754"), Color("f4f2f0")], "top": "ALLERGY FREE", "bottom": "MAY CONTAIN DUST", "hat": "fluff", "where": "The Other Half. You only find this one if he finds you first."},
+	"over": {"colors": [Color("e8cf9a"), Color("5a3a1e"), Color("f7e3b8")], "top": "OVERRIPE", "bottom": "BEST BEFORE: NO", "hat": "halo", "where": "Finish the Fridge and the Kitchen in overripe mode."},
 }
 
 

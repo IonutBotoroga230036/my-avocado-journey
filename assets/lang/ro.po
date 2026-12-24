@@ -19,8 +19,16 @@ msgid "The Kitchen"
 msgstr "Bucătăria"
 
 #. story.gd CHAPTERS
-msgid "The Counter"
-msgstr "Blatul"
+msgid "The Kid's Room"
+msgstr "Camera copilului"
+
+#. story.gd CHAPTERS
+msgid "The Other Half"
+msgstr "Cealaltă jumătate"
+
+#. story.gd CHAPTERS
+msgid "Guacamole"
+msgstr "Guacamole"
 
 #. story.gd CHAPTERS
 msgid "The Garden"
@@ -29,6 +37,38 @@ msgstr "Grădina"
 #. story.gd CHAPTERS
 msgid "Soil"
 msgstr "Pământ"
+
+#. story.gd TEST_ASK
+msgid "What is going on?"
+msgstr "Ce se întâmplă?"
+
+#. story.gd TEST_KINDS
+msgid "This is fun"
+msgstr "E distractiv"
+
+#. story.gd TEST_KINDS
+msgid "I am stuck"
+msgstr "M-am blocat"
+
+#. story.gd TEST_KINDS
+msgid "I don't get it"
+msgstr "Nu înțeleg"
+
+#. story.gd TEST_KINDS
+msgid "Something is broken"
+msgstr "Ceva e stricat"
+
+#. story.gd TEST_WORDS
+msgid "Write as much or as little as you like. A picture of this moment comes with it."
+msgstr "Scrie cât de mult sau cât de puțin vrei. O poză cu momentul ăsta se salvează odată cu nota."
+
+#. story.gd TEST_KEEP
+msgid "Keep it"
+msgstr "Salvează"
+
+#. story.gd TEST_NEVER
+msgid "Never mind"
+msgstr "Las-o baltă"
 
 #. story.gd MUSIC_ON
 msgid "Music on"
@@ -810,6 +850,486 @@ msgstr "Găsește ieșirea"
 msgid "It got bored of him."
 msgstr "S-a plictisit de el."
 
+#. story.gd KID
+msgid "The kid"
+msgstr "Copilul"
+
+#. story.gd TASK_SEED
+msgid "Get your seed back"
+msgstr "Recuperează sâmburele"
+
+#. story.gd TASK_REMOTE
+msgid "Get the remote from the wardrobe"
+msgstr "Ia telecomanda de pe dulap"
+
+#. story.gd TASK_HAMSTER
+msgid "It has your seed. Feed it"
+msgstr "Are sâmburele tău. Hrănește-l"
+
+#. story.gd TASK_TRUCK
+msgid "Get on the truck"
+msgstr "Urcă pe camion"
+
+#. story.gd TASK_CHEEK
+msgid "Get out of its cheek"
+msgstr "Ieși din obrazul lui"
+
+#. story.gd THINGS
+msgid "magnet"
+msgstr "magnet"
+
+#. story.gd THINGS
+msgid "popcorn"
+msgstr "popcorn"
+
+#. story.gd MARK_PULL
+msgid "pull"
+msgstr "trage"
+
+#. story.gd MARK_THROW
+msgid "throw it here"
+msgstr "aruncă aici"
+
+#. story.gd MARK_PSST
+msgid "psst!"
+msgstr "psst!"
+
+#. story.gd MARK_TACKS
+msgid "tacks"
+msgstr "pioneze"
+
+#. story.gd MARK_LADDER
+msgid "make a ladder"
+msgstr "fă o scară"
+
+#. story.gd MARK_BANK
+msgid "savings"
+msgstr "economii"
+
+#. story.gd MARK_HOT
+msgid "hot light"
+msgstr "lumină fierbinte"
+
+#. story.gd MARK_WARDROBE
+msgid "up there"
+msgstr "acolo sus"
+
+#. story.gd MARK_WAIT
+msgid "wait here"
+msgstr "așteaptă aici"
+
+#. story.gd MARK_PUSH
+msgid "push"
+msgstr "împinge"
+
+#. story.gd MARK_CHEEK
+msgid "in its cheek"
+msgstr "în obraz"
+
+#. story.gd MARK_FEED
+msgid "feed it!"
+msgstr "hrănește-l!"
+
+#. story.gd MARK_FULL
+msgid "full"
+msgstr "sătul"
+
+#. story.gd MAGNET
+msgid "FRIDGE MAGNET"
+msgstr "MAGNET DE FRIGIDER"
+
+#. story.gd MAGNET_LINE
+msgid "as if it was made for him"
+msgstr "de parcă ar fi fost făcut pentru el"
+
+#. story.gd MARK_GET_ON
+msgid "get on"
+msgstr "urcă"
+
+#. story.gd MARK_STICK
+msgid "red stick"
+msgstr "maneta roșie"
+
+#. story.gd K_FIND
+msgid "{swap} Put it in the hole"
+msgstr "{swap} Pune-l în gaură"
+
+#. story.gd K_PULL
+msgid "Hold {use} Pull metal"
+msgstr "Ține {use} Atrage metalul"
+
+#. story.gd K_FLING
+msgid "Aim, then let go"
+msgstr "Țintește, apoi dă drumul"
+
+#. story.gd K_TACKS
+msgid "Hold {use} Pull the tacks"
+msgstr "Ține {use} Atrage pionezele"
+
+#. story.gd K_WALL
+msgid "Throw them into the wall"
+msgstr "Aruncă-le în perete"
+
+#. story.gd K_CLIMB
+msgid "Now climb!"
+msgstr "Acum urcă!"
+
+#. story.gd K_SHOE
+msgid "Throw something at the shoe"
+msgstr "Aruncă ceva în pantof"
+
+#. story.gd K_BANK
+msgid "Coins! Metal, too"
+msgstr "Monede! Tot metal"
+
+#. story.gd K_BIG
+msgid "Too big to pull? Hold {use} Fly there"
+msgstr "Prea mare? Ține {use} Zboară acolo"
+
+#. story.gd K_STUCK
+msgid "It is stuck. Go and get it"
+msgstr "E prins. Du-te și ia-l"
+
+#. story.gd K_SWAP
+msgid "One hole! {swap} Seed or magnet"
+msgstr "O singură gaură! {swap} Sâmbure sau magnet"
+
+#. story.gd K_KERNEL
+msgid "{swap} Take a kernel"
+msgstr "{swap} Ia un bob"
+
+#. story.gd K_WARM
+msgid "Cold. Take it to the hot light"
+msgstr "Rece. Du-l la lumina fierbinte"
+
+#. story.gd WARMING
+msgid "Stay! It gets warm"
+msgstr "Stai! Se încălzește"
+
+#. story.gd K_HOT
+msgid "HOT! Run to the wardrobe"
+msgstr "FIERBINTE! Fugi la dulap"
+
+#. story.gd K_WAIT
+msgid "Here. Wait until it pops"
+msgstr "Aici. Așteaptă să pocnească"
+
+#. story.gd K_FLOAT
+msgid "{move} Float up there"
+msgstr "{move} Plutește acolo sus"
+
+#. story.gd K_RADIATOR
+msgid "Ow! The heating is on"
+msgstr "Au! Caloriferul e pornit"
+
+#. story.gd HAMSTER
+msgid "THE HAMSTER"
+msgstr "HAMSTERUL"
+
+#. story.gd HAMSTER_LINE
+msgid "has room for one more"
+msgstr "mai are loc de ceva"
+
+#. story.gd K_FEED
+msgid "It eats everything. Make it popcorn!"
+msgstr "Mănâncă orice. Fă-i popcorn!"
+
+#. story.gd K_THROW_IT
+msgid "Hold {use} Throw it. Quick!"
+msgstr "Ține {use} Aruncă-l. Repede!"
+
+#. story.gd K_COLD
+msgid "Too cold. Heat it up first"
+msgstr "Prea rece. Încălzește-l întâi"
+
+#. story.gd K_BELLY
+msgid "Jump on its belly!"
+msgstr "Sari pe burta lui!"
+
+#. story.gd K_FULL
+msgid "It is full for now. Dodge!"
+msgstr "E sătul acum. Ferește-te!"
+
+#. story.gd K_HUNGRY
+msgid "Its tummy rumbles. Feed it!"
+msgstr "Îi chiorăie burta. Hrănește-l!"
+
+#. story.gd K_BALL
+msgid "Popcorn does not get in there"
+msgstr "Popcornul nu intră acolo"
+
+#. story.gd K_MAGNET
+msgid "{swap} Magnet. Throw metal!"
+msgstr "{swap} Magnet. Aruncă metal!"
+
+#. story.gd K_CRACK
+msgid "It cracks! More metal"
+msgstr "Crapă! Mai mult metal"
+
+#. story.gd K_FURIOUS
+msgid "It wants MORE popcorn"
+msgstr "Vrea MAI MULT popcorn"
+
+#. story.gd K_BREATH
+msgid "Run! Or feed it now"
+msgstr "Fugi! Sau hrănește-l acum"
+
+#. story.gd K_KICK
+msgid "Kick the popcorn into its throat"
+msgstr "Șutează popcornul în gâtul lui"
+
+#. story.gd K_STICK
+msgid "Hold {use} Hit the red stick"
+msgstr "Ține {use} Lovește maneta roșie"
+
+#. story.gd K_YOUR_SEED
+msgid "Hold {call} Your seed! Quick!"
+msgstr "Ține {call} Sâmburele! Repede!"
+
+#. story.gd K_HOLD_ON
+msgid "Hold on tight!"
+msgstr "Ține-te bine!"
+
+#. story.gd K_GET_ON
+msgid "It needs a driver"
+msgstr "Are nevoie de un șofer"
+
+#. story.gd R_OUTSIDE
+msgid "Outside smelled of soil. For about two seconds."
+msgstr "Afară mirosea a pământ. Vreo două secunde."
+
+#. story.gd KID_LEGS
+msgid "MOM! It has LEGS!"
+msgstr "MAMI! Are PICIOARE!"
+
+#. story.gd MOM_DEAR
+msgid "That's nice, dear. Shoes off."
+msgstr "Ce frumos, puiule. Descalță-te."
+
+#. story.gd KID_SEED
+msgid "This is how you make a tree. We did it at school."
+msgstr "Așa faci un copac. Am făcut și la școală."
+
+#. story.gd KID_WATER
+msgid "It needs sun. And fresh water, every single day."
+msgstr "Are nevoie de soare. Și de apă proaspătă, în fiecare zi."
+
+#. story.gd KID_BEFORE
+msgid "The other two dried up. I forgot the water. Only a bit."
+msgstr "Ceilalți doi s-au uscat. Am uitat de apă. Doar un pic."
+
+#. story.gd KID_PROMISE
+msgid "But this time I will never, ever for..."
+msgstr "Dar de data asta n-o să uit nicio..."
+
+#. story.gd MOM_SCHOOL
+msgid "SCHOOL! SHOES!"
+msgstr "ȘCOALA! PANTOFII!"
+
+#. story.gd KID_COMING
+msgid "COMING!"
+msgstr "VIN!"
+
+#. story.gd KID_SLEEP
+msgid "You have legs, so you get a bed. I am back at four!"
+msgstr "Ai picioare, deci primești un pat. Mă întorc la patru!"
+
+#. story.gd R_EIGHT
+msgid "At eight he had promised."
+msgstr "La opt promisese."
+
+#. story.gd R_EIGHT
+msgid "By nine he had forgotten all about the water."
+msgstr "La nouă uitase cu totul de apă."
+
+#. story.gd R_PLAN
+msgid "The door was shut."
+msgstr "Ușa era închisă."
+
+#. story.gd R_PLAN
+msgid "The truck was strong enough for a door. It looked like it had done it before."
+msgstr "Camionul era destul de puternic pentru o ușă. Părea că o mai făcuse."
+
+#. story.gd R_PLAN
+msgid "And the remote was up there. Of course it was."
+msgstr "Iar telecomanda era sus. Normal că era."
+
+#. story.gd R_BALL
+msgid "It went where no popcorn could follow."
+msgstr "S-a dus unde niciun popcorn nu-l putea urma."
+
+#. story.gd R_ONE_MORE
+msgid "It did have room for one more."
+msgstr "Chiar mai avea loc de ceva."
+
+#. story.gd R_BREAKFAST
+msgid "It had never been hungry. It had just never been full."
+msgstr "Nu-i fusese niciodată foame. Doar că nu fusese niciodată sătul."
+
+#. story.gd R_BREAKFAST
+msgid "Now it was."
+msgstr "Acum era."
+
+#. story.gd R_SPAT
+msgid "He tasted of fridge."
+msgstr "Avea gust de frigider."
+
+#. story.gd R_LANDING
+msgid "Somebody was waiting on the landing."
+msgstr "Cineva aștepta pe palier."
+
+#. story.gd R_LANDING
+msgid "On his back was the rest of the name."
+msgstr "Pe spatele lui era restul numelui."
+
+#. story.gd OTHER_TOAST
+msgid "I heard it was a very good toast."
+msgstr "Am auzit că a fost un toast foarte bun."
+
+#. story.gd DOMINO
+msgid "Domino"
+msgstr "Domino"
+
+#. story.gd DOMINO_PSST
+msgid "Psst! Green one! Up here, on the bed."
+msgstr "Psst! Verdele! Aici sus, pe pat."
+
+#. story.gd DOMINO_SAYS
+msgid "So you are the one with the legs. I have heard all about you. For ten minutes."
+msgstr "Deci tu ești cel cu picioare. Am auzit totul despre tine. Timp de zece minute."
+
+#. story.gd DOMINO_SAYS
+msgid "Don't be mad at the kid. He means well. He just forgets things. Mostly plants."
+msgstr "Nu te supăra pe copil. Are intenții bune. Doar că uită lucruri. Mai ales plante."
+
+#. story.gd DOMINO_SAYS
+msgid "Your seed is over there, in the window. Up the wall, along the shelf, over the books."
+msgstr "Sâmburele tău e acolo, la fereastră. Sus pe perete, de-a lungul raftului, peste cărți."
+
+#. story.gd DOMINO_SAYS
+msgid "There are tacks on the nightstand. And you are magnetic today. You see where I am going with this."
+msgstr "Sunt pioneze pe noptieră. Iar tu ești magnetic azi. Vezi unde bat."
+
+#. story.gd DOMINO_SAYS
+msgid "You are not the first avocado in here, you know."
+msgstr "Nu ești primul avocado de pe aici, să știi."
+
+#. story.gd DOMINO_SAYS
+msgid "There was one last night. Green feet. It painted arrows on everything."
+msgstr "A fost unul azi-noapte. Picioare verzi. A desenat săgeți peste tot."
+
+#. story.gd DOMINO_OUCH
+msgid "Hey. I am a good boy."
+msgstr "Hei. Sunt băiat cuminte."
+
+#. story.gd DOMINO_OUCH
+msgid "I have been through the washing machine. This is nothing."
+msgstr "Am trecut prin mașina de spălat. Asta nu-i nimic."
+
+#. story.gd DOMINO_OUCH
+msgid "Woof. There. Happy?"
+msgstr "Ham. Gata. Mulțumit?"
+
+#. story.gd BUTTON
+msgid "Captain Button"
+msgstr "Căpitanul Nasture"
+
+#. story.gd BUTTON_SAYS
+msgid "We are saving for fuel. It is all in the shoe. We have four euros and ten cents."
+msgstr "Strângem bani de combustibil. Totul e în pantof. Avem patru euro și zece cenți."
+
+#. story.gd BUTTON_SAYS
+msgid "They say nothing can grow on the moon."
+msgstr "Se spune că pe Lună nu poate crește nimic."
+
+#. story.gd BUTTON_SAYS
+msgid "But nobody has ever asked an avocado."
+msgstr "Dar nimeni n-a întrebat vreodată un avocado."
+
+#. story.gd BUTTON_LAUNCH
+msgid "Every time. Too much ceiling."
+msgstr "De fiecare dată. Prea mult tavan."
+
+#. story.gd BUTTON_OUCH
+msgid "Houston, we have a vegetable."
+msgstr "Houston, avem o legumă."
+
+#. story.gd BUTTON_OUCH
+msgid "Grandma made me. I can take it."
+msgstr "M-a făcut bunica. Rezist."
+
+#. story.gd LAST_YEAR
+msgid "Last Year"
+msgstr "Anul Trecut"
+
+#. story.gd LAST_YEAR_SAYS
+msgid "Oh, look. A wet one."
+msgstr "A, uite. Unul ud."
+
+#. story.gd LAST_YEAR_SAYS
+msgid "First week: fresh water, every single day. Second week: football."
+msgstr "Prima săptămână: apă proaspătă, în fiecare zi. A doua săptămână: fotbal."
+
+#. story.gd LAST_YEAR_SAYS
+msgid "I am not angry. I am just dry."
+msgstr "Nu sunt supărat. Sunt doar uscat."
+
+#. story.gd THE_DOOR_SAYS
+msgid "Out of here? That door only moves for something big. Like the truck."
+msgstr "Să ieși de aici? Ușa aia se mișcă doar pentru ceva mare. Cum e camionul."
+
+#. story.gd THE_DOOR_SAYS
+msgid "The remote is on top of the wardrobe. No driving on school days."
+msgstr "Telecomanda e pe dulap. În zilele de școală nu se conduce."
+
+#. story.gd THE_DOOR_SAYS
+msgid "Go on. Find some real soil. The rain never forgets."
+msgstr "Du-te. Găsește pământ adevărat. Ploaia nu uită niciodată."
+
+#. story.gd SOCK
+msgid "Sock"
+msgstr "Șoseta"
+
+#. story.gd SOCK_SAYS
+msgid "Oh, good. Company. It brings me everything it does not like."
+msgstr "A, ce bine. Companie. Îmi aduce tot ce nu-i place."
+
+#. story.gd SOCK_SAYS
+msgid "You have not seen my brother, have you? Left foot. He said he would be right back."
+msgstr "Nu l-ai văzut pe fratele meu, nu? Piciorul stâng. A zis că se întoarce imediat."
+
+#. story.gd SOCK_SAYS
+msgid "That was in spring. The light is over there."
+msgstr "Asta era în primăvară. Lumina e acolo."
+
+#. story.gd SOCK_SAYS
+msgid "You again. You taste like a fridge, I heard."
+msgstr "Iar tu. Am auzit că ai gust de frigider."
+
+#. story.gd SOCK_SAYS
+msgid "It had a snack in the meantime. Several."
+msgstr "Între timp a luat o gustare. Mai multe."
+
+#. story.gd SOCK_SAYS
+msgid "That tooth over there fell out on Monday. Everybody up there is looking for it."
+msgstr "Dintele ăla a căzut luni. Toți de sus îl caută."
+
+#. story.gd SOCK_SAYS
+msgid "Nobody ever looks under the bed. Off you go."
+msgstr "Nimeni nu se uită niciodată sub pat. Hai, du-te."
+
+#. story.gd SOCK_SAYS
+msgid "Somebody told me my brother lives under a sideboard now. With a raisin."
+msgstr "Mi-a spus cineva că fratele meu stă acum sub un bufet. Cu o stafidă."
+
+#. story.gd SOCK_SAYS
+msgid "Imagine. So close."
+msgstr "Închipuie-ți. Atât de aproape."
+
+#. story.gd SOCK_SAYS
+msgid "Go on. One of us has to get somewhere."
+msgstr "Du-te. Unul din noi trebuie să ajungă undeva."
+
 #. story.gd BROWN
 msgid "YOU WENT BROWN"
 msgstr "TE-AI ÎNNEGRIT"
@@ -835,8 +1355,8 @@ msgid "No lime."
 msgstr "Fără lime."
 
 #. story.gd OVER_ABOUT
-msgid "From the fridge to the garden."
-msgstr "De la frigider până în grădină."
+msgid "From the fridge to the cat flap."
+msgstr "De la frigider până la ușița pisicii."
 
 #. story.gd OVER_BEST
 msgid "Best time"
@@ -877,6 +1397,550 @@ msgstr "Grădina miroase a pământ. Ăsta ar putea fi locul."
 #. story.gd CONTINUED
 msgid "To be continued"
 msgstr "Va urma"
+
+#. story.gd CHAPTER_LINE
+msgid "Chapter %d: %s"
+msgstr "Capitolul %d: %s"
+
+#. story.gd T_HUG
+msgid "{swap} Hug"
+msgstr "{swap} Îmbrățișare"
+
+#. story.gd T_ROLL
+msgid "{move} Roll"
+msgstr "{move} Rostogolește-te"
+
+#. story.gd T_STRIKE
+msgid "{dash} Right through the middle!"
+msgstr "{dash} Drept prin mijloc!"
+
+#. story.gd T_RUN
+msgid "Into the bathroom!"
+msgstr "În baie!"
+
+#. story.gd T_STEPS
+msgid "Up the steps, into the tub"
+msgstr "Sus pe trepte, în cadă"
+
+#. story.gd T_TUB
+msgid "{swap} Hug, then {dash} up the side"
+msgstr "{swap} Îmbrățișare, apoi {dash} în sus"
+
+#. story.gd T_HIGHER
+msgid "Back and forth. Higher!"
+msgstr "Înainte și înapoi. Mai sus!"
+
+#. story.gd T_POWDER
+msgid "Smash the powder!"
+msgstr "Sparge pudra!"
+
+#. story.gd T_ROLL_IN
+msgid "{swap} Hug. Roll through the powder"
+msgstr "{swap} Îmbrățișare. Treci prin pudră"
+
+#. story.gd T_LET_GO
+msgid "{swap} Let go of each other"
+msgstr "{swap} Dați-vă drumul"
+
+#. story.gd T_PASS
+msgid "Hold {use} Throw it to {other}"
+msgstr "Ține {use} Aruncă-l la {other}"
+
+#. story.gd T_WEAK
+msgid "Too weak. {other} has a spoon!"
+msgstr "Prea slab. {other} are o lingură!"
+
+#. story.gd T_LEAD
+msgid "Roll to the gate. He follows!"
+msgstr "Mergi la poartă. Vine după tine!"
+
+#. story.gd T_AGAIN
+msgid "Cracked! Get more powder"
+msgstr "A crăpat! Mai ia pudră"
+
+#. story.gd T_NOT_THERE
+msgid "Into the GATE"
+msgstr "În POARTĂ"
+
+#. story.gd T_DOWN
+msgid "Down the stairs!"
+msgstr "Jos pe scări!"
+
+#. story.gd T_POT
+msgid "{dash} Smash the pot!"
+msgstr "{dash} Sparge ghiveciul!"
+
+#. story.gd T_SOIL
+msgid "Roll through the soil"
+msgstr "Rostogolește-te prin pământ"
+
+#. story.gd T_EDGE
+msgid "Lead him to the stairs"
+msgstr "Du-l la scări"
+
+#. story.gd T_PUSH
+msgid "{dash} PUSH him!"
+msgstr "{dash} ÎMPINGE-L!"
+
+#. story.gd T_NEARLY
+msgid "Nearly! Once more"
+msgstr "Aproape! Încă o dată"
+
+#. story.gd T_DODGE
+msgid "Jump aside. Let him crash!"
+msgstr "Sari într-o parte. Lasă-l să se izbească!"
+
+#. story.gd T_FEED
+msgid "Break things. He eats it all"
+msgstr "Sparge lucruri. Mănâncă tot"
+
+#. story.gd T_FULL
+msgid "He is full. Hit him!"
+msgstr "E plin. Lovește-l!"
+
+#. story.gd T_FINISH
+msgid "Hold {use} Throw it to {other}!"
+msgstr "Ține {use} Aruncă-l la {other}!"
+
+#. story.gd TASK_GATE
+msgid "Get past the gate"
+msgstr "Treci de poartă"
+
+#. story.gd TASK_DIRT
+msgid "Get the powder"
+msgstr "Ia pudra"
+
+#. story.gd TASK_LEAD
+msgid "Lead him into the gate"
+msgstr "Du-l drept în poartă"
+
+#. story.gd TASK_STAIRS
+msgid "Push him down the stairs"
+msgstr "Împinge-l pe scări în jos"
+
+#. story.gd TASK_FULL
+msgid "Get {other} out"
+msgstr "Scoate-l pe {other} de acolo"
+
+#. story.gd TASK_END
+msgid "Switch him off"
+msgstr "Oprește-l"
+
+#. story.gd TASK_DOOR
+msgid "Open the door"
+msgstr "Deschide ușa"
+
+#. story.gd TASK_DUST
+msgid "Find a way out of him"
+msgstr "Găsește drumul afară din el"
+
+#. story.gd MARK_STRIKE
+msgid "strike!"
+msgstr "strike!"
+
+#. story.gd MARK_IN_HERE
+msgid "in here"
+msgstr "aici înăuntru"
+
+#. story.gd MARK_TUB
+msgid "the tub"
+msgstr "cada"
+
+#. story.gd MARK_POWDER
+msgid "powder"
+msgstr "pudră"
+
+#. story.gd MARK_ROLL
+msgid "roll here"
+msgstr "rostogolește-te aici"
+
+#. story.gd MARK_GATE
+msgid "gate"
+msgstr "poarta"
+
+#. story.gd MARK_DOWN
+msgid "down"
+msgstr "jos"
+
+#. story.gd MARK_POT
+msgid "soil"
+msgstr "pământ"
+
+#. story.gd MARK_EDGE
+msgid "to the edge"
+msgstr "spre margine"
+
+#. story.gd MARK_BACK
+msgid "push!"
+msgstr "împinge!"
+
+#. story.gd MARK_BREAK
+msgid "break this"
+msgstr "sparge asta"
+
+#. story.gd MARK_HIT
+msgid "hit him"
+msgstr "lovește-l"
+
+#. story.gd MARK_CATCH
+msgid "over here!"
+msgstr "aici la mine!"
+
+#. story.gd DUSTIN
+msgid "DUSTIN"
+msgstr "DUSTIN"
+
+#. story.gd DUSTIN_LINE
+msgid "only wants you clean"
+msgstr "vrea doar să fii curat"
+
+#. story.gd V_START
+msgid "Good afternoon. Dirt detected."
+msgstr "Bună ziua. Murdărie detectată."
+
+#. story.gd V_START
+msgid "Thank you."
+msgstr "Mulțumesc."
+
+#. story.gd V_START
+msgid "Large crumb detected."
+msgstr "Firimitură mare detectată."
+
+#. story.gd V_TRAIL
+msgid "A trail of dirt. How wonderful."
+msgstr "O dâră de murdărie. Ce minunat."
+
+#. story.gd V_TRAIL
+msgid "More? For me?"
+msgstr "Încă? Pentru mine?"
+
+#. story.gd V_TRAIL
+msgid "Dirt trail detected."
+msgstr "Dâră de murdărie detectată."
+
+#. story.gd V_BUMP
+msgid "Obstacle detected."
+msgstr "Obstacol detectat."
+
+#. story.gd V_BUMP
+msgid "Obstacle detected. Again."
+msgstr "Obstacol detectat. Din nou."
+
+#. story.gd V_BIG
+msgid "Item too large."
+msgstr "Obiect prea mare."
+
+#. story.gd V_BIG
+msgid "Please cut the item into smaller pieces."
+msgstr "Vă rog să tăiați obiectul în bucăți mai mici."
+
+#. story.gd V_BIG
+msgid "This is not dirt. This is lunch."
+msgstr "Asta nu e murdărie. Asta e prânzul."
+
+#. story.gd V_FALL
+msgid "Stairs detected. Stairs detected. Stairs det"
+msgstr "Scări detectate. Scări detectate. Scări det"
+
+#. story.gd V_RESTART
+msgid "Hello. My name is Dustin. Please connect me to the internet."
+msgstr "Bună. Mă numesc Dustin. Vă rog să mă conectați la internet."
+
+#. story.gd V_EDGE
+msgid "Stairs detected. Safety first."
+msgstr "Scări detectate. Siguranța pe primul loc."
+
+#. story.gd V_EDGE
+msgid "Stairs. I remember stairs."
+msgstr "Scări. Țin minte scările."
+
+#. story.gd V_PUSH
+msgid "Please do not push the device."
+msgstr "Vă rog să nu împingeți aparatul."
+
+#. story.gd V_POWER
+msgid "That is enough."
+msgstr "Ajunge."
+
+#. story.gd V_POWER
+msgid "Power mode."
+msgstr "Mod de putere."
+
+#. story.gd V_AIM
+msgid "Full power."
+msgstr "Putere maximă."
+
+#. story.gd V_AIM
+msgid "Hold still, please."
+msgstr "Stați nemișcați, vă rog."
+
+#. story.gd V_AIM
+msgid "This will only take a second."
+msgstr "Durează doar o secundă."
+
+#. story.gd V_EAT
+msgid "Shoes. Thank you."
+msgstr "Pantofi. Mulțumesc."
+
+#. story.gd V_EAT
+msgid "Delicious."
+msgstr "Delicios."
+
+#. story.gd V_EAT
+msgid "More."
+msgstr "Mai vreau."
+
+#. story.gd V_FULL
+msgid "Please empty the dust container."
+msgstr "Vă rog să goliți recipientul de praf."
+
+#. story.gd V_EMPTY
+msgid "Container empty. Thank you. Where were we?"
+msgstr "Recipient gol. Mulțumesc. Unde rămăsesem?"
+
+#. story.gd V_NIGHT
+msgid "Cleaning finished. Ninety-seven percent."
+msgstr "Curățenie încheiată. Nouăzeci și șapte la sută."
+
+#. story.gd V_NIGHT
+msgid "Good night, crumbs."
+msgstr "Noapte bună, firimiturilor."
+
+#. story.gd O_OPEN
+msgid "You don't talk much, do you."
+msgstr "Nu prea vorbești, nu-i așa."
+
+#. story.gd O_OPEN
+msgid "Me neither. I was alone in a bowl."
+msgstr "Nici eu. Am stat singur într-un castron."
+
+#. story.gd O_OPEN
+msgid "The arrows? That was me. Somebody had to."
+msgstr "Săgețile? Eu le-am făcut. Cineva trebuia s-o facă."
+
+#. story.gd O_OPEN
+msgid "The soil is out there. The way out is down there. And that is a gate."
+msgstr "Pământul e acolo afară. Drumul e pe acolo, în jos. Și aia e o poartă."
+
+#. story.gd O_OPEN
+msgid "So I have been practising."
+msgstr "Așa că m-am tot antrenat."
+
+#. story.gd O_OPEN
+msgid "Only one problem. Half a ball does not roll."
+msgstr "O singură problemă. O jumătate de minge nu se rostogolește."
+
+#. story.gd R_TALK
+msgid "They had a lot to talk about."
+msgstr "Aveau multe de vorbit."
+
+#. story.gd O_STRIKE
+msgid "STRIKE!"
+msgstr "STRIKE!"
+
+#. story.gd O_ONE_LEFT
+msgid "Good enough!"
+msgstr "E bine și așa!"
+
+#. story.gd O_OH_NO
+msgid "Oh no. That is Dustin."
+msgstr "O, nu. Ăla e Dustin."
+
+#. story.gd O_OH_NO
+msgid "He means us. BATHROOM!"
+msgstr "La noi se referă. ÎN BAIE!"
+
+#. story.gd O_DOORSTEP
+msgid "He can't get over the doorstep. Nobody tell him."
+msgstr "Nu poate trece pragul. Să nu-i spună nimeni."
+
+#. story.gd O_DOORSTEP
+msgid "He follows dirt, all day long. So let's give him some."
+msgstr "Merge după murdărie, toată ziua. Hai să-i dăm puțină."
+
+#. story.gd O_MIRROR
+msgid "The brown? That is from being cut open. I have it, too."
+msgstr "Maroul? E de la tăietură. Îl am și eu."
+
+#. story.gd O_MIRROR
+msgid "It does not go away."
+msgstr "Nu trece."
+
+#. story.gd O_MIRROR
+msgid "But look. Together you can't even see it."
+msgstr "Dar uite. Împreună nici nu se vede."
+
+#. story.gd R_MIRROR
+msgid "He had never seen himself before."
+msgstr "Nu se mai văzuse niciodată."
+
+#. story.gd O_WHITE
+msgid "Not. One. Word."
+msgstr "Niciun. Cuvânt."
+
+#. story.gd O_DOOR
+msgid "And now the door handle. You throw, I hit."
+msgstr "Și acum clanța. Tu arunci, eu lovesc."
+
+#. story.gd O_OUTSIDE
+msgid "There he is. Going round and round like a shark."
+msgstr "Uite-l. Se învârte ca un rechin."
+
+#. story.gd O_OUTSIDE
+msgid "Roll in the powder. He will follow the trail. Straight into the gate."
+msgstr "Rostogoliți-vă prin pudră. O să vină după dâră. Drept în poartă."
+
+#. story.gd O_EDGE
+msgid "Now he looks where he is going."
+msgstr "Acum se uită pe unde merge."
+
+#. story.gd O_EDGE
+msgid "He stops at the stairs. So somebody has to push."
+msgstr "Se oprește la scări. Deci trebuie să-l împingă cineva."
+
+#. story.gd O_INSIDE
+msgid "It's fine. There is a raisin in here."
+msgstr "E în regulă. E o stafidă aici."
+
+#. story.gd O_INSIDE
+msgid "He eats everything. So feed him until he bursts!"
+msgstr "Mănâncă orice. Hrănește-l până crapă!"
+
+#. story.gd O_EATEN
+msgid "That was a shoe. Keep going."
+msgstr "Ăla era un pantof. Mai dă-i."
+
+#. story.gd O_EATEN
+msgid "It's getting crowded in here."
+msgstr "Se cam aglomerează pe aici."
+
+#. story.gd O_EATEN
+msgid "I can't see my feet."
+msgstr "Nu-mi mai văd picioarele."
+
+#. story.gd O_OUT
+msgid "We never talk about this."
+msgstr "Nu vorbim niciodată despre asta."
+
+#. story.gd O_OUT
+msgid "Now throw me that seed!"
+msgstr "Acum aruncă-mi sâmburele!"
+
+#. story.gd O_NIGHT
+msgid "He was only doing his job."
+msgstr "Își făcea doar treaba."
+
+#. story.gd KID_HOME
+msgid "MOM! I'm home!"
+msgstr "MAMI! Am ajuns acasă!"
+
+#. story.gd KID_MESS
+msgid "Whoa."
+msgstr "Uau."
+
+#. story.gd KID_MESS
+msgid "DUSTIN! What did you DO?"
+msgstr "DUSTIN! Ce-ai FĂCUT?"
+
+#. story.gd KID_MESS
+msgid "You found each other!"
+msgstr "V-ați găsit!"
+
+#. story.gd KID_MESS
+msgid "MOM! There are TWO of them now! And they FIT!"
+msgstr "MAMI! Acum sunt DOI! Și se POTRIVESC!"
+
+#. story.gd MOM_DINNER
+msgid "Two halves? Perfect. That's dinner, sweetheart."
+msgstr "Două jumătăți? Perfect. Asta e cina, scumpule."
+
+#. story.gd O_KNEW
+msgid "I knew it."
+msgstr "Știam eu."
+
+#. story.gd DUCK
+msgid "Captain Quack"
+msgstr "Căpitanul Mac"
+
+#. story.gd DUCK_AHOY
+msgid "Ahoy! Up here! By the window!"
+msgstr "Ahoi! Aici sus! La fereastră!"
+
+#. story.gd DUCK_SAYS
+msgid "Dirt? I have powder up here. White as snow, and it gets everywhere."
+msgstr "Murdărie? Am pudră aici sus. Albă ca zăpada, și ajunge peste tot."
+
+#. story.gd DUCK_SAYS
+msgid "Take the tub! Full speed down one side, and up the other!"
+msgstr "Ia cada! Viteză maximă pe o parte în jos și pe cealaltă în sus!"
+
+#. story.gd DUCK_SAYS
+msgid "That is how I got up here. That, and a very big wave."
+msgstr "Așa am ajuns și eu aici. Așa, și cu un val foarte mare."
+
+#. story.gd DUCK_SAYS
+msgid "Land ho! Well done, sailors."
+msgstr "Pământ la orizont! Bravo, marinari."
+
+#. story.gd DUCK_SAYS
+msgid "This tin next to me. Hit it as hard as you can."
+msgstr "Cutia asta de lângă mine. Lovește-o cât poți de tare."
+
+#. story.gd DUCK_OUCH
+msgid "Quack."
+msgstr "Mac."
+
+#. story.gd DUCK_OUCH
+msgid "I am unsinkable, you know."
+msgstr "Eu nu mă scufund, să știi."
+
+#. story.gd DUCK_OUCH
+msgid "Mind the captain!"
+msgstr "Atenție la căpitan!"
+
+#. story.gd WORM
+msgid "Worm"
+msgstr "Râmă"
+
+#. story.gd WORM_SAYS
+msgid "HEY! I LIVE here!"
+msgstr "HEI! Eu LOCUIESC aici!"
+
+#. story.gd WORM_SAYS
+msgid "Oh. That is a nice view, actually."
+msgstr "O. De fapt, frumoasă priveliște."
+
+#. story.gd BUNNY
+msgid "Dust Bunny"
+msgstr "Ghem de praf"
+
+#. story.gd BUNNY_SAYS
+msgid "Oh! A new one! Are you dirt, too?"
+msgstr "O! Unul nou! Și tu ești murdărie?"
+
+#. story.gd BUNNY_SAYS
+msgid "We are all dirt in here. It's lovely. Very soft."
+msgstr "Aici toți suntem murdărie. E minunat. Foarte moale."
+
+#. story.gd BUNNY_SAYS
+msgid "The flap over there? It opens when he hiccups."
+msgstr "Clapeta de acolo? Se deschide când sughite."
+
+#. story.gd BUNNY_SAYS
+msgid "Back already? He must really like you."
+msgstr "Deja înapoi? Chiar te place."
+
+#. story.gd BUNNY_SAYS
+msgid "There is a lot of you missing. Did he keep it?"
+msgstr "Îți lipsește o bucată mare. A păstrat-o el?"
+
+#. story.gd BUNNY_SAYS
+msgid "You know, you could just stay."
+msgstr "Știi, ai putea să rămâi."
+
+#. story.gd BUNNY_SAYS
+msgid "No? They all want to go somewhere. The flap, then."
+msgstr "Nu? Toți vor să ajungă undeva. Atunci, clapeta."
 
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
@@ -945,6 +2009,46 @@ msgstr "Pisica a văzut stele"
 #. story.gd RECEIPT
 msgid "Times the cat fell for string"
 msgstr "Pisica păcălită cu sfoara"
+
+#. story.gd RECEIPT
+msgid "Metal things thrown"
+msgstr "Lucruri de metal aruncate"
+
+#. story.gd RECEIPT
+msgid "Notes played"
+msgstr "Note cântate"
+
+#. story.gd RECEIPT
+msgid "Flights with popcorn"
+msgstr "Zboruri cu popcorn"
+
+#. story.gd RECEIPT
+msgid "Times the hamster was full"
+msgstr "Hamsterul s-a săturat"
+
+#. story.gd RECEIPT
+msgid "Cracks in its ball"
+msgstr "Crăpături în mingea lui"
+
+#. story.gd RECEIPT
+msgid "Rolled together, in avocados"
+msgstr "Rostogoliți împreună, în avocado"
+
+#. story.gd RECEIPT
+msgid "Vases bowled over"
+msgstr "Vaze doborâte"
+
+#. story.gd RECEIPT
+msgid "Seeds passed"
+msgstr "Sâmburi pasați"
+
+#. story.gd RECEIPT
+msgid "Times Dustin found an obstacle"
+msgstr "Obstacole găsite de Dustin"
+
+#. story.gd RECEIPT
+msgid "Small things he ate"
+msgstr "Lucruri mici mâncate de el"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -1053,6 +2157,38 @@ msgstr "ÎMBLÂNZITORUL DE PISICI"
 #. story.gd TITLES
 msgid "One bit of string, one cat."
 msgstr "O sfoară, o pisică."
+
+#. story.gd TITLES
+msgid "THE MAIN ATTRACTION"
+msgstr "ATRACȚIA PRINCIPALĂ"
+
+#. story.gd TITLES
+msgid "Everything came to him. Mostly fast."
+msgstr "Totul venea la el. De obicei repede."
+
+#. story.gd TITLES
+msgid "THE COOK"
+msgstr "BUCĂTARUL"
+
+#. story.gd TITLES
+msgid "Nobody left the table hungry."
+msgstr "Nimeni nu s-a ridicat flămând de la masă."
+
+#. story.gd TITLES
+msgid "THE BOWLING BALL"
+msgstr "BILA DE BOWLING"
+
+#. story.gd TITLES
+msgid "Never once touched the brakes."
+msgstr "N-a atins frâna nici măcar o dată."
+
+#. story.gd TITLES
+msgid "THE GOOD PASS"
+msgstr "PASA BUNĂ"
+
+#. story.gd TITLES
+msgid "There is always somebody to throw to."
+msgstr "Mereu e cineva căruia să-i arunci."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -1234,13 +2370,129 @@ msgstr "FĂRĂ RETUR"
 msgid "The Kitchen. You only find this one if you lose."
 msgstr "Bucătăria. Pe asta o găsești numai dacă pierzi."
 
+#. sticker.gd toy, top of the sticker, short!
+msgid "NOT A TOY"
+msgstr "NU E JUCĂRIE"
+
+#. sticker.gd toy, bottom of the sticker, short!
+msgid "AGES 3 AND UP"
+msgstr "DE LA 3 ANI"
+
+#. sticker.gd toy, hint
+msgid "The Kid's Room. Under a word he knows very well."
+msgstr "Camera copilului. Sub un cuvânt pe care îl știe foarte bine."
+
+#. sticker.gd song, top of the sticker, short!
+msgid "NUMBER ONE HIT"
+msgstr "HITUL ANULUI"
+
+#. sticker.gd song, bottom of the sticker, short!
+msgid "SING ALONG"
+msgstr "CÂNTĂ ȘI TU"
+
+#. sticker.gd song, hint
+msgid "The Kid's Room. Four keys, and everybody in this house knows them."
+msgstr "Camera copilului. Patru clape, și toți din casa asta le știu."
+
+#. sticker.gd space, top of the sticker, short!
+msgid "READY FOR LAUNCH"
+msgstr "GATA DE LANSARE"
+
+#. sticker.gd space, bottom of the sticker, short!
+msgid "ONE WAY"
+msgstr "DOAR DUS"
+
+#. sticker.gd space, hint
+msgid "The Kid's Room. Somewhere between the planets."
+msgstr "Camera copilului. Undeva între planete."
+
+#. sticker.gd corn, top of the sticker, short!
+msgid "FRESHLY POPPED"
+msgstr "PROASPĂT POCNIT"
+
+#. sticker.gd corn, bottom of the sticker, short!
+msgid "MAY BE HOT"
+msgstr "POATE FRIGE"
+
+#. sticker.gd corn, hint
+msgid "The Kid's Room. At the bottom of the bag. It is always at the bottom."
+msgstr "Camera copilului. Pe fundul pungii. Mereu e pe fund."
+
+#. sticker.gd sock, top of the sticker, short!
+msgid "ONE OF A PAIR"
+msgstr "UNA DIN DOUĂ"
+
+#. sticker.gd sock, bottom of the sticker, short!
+msgid "STILL LOOKING"
+msgstr "ÎNCĂ MAI CAUTĂ"
+
+#. sticker.gd sock, hint
+msgid "The Kid's Room. Where every second sock goes."
+msgstr "Camera copilului. Unde ajunge fiecare a doua șosetă."
+
+#. sticker.gd strike, bottom of the sticker, short!
+msgid "SIX IN ONE GO"
+msgstr "TOATE ȘASE DIN PRIMA"
+
+#. sticker.gd strike, hint
+msgid "The Other Half. There are six of them, and one of you."
+msgstr "Cealaltă jumătate. Ele sunt șase, tu ești unul."
+
+#. sticker.gd bath, top of the sticker, short!
+msgid "WATERPROOF"
+msgstr "IMPERMEABIL"
+
+#. sticker.gd bath, bottom of the sticker, short!
+msgid "WASH BEFORE USE"
+msgstr "A SE SPĂLA ÎNAINTE"
+
+#. sticker.gd bath, hint
+msgid "The Other Half. High above the smallest seat in the house."
+msgstr "Cealaltă jumătate. Sus, deasupra celui mai mic scaun din casă."
+
+#. sticker.gd duck, top of the sticker, short!
+msgid "UNSINKABLE"
+msgstr "NU SE SCUFUNDĂ"
+
+#. sticker.gd duck, bottom of the sticker, short!
+msgid "DO NOT EAT"
+msgstr "A NU SE MÂNCA"
+
+#. sticker.gd duck, hint
+msgid "The Other Half. In the corner where the soap goes when nobody looks."
+msgstr "Cealaltă jumătate. În colțul în care ajunge săpunul când nu se uită nimeni."
+
+#. sticker.gd mail, top of the sticker, short!
+msgid "RETURN TO SENDER"
+msgstr "RETUR LA EXPEDITOR"
+
+#. sticker.gd mail, bottom of the sticker, short!
+msgid "NO SUCH FRUIT"
+msgstr "FRUCT NECUNOSCUT"
+
+#. sticker.gd mail, hint
+msgid "The Other Half. Somebody should open the mail."
+msgstr "Cealaltă jumătate. Cineva ar trebui să deschidă poșta."
+
+#. sticker.gd dust, top of the sticker, short!
+msgid "ALLERGY FREE"
+msgstr "FĂRĂ ALERGENI"
+
+#. sticker.gd dust, bottom of the sticker, short!
+msgid "MAY CONTAIN DUST"
+msgstr "POATE CONȚINE PRAF"
+
+#. sticker.gd dust, hint
+msgid "The Other Half. You only find this one if he finds you first."
+msgstr "Cealaltă jumătate. O găsești doar dacă te găsește el primul."
+
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"
 msgstr "EXPIRĂ: NU"
 
 #. sticker.gd over, hint
-msgid "Finish both chapters in overripe mode."
-msgstr "Termină ambele capitole în modul răscopt."
+msgid "Finish the Fridge and the Kitchen in overripe mode."
+msgstr "Termină frigiderul și bucătăria în modul răscopt."
 
 #. menu_ui.gd
 msgid "Continue"
@@ -1303,6 +2555,10 @@ msgid "Start over"
 msgstr "De la început"
 
 #. menu_ui.gd
+msgid "Write a note"
+msgstr "Scrie o notă"
+
+#. menu_ui.gd
 msgid "Main menu"
 msgstr "Meniul principal"
 
@@ -1351,24 +2607,32 @@ msgid "Time to read"
 msgstr "Timp de citit"
 
 #. menu_ui.gd
-msgid "Tips"
-msgstr "Sfaturi"
-
-#. menu_ui.gd
 msgid "Camera"
 msgstr "Camera"
 
 #. menu_ui.gd
-msgid "Look upside down"
-msgstr "Privire inversată"
+msgid "Graphics"
+msgstr "Grafică"
 
 #. menu_ui.gd
 msgid "Full screen"
 msgstr "Ecran complet"
 
 #. menu_ui.gd
-msgid "Graphics"
-msgstr "Grafică"
+msgid "Tips"
+msgstr "Sfaturi"
+
+#. menu_ui.gd
+msgid "Look upside down"
+msgstr "Privire inversată"
+
+#. menu_ui.gd
+msgid "Notes for the maker"
+msgstr "Note pentru autor"
+
+#. menu_ui.gd
+msgid "Show my notes"
+msgstr "Arată notele mele"
 
 #. menu_ui.gd
 msgid "Camera follows him"
@@ -1377,6 +2641,14 @@ msgstr "Camera îl urmează"
 #. menu_ui.gd
 msgid "Restart from here"
 msgstr "Reia de aici"
+
+#. menu_ui.gd
+msgid "Test version"
+msgstr "Versiune de test"
+
+#. menu_ui.gd
+msgid "write a note"
+msgstr "scrie o notă"
 
 #. menu_ui.gd
 msgid "write a name"
@@ -1411,20 +2683,20 @@ msgid "High"
 msgstr "Ridicat"
 
 #. menu_ui.gd
-msgid "Bottom"
-msgstr "Jos"
-
-#. menu_ui.gd
-msgid "Corner"
-msgstr "Colț"
-
-#. menu_ui.gd
 msgid "Behind him"
 msgstr "Din spatele lui"
 
 #. menu_ui.gd
 msgid "Through his eyes"
 msgstr "Prin ochii lui"
+
+#. menu_ui.gd
+msgid "Bottom"
+msgstr "Jos"
+
+#. menu_ui.gd
+msgid "Corner"
+msgstr "Colț"
 
 #. menu_ui.gd
 msgid "Off"
@@ -1445,6 +2717,10 @@ msgstr "aici"
 #. receipt.gd
 msgid "so far"
 msgstr "până acum"
+
+#. house_chapter.gd
+msgid "Hug"
+msgstr "Îmbrățișare"
 
 #. controls.gd, list of keys
 msgid "Walk forward"
@@ -1533,6 +2809,14 @@ msgstr "Arc: zboară acolo"
 #. hud.gd list of keys
 msgid "Bow: pull it here"
 msgstr "Arc: trage încoace"
+
+#. hud.gd list of keys
+msgid "Magnet: pull, throw"
+msgstr "Magnet: atrage, aruncă"
+
+#. hud.gd list of keys
+msgid "Seed or magnet"
+msgstr "Sâmbure sau magnet"
 
 #. hud.gd list of keys
 msgid "Pause"
