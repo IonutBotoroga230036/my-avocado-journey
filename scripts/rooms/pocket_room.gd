@@ -28,7 +28,7 @@ func _build() -> void:
 		var at := Vector3(-24.0 + rng.randf_range(-3.5, 3.5), 0.3 + k * 0.05, -11.0 + rng.randf_range(-3.0, 3.0)) if k < 10 else Vector3(-20.0 + k * 0.7 - 6.0, 11.2, -25.4 + rng.randf_range(-0.6, 0.6))
 		var b := kitchen.make(what, at, 0.078, VoxelBody.Anchor.LOOSE, "metal", rng.randf() * TAU)
 		b.set_meta("sharp", true)
-	kitchen.finish_building()
+	await kitchen.finish_building()
 
 
 func _begin() -> void:

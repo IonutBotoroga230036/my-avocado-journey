@@ -99,7 +99,7 @@ var _warm := 0.0  ## the freezer after somebody touched the thermostat
 var _cat_tail: MeshInstance3D
 
 
-func _ready() -> void:
+func _build() -> void:
 	bounds = AABB(Vector3(-WIDTH * 0.5, 0, -DEPTH * 0.5), Vector3(WIDTH, HEIGHT, DEPTH))
 	if Engine.is_editor_hint():
 		_editor_preview()
@@ -123,18 +123,19 @@ func _ready() -> void:
 			5: g = _metal(pal, 152)
 			6: g = _roof(pal)
 		made[i] = [g, VoxelMesher.picture(g, [4, 0, 1, 5, 2, 3, 2][i])], 7, -1, true)
-	_load_models()
-	WorkerThreadPool.wait_for_group_task_completion(work)
+	await _load_models()
+	await Loading.wait_for_group(work)
+	await Loading.breath(0.20)
 	var smooth := {"rough": 0.24, "shine": 0.55, "edge": 0.06, "bevel": 0.14}
-	_hard(_add_room_part(made[0], Vector3(0, 0, -DEPTH * 0.5 - V), 4, smooth, V))
-	_hard(_add_room_part(made[1], Vector3(-WIDTH * 0.5 - V, 0, 0), 0, smooth, V))
-	_hard(_add_room_part(made[2], Vector3(WIDTH * 0.5 + V, 0, 0), 1, smooth, V))
-	var leaf := _hard(_add_room_part(made[3], Vector3(WIDTH * 0.5, 0, V), 5, smooth, V, door))
+	_hard(await _add_wall(made[0], Vector3(0, 0, -DEPTH * 0.5 - V), 4, smooth, V))
+	_hard(await _add_wall(made[1], Vector3(-WIDTH * 0.5 - V, 0, 0), 0, smooth, V))
+	_hard(await _add_wall(made[2], Vector3(WIDTH * 0.5 + V, 0, 0), 1, smooth, V))
+	var leaf := _hard(await _add_wall(made[3], Vector3(WIDTH * 0.5, 0, V), 5, smooth, V, door))
 	leaf.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	_hard(_add_room_part(made[4], Vector3(0, -2 * V, 0), 2, {"rough": 0.22, "shine": 0.55}, V))
-	_hard(_add_room_part(made[5], Vector3(2.8, FLOORS[6] - THICK - 2 * V, 0), 3, {"rough": 0.34, "shine": 0.7}, V))
+	_hard(await _add_wall(made[4], Vector3(0, -2 * V, 0), 2, {"rough": 0.22, "shine": 0.55}, V))
+	_hard(await _add_wall(made[5], Vector3(2.8, FLOORS[6] - THICK - 2 * V, 0), 3, {"rough": 0.34, "shine": 0.7}, V))
 	_flat_box(Vector3(2.8, FLOORS[6] - THICK - 0.05, 0), Vector3(30.4, 0.1, DEPTH), Color8(196, 224, 242), false)
-	_hard(_add_room_part(made[6], Vector3(-2.8, ROOF - 2 * V, 0), 2, {"rough": 0.8, "shine": 0.3}, V))
+	_hard(await _add_wall(made[6], Vector3(-2.8, ROOF - 2 * V, 0), 2, {"rough": 0.8, "shine": 0.3}, V))
 	_add_blocker(Vector3(0, HEIGHT + 1.0, 0), Vector3(WIDTH + 4, 2, DEPTH + 4))
 	_flat_box(Vector3(0, HEIGHT + 0.05, 0), Vector3(WIDTH, 0.1, DEPTH), COLORS[PANEL], false)
 	for shelf in range(1, SHELVES):
@@ -144,6 +145,7 @@ func _ready() -> void:
 		own[LED] = led
 		for range_x: Array in BOARDS[shelf]:
 			_add_board(own, shelf, float(range_x[0]), float(range_x[1]))
+		await Loading.breath()
 	# Two plastic dividers in the vegetable drawer, and the cheese drawer on the third shelf.
 	_part(_slab(pal, Vector3i(4, 6, NZ)), Vector3(-5.0, 0, 0), 1 << 3)
 	_part(_slab(pal, Vector3i(4, 14, NZ)), Vector3(1.4, 0, 0), 1 << 3)
@@ -153,21 +155,24 @@ func _ready() -> void:
 	tin = BiscuitTin.new()
 	add_child(tin)
 	tin.build(self)
+	await Loading.breath()
 	freezer = Freezer.new()
 	add_child(freezer)
 	freezer.build(self)
+	await Loading.breath()
 	rack = DoorRack.new()
 	rack.position = -door.position
 	door.add_child(rack)
 	rack.build(self)
-	build_props()
+	await Loading.breath(0.28)
+	await build_props()
 	_lights()
 	_add_switch()
 	for b in bodies:
 		if b.surface == "egg":
 			b.stepped_on.connect(_crack.bind(b))
 			eggs.append({"body": b, "at": b.transform, "grid": b.grid.duplicate_grid()})
-	finish_building()
+	await finish_building()
 
 
 # --- building ---------------------------------------------------------------------
@@ -177,7 +182,7 @@ func _load_models() -> void:
 	var names := {}
 	for prop: VoxelProp in find_children("*", "VoxelProp", true, false):
 		names[prop.model] = true
-	VoxelGrid.load_many(names.keys())
+	await VoxelGrid.load_many(names.keys())
 
 
 ## Plastic, glass and ice: a toothpick just bounces off.

@@ -35,6 +35,10 @@ var _line_left := 0.0  ## seconds until the last line has been on screen long en
 var _shot: Tween
 var _talk := 0  ## goes up with every conversation, so an old one knows that it is over
 var _talking := false
+var _speaking: Node3D  ## who talks, if it is somebody one can see
+var _queue: Array[int] = []  ## whoever wants to say something takes a number
+var _numbers := 0
+var _remark_wait := 0.0
 var _lens: CameraAttributesPractical
 var _told := {}
 var _slow := false
@@ -47,6 +51,10 @@ func _ready() -> void:
 	Engine.time_scale = 1.0
 	VoxelBody.most_loose = 70
 	VoxelBody.lowest = -12.0
+	set_process(false)  # nothing happens in here before the room is ready
+	set_process_unhandled_input(false)
+	await level.wait_until_built()
+	await Loading.breath(0.95)
 	hero.seed_body = seed_body
 	hero.camera_rig = eye
 	seed_body.level = level
@@ -64,13 +72,16 @@ func _ready() -> void:
 	hero.bow.empty.connect(func() -> void:
 		hud.no_toothpicks()
 		_tell("empty", Story.NO_TOOTHPICKS, 4.0, 2))
-	_setup()
+	await _setup()
 	if Stats.chapter != number:  # started straight from the editor
 		Stats.begin(number)
 	Playtest.write("chapter", "%d from %d%s" % [number, checkpoint, " overripe" if overripe else ""])
 	# He does not get any younger: every chapter takes a bit off the top.
 	hero.best_freshness = 100.0 if overripe else float((Story.CHAPTERS[number - 1] as Dictionary).get("best", 100.0))
 	hero.start_with(rot if overripe else 100.0)
+	await Loading.over()
+	set_process(true)
+	set_process_unhandled_input(true)
 	if retry:
 		retry = false
 		_again()
@@ -82,7 +93,7 @@ func _ready() -> void:
 # --- a chapter fills these in -----------------------------------------------------
 
 func _setup() -> void:
-	pass
+	await Loading.breath()
 
 
 ## Opening scene.
@@ -108,10 +119,11 @@ func _tell(key: String, text: String, seconds: float, times := 1) -> void:
 # --- hidden stickers ------------------------------------------------------------------
 
 ## Hides one somewhere in this chapter. `inside` has to be broken open first.
-func hide_sticker(look: String, at: Vector3, inside: VoxelBody = null) -> void:
+func hide_sticker(look: String, at: Vector3, inside: VoxelBody = null) -> HiddenSticker:
 	var s := HiddenSticker.hide_at(self, hero, look, at, inside)
 	if s:
 		s.found.connect(found_sticker)
+	return s
 
 
 ## He found one, or earned one.
@@ -200,31 +212,55 @@ func _next_line() -> void:
 		_line_left = 0.0
 
 
-## Somebody talks while he does what he wants. The skip button brings the next line.
-func _chat(who: String, lines: Array) -> void:
+## Somebody talks while he does what he wants. One after the other: whoever comes too early waits
+## for his turn, and nobody gets interrupted. The skip button brings the next line.
+func _chat(who: String, lines: Array, node: Node3D = null) -> void:
+	_numbers += 1
+	var number_ := _numbers
+	_queue.append(number_)
+	while _talking or _queue[0] != number_:
+		await _frame()
+		if not _queue.has(number_):  # it does not matter any more
+			return
 	_talk += 1
 	_talking = true
+	_speaking = node
 	var mine := _talk
 	for line: String in lines:
 		_say(line, who)
-		_line_left += 0.6
+		_line_left += 1.3  # he has other things to do as well
 		hud.next_key = "skip"
 		while _line_left > 0.0:
 			await _frame()
 			if mine != _talk:
 				return
 			if stage != Stage.PLAY:
-				_talking = false
-				hud.next_key = ""
+				_hush()
 				return
-	_hush()
+	_queue.pop_front()
+	_end_talk()
 
 
-func _hush() -> void:
+## Only worth saying when nobody else is talking, and not all the time either.
+func _remark(who: String, text: String, node: Node3D = null, again := 9.0) -> void:
+	if _talking or not _queue.is_empty() or _remark_wait > 0.0:
+		return
+	_remark_wait = again
+	_chat(who, [text], node)
+
+
+func _end_talk() -> void:
 	_talk += 1
 	_talking = false
+	_speaking = null
 	hud.next_key = ""
 	hud.say("")
+
+
+## Everybody quiet, also those who were still waiting.
+func _hush() -> void:
+	_queue.clear()
+	_end_talk()
 
 
 func start_film() -> void:
@@ -238,6 +274,8 @@ func start_film() -> void:
 func _watch_skip(delta: float) -> void:
 	if not get_tree().paused:
 		_line_left -= delta
+		if not _talking:
+			_remark_wait -= delta
 	if not hud.is_film():
 		_hold = 0.0
 		_armed = false
@@ -351,7 +389,7 @@ func _restart(skip_opening: bool) -> void:
 	if overripe:  # there is no "from here" in this mode
 		start_overripe(get_tree())
 		return
-	get_tree().reload_current_scene()
+	Loading.go(get_tree(), scene_file_path, number, true)
 
 
 ## `from` is a checkpoint: Continue in the menu starts there, without the opening.
@@ -364,7 +402,7 @@ static func start_chapter(tree: SceneTree, which: int, from := 0) -> void:
 	else:
 		Stats.begin(which)
 	var chapter: Dictionary = Story.CHAPTERS[which - 1]
-	tree.change_scene_to_file(chapter.get("film", chapter.scene) if from == 0 else chapter.scene)
+	Loading.go(tree, chapter.get("film", chapter.scene) if from == 0 else chapter.scene, which)
 
 
 ## One life for the whole game. The saved journey stays the way it is.
@@ -377,7 +415,7 @@ static func start_overripe(tree: SceneTree, which := 1) -> void:
 	retry = true
 	checkpoint = 0
 	Stats.begin(which)
-	tree.change_scene_to_file(Story.CHAPTERS[which - 1].scene)
+	Loading.go(tree, Story.CHAPTERS[which - 1].scene, which)
 
 
 ## He made it, all the way through, browner than any avocado before him.
@@ -403,7 +441,7 @@ func _to_menu() -> void:
 	overripe = false
 	checkpoint = 0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	Loading.go(get_tree(), "res://scenes/main.tscn", 0, true)
 
 
 # --- pause and buttons ------------------------------------------------------------------
@@ -437,7 +475,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_action("mute"):
-		hud.hint(Story.MUSIC_ON if Sfx.toggle_music() else Story.MUSIC_OFF, 1.2)
+		hud.note(tr(Story.MUSIC_ON if Sfx.toggle_music() else Story.MUSIC_OFF))
 	elif event.is_action("pause") and stage in [Stage.OPENING, Stage.PLAY, Stage.WON, Stage.LEAVING]:
 		_pause(true)
 	elif hud.is_film() and stage != Stage.DONE:
@@ -453,6 +491,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_next_line()
 	elif event.is_action("help"):
 		hud.toggle_help(not hud._help)
+	elif event.is_action("tips") and stage in [Stage.PLAY, Stage.WON]:
+		hud.toggle_tips()
 	elif event.is_action("restart") and stage in [Stage.PLAY, Stage.WON, Stage.LOST]:
 		_restart(true)
 	elif event.is_action("accept") and stage == Stage.LOST:

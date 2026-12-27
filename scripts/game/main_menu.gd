@@ -18,8 +18,8 @@ var _blur := CameraAttributesPractical.new()
 func _ready() -> void:
 	Controls.setup()
 	Sfx.quiet()
-	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await ($Kitchen as Kitchen).wait_until_built()
 	_hero = HeroModel.new()
 	var hero := _hero
 	add_child(hero)
@@ -27,6 +27,7 @@ func _ready() -> void:
 	hero.rotation.y = -PI * 0.5 - 0.45
 	hero.has_bow = Save.read("progress", "bow")
 	hero.move(0.0, true)
+	await Loading.breath()
 	for in_the_way in ["ChairC", "MilkTable"]:
 		($Kitchen as Kitchen).body(in_the_way).queue_free()
 	_cat = CatRig.new()
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_cat.tail_speed = 0.5
 	for i in 60:
 		_cat.step(0.05)
+	await Loading.breath()
 	if int(Save.read("video", "quality")) > 0:
 		_blur.dof_blur_far_enabled = true
 		_blur.dof_blur_far_distance = 12.0
@@ -47,7 +49,6 @@ func _ready() -> void:
 	_hud = Hud.new()
 	add_child(_hud)
 	_hud.title(_title)
-	_hud.fade(false, 1.0)
 	_menu = MenuUi.new()
 	add_child(_menu)
 	_menu.open("main")
@@ -56,6 +57,8 @@ func _ready() -> void:
 		_hero.wear(look)
 		_hero.squash(-0.25))
 	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers", "keys", "rooms"] else _title))
+	await Loading.over()
+	_hud.fade(false, 1.0)
 	Sfx.tune("music_home")
 
 
@@ -85,7 +88,6 @@ func _pick(what: String) -> void:
 		number = int(what.trim_prefix("chapter:"))
 	_menu.close()
 	_hud.title(_no_title)
-	await _hud.fade(true, 0.5)
 	VoxelBody.forget_everything()
 	Debris.clear()
 	if what.begins_with("room:"):

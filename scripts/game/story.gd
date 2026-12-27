@@ -12,7 +12,7 @@ const CHAPTERS := [
 	{"name": "The Kitchen", "scene": "res://scenes/chapter_2.tscn", "best": 90},
 	{"name": "The Kid's Room", "scene": "res://scenes/chapter_3.tscn", "best": 85},
 	{"name": "The Other Half", "scene": "res://scenes/chapter_4.tscn", "best": 75},
-	{"name": "Guacamole", "scene": "", "best": 65},
+	{"name": "Guacamole", "scene": "res://scenes/chapter_5.tscn", "best": 65},
 	{"name": "The Garden", "scene": "", "best": 55},
 	{"name": "Soil", "scene": ""},
 ]
@@ -26,6 +26,8 @@ const TEST_NEVER := "Never mind"
 
 const MUSIC_ON := "Music on"
 const MUSIC_OFF := "Music off"
+const TIPS_ON := "Tips on"
+const TIPS_OFF := "Tips off"
 const SKIP := "{skip} Hold to skip"
 const MONTHS := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 const DAYS := ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
@@ -321,6 +323,7 @@ const R_ONE_MORE := "It did have room for one more."
 const R_BREAKFAST := ["It had never been hungry. It had just never been full.", "Now it was."]
 const R_SPAT := "He tasted of fridge."
 const R_LANDING := ["Somebody was waiting on the landing.", "On his back was the rest of the name."]
+const OTHER_BETWEEN := "This stays between us."
 const OTHER_TOAST := "I heard it was a very good toast."
 
 # The one on the bed. He has been here the longest.
@@ -480,6 +483,120 @@ const BUNNY_SAYS := [
 	["Back already? He must really like you.", "There is a lot of you missing. Did he keep it?"],
 	["You know, you could just stay.", "No? They all want to go somewhere. The flap, then."]]
 
+# Chapter 5. Thursday evening, on the kitchen counter.
+const D_FOLLOW := "Follow the knife. Never overtake it!"
+const D_NOW := "NOW! Under the knife!"
+const D_RUN := "RUN!"
+const D_ICE := "{swap} Ice cube into your belly"
+const D_SKATE := "Water freezes under you. Don't stop!"
+const D_WHIRL := "{dash} Get out of the whirl!"
+const D_CHILI := "{swap} Take a chili"
+const D_FIRE := "Fireproof! Into the flames"
+const D_ROCKET := "Hold {use} Rocket. Up there!"
+const D_WAVE := "{jump} Jump over the wave"
+const D_WIND := "She pulls you in. Run!"
+const D_SALT := "{swap} Salt. It makes you heavy"
+const D_LET_GO := "In the wind {swap} Let go of the salt"
+const D_CLOSER := "Closer! Into the wind"
+const D_WAIT := "Wait until she breathes in"
+const D_BUTTON := "Hold {use} Hit her button!"
+const D_FLY := "Hold {use} Fly over her"
+const D_DROP := "{swap} Drop it in!"
+const D_LUMPS := "Mind the circles!"
+const D_HOLD_ON := "Run! Away from her"
+const D_HARD := "Only one thing here is hard enough."
+const D_THROW := "Hold {use} Throw it"
+const D_FIVE := "{swap} High five"
+const D_CLIMB_IN := "{use} Climb in"
+const D_AIM := "{look} Aim at the open window"
+const D_LEVER := "Hold {use} Lever down, let go"
+const D_MISSED := "Not quite. Once more"
+const TASK_WINDOW := "Get to the open window"
+const TASK_KNIFE := "Get past the knife"
+const TASK_SINK := "Get across the sink"
+const TASK_FIRE := "Get over the bread bin"
+const TASK_LEMON := "Somebody is calling you"
+const TASK_BLENDA := "Switch her off"
+const TASK_BREAD := "Find a way out of the bread bin"
+const MARK_WINDOW := "window"
+const MARK_ICE := "ice"
+const MARK_SHORE := "over there"
+const MARK_CHILI := "chili"
+const MARK_LEMON := "psst, kid!"
+const MARK_SALT := "salt"
+const MARK_BUTTON := "button"
+const MARK_JAR := "drop it here"
+const MARK_TOASTER := "toaster"
+const RECIPE := ["GUACAMOLE", "1 onion", "2 tomatoes", "1 chili", "1 lime", "salt", "1 avocado"]
+# The one with the knife.
+const M_READS := ["Guacamole. One onion. Two tomatoes. A chili. A lime. Salt.", "And one avocado."]
+const M_PRESENT := "And look what was at the back of the cupboard! Our wedding present. Eleven years, and never used once."
+const M_FIRST := "So. First the onion."
+const M_TEARS := ["Ooh. That one bites.", "I can't see a thing.", "Why do I always cry on a Thursday?"]
+const M_ONION := "And into the bowl with it!"
+const M_CHECK := {"onion": "Onion. Check!", "tomato": "Tomatoes. Check!"}
+const M_PLUG := "Clean enough. Water out!"
+const M_CHILI := "Now where did I put that chili?"
+const M_LIMES := "Limes, limes... I bought SIX. Where are all the limes?"
+const M_LEMON := "Oh well. A lemon will do."
+const M_ON := "Let's see if you still work."
+const M_MANUAL := ["'Congratulations on your new BLENDA.' Aww.", "'Speed one. Never put anything hard in it.' Hm.", "'Speed two. Nothing hot, please.' Well, obviously.", "'Speed three...' That page is missing."]
+const M_LOUD := "It is a bit loud, isn't it?"
+const M_FUSE := "The fuse! Nobody move. I'm going to find a candle."
+const M_THERE := ["Oh! There you are.", "Funny. I could have sworn there were two."]
+const M_LAST := "One avocado. Check."
+# The other half.
+const O_PLATE := ["Don't move. She is reading.", "One avocado. That's us. You and me. One.", "Look. Over there. The window is open.", "Garden. Moon. Soil. All we have to do is get past dinner."]
+const O_LEAVE := "Right. We're leaving."
+const O_ONION := "I'm not crying. It's the onion."
+const O_SINK := ["I can't swim. But I can sail.", "You give me the seed. You take the ice. Trust me."]
+const O_SAILOR := "Ahoy!"
+const O_CHILI := ["That is a chili. Don't.", "And he did it."]
+const O_WET := ["Got you.", "Again?", "You are supposed to stay ON it."]
+const O_SALT := "Hard as a rock, that stuff. I bet she can't chew it."
+const O_HOT := "And now something she really won't like."
+const O_FINE := "I'm fine! It's FINE!"
+const O_NOT_US := "We are not in it. We were just leaving."
+# He has been waiting for this longer than anybody.
+const LEMON_SHELF := [
+	"Look at you. Still a bit green around the edges.",
+	"She took me out this morning. The very top shelf. I closed my eyes. I missed it.",
+	"Shh. She is looking for something."]
+const LEMON_SIX := "Six limes, kid. SIX."
+const LEMON_DO := ["Did you hear that? I'll DO!", "Ninety-seven days. Nobody has ever needed me for anything.", "Hold still. This stings a bit.", "That was the last of it. Make it count."]
+const LEMON_TOP := "Kid! KID! I can see the TOP!"
+const LEMON_KNOCK := ["Up here, kid! On the bread bin!", "Come up! You look like you are on fire already."]
+# She was a wedding present.
+const BLENDA := "BLENDA"
+const BLENDA_LINE := "has been waiting for this for eleven years"
+const B_WAKES := ["...hello? Is it time?", "It IS time! Eleven years in a box!", "What are we making? No. Don't tell me. I LOVE surprises.", "Oh! And there comes the avocado!"]
+const B_COME := "Don't be shy, darling. In you go!"
+const B_TALK := ["Come closer! I don't bite. I BLEND.", "It says ONE avocado. I can count, darling.", "Dance with me!", "I have dreamt of this. In the dark. Next to the fondue set."]
+const B_NIBBLE := ["You don't fit. How rude.", "Smaller pieces, please!"]
+const B_JAM := ["What... is... THAT?", "My TEETH!"]
+const B_BACK := ["Hrm. Where were we? Ah yes. YOU.", "I am fine. I have a warranty."]
+const B_LID := ["My LID!", "No lid? Then everybody gets some."]
+const B_SPIT := ["Taste this!", "Needs avocado!", "More for you!"]
+const B_HOT := ["HOT! HOT! HOT!", "Who puts a CHILI in the... oh. Right."]
+const B_GLASS := ["My glass. My beautiful glass.", "You know what? The party is just getting started.", "SPEED. THREE."]
+const B_STONE := ["Oh.", "That was a stone.", "It was the best evening of my life."]
+const R_STONE := ["He had kept it through a fridge, a cat, a hamster and a robot.", "Now it had a crack from top to bottom.", "It still weighed the same."]
+# There is one thing left on the list.
+const R_DINNER := ["Onion. Tomatoes. Chili. Lemon. Salt.", "They had made dinner."]
+const O_LIST := ["There is one thing left on the list.", "If it isn't in that bowl, she will look for it. Behind everything.", "Moms find things.", "And it says ONE."]
+const O_SPOON := ["No. You have a seed. I have a spoon.", "Here. You will need something to dig with."]
+const O_BOWL := ["Oh. That is nice, actually. It's soft.", "I have a feeling this is going to be a very good guacamole.", "I'm not crying. It's the onion.", "Go. Before she finds the candles."]
+const O_STILL := ["Still here?", "It's warm. I'm fine. Go.", "..."]
+const R_ALONE := "Nobody said anything for a while."
+const R_FLIGHT := ["Outside smelled of soil.", "This time for a lot longer than two seconds."]
+# In the bread bin. Everybody in here has been told that he is still good for something.
+const BANANA := "Banana"
+const BANANA_SAYS := [
+	["Too brown for the salad. Too brown for the lunchbox. So it's the bread bin.", "Do you know what they do with us? They make BREAD out of us. Bread! Out of a banana!", "The lid does not close properly. Over there. Say hello to the light."],
+	["Back so soon?", "You are a bit browner. It suits you. I'm one big freckle, look."],
+	["They say the spots are where it is sweetest.", "Go on. I'll keep your place warm."],
+	["I had a cousin who became a smoothie. We never talk about it.", "The lid, dear."]]
+
 # The receipt at the end of every chapter. Each line: what Stats counts, what it is called.
 const SHOP := "MOM'S GROCERIES"
 const SHOP_LINE := "one avocado, sold in halves"
@@ -509,6 +626,11 @@ const RECEIPT := [
 	["passed", "Seeds passed"],
 	["crashed", "Times Dustin found an obstacle"],
 	["sucked", "Small things he ate"],
+	["tomatoes", "Tomatoes bumped into"],
+	["rockets", "Rockets"],
+	["seasoned", "Things put into Blenda"],
+	["fives", "High fives"],
+	["reached", "Hands held out"],
 	["hurt", "Times you got hurt"],
 	["limes", "Limes eaten"],
 	["browned", "Times gone brown"],
@@ -538,6 +660,8 @@ const TITLES := [
 	["THE COOK", "Nobody left the table hungry.", "fed", 0.34],
 	["THE BOWLING BALL", "Never once touched the brakes.", "rolled", 95],
 	["THE GOOD PASS", "There is always somebody to throw to.", "passed", 0.8],
+	["THE HOT ONE", "Everything he touched was on fire.", "rockets", 1.0],
+	["THE SECRET INGREDIENT", "It would not have been the same without him.", "seasoned", 0.27],
 	["THE JUMPING BEAN", "Technically still an avocado.", "jumps", 24.0],
 	["ALMOST GUACAMOLE", "Took every hit and kept going.", "hurt", 2.4],
 	["A VERY FINE AVOCADO", "Ripe, calm and in one piece."],

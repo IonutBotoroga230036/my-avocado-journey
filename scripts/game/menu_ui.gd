@@ -421,7 +421,7 @@ func _show_settings() -> void:
 	_choice(grid, "Camera", "video", "view", ["Behind him", "Through his eyes"])
 	_choice(grid, "Graphics", "video", "quality", QUALITY)
 	_toggle(grid, "Full screen", "video", "fullscreen")
-	_choice(grid, "Tips", "game", "tips", ["Bottom", "Corner"])
+	_choice(grid, "Tips", "game", "tips", ["Corner", "Middle", "Off"])
 	_toggle(grid, "Look upside down", "controls", "invert_y")
 	if Playtest.ON:
 		_toggle(grid, "Notes for the maker", "game", "notes")

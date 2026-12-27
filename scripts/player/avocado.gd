@@ -562,10 +562,13 @@ func _feel_the_floor() -> void:
 				_squeak = 0.8
 				b.wobble(0.8)
 				Sfx.play_at("squeak", b.global_position)
-	if _under == "mattress" and _slam == 0 and _fall < -8.0:  # from high enough a bed is a trampoline
-		velocity.y = minf(-_fall * 0.86, 17.5)
+	if _under == "mattress" and _slam == 0 and _fall < -5.0:
+		# A bed is a trampoline for as long as he keeps jumping. If not, it lets him down gently.
+		var again := _fall < -8.0 and (_jump_wish > 0.0 or Input.is_action_pressed("jump"))
+		velocity.y = minf(-_fall * 0.86, 17.5) if again else -_fall * 0.42
 		_jumps = 1
-		_boing(0.7)
+		_jump_wish = 0.0
+		_boing(0.7 if again else 0.55)
 	if _under == "jelly" and _slam == 0:
 		velocity.y = maxf(11.5, minf(-_fall * 0.95, 19.0))
 		_jumps = 1

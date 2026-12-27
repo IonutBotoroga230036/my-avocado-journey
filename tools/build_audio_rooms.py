@@ -199,6 +199,188 @@ def music_vacuum():
     return np.tanh(1.7 * y), .66, True  # as loud as the other tunes, without a higher peak
 
 
+# ================================================================== chapter 5
+@sound
+def clap():
+    """High five."""
+    return room(mix((burst(900, 5200, .10, .018, .0005) * 1.8, 0), (burst(500, 2400, .08, .02) * .9, .006), (sweep(260, 140, .05) * env(int(SR * .05), .001, .03) * .5, 0)), .45, .14, 5200), .62, False
+
+
+@sound
+def chop():
+    """Her biggest knife, on a wooden board."""
+    n = int(SR * .30); x = np.arange(n) / SR; wood = sum(a * np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, a, d in ((142, 1, 22), (236, .7, 30), (418, .45, 44), (905, .22, 70)))
+    ring = sum(a * np.sin(2 * np.pi * f * x) * np.exp(-x * 26) for f, a in ((2380, .5), (3710, .35), (5240, .2))); wet = burst(1400, 6400, .10, .016) * .9
+    return room(mix((wood * 1.5, .004), (ring * .22, .004), (wet, 0), (sweep(190, 58, .12) * env(int(SR * .12), .001, .08) * 1.3, .004)), .4, .12, 4200), .80, False
+
+
+@sound
+def stream():
+    """Water falls into water. It is on for minutes, so it stays soft."""
+    sec = 2.6; n = int(SR * sec); long = np.concatenate([rng.normal(0, 1, n)] * 3); y = bp(long, 300, 1500) * .7 + bp(long, 1800, 5200) * .22; x = np.arange(3 * n) / SR
+    drops = np.zeros(n)
+    for _ in range(70):
+        at = rng.integers(0, n - 2400); f = rng.uniform(480, 1500); m = 1500; k = np.arange(m) / SR; drops[at:at + m] += np.sin(2 * np.pi * np.cumsum(np.linspace(f, f * 1.6, m)) / SR) * np.exp(-k * 120) * rng.uniform(.05, .22)
+    y *= 1 + .12 * np.sin(2 * np.pi * whole(3, sec) * x); return y[n:2 * n] * .5 + drops, .30, True
+
+
+@sound
+def gurgle():
+    """Somebody has pulled the plug."""
+    n = int(SR * 2.2); y = np.zeros(n)
+    for k in range(46):
+        at = int(n * (k / 46) ** .85 * .9); f = rng.uniform(110, 330) * (1 + .4 * k / 46); m = int(SR * rng.uniform(.05, .13)); x = np.arange(m) / SR; m = min(m, n - at); b = np.sin(2 * np.pi * np.cumsum(np.linspace(f, f * 1.9, m)) / SR) * np.sin(np.pi * np.linspace(0, 1, m)) ** .6; y[at:at + m] += b * rng.uniform(.4, 1)
+    air = bp(noise(2.2), 200, 900) * np.interp(np.arange(n) / SR, [0, .3, 1.6, 2.2], [0, .3, .5, 0]); return room(lp(y, 1500) + air * .5, .7, .14, 1800), .60, False
+
+
+@sound
+def blender():
+    """The motor. How fast it turns is up to the pitch."""
+    sec = 2.0; n = int(SR * sec); x = np.arange(n) / SR; base = whole(118, sec)
+    y = sum(a * np.sin(2 * np.pi * base * k * x + p) for k, a, p in ((1, .7, 0), (2, 1, .4), (3, .5, 1), (4, .55, 2), (6, .32, 0), (8, .22, 1), (12, .12, 2), (16, .07, 0)))
+    y *= 1 + .22 * np.sin(2 * np.pi * whole(29.5, sec) * x); long = np.concatenate([rng.normal(0, 1, n)] * 3); whirr = bp(long, 1200, 4200)[n:2 * n] * (1 + .5 * np.sin(2 * np.pi * whole(59, sec) * x)); return lp(np.concatenate([y * .34 + whirr * .16] * 3), 4600)[n:2 * n], .46, True
+
+
+@sound
+def jam():
+    """Something in there is harder than she is."""
+    parts = []; at = 0.0
+    for k in range(9): f = 300 - k * 14; parts.append(((burst(400, 3800, .07, .02) * 1.6 + np.pad(ping(f * 2.7, .07, ((1, 1), (2.3, .6), (4.1, .3))), (0, 0))[:int(SR * .07)] * .6) * (1 - k * .05), at)); at += .045 + k * .014
+    grind = np.sign(np.sin(2 * np.pi * np.cumsum(np.interp(np.arange(int(SR * .9)) / SR, [0, .2, .9], [240, 120, 46])) / SR)); grind = bp(grind, 120, 2200) * np.interp(np.linspace(0, 1, len(grind)), [0, .05, .7, 1], [0, 1, .7, 0])
+    return room(mix(*parts, (grind * .8, .05), (sweep(120, 40, .35) * env(int(SR * .35), .001, .25) * 1.6, at)), .8, .16, 4200), .78, False
+
+
+@sound
+def lid():
+    """A steel lid lands on stone, and takes a while to lie still."""
+    parts = []; at = 0.0; gap = .24; k = 0
+    while gap > .022: parts.append((ping(720 + 14 * k, .30, ((1, 1), (1.7, .7), (2.9, .5), (4.4, .3)), 2.2) * (.95 - .03 * k) + 0, at)); at += gap; gap *= .84; k += 1
+    return room(mix(*parts), 1.0, .2, 6500), .52, False
+
+
+@sound
+def wind():
+    """All of it wants to go in there."""
+    sec = 3.0; n = int(SR * sec); x = np.arange(n) / SR; long = np.concatenate([rng.normal(0, 1, n)] * 3); low = bp(long, 140, 480)[n:2 * n]; mid = bp(long, 500, 1100)[n:2 * n]; high = bp(long, 1500, 3000)[n:2 * n]
+    a = .6 + .4 * np.sin(2 * np.pi * whole(.7, sec) * x); b = .6 + .4 * np.sin(2 * np.pi * whole(1.0, sec) * x + 2); howl = np.sin(2 * np.pi * np.cumsum(whole(310, sec) + 50 * np.sin(2 * np.pi * whole(.67, sec) * x)) / SR) * .10
+    return low * a * 1.1 + mid * b * .5 + high * a * .10 + howl * b, .46, True
+
+
+@sound
+def zap():
+    """The fuse."""
+    n = int(SR * .5); x = np.arange(n) / SR; hum = np.sign(np.sin(2 * np.pi * 50 * x)) * .3 + np.sign(np.sin(2 * np.pi * 150 * x)) * .2; gate = (rng.random(n // 220 + 1) > .4).repeat(220)[:n]
+    return room(mix((bp(hum + noise(.5) * .8, 300, 7000) * gate * env(n, .001, .3), 0), (burst(800, 9000, .06, .012) * 2, 0), (sweep(900, 60, .10, .4) * env(int(SR * .10), .001, .07), .01)), .6, .16, 7000), .72, False
+
+
+def sung(notes, vowels, step):
+    """Somebody who has been waiting for an audience for eleven years."""
+    parts = []; at = 0.0
+    for i, (m, d) in enumerate(notes):
+        sec = d * step; n = int(SR * (sec + .05)); x = np.arange(n) / SR; vib = 1 + .013 * np.sin(2 * np.pi * 6.2 * x) * np.clip(x * 9 - .4, 0, 1); f = midi(m) * vib * (1 - .06 * np.exp(-x * 38)); ph = 2 * np.pi * np.cumsum(f) / SR; src = sum(np.sin(ph * k) / k ** .9 for k in range(1, 15)); a, b = vowels[i % len(vowels)]
+        y = bp(src, a * .82, a * 1.22) * 1.0 + bp(src, b * .86, b * 1.16) * .55 + src * .05; parts.append((y * np.minimum(1, x / .018) * np.clip((n / SR - x) / .05, 0, 1), at)); at += sec
+    return room(mix(*parts), .5, .20, 5200)
+AH, EH, OH, OO, EE = (760, 1240), (560, 1880), (500, 880), (360, 760), (330, 2300)
+
+
+@sound
+def diva_0(): return sung(((74, 1), (78, 1), (81, 2.4)), (AH, EH, AH), .13), .44, False
+@sound
+def diva_1(): return sung(((81, 1), (79, .8), (76, .8), (74, 1.8)), (OH, EE, AH, OO), .13), .44, False
+@sound
+def diva_2(): return sung(((76, .7), (76, .7), (80, .8), (83, 2.6)), (EE, EH, OH, AH), .12), .44, False
+
+
+def reed(m, sec, bite=.5):
+    """A bandoneon, or something that would like to be one."""
+    n = int(SR * (sec + .06)); x = np.arange(n) / SR; f = midi(m); y = sum(sum(np.sin(2 * np.pi * f * d * k * x + k) for d in (1.0, 1.0035)) * a for k, a in ((1, 1), (2, .55), (3, .62), (4, .28), (5, .33), (6, .12), (7, .18), (9, .08))); push = np.interp(x, [0, .02, .10, max(sec * .8, .11), sec + .06], [0, 1, 1 - bite * .5, .75, 0]); return lp(y * push * .3, 3400)
+
+
+@sound
+def music_dinner():
+    """Mom's song once more, this time with a guitar, a marimba and everything that lies in the drawer. A huapango: three and six at the same time. 176 bpm."""
+    s = Song(176, 32, 3); b = 60 / 176; at = 0
+    def guitar(m, sec=.5): return pluck(midi(m), sec, .492, 3400)
+    def marimba(m, sec=.7): x = t(sec); f = midi(m); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 6) + .35 * np.sin(2 * np.pi * f * 3.93 * x) * np.exp(-x * 17) + .12 * np.sin(2 * np.pi * f * 9.2 * x) * np.exp(-x * 40)) * np.minimum(1, x / .002)
+    shake = hp(noise(.06), 6200) * np.sin(np.pi * np.linspace(0, 1, int(SR * .06))) ** 2; spoon = ping(2350, .10, ((1, 1), (1.51, .6), (2.7, .3)), 3.0); pot = ping(410, .30, ((1, 1), (2.32, .5), (4.2, .3)), 2.0); board = burst(300, 2600, .05, .014) + sweep(210, 90, .05) * env(int(SR * .05), .001, .03)
+    for i, (m, d) in enumerate(SONG + SONG):
+        bar = at // 3; u = (UNDER + UNDER)[i][0]
+        if bar < 8 or 12 <= bar < 16 or bar >= 24:
+            s.put(marimba(m), at, .46, .004)
+            if d >= 2: s.put(marimba(m), at + d - .5, .20, .004)
+            if bar >= 12: s.put(marimba(u), at, .28, .004)
+            if bar >= 28: s.put(breath(u, max(d * b * .85, .16)), at, .16, .004)
+        elif bar < 12: s.put(breath(m - 12, max(d * b * .85, .16)), at, .50, .004); s.put(marimba(u), at + .5, .20, .004)
+        else:  # the guitar wants to have a go
+            s.put(guitar(m, .9), at, .60, .004); s.put(guitar(m - 12, .7), at + .02, .30, .004)
+            if d >= 2: s.put(guitar(m, .4), at + 1, .26); s.put(guitar(m, .4), at + 1.5, .30)
+        at += d
+    for bar, ch in enumerate(CHORDS + CHORDS):
+        low = ch[0] - (12 if ch[0] > 48 else 0); s.put(guitar(low, 1.0), bar * 3, .62); s.put(guitar(low + (7 if bar % 2 else 12), .7), bar * 3 + (1.5 if bar % 2 == 0 else 2), .34)
+        for k, g in ((0, .10), (.5, .16), (1.0, .20), (1.5, .11), (2.0, .20), (2.5, .15)):  # down, down-up, down-up
+            for j, m in enumerate(ch[1:4]): s.put(guitar(m, .28), bar * 3 + k + j * .02, g, .003)
+        for k in range(6): s.put(shake, bar * 3 + k * .5, .15 if k in (0, 3) else .07)
+        for k in ((0, 1.5) if bar % 2 == 0 else (0, 1, 2)): s.put(board, bar * 3 + k, .26)
+        if bar % 2 or bar >= 24: s.put(spoon, bar * 3 + 2.5, .10); s.put(spoon, bar * 3 + 1.5, .07)
+        if bar % 4 == 3: s.put(pot, bar * 3 + 2, .16)
+    return s.finish(.8, .13, 5200), .62, True
+
+
+@sound
+def music_blender():
+    """A tango. She has been practising it in the cupboard. 146 bpm."""
+    s = Song(146, 16, 4); b = 60 / 146
+    ROOT = [45, 45, 40, 40, 40, 40, 45, 45, 38, 38, 45, 45, 41, 41, 40, 40]; THIRD = {45: (0, 3, 7), 40: (0, 4, 7, 10), 38: (0, 3, 7), 41: (0, 4, 7)}
+    LEAD = [(76, 0, 1.5), (75, 1.5, .5), (76, 2, .5), (81, 2.5, 1.5), (79, 4, .5), (77, 4.5, .5), (76, 5, .5), (74, 5.5, .5), (72, 6, 2), (71, 8, 1.5), (70, 9.5, .5), (71, 10, .5), (80, 10.5, 1.5), (77, 12, .5), (76, 12.5, .5), (74, 13, .5), (72, 13.5, .5), (71, 14, 2),
+            (74, 16, 1.5), (73, 17.5, .5), (74, 18, .5), (83, 18.5, 1.5), (81, 20, .5), (80, 20.5, .5), (77, 21, .5), (74, 21.5, .5), (76, 22, 2), (72, 24, .5), (76, 24.5, .5), (81, 25, .5), (84, 25.5, 1.5), (83, 27, .5), (81, 27.5, .5), (80, 28, .5), (81, 28.5, .5), (76, 29, .5), (72, 29.5, .5), (69, 30, 1.4),
+            (77, 32, 1.5), (76, 33.5, .5), (77, 34, .5), (81, 34.5, 1.5), (80, 36, .33), (81, 36.33, .33), (80, 36.66, .34), (77, 37, .5), (76, 37.5, .5), (74, 38, 1.8), (76, 40, 1.5), (75, 41.5, .5), (76, 42, .5), (84, 42.5, 1.5), (83, 44, .5), (81, 44.5, .5), (76, 45, .5), (72, 45.5, .5), (69, 46, 1.8),
+            (69, 48, .5), (72, 48.5, .5), (77, 49, .5), (81, 49.5, .5), (84, 50, .5), (81, 50.5, .5), (77, 51, .5), (72, 51.5, .5), (76, 52, .5), (81, 52.5, .5), (84, 53, .5), (88, 53.5, 1.5), (86, 55, .5), (84, 55.5, .5), (83, 56, .5), (80, 56.5, .5), (76, 57, .5), (83, 57.5, .5), (80, 58, .5), (76, 58.5, .5), (71, 59, .5), (68, 59.5, .5), (76, 60, .5), (76, 60.5, .5), (80, 61, .5), (83, 61.5, .5), (88, 62, 1.6)]
+    def bass(m, sec=.34): x = t(sec); y = sum(np.sin(2 * np.pi * midi(m) * k * x) / k ** 1.1 for k in range(1, 10)); return lp(y * env(len(x), .004, sec * .7), 1100)
+    kick = sweep(140, 42, .16, .5) * env(int(SR * .16), .001, .12); snap = bp(noise(.12), 1500, 6500) * env(int(SR * .12), .001, .05); cast = burst(1700, 5200, .03, .007) * 1.4; blade = bp(noise(.5), 1800, 7000) * np.sin(np.pi * np.linspace(0, 1, int(SR * .5))) ** 3
+    for bar, r in enumerate(ROOT):
+        for k, o, g in ((0, 0, 1), (1.5, 0, .7), (2, 7, .8), (3, 0, .85), (3.5, 7 if r != 40 else 4, .6)): s.put(bass(r + o - 12), bar * 4 + k, .52 * g); s.put(pluck(midi(r + o), .4, .488, 2000), bar * 4 + k, .18 * g)  # habanera
+        for k in (0, 1, 2, 3):
+            for o in THIRD[r]: s.put(reed(r + 12 + o, .15, .9), bar * 4 + k, .085 if k != 3 else .11)
+        if bar % 2: [s.put(reed(r + 12 + o, .12, .9), bar * 4 + 3.5, .09) for o in THIRD[r]]
+        for k in (0, 1.5, 2, 3): s.put(kick, bar * 4 + k, .62 if k in (0, 2) else .38)
+        for k in (1, 3): s.put(snap, bar * 4 + k, .20)
+        for k in (.5, .75, 1.5, 2.5, 2.75, 3.5) + ((3.25, 3.75) if bar % 4 == 3 else ()): s.put(cast, bar * 4 + k, .13)
+        if bar % 4 == 3: s.put(blade, bar * 4 + 2.6, .16)
+    for m, at, d in LEAD:
+        s.put(reed(m, d * b * .92), at, .30, .004)
+        if at >= 32: s.put(reed(m - 12, d * b * .9), at, .16, .004); s.put(ping(midi(m + 12), .4, ((1, 1), (2, .2)), 1.8), at, .05)
+    y = s.finish(.6, .11, 5200); y = y / abs(y).max(); return np.tanh(1.6 * y), .66, True
+
+
+@sound
+def goodbye():
+    """The same song a last time, and they play it together. When one of them closes his eyes, the game goes on with music_alone, at the same place in the song. 69 bpm."""
+    s = Song(69, 16, 3); b = 60 / 69; at = 0
+    for i, (m, d) in enumerate(SONG):
+        s.put(felt(m, 3.4), at, .50, .008); s.put(breath(UNDER[i][0], UNDER[i][1] * b), at, .25 * np.interp(at // 3, [0, 2, 12, 15], [.8, 1, 1, .8]), .008); at += d
+    for bar, ch in enumerate(CHORDS):
+        g = np.interp(bar, [0, 4, 8, 12, 15], [.55, .8, .7, .8, .55]); low = ch[0] - (12 if ch[0] > 48 else 0); s.put(felt(low, 3.8), bar * 3, .40 * g)
+        for m in ch[1:]: s.put(pad(m, b * 3.4), bar * 3, .07 * g)
+        for i, m in enumerate(ch[1:4]): s.put(felt(m, 2.4), bar * 3 + 1 + i * .5, .11)
+    return s.finish(2.4, .34, 2900), .62, True
+
+
+@sound
+def music_alone():
+    """And then every second line is missing. 69 bpm."""
+    s = Song(69, 16, 3); b = 60 / 69; at = 0
+    for i, (m, d) in enumerate(SONG):
+        bar = at // 3
+        if bar % 4 < 2 or bar >= 14: s.put(felt(m, 3.4), at, .46, .008)
+        at += d
+    for bar, ch in enumerate(CHORDS):
+        low = ch[0] - (12 if ch[0] > 48 else 0); s.put(felt(low, 3.8), bar * 3, .24)
+        for m in ch[1:3]: s.put(pad(m, b * 3.4), bar * 3, .045)
+        if bar % 4 >= 2: s.put(felt(ch[-1], 2.6), bar * 3 + 1, .09)
+    return s.finish(2.4, .36, 2600), .52, True
+
+
+
 if __name__ == "__main__":
     for name, f in SOUNDS.items():
         if ONLY and name not in ONLY: continue

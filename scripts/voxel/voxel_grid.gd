@@ -55,6 +55,16 @@ func duplicate_grid() -> VoxelGrid:
 	return g
 
 
+## A left hand out of a right one.
+func mirrored() -> VoxelGrid:
+	var g := duplicate_grid()
+	for z in nz:
+		for y in ny:
+			for x in nx:
+				g.cells[g.index(nx - 1 - x, y, z)] = cells[index(x, y, z)]
+	return g
+
+
 func index(x: int, y: int, z: int) -> int:
 	return (x + 1) + (y + 1) * sx + (z + 1) * sx * sy
 
@@ -97,7 +107,7 @@ static func load_many(paths: Array) -> void:
 		return
 	var grids := []
 	grids.resize(paths.size())
-	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(func(i: int) -> void:
+	await Loading.wait_for_group(WorkerThreadPool.add_group_task(func(i: int) -> void:
 		grids[i] = _read(paths[i]), paths.size(), -1, true))
 	for i in paths.size():
 		_cache[paths[i]] = grids[i]

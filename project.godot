@@ -12,10 +12,10 @@ config_version=5
 
 config/name="My Avocado Journey"
 config/description="An avocado half, a seed, and a very interested cat."
-config/version="0.12.0"
-run/main_scene="res://scenes/main.tscn"
+config/version="0.13.0"
+run/main_scene="res://scenes/start.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
-boot_splash/bg_color=Color(0.09, 0.11, 0.08, 1)
+boot_splash/bg_color=Color(0.662745, 0.760784, 0.364706, 1)
 boot_splash/show_image=false
 config/icon="res://icon.png"
 

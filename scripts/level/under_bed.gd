@@ -85,7 +85,7 @@ func _ready() -> void:
 		make("room/sunflower", Vector3(-1.0 + cos(a) * 0.16 * i, 0.05, -1.0 + sin(a) * 0.12 * i), 0.05, VoxelBody.Anchor.FLOOR, "wood", a).rotation.x = 1.4
 	sock = make("fine/sock", SOCK, 0.105, VoxelBody.Anchor.FLOOR, "paper", 1.9)
 	sock.surface = "soft"
-	sock.toughness = 60.0
+	sock.unbreakable = true
 	_let_light_in()
 	finish_building()
 	visible = false

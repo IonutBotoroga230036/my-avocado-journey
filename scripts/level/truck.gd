@@ -34,7 +34,7 @@ static func park(room: Level) -> Truck:
 	room.add_child(t)
 	t.body = room.make("room/truck_body", PARK, V, VoxelBody.Anchor.FLOOR, "metal", PI)
 	t.body.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
-	t.body.toughness = 60.0
+	t.body.unbreakable = true
 	t.body.heavy = true
 	for at in WHEELS:
 		var w := MeshInstance3D.new()

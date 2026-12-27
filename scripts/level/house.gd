@@ -47,7 +47,7 @@ var _sunbeam: SpotLight3D
 var _parts := []
 
 
-func _ready() -> void:
+func _build() -> void:
 	bounds = AABB(Vector3(HouseWalls.WEST, HALL, HouseWalls.NORTH), Vector3(HouseWalls.EAST - HouseWalls.WEST, UP + HouseWalls.DOWN, BATH.end.z - HouseWalls.NORTH))
 	if Engine.is_editor_hint():
 		_editor_preview()
@@ -57,25 +57,29 @@ func _ready() -> void:
 	var work := WorkerThreadPool.add_group_task(func(i: int) -> void:
 		var g: VoxelGrid = (list[i][0] as Callable).call()
 		_parts[i] = [g, VoxelMesher.picture(g, list[i][1])], list.size(), -1, true)
-	_load_models()
-	WorkerThreadPool.wait_for_group_task_completion(work)
+	await _load_models()
+	await Loading.wait_for_group(work)
+	await Loading.breath(0.20)
 	for i in list.size():
 		var polish := {}
 		if list[i][1] == 2 and _parts[i][0].nz > 70:
 			polish = {"rough": 0.36, "shine": 0.4}
-		var b := _add_room_part(_parts[i], list[i][2], list[i][1], polish)
+		var b := await _add_wall(_parts[i], list[i][2], list[i][1], polish)
 		if list[i].size() > 3:
 			_open_up(b, list[i][3])
 	_build_stairs()
 	_close_the_gaps()
 	_let_the_sun_in()
-	build_props()
+	await Loading.breath(0.28)
+	await build_props()
 	_hang_the_door()
-	finish_building()
+	await finish_building()
 	Debris.floors = height_at
 	tub = body("Tub")
 	Tub.smooth(tub)
+	await Loading.breath()
 	_hang_the_mirror()
+	await Loading.breath()
 	_guard_the_stairs()
 	_what_is_left_of_chapter_three()
 
@@ -114,7 +118,7 @@ func _shell() -> Array:
 		[func() -> VoxelGrid: return HouseWalls.wall(down, 168, high, 1), 1, Vector3(HouseWalls.EAST + 1.5 * V, HALL, HouseWalls.MIDDLE)],
 		[func() -> VoxelGrid: return HouseWalls.wall(down, under, high, 0), 0, Vector3(HouseWalls.WELL - 1.5 * V, HALL, (SPINE + HouseWalls.NORTH) * 0.5)],
 		[func() -> VoxelGrid: return _spine(down), 4, Vector3((HouseWalls.WELL + TURN) * 0.5, HALL, SPINE + 1.5 * V)],
-		[func() -> VoxelGrid: return HouseWalls.planks(up, 80, 168), 2, Vector3((HouseWalls.WEST + TURN) * 0.5, PLATFORM - 2 * V, HouseWalls.MIDDLE)]])
+		[func() -> VoxelGrid: return HouseWalls.planks(up, roundi((TURN - HouseWalls.WEST) / V), 168), 2, Vector3((HouseWalls.WEST + TURN) * 0.5, PLATFORM - 2 * V, HouseWalls.MIDDLE)]])
 	return list
 
 
@@ -123,7 +127,7 @@ func _load_models() -> void:
 	var names := {}
 	for prop: VoxelProp in find_children("*", "VoxelProp", true, false):
 		names[prop.model] = true
-	VoxelGrid.load_many(names.keys())
+	await VoxelGrid.load_many(names.keys())
 
 
 # --- stairs ---------------------------------------------------------------------------------------
@@ -241,7 +245,7 @@ func _hang_the_door() -> void:
 	bath_door.position = HINGE
 	add_child(bath_door)
 	bath_leaf = make("house/door", LEAF, V, VoxelBody.Anchor.FLOOR, "wood", 0.0, bath_door)
-	bath_leaf.toughness = 60.0
+	bath_leaf.unbreakable = true
 	bath_leaf.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	bath_door.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	# A strip of marble. Some of us get over it, and some of us are very flat.
@@ -321,7 +325,7 @@ func _hang_the_mirror() -> void:
 	var at := Vector3(-114.4, 17.7, BATH.end.z)
 	var frame := VoxelBody.new()
 	frame.kind = "glass"
-	frame.toughness = 60.0
+	frame.unbreakable = true
 	frame.skip_faces = 1 << 5  # the other camera looks through it from behind
 	frame.setup(VoxelGrid.load_vox("res://assets/props/house/mirror.vox").duplicate_grid(), SIZE, VoxelBody.Anchor.BACK, VoxelProp.PIVOT[VoxelBody.Anchor.BACK])
 	frame.position = at
@@ -375,16 +379,17 @@ func _close_the_gaps() -> void:
 	var white := Color8(250, 246, 236)
 	var mid := LANDING.position.x + LANDING.size.x * 0.5
 	var whole := (HouseWalls.EAST + HouseWalls.WEST) * 0.5
+	var wide := HouseWalls.EAST - HouseWalls.WEST
 	var bath := BATH.get_center()
-	for part: Array in [[Vector3(whole, UP + 0.1, HouseWalls.MIDDLE), Vector3(84.5, 0.2, 26.0)], [Vector3(bath.x, UP + 0.1, bath.z), Vector3(43.0, 0.2, 31.0)], [Vector3(mid, HALL + UP + 0.1, HouseWalls.MIDDLE), Vector3(56.6, 0.2, 25.2)],
+	for part: Array in [[Vector3(whole, UP + 0.1, HouseWalls.MIDDLE), Vector3(wide + 1.0, 0.2, 26.0)], [Vector3(bath.x, UP + 0.1, bath.z), Vector3(43.0, 0.2, 31.0)], [Vector3(mid, HALL + UP + 0.1, HouseWalls.MIDDLE), Vector3(56.6, 0.2, 25.2)],
 		[Vector3(HouseWalls.WELL - 0.05, -1.65, (HouseWalls.SOUTH + SPINE) * 0.5), Vector3(0.1, 2.7, 12.0)]]:
 		_flat_box(part[0], part[1], white, false)
 	_flat_box(Vector3(HouseWalls.WELL - 0.1, HALL + UP * 0.5, SPINE + 0.1), Vector3(0.9, UP, 0.9), white, false)  # the corner post under the stairs
-	_add_blocker(Vector3(whole, UP + 1.0, 0.0), Vector3(90, 2, 70))
+	_add_blocker(Vector3(whole, UP + 1.0, 0.0), Vector3(wide + 6.0, 2, 70))
 	_add_blocker(Vector3(mid, -1.65, HouseWalls.MIDDLE), Vector3(56.5, 2.7, 25.2))
-	_add_blocker(Vector3((HouseWalls.WEST + TURN) * 0.5, PLATFORM - 1.3, HouseWalls.MIDDLE), Vector3(12.0, 2.0, 25.2))
+	_add_blocker(Vector3((HouseWalls.WEST + TURN) * 0.5, PLATFORM - 1.3, HouseWalls.MIDDLE), Vector3(TURN - HouseWalls.WEST, 2.0, 25.2))
 	_add_blocker(Vector3(bath.x, -1.3, bath.z), Vector3(42.0, 2.0, 31.0))
-	_add_blocker(Vector3(whole, HALL - 1.3, HouseWalls.MIDDLE), Vector3(84.0, 2.0, 25.2))
+	_add_blocker(Vector3(whole, HALL - 1.3, HouseWalls.MIDDLE), Vector3(wide, 2.0, 25.2))
 	# Through the broken door one can still see a bit of the kid's room. Nobody goes back in there.
 	for part: Array in [[Vector3(-29.0, -0.15, -18.9), Vector3(21.0, 0.3, 26.0), Color8(206, 162, 112)], [Vector3(-18.6, 14.0, -18.9), Vector3(0.4, 28.0, 26.0), Color8(170, 209, 234)], [Vector3(-29.0, 14.0, -31.6), Vector3(21.0, 28.0, 0.2), Color8(170, 209, 234)],
 		[Vector3(-29.0, 14.0, -6.0), Vector3(21.0, 28.0, 0.2), Color8(170, 209, 234)], [Vector3(-29.0, UP + 0.1, -18.9), Vector3(21.0, 0.2, 26.0), white]]:

@@ -37,12 +37,12 @@ func _setup() -> void:
 	board = RoomBoard.new()
 	board.room = self
 	add_child(board)
-	_build()
+	await _build()
 
 
 ## Every room puts its things here.
 func _build() -> void:
-	pass
+	await Loading.breath()
 
 
 func _open() -> void:
@@ -98,7 +98,7 @@ static func go(tree: SceneTree, which: int) -> void:
 	overripe = false
 	retry = false
 	checkpoint = 0
-	tree.change_scene_to_file(ROOMS[which].scene)
+	Loading.go(tree, ROOMS[which].scene, 0)
 
 
 func _on_menu(what: String) -> void:

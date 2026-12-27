@@ -434,7 +434,8 @@ func _whole_again() -> void:
 	# Nothing else needs to be said.
 	for h: HeroModel in [_hero.model, _other]:
 		h.move(8.0, true)
-		h.set_mood(HeroModel.Mood.EFFORT, 3.0)
+		h.set_mood(HeroModel.Mood.HAPPY)
+		h.pose.point = [Vector3(-0.75, 0.42, -0.55), Vector3(0.75, 0.42, -0.55)] as Array[Vector3]  # arms wide open
 	var from := [_hero.global_position, _other.global_position]
 	_move(func(k: float) -> void:
 		_hero.global_position = (from[0] as Vector3).lerp(NAIL + Vector3(1.95, 0, 0), k)
@@ -442,6 +443,7 @@ func _whole_again() -> void:
 	await game._wait(0.34)
 	if game._skip: return
 	# On this side is what is written on them.
+	var claps: Array[HugPose] = []
 	var ball := Node3D.new()
 	game.add_child(_keep(ball))
 	ball.global_position = middle
@@ -457,10 +459,11 @@ func _whole_again() -> void:
 		h.has_seed = i == 0
 		h.wear("plain")
 		h.set_brown(0.0 if i == 0 else 0.14)
-		h.set_mood(HeroModel.Mood.EFFORT, 9.0)
+		h.set_mood(HeroModel.Mood.HAPPY)
 		h._sticker.visible = false
 		var arms := HugPose.new()
-		arms.fold = 1.75
+		arms.brotherly = true
+		claps.append(arms)
 		h._skeleton.add_child(arms)
 		h.move(0.0, true)
 		h.squash(0.24)
@@ -484,12 +487,31 @@ func _whole_again() -> void:
 			sides[i].position = Vector3((LABEL.x * 0.25 + 0.13 * (1.0 - k)) * (-1.0 if i == 0 else 1.0), 0, -0.10 * (1.0 - k))
 			sides[i].rotation.y = 0.55 * (1.0 - k) * (-1.0 if i == 0 else 1.0)
 	come.call(0.0)
-	await game._wait(0.75)
+	await game._wait(0.45)
+	# Three times on the back. That is how everybody in this family does it.
+	for i in 3:
+		var arm := claps[i % 2]
+		_move(func(k: float) -> void: arm.pat = sin(k * PI), 0.30, Tween.EASE_IN, Tween.TRANS_LINEAR)
+		await game._wait(0.27)
+		Sfx.play("land", 0.9, 0.7 + 0.1 * (i % 2))
+		_pair_shakes(ball)
+		await game._wait(0.12)
+		if game._skip: return
 	_move(come, 0.35, Tween.EASE_IN)
 	await game._wait(0.35)
 	Sfx.play("sticker", 0.8)
 	game.hud.blink(Color(1.0, 0.96, 0.82, 0.55), 0.5)
-	await game._wait(1.3)
+	await game._wait(0.9)
+	if game._skip: return
+	game._say(Story.OTHER_BETWEEN, Story.other_name())
+	await game._read()
+	game.hud.say("")
+	await game._wait(0.3)
+
+
+func _pair_shakes(pair: Node3D) -> void:
+	for h: HeroModel in pair.get_children().filter(func(n: Node) -> bool: return n is HeroModel):
+		h.squash(0.10)
 
 
 func _half_a_label(i: int, size: Vector2) -> Node3D:

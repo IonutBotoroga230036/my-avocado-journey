@@ -31,6 +31,8 @@ var voxel := 0.15
 var origin := Vector3.ZERO  ## local corner of voxel (0, 0, 0)
 var anchor := Anchor.FLOOR
 var toughness := 1.0  ## 2 = craters half as wide
+var exact := false  ## big, round, and somebody walks on it: as many collision boxes as it takes
+var unbreakable := false  ## doors, and whatever the story still needs
 var heavy := false  ## solid enough to knock a cat silly
 var kind := "wood"  ## picks the breaking sound
 var loot := ""  ## what falls out when it breaks
@@ -152,9 +154,9 @@ func _register_loose() -> void:
 		# Too many pieces lying around: the smallest one quietly falls apart.
 		var smallest := _loose[0]
 		for b in _loose:
-			if b.count < smallest.count and b != self and not b.has_meta("sharp"):
+			if b.count < smallest.count and b != self and not b.has_meta("sharp") and not b.unbreakable:
 				smallest = b
-		if not smallest.has_meta("sharp"):
+		if not smallest.has_meta("sharp") and not smallest.unbreakable:
 			smallest.crumble.call_deferred()
 
 
@@ -166,6 +168,11 @@ func _physics_process(delta: float) -> void:
 		finish_job()
 	if anchor == Anchor.LOOSE and global_position.y < lowest:
 		queue_free()
+
+
+## Is another thread still at it?
+func is_busy() -> bool:
+	return _task >= 0 and not WorkerThreadPool.is_task_completed(_task)
 
 
 ## Waits for the running rebuild and shows the result.
@@ -209,7 +216,7 @@ func _start_job(split: bool, solid: bool) -> void:
 	_job.skip_faces = skip_faces
 	_job.flat_side = flat_side if picture else -1
 	_job.min_piece = clampi(int(0.22 / pow(voxel, 3.0)), 12, 200)
-	_job.box_limit = 32 if anchor == Anchor.LOOSE else 160
+	_job.box_limit = 32 if anchor == Anchor.LOOSE else (1600 if exact else 160)
 	_dirty = {}
 	_removed_meanwhile = PackedInt32Array()
 	_task = WorkerThreadPool.add_task(_job.run, true)
@@ -391,7 +398,7 @@ func near(center: Vector3, radius: float) -> bool:
 
 ## Bites a ball out of the object. Returns how many voxels were destroyed.
 func carve(center: Vector3, radius: float, push := Vector3.ZERO, max_debris := 60) -> int:
-	if grid == null or is_queued_for_deletion():
+	if grid == null or unbreakable or is_queued_for_deletion():
 		return 0
 	var r := radius / toughness / voxel
 	var c := (global_transform.affine_inverse() * center - origin) / voxel
@@ -450,6 +457,23 @@ func carve(center: Vector3, radius: float, push := Vector3.ZERO, max_debris := 6
 	if _task < 0:
 		_start_job(false, false)
 	return hit.size()
+
+
+## Takes these voxels away, without any crumbs. For a clean cut.
+func take_out(gone: PackedInt32Array) -> void:
+	if gone.is_empty() or is_queued_for_deletion():
+		return
+	for i in gone:
+		grid.cells[i] = 0
+	if _task >= 0:
+		_removed_meanwhile.append_array(gone)
+	count -= gone.size()
+	_dirty[Vector3i.ZERO] = true
+	damaged.emit(self, gone.size())
+	if count <= 0:
+		queue_free()
+	elif _task < 0:
+		_start_job(false, true)
 
 
 ## Falls apart completely.
@@ -544,11 +568,13 @@ static func blast(tree: SceneTree, center: Vector3, radius: float, push: Vector3
 	var solid := 0.0
 	var loudest: VoxelBody = null
 	var most := 0.0
+	var withstood := false
 	for b: VoxelBody in tree.get_nodes_in_group(GROUP):
 		if b.anchor == Anchor.ROOM and not include_room:
 			continue
 		if not b.near(center, radius):
 			continue
+		withstood = withstood or b.unbreakable
 		var n := b.carve(center, radius, push)
 		total += n
 		if b.heavy or b.anchor == Anchor.ROOM:
@@ -566,6 +592,9 @@ static func blast(tree: SceneTree, center: Vector3, radius: float, push: Vector3
 					b.apply_central_impulse((away.normalized() + Vector3.UP * 0.6) * knock * b.mass * (1.0 - away.length() / reach))
 	if loudest:
 		Sfx.play_at(loudest.kind, center, clampf(most / 3.0, 0.35, 1.0))
+	elif withstood:  # not a scratch, and he should notice
+		Sfx.play_at("clunk", center, 0.5, 1.5)
+		Debris.puff(center, Color("e9e2d2"), 5, 0.06, 2.6)
 	return {"count": total, "heavy": solid}
 
 

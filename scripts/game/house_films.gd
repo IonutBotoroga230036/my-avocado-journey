@@ -20,6 +20,7 @@ var _held := []
 var _hidden := []
 var _made: Array[Node] = []
 var _pair: Node3D
+var _claps: Array[HugPose] = []
 var _bright := -1.0
 
 
@@ -194,6 +195,7 @@ func _together(at: Vector3, yaw: float) -> Node3D:
 	_pair.rotation.y = yaw
 	game.hero.model.visible = false
 	game.hug.other.model.visible = false
+	_claps.clear()
 	for i in 2:
 		var h := HeroModel.new()
 		h.is_the_other = i == 1
@@ -207,14 +209,30 @@ func _together(at: Vector3, yaw: float) -> Node3D:
 			h.has_spoon = false
 		h.set_mood(HeroModel.Mood.HAPPY, 9.0)
 		var arms := HugPose.new()
-		arms.fold = 1.75
+		arms.brotherly = true
+		_claps.append(arms)
 		h._skeleton.add_child(arms)
 		h.move(0.0, true)
 		h.squash(0.2)
 	Sfx.play("squish", 0.7, 0.9)
 	Sfx.play("heart", 0.9)
 	Debris.puff(at + Vector3.UP * 1.9, Color("f08ca0"), 10, 0.10, 2.2, Vector3.UP * 3.0)
+	_clap_them()
 	return _pair
+
+
+## Twice on the back, the way brothers do it.
+func _clap_them() -> void:
+	for i in 2:
+		await game._wait(0.35)
+		if _claps.is_empty() or not is_instance_valid(_claps[i]):
+			return
+		var arm := _claps[i]
+		_move(func(k: float) -> void:
+			if is_instance_valid(arm):
+				arm.pat = sin(k * PI), 0.30, Tween.EASE_IN, Tween.TRANS_LINEAR)
+		await game._wait(0.27)
+		Sfx.play("land", 0.8, 0.75)
 
 
 # --- half past three --------------------------------------------------------------------------------------
@@ -680,8 +698,7 @@ func the_gate_breaks() -> void:
 	if game._skip:
 		_land_on(Vector3(-117.0, LOW, -14.0), 0.0)
 		return
-	game.hud.say("")
-	# And there he lies.
+	# And there he lies. His last words stay with him.
 	_shot(Vector3(-112.4, LOW + 2.6, -10.4), Vector3(-117.4, LOW + 0.9, -19.4), 48.0, 40.0)
 	var last := v.global_position
 	var turn := v.rig.rotation
@@ -695,7 +712,8 @@ func the_gate_breaks() -> void:
 	v.rig.mood = VacuumRig.OFF
 	v.rig.whiskers = 0.0
 	Debris.puff(v.global_position + Vector3.UP, Color("d8d4cc"), 24, 0.12, 5.0, Vector3.UP * 3.0)
-	await game._wait(1.1)
+	await game._wait(1.7)
+	game.hud.say("")
 	if game._skip:
 		_land_on(Vector3(-117.0, LOW, -14.0), 0.0)
 		return
@@ -792,7 +810,6 @@ func he_falls_again() -> void:
 	if game._skip:
 		_in_the_hall()
 		return
-	game.hud.say("")
 	var last := v.global_position
 	var turn := v.rig.rotation
 	_clear_the_stage(Vector3(-75.0, HALL, -17.0), 15.0)
@@ -809,6 +826,7 @@ func he_falls_again() -> void:
 	Sfx.play_at("power_down", v.global_position, 1.0)
 	Sfx.music(false)
 	await game._wait(0.9)
+	game.hud.say("")
 	if game._skip:
 		_in_the_hall()
 		return

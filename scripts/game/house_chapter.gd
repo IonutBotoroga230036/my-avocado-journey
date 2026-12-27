@@ -21,8 +21,8 @@ const TUB_AT := Vector3(-101.8, 1.9, 18.2)
 const SHELF_AT := Vector3(-117.4, 13.5, 16.6)
 const HEAPS: Array[Vector3] = [Vector3(-104.6, 0.0, 3.4), Vector3(-88.6, 0.0, 1.6)]  ## where the powder comes down
 const DOOR_SPOT := Vector3(-94.4, 0.0, 3.4)  ## from here it is a good hit
-const POT_AT := Vector3(-119.2, House.PLATFORM, -27.9)
-const PLATFORM_IN := Vector3(-112.6, House.PLATFORM, -21.8)
+const POT_AT := Vector3(-126.6, House.PLATFORM, -27.7)
+const PLATFORM_IN := Vector3(-118.4, House.PLATFORM, -21.6)  ## far enough from the stairs for a camera
 const EDGE_AT := Vector3(-112.4, House.PLATFORM, -12.3)
 const HALL_IN := Vector3(-92.4, House.HALL, -13.4)
 const LAST_STAND := Vector3(-91.4, House.HALL, -24.6)  ## with the spoon
@@ -53,16 +53,13 @@ var _down := 0  ## pins
 var _first_hit := -1.0
 var _struck := false
 var _quiet := 0.0
-var _speaking: Node3D
 var _people: Array[Dictionary] = []
 var _busy := false
 var _white := false  ## the powder is on the floor
 var _broken := {}
 var _mercy := 12.0
 var _lines := 0
-var _goodbye := false
 var _dirt := 0.0
-var _bark := 0.0
 var _nowhere := 0.0  ## seconds that nobody has had the seed
 var _mirror_seen := false
 
@@ -76,12 +73,15 @@ func _setup() -> void:
 	hero.model.has_bow = false
 	hero.push_limit = 9.0
 	hug = Hug.new()
+	await Loading.breath()
 	hug.give(hero)
+	await Loading.breath()
 	hug.changed.connect(_hugged)
 	hud.hugs = true
 	hug.ball.smashed.connect(func(_many: int) -> void: Stats.add("smashed"))
 	hug.other.batted.connect(_batted)
 	hug.other.helpful = true
+	await Loading.breath()
 	hug.ball.hop = 13.4  # high enough for a step of these stairs, and for a robot
 	trail = Trail.new()
 	trail.may_lie = _may_be_dirty
@@ -92,6 +92,7 @@ func _setup() -> void:
 	vacuum.trail = trail
 	vacuum.level = house
 	add_child(vacuum)
+	await Loading.breath()
 	vacuum.put(DOCK, -PI * 0.5)
 	for n: String in ["Console", "Dock", "Doormat", "Radio", "Curtain"]:
 		vacuum.ignore(house.body(n))
@@ -127,6 +128,7 @@ func _setup() -> void:
 	films = HouseFilms.new()
 	films.game = self
 	add_child(films)
+	await Loading.breath()
 	hide_sticker("bath", Vector3(-111.4, 12.6, -4.0))
 	hide_sticker("mail", Vector3(-54.6, House.HALL + 1.3, -28.4))
 	hide_sticker("duck", Vector3(-84.4, 1.0, 22.6))
@@ -169,7 +171,7 @@ func _again() -> void:
 		HALF_WAY:
 			house.turn_bath_door(1.5)
 			_gate_is_gone()
-			_start_at(PLATFORM_IN + Vector3.UP * 0.05, PI * 0.5, Step.SOIL)
+			_start_at(PLATFORM_IN + Vector3.UP * 0.05, 1.0, Step.SOIL)
 			_second_stage()
 		THE_HALL:
 			house.turn_bath_door(1.5)
@@ -336,9 +338,7 @@ func _shut_the_door() -> void:
 	_take_over(PI * 0.80, -0.2)
 	_go(Step.TUB)
 	Sfx.tune("music_two")
-	hud.say("")
-	_speaking = house.body("Duck")
-	_chat(Story.DUCK, [Story.DUCK_AHOY])
+	_chat(Story.DUCK, [Story.DUCK_AHOY], house.body("Duck"))
 
 
 func _look_into_the_mirror() -> void:
@@ -394,11 +394,7 @@ func _no_more_powder() -> void:
 
 func _after_the_first_bath() -> void:
 	_go(Step.DOOR)
-	_say(Story.O_WHITE, Story.other_name())
-	await get_tree().create_timer(2.0, false).timeout
-	if stage == Stage.PLAY and step == Step.DOOR:
-		_speaking = null
-		_chat(Story.other_name(), [Story.O_DOOR])
+	_chat(Story.other_name(), [Story.O_WHITE, Story.O_DOOR])
 
 
 ## He can throw at the handle as much as he likes.
@@ -480,10 +476,10 @@ func _hit_the_gate(at: Vector3) -> void:
 	hit_stop(0.10)
 	eye.shake(0.7)
 	Sfx.play_at("wood", at, 1.4, 0.8)
-	gate.toughness = 1.0
+	gate.unbreakable = false
 	for i in 4:
 		gate.carve(Vector3(-95.6, 2.0 + i * 2.6, at.z + randf_range(-1.6, 1.6)), 0.9, Vector3(-5, 2, 0))
-	gate.toughness = 60.0
+	gate.unbreakable = true
 	if cracks < CRACKS:
 		gate.rotation.z += 0.05
 		vacuum.walks = 7.6 + 1.1 * cracks  # he is in a hurry now
@@ -495,9 +491,9 @@ func _hit_the_gate(at: Vector3) -> void:
 	await _film(films.the_gate_breaks)
 	stage = Stage.PLAY
 	_reach(HALF_WAY)
-	hero.place(PLATFORM_IN + Vector3.UP * 0.05, PI * 0.5)
+	hero.place(PLATFORM_IN + Vector3.UP * 0.05, 1.0)
 	hug.other.appear(hero.global_position + Vector3(0.4, 0.05, 1.9), Vector3.ZERO)
-	_take_over(PI * 0.62, -0.22)
+	_take_over(1.0, -0.22)
 	_go(Step.SOIL)
 	_second_stage()
 
@@ -520,15 +516,15 @@ func _second_stage() -> void:
 	hug.set_dirt(POWDER, 0.0)
 	vacuum.stage = 2
 	vacuum.hits = 0
-	vacuum.walks = 5.2  # there is not much room, and he remembers the stairs
+	vacuum.walks = 5.6  # he remembers the stairs
 	vacuum.eager = 0.0
 	vacuum.energy = ENERGY[1]
 	vacuum.in_reach = true
-	vacuum.space = Rect2(-118.8, -27.2, 6.6, 16.9)
+	vacuum.space = Rect2(-126.6, -27.2, 14.4, 16.9)
 	vacuum.ledge = House.TURN
 	vacuum.ledge_z = Vector2(House.SPINE, HouseWalls.SOUTH)
-	vacuum.rounds = [Vector3(-117.8, 0, -10.8), Vector3(-115.2, 0, -11.4), Vector3(-115.4, 0, -19.6), Vector3(-117.8, 0, -18.8)]
-	vacuum.put(Vector3(-117.4, House.PLATFORM, -11.4), PI * 0.5)
+	vacuum.rounds = [Vector3(-125.4, 0, -11.0), Vector3(-116.2, 0, -11.2), Vector3(-116.0, 0, -19.4), Vector3(-125.2, 0, -19.6)]
+	vacuum.put(Vector3(-122.4, House.PLATFORM, -11.6), PI * 0.5)
 	vacuum.gentle = true  # he is still counting his wheels
 	vacuum.go(Vacuum.State.CIRCLE)
 	vacuum._rest = 6.0
@@ -552,8 +548,6 @@ func _pot_breaks() -> void:
 	trail.patches.append(DirtPatch.pour(self, POT_AT + Vector3(0.6, 0.0, 0.8), 3.9, SOIL, 0.8))
 	Debris.puff(POT_AT + Vector3.UP * 2.0, SOIL, 40, 0.14, 6.0, Vector3.UP * 3.0)
 	Lime.drop(self, hero, POT_AT + Vector3(2.4, 3.0, 2.4))
-	hud.hint(Story.T_SOIL, 4.0)
-	_speaking = null
 	_chat(Story.WORM, Story.WORM_SAYS)
 	vacuum.gentle = false  # that he did notice
 	vacuum._rest = 5.0
@@ -561,16 +555,18 @@ func _pot_breaks() -> void:
 
 
 func _he_stands_there() -> void:
-	_robot(Story.V_EDGE[mini(vacuum.hits, 1)])
+	_hush()  # this is the moment
+	_chat(Story.DUSTIN, [Story.V_EDGE[mini(vacuum.hits, 1)]])
 	_told.erase("push")
-	hud.hint(Story.T_PUSH, 4.0)
+	hud.hint(Story.T_PUSH, 6.0, true)
 
 
 func _he_was_pushed(times: int) -> void:
 	hit_stop(0.10)
 	if times < 2:
 		vacuum.energy = 50.0
-		_robot(Story.V_PUSH)
+		_hush()
+		_chat(Story.DUSTIN, [Story.V_PUSH])
 		vacuum.nearly_falls()
 		hud.hint(Story.T_NEARLY, 3.5)
 		return
@@ -617,7 +613,6 @@ func _third_stage() -> void:
 	Sfx.tune("music_vacuum")
 	Sfx.hurry(1.1)
 	hud.hint(Story.T_FEED, 5.0)
-	_speaking = null
 	_chat(Story.other_name(), Story.O_INSIDE)
 
 
@@ -654,11 +649,10 @@ func _he_ate() -> void:
 	vacuum.energy = ENERGY[2] - 22.0 * vacuum.fill / vacuum.most
 	Stats.add("fed_him")
 	if vacuum.fill < vacuum.most:
-		_robot(Story.V_EAT[mini(vacuum.fill - 1, 2)])
-		_later(1.9, func() -> void:
-			if step == Step.FEED:
-				_speaking = null
-				_chat(Story.other_name(), [Story.O_EATEN[mini(vacuum.fill - 1, 2)]]))
+		_hush()
+		if vacuum.fill == 1:  # after that everybody knows what he is like
+			_chat(Story.DUSTIN, [Story.V_EAT[0]])
+		_chat(Story.other_name(), [Story.O_EATEN[mini(vacuum.fill - 1, 2)]])
 		return
 	for heap in vacuum.heaps:
 		if is_instance_valid(heap):
@@ -667,8 +661,9 @@ func _he_ate() -> void:
 	vacuum.go(Vacuum.State.STUFFED)
 	Sfx.play_at("beep", vacuum.global_position, 1.3, 0.5)
 	_go(Step.OPEN)
-	_robot(Story.V_FULL)
-	hud.hint(Story.T_FULL, 5.0)
+	_hush()
+	_chat(Story.DUSTIN, [Story.V_FULL])
+	hud.hint(Story.T_FULL, 6.0, true)
 
 
 func _he_opened() -> void:
@@ -712,13 +707,7 @@ func _the_button() -> void:
 
 
 func _after_the_end() -> void:
-	if _goodbye:
-		super()
-		return
-	_goodbye = true
-	receipt.queue_free()
-	receipt = null
-	hud.card([Story.CONTINUED, tr(Story.CHAPTER_LINE) % [5, tr(Story.CHAPTERS[4].name)], "", tr(Story.ANY_KEY)], 0.0, true)
+	_next(5)
 
 
 # --- losing is a place -----------------------------------------------------------------------------------------------
@@ -774,8 +763,7 @@ func _lose() -> void:
 	hud.fade(false, 0.8)
 	await get_tree().create_timer(0.8, false).timeout
 	if inside_him.active:
-		_speaking = inside_him.bunny
-		_chat(Story.BUNNY, Story.BUNNY_SAYS[mini(visits - 1, Story.BUNNY_SAYS.size() - 1)])
+		_chat(Story.BUNNY, Story.BUNNY_SAYS[mini(visits - 1, Story.BUNNY_SAYS.size() - 1)], inside_him.bunny)
 
 
 func _move_to(where: Level) -> void:
@@ -817,9 +805,9 @@ func _out_again() -> void:
 		2:
 			var patches := trail.patches.duplicate()
 			var before := vacuum.hits
-			hero.place(PLATFORM_IN + Vector3.UP * 0.05, PI * 0.5)
+			hero.place(PLATFORM_IN + Vector3.UP * 0.05, 1.0)
 			hug.other.appear(hero.global_position + Vector3(0.4, 0.05, 1.9), Vector3.ZERO)
-			_take_over(PI * 0.62, -0.22)
+			_take_over(1.0, -0.22)
 			_second_stage()
 			trail.patches = patches
 			vacuum.gentle = patches.is_empty()
@@ -849,26 +837,17 @@ func _out_again() -> void:
 
 # --- who says what ------------------------------------------------------------------------------------------------------
 
-## His voice goes on top of everything else, and does not wait for an answer.
+## He comments on everything he does. The voice is always there, the words only when nobody else talks.
 func _robot(text: String) -> void:
-	_bark = Story.reading_time(tr(text)) + 0.3
-	_talk += 1
-	_talking = false
-	hud.next_key = ""
-	hud.talk(Story.DUSTIN, text)
-	Sfx.play_at("robot", vacuum.global_position + Vector3.UP, 1.1)
-
-
-func _later(seconds: float, what: Callable) -> void:
-	await get_tree().create_timer(seconds, false).timeout
-	if stage == Stage.PLAY:
-		what.call()
+	if _talking:
+		Sfx.play_at("robot", vacuum.global_position + Vector3.UP, 0.7)
+	_remark(Story.DUSTIN, text, null, 12.0)
 
 
 func _say(text: String, who := "") -> void:
 	super(text, who)
-	_bark = 0.0
 	if who == Story.DUSTIN:
+		_line_left += 1.0  # nobody is used to this voice
 		Sfx.play_at("robot", vacuum.global_position + Vector3.UP, 1.1)
 	if who == "" or not is_instance_valid(_speaking):
 		return
@@ -881,13 +860,12 @@ func _ouch(_speed: float, p: Dictionary) -> void:
 		return
 	(p.node as VoxelBody).wobble(1.0)
 	Sfx.play_at("squeak", (p.node as Node3D).global_position, 1.0, 0.8)
-	_speaking = p.node
-	_chat(p.who, [(p.ouch as Array).pick_random()])
+	_remark(p.who, (p.ouch as Array).pick_random(), p.node, 3.0)
 
 
 func _meet_people(delta: float) -> void:
 	_quiet -= delta
-	if _talking or _quiet > 0.0 or _bark > 0.0:
+	if _talking or _quiet > 0.0:
 		return
 	for p: Dictionary in _people:
 		if p.told >= (p.lines as Array).size() or step < int(p.get("from", 0)) or step > int(p.get("until", 99)):
@@ -899,8 +877,7 @@ func _meet_people(delta: float) -> void:
 			var lines: Array = p.lines[p.told]
 			p.told += 1
 			_quiet = 6.0
-			_speaking = p.node
-			_chat(p.who, lines)
+			_chat(p.who, lines, p.node)
 			return
 
 
@@ -1075,7 +1052,9 @@ func _watch_the_hall(delta: float, at: Vector3) -> void:
 	hud.thief_label = ""
 	if vacuum.state in [Vacuum.State.EAT, Vacuum.State.RUSH, Vacuum.State.AIM] or not vacuum.heaps.is_empty():
 		if vacuum.state == Vacuum.State.AIM:
-			_tell("dodge", Story.T_DODGE, 2.5, 2)
+			if int(_told.get("dodge", 0)) < 2 and not hud.is_hinting(Story.T_DODGE):
+				_told["dodge"] = int(_told.get("dodge", 0)) + 1
+				hud.hint(Story.T_DODGE, 4.0, true)
 			if randf() < delta * 0.5:
 				_robot(Story.V_AIM.pick_random())
 		return
@@ -1117,10 +1096,6 @@ func _physics_process(_delta: float) -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if _bark > 0.0:
-		_bark -= delta
-		if _bark <= 0.0 and not _talking:
-			hud.say("")
 	if vacuum.stage == 1:
 		vacuum.in_reach = not _in_the_bathroom()
 	if stage == Stage.PLAY and level == house and not house.has_inside(hero.global_position) and not hug.together():
@@ -1140,5 +1115,5 @@ func _process(delta: float) -> void:
 	hud.tags = []
 	if not hug.together() and hug.may_hug and hug.other.visible and hug.other.state == OtherHalf.State.FOLLOW and step in [Step.HUG, Step.WHITEN, Step.LEAD, Step.SOIL, Step.EDGE]:
 		hud.tags.append([hug.other.global_position + Vector3.UP * 2.3, "{swap} " + tr("Hug"), hug.other.global_position.distance_to(hero.global_position) < 9.0])
-	if vacuum.state == Vacuum.State.FOLLOW and vacuum._t < 0.05 and _bark <= 0.0:
+	if vacuum.state == Vacuum.State.FOLLOW and vacuum._t < 0.05:
 		_robot(Story.V_TRAIL.pick_random())

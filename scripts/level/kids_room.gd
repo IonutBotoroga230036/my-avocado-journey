@@ -69,7 +69,7 @@ var _upstairs := []  ## parts of the landing that are not in the scene yet
 var _upstairs_task := -1
 
 
-func _ready() -> void:
+func _build() -> void:
 	bounds = AABB(Vector3(-WIDTH * 0.5, 0, -DEPTH * 0.5), Vector3(WIDTH, HEIGHT, DEPTH))
 	if Engine.is_editor_hint():
 		_editor_preview()
@@ -86,19 +86,21 @@ func _ready() -> void:
 			3: g = _wall_west_east(pal, false)
 			4: g = _wall_west_east(pal, true)
 		made[i] = [g, VoxelMesher.picture(g, [2, 4, 5, 0, 1][i])], 5, -1, true)
-	_load_models()
-	WorkerThreadPool.wait_for_group_task_completion(work)
-	_add_room_part(made[0], Vector3(0, -2 * V, 0), 2, {"rough": 0.42, "shine": 0.35})
-	_add_room_part(made[1], Vector3(0, 0, -DEPTH * 0.5 - 1.5 * V), 4)
-	_add_room_part(made[2], Vector3(0, 0, DEPTH * 0.5 + 1.5 * V), 5)
-	west = _add_room_part(made[3], Vector3(-WIDTH * 0.5 - 1.5 * V, 0, 0), 0)
-	_add_room_part(made[4], Vector3(WIDTH * 0.5 + 1.5 * V, 0, 0), 1)
+	await _load_models()
+	await Loading.wait_for_group(work)
+	await Loading.breath(0.20)
+	await _add_wall(made[0], Vector3(0, -2 * V, 0), 2, {"rough": 0.42, "shine": 0.35})
+	await _add_wall(made[1], Vector3(0, 0, -DEPTH * 0.5 - 1.5 * V), 4)
+	await _add_wall(made[2], Vector3(0, 0, DEPTH * 0.5 + 1.5 * V), 5)
+	west = await _add_wall(made[3], Vector3(-WIDTH * 0.5 - 1.5 * V, 0, 0), 0)
+	await _add_wall(made[4], Vector3(WIDTH * 0.5 + 1.5 * V, 0, 0), 1)
 	var town := VoxelGrid.load_vox("res://assets/props/room/carpet.vox").duplicate_grid()
-	var rug := _add_room_part([town, VoxelMesher.picture(town, 2)], CARPET + Vector3(0, -V, 0), 2)
+	var rug := await _add_wall([town, VoxelMesher.picture(town, 2)], CARPET + Vector3(0, -V, 0), 2)
 	rug.kind = "paper"
 	_add_blocker(Vector3(0, HEIGHT + 1.0, 0), Vector3(WIDTH + 4, 2, DEPTH + 4))
-	_add_ceiling_and_garden()
-	build_props()
+	await _add_ceiling_and_garden()
+	await Loading.breath(0.28)
+	await build_props()
 	for b: VoxelBody in find_children("*", "VoxelBody", true, false):
 		b.casts_shadow = b.anchor == VoxelBody.Anchor.LOOSE or _is_in_the_sun(b)
 	door = body("Door")
@@ -106,7 +108,7 @@ func _ready() -> void:
 	_fill_the_glasses()
 	_build_lens()
 	_paint_arrows()
-	finish_building()
+	await finish_building()
 	fat = 1.8  # a hamster is not a cat
 	start_walk_map()
 	hot_spots = [Vector4(BEAM.x, BEAM.y, BEAM.z, 1.5)]
@@ -138,7 +140,7 @@ func _load_models() -> void:
 	var names := {}
 	for prop: VoxelProp in find_children("*", "VoxelProp", true, false):
 		names[prop.model] = true
-	VoxelGrid.load_many(names.keys())
+	await VoxelGrid.load_many(names.keys())
 
 
 func _make_things_soft() -> void:
@@ -328,7 +330,7 @@ func _add_ceiling_and_garden() -> void:
 	_shadow_box(Vector3(x, (y0 + y1) * 0.5, 0), Vector3(0.3, 0.36, DEPTH))
 	for i in range(1, 4):
 		_shadow_box(Vector3(x, (y0 + y1) * 0.5, z0 + (z1 - z0) * i / 4.0), Vector3(0.3, y1 - y0, 0.48))
-	_plant_garden()
+	await _plant_garden()
 	_build_landing()
 
 
@@ -337,15 +339,10 @@ func _plant_garden() -> void:
 	_flat_box(Vector3(94, 1.0 - FLOOR_UP, 0), Vector3(98, 2, 280), Color8(150, 188, 92), false)
 	for hedge: Array in [[-66.0, 44.0, 15.0], [-26.0, 34.0, 20.0], [12.0, 40.0, 17.0], [54.0, 42.0, 22.0], [96.0, 40.0, 16.0]]:
 		_flat_box(Vector3(136, float(hedge[2]) * 0.5 - FLOOR_UP, hedge[0]), Vector3(12, hedge[2], hedge[1]), Color8(122, 166, 98), false)
-	for thing: Array in [["tree_out", Vector3(70, 14.0, -26), 0.27, 0.0], ["tree_out", Vector3(86, 17.0, 27), 0.34, 1.2], ["tree_out", Vector3(112, 14.0, -2), 0.27, 2.0], ["fence", Vector3(62, 4.6, -22), 0.27, -PI * 0.5], ["fence", Vector3(62, 4.6, 10), 0.27, -PI * 0.5], ["fence", Vector3(62, 4.6, 42), 0.27, -PI * 0.5],
-		["fence", Vector3(126, 4.6, -40), 0.27, -PI * 0.5], ["fence", Vector3(126, 4.6, -8), 0.27, -PI * 0.5], ["fence", Vector3(126, 4.6, 24), 0.27, -PI * 0.5]]:
-		var mi := MeshInstance3D.new()
-		mi.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/fine/%s.vox" % thing[0]), thing[2])
-		mi.material_override = VoxelBody.MATERIAL
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.position = thing[1] - Vector3.UP * FLOOR_UP
-		mi.rotation.y = thing[3]
-		add_child(mi)
+	var down := Vector3.DOWN * FLOOR_UP
+	await _add_scenery([["tree_out", Vector3(70, 14.0, -26) + down, 0.27, 0.0], ["tree_out", Vector3(86, 17.0, 27) + down, 0.34, 1.2], ["tree_out", Vector3(112, 14.0, -2) + down, 0.27, 2.0],
+		["fence", Vector3(62, 4.6, -22) + down, 0.27, -PI * 0.5], ["fence", Vector3(62, 4.6, 10) + down, 0.27, -PI * 0.5], ["fence", Vector3(62, 4.6, 42) + down, 0.27, -PI * 0.5],
+		["fence", Vector3(126, 4.6, -40) + down, 0.27, -PI * 0.5], ["fence", Vector3(126, 4.6, -8) + down, 0.27, -PI * 0.5], ["fence", Vector3(126, 4.6, 24) + down, 0.27, -PI * 0.5]])
 	add_sky(self, Vector3(20, 6, 0), 152.0)
 	for c: Array in [[Vector3(146, 34, -46), 26.0], [Vector3(147, 46, 26), 36.0], [Vector3(146, 26, 62), 22.0], [Vector3(147, 56, -84), 32.0]]:
 		for k in 3:
@@ -419,13 +416,15 @@ func _dress_landing() -> void:
 		mi.position = thing[2]
 		mi.rotation.y = thing[3]
 		landing.add_child(mi)
-	var mid := (HouseWalls.EAST + HouseWalls.WEST) * 0.5
-	for part: Array in [[Vector3(mid, HEIGHT + 0.1, HouseWalls.MIDDLE), Vector3(84.5, 0.2, 26.0), Color8(250, 246, 236), false], [Vector3(-109.5, -6.0, HouseWalls.MIDDLE), Vector3(27, 0.2, 25.2), Color8(46, 32, 26), false],
-		[Vector3(-128.0, 14.0, HouseWalls.MIDDLE), Vector3(0.2, 40, 40), Color(1.30, 1.06, 0.74), true]]:
+	const FAR := HouseWalls.WEST
+	var mid := (HouseWalls.EAST + FAR) * 0.5
+	var wide := HouseWalls.EAST - FAR
+	for part: Array in [[Vector3(mid, HEIGHT + 0.1, HouseWalls.MIDDLE), Vector3(wide + 1.0, 0.2, 26.0), Color8(250, 246, 236), false], [Vector3((HouseWalls.WELL + FAR) * 0.5, -6.0, HouseWalls.MIDDLE), Vector3(HouseWalls.WELL - FAR, 0.2, 25.2), Color8(46, 32, 26), false],
+		[Vector3(FAR - 5.0, 14.0, HouseWalls.MIDDLE), Vector3(0.2, 40, 40), Color(1.30, 1.06, 0.74), true]]:
 		_flat_box(part[0], part[1], part[2], part[3]).reparent(landing)
-	_shadow_box(Vector3(mid - 1.0, HEIGHT + 1.0, HouseWalls.MIDDLE), Vector3(82.0, 1.0, 70.0)).reparent(landing)
+	_shadow_box(Vector3(mid - 1.0, HEIGHT + 1.0, HouseWalls.MIDDLE), Vector3(wide - 1.5, 1.0, 70.0)).reparent(landing)
 	# It is noon, and the sun has just found the window over the stairs.
-	for bar: Array in [[Vector3(-123.2, 14.2, -18.9), Vector3(0.5, 13.8, 0.4)], [Vector3(-123.2, 11.0, -18.9), Vector3(0.5, 0.4, 9.0)], [Vector3(-123.2, 16.4, -18.9), Vector3(0.5, 0.4, 9.0)]]:
+	for bar: Array in [[Vector3(FAR - 0.2, 14.2, -18.9), Vector3(0.5, 13.8, 0.4)], [Vector3(FAR - 0.2, 11.0, -18.9), Vector3(0.5, 0.4, 9.0)], [Vector3(FAR - 0.2, 16.4, -18.9), Vector3(0.5, 0.4, 9.0)]]:
 		_flat_box(bar[0], bar[1], Color8(246, 241, 230), false).reparent(landing)
 	var ray := SpotLight3D.new()
 	ray.name = "Ray"

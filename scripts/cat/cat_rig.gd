@@ -77,14 +77,19 @@ var _smooth := {}
 var _look := Vector2.ZERO
 
 
-func _ready() -> void:
-	var fur: Array = COATS[coat]
+## All parts are drawn in black, grey and white. This makes a real cat out of it.
+static func fur(which := Coat.TUXEDO) -> PackedColorArray:
 	var pal := VoxelGrid.load_vox("res://assets/cat/chest.vox").palette.duplicate()
 	for i in 3:
-		var c: Color = (fur[i] as Color).srgb_to_linear()
+		var c := (COATS[which][i] as Color).srgb_to_linear()
 		c.a = 0.0
 		pal[i + 1] = c
 	pal[240].a = 0.12  # eyes shine a little, they are not lamps
+	return pal
+
+
+func _ready() -> void:
+	var pal := fur(coat)
 	_spine = _joint(self, Vector3(0, STAND, 0))
 	_chest = _part(_spine, "chest", Vector3.ZERO, pal)
 	_hips = _part(_spine, "hips", Vector3.ZERO, pal)

@@ -17,7 +17,7 @@ Spoilers for the whole game below. What gets built when, with minutes and hours,
 3. **Nobody here is evil. It's just Thursday.** The cat wants string, the hamster wants one more, the vacuum wants dirt, the crow wants an egg, Mom wants guacamole. You win by using what they want, not by shooting until they stop. Nobody dies.
 4. **Something new every 5 to 8 minutes.** First safe, then dangerous, then with a twist, and the boss asks for all of it.
 5. **He never says a word.** Everybody else does.
-6. **Nobody reads while something is moving.** During play a hint is a few words and the key, drawn as a key, and it stays until he has done it. What is really new gets a short scene that stops everything.
+6. **Nobody reads while something is moving, and nobody reads two things at once.** During play a hint is a few words and the key, drawn as a key, small in the corner, and it waits while somebody is talking. Whoever wants to say something waits until the others have finished. What is really new gets a short scene that stops everything.
 7. **No new keys.** Whatever toy he has sits on the same buttons as the bow did.
 8. **Outside is always there, for two seconds.** Every chapter ends with a piece of sky, and then something happens. At the very end he gets all of it.
 
@@ -33,11 +33,11 @@ Mom has a list. It hangs in the kitchen, next to the back door, and the whole ga
 | 2 | The Kitchen (done) | dawn | somebody wants it | the string | the cat | 10 |
 | 3 | The Kid's Room (done) | 8:00 | he has a hole | the pocket: magnet and popcorn | the hamster | 15 |
 | 4 | The Other Half (done) | 15:30 | he is only half | rolling together | the robot vacuum | 15 |
-| 5 | Guacamole | evening | he is an ingredient | the pocket again: ice and chili. The toaster | the blender | 20 |
+| 5 | Guacamole (done) | evening | he is an ingredient | the pocket again: ice, chili, salt. The toaster | the blender | 15 |
 | 6 | The Garden | dusk | he is getting old | the cat as a horse, glue | the crow | 25 |
 | 7 | Soil | night, rain | he is a tree | none. Just hands | | 10 |
 
-The minutes are for somebody who plays for the first time. On 23 December Ionuț needed 10 to 15 minutes for chapters 1 and 2, when he already knew the way, and 15 minutes for chapter 3 the first time. The rest are estimates. Together that is a bit less than two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
+The minutes are for somebody who plays for the first time. On 23 December Ionuț needed 10 to 15 minutes for chapters 1 and 2, when he already knew the way, 15 minutes for chapter 3 the first time, and 15 to 20 minutes for chapter 4. The rest are estimates. Together that is a bit less than two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
 
 ## The house
 
@@ -114,30 +114,42 @@ At four o'clock the kid comes home. He finds both of them, puts them together, a
 
 ### 5. Guacamole: he is an ingredient
 
-The recipe hangs on the wall, and he is step six: onion, tomatoes, chili, lime, salt, **avocado**. Every step Mom ticks off opens the next place on the counter. It feels like a race, but the recipe waits for slow players.
+Six in the evening. They lie on a plate, on the kitchen counter, and Mom reads the recipe out loud: one onion, two tomatoes, a chili, a lime, salt, and **one avocado**. "One avocado. That's us. You and me. One." On the other side of the counter the window is open: garden, moon, soil. "All we have to do is get past dinner." Every line that Mom ticks off is one part of the way.
 
-The pocket is back, with the two things a kitchen has:
+The pocket is back, and this time nobody has to leave the seed behind: whatever goes into his belly, **the other half holds the seed** and gives it back when there is room for it. When there is nothing to put in, the same key is a high five. It costs nothing and it does nothing. That is the whole trick of this chapter: for a quarter of an hour the player learns that there is always somebody at the end of that key.
 
-- **Ice cube**, from the glass of water. Stops browning, slides, freezes the full sink into a path. Melts after 20 seconds.
-- **Chili**, from the board. Jumps like a rocket, runs through the flames on the stove. He browns twice as fast.
+| In the pocket | What it does | And BLENDA |
+|---|---|---|
+| **Ice cube** | Water freezes under him, for 20 seconds. He slides | |
+| **Chili** | Nothing burns him any more, and he has two rockets. Every flame fills them up again. He browns faster | "Nothing spicy, please" |
+| **Salt**, as big as a rock | So heavy that no wind can pull him away | "Never put anything hard into it" |
 
-Old Lemon is out here too. Step four is lime, but there is none left. He looks at the two of them, says "I was never going to make it to the top anyway", and gives them the last freshness there is in this game.
+- **The knife.** It only looks where it is going, so one walks behind it. The onion makes everybody cry, on this counter too: the picture gets blurred, and tears fly. When Mom wipes her eyes, that is the moment. Then the knife pushes the whole board empty, and they run. "I'm not crying. It's the onion."
+- **The sink.** Ice, tomatoes, and somebody pulls the plug. The other half can't swim, but he can sail: half an egg shell, and his spoon is the paddle.
+- **The stove.** Up the flames, from burner to burner, on top of the bread bin.
+- **Old Lemon.** Mom took him out this morning. The very top shelf, the one thing he has been waiting for all his life, and he had his eyes closed. Now she looks for limes. She bought six, and the player knows where they went. "Oh well. A lemon will do." Ninety-seven days, and nobody has ever needed him. He gives the two of them everything he has left, and then a hand takes him up, higher and higher. "Kid! KID! I can see the TOP!" It is the last freshness there is in this game.
 
-**The blender** has three stages:
+**BLENDA** was a wedding present. Eleven years in a box, next to the fondue set, and tonight is her night. She is not evil, she has never been so happy. Mom stands next to her and reads the manual out loud, and whoever listens knows everything:
 
-1. It is hungry and pulls in everything loose. Feed it what it can't chew. It jams for a few seconds. Now hit its button with the seed, from the outside. One third of the bar, and the lid flies off.
-2. Without a lid it spits everything back. Feed it something worse, for example a chili, and hit the button again. The glass cracks.
-3. Turbo. The counter is empty, nothing is left to throw, and the seed slides in. The blades stop dead, the motor burns out.
+1. **Speed one.** She sucks. Salt in his belly makes him heavy enough to walk into the wind, and right in front of her he lets it go. She chokes, her button comes out, and the seed hits it. Three times, then the lid flies off.
+2. **Speed two.** Without a lid everybody gets some. A chili takes him up over her, and he drops it in. Three times, then the glass cracks.
+3. **Speed three.** The page is missing. A storm, everything flies, the two of them run. Then the other half slips. He hangs on her rim by his spoon, "I'm fine! It's FINE!", and there is nothing left that is hard enough. Except for one thing. Nobody tells the player to throw it, at least not for the first five seconds.
 
-The seed comes out with a small **crack**. It stays for the rest of the game, and in the last scene the sprout comes out of exactly that crack.
+"Oh. That was a stone. It was the best evening of my life." The fuse blows, and it is dark. The seed rolls all the way back to him. "He had kept it through a fridge, a cat, a hamster and a robot. Now it had a crack from top to bottom. It still weighed the same." Deep inside the crack there is a bit of green. Nobody says so. In the last scene the sprout comes out of exactly that crack.
 
-The recipe says 1 avocado, and Mom only has half of one. Somebody has to be in that bowl, or she will never stop looking. The other half climbs in, lies down and closes his eyes. The roll key keeps working afterwards: he holds out his hand, and nobody takes it.
+**One avocado.** Onion, tomatoes, chili, lemon, salt: by accident the two of them have made dinner. One line is left. "If it isn't in that bowl, she will look for it. Behind everything. Moms find things. And it says ONE." The other half gives him the teaspoon ("you'll need something to dig with"), they high-five, and he climbs into the bowl and leans back like in a bathtub, in the only place that the moon reaches. "Oh. That is nice, actually. It's soft." Then he folds in his legs, his arms, his smile, one eye and the other eye, in exactly the order in which our half unfolded them in the fridge. The music is a duet of Mom's song, and in that moment one of the two voices stops.
 
-**The toaster:** lever down, and it shoots him out of the window.
+After that the player is free to go, or to stay. Whoever stays hears a little more, and gets half a sticker. **The key still works:** he holds out his hand, and nobody takes it.
+
+**The toaster** stands on the window sill. This time nobody aims for him. While he flies, Mom comes back with a candle, finds an avocado in the bowl ("Funny. I could have sworn there were two") and ticks off the last line.
+
+Outside smells of soil, for a lot longer than two seconds. He flies past a very big moon. Then somebody switches it off.
+
+Whoever loses ends up in the bread bin, next to a banana who is too brown for the salad and too brown for the lunch box. "Do you know what they do with us? They make BREAD out of us. Bread! Out of a banana!"
 
 ### 6. The Garden: he is getting old
 
-In mid-air a beak takes the seed. He lands on the terrace. Through the living room window he sees movie night: Mom, a blanket, a bowl. The kid isn't eating. "I wasn't hungry." It is the first time that the voice telling this story says "I".
+The beak has the seed. He lands on the terrace. Through the living room window he sees movie night: Mom, a blanket, a bowl. The kid isn't eating. "I wasn't hungry." It is the first time that the voice telling this story says "I".
 
 Then the cat brings back his string. He sits on its head and dangles it in front of its nose, and it runs wherever the string goes. **You don't steer the cat, you steer the string.**
 
@@ -147,7 +159,7 @@ He is old and soft now, so he can smear a bit of himself on things: **guacamole 
 
 ### 7. Soil
 
-He is brown and slow and has no toys left. It rains, and at his size every drop is a bucket. The compost ("take it out!") lies in the corner of the garden. The last green arrow points down. Between the peels lies a piece of sticker: BLO. Next to it is Popsicle's stick, with the joke still on it. He digs with it. That is where he puts the seed.
+He is brown and slow and has no toys left. It rains, and at his size every drop is a bucket. The compost ("take it out!") lies in the corner of the garden. The last green arrow points down. Between the peels lies a piece of sticker: BLO. He digs with the teaspoon, the one that made the scars. That is where he puts the seed. Next to it he plants Popsicle's stick, with the joke still on it.
 
 There is no button for letting go. The player takes the hands off the keys, and the game waits.
 
@@ -163,8 +175,10 @@ Black. A fridge hums. Two pairs of eyes open.
 | Magnet | 3 | Ladder, flying, the hamster's ball. In 4 the whole ball is magnetic |
 | Popcorn | 3 | The wardrobe, the hamster. In 4 it is what gets them over the stair rail |
 | Rolling together | 4 | Speed, the half-pipe, the vacuum |
-| Ice | 5 | The sink, and time |
-| Chili | 5 | The stove, and the blender's bad day |
+| Ice | 5 | The sink |
+| Chili | 5 | The stove, and speed two |
+| Salt | 5 | The wind, and speed one |
+| The teaspoon | 4, 5 | It bats, it paddles, it holds on. In 7 it digs |
 | Toaster | 5 | The way out |
 | The cat as a horse | 6 | The garden is big, and he is old |
 | Glue | 6 | Bridges, and then something that isn't his |
@@ -175,19 +189,19 @@ Black. A fridge hums. Two pairs of eyes open.
 - **His name.** Every avocado in a shop has a little sticker. The player writes a name on it in the first minute, and half of it is on his back from then on. It is on every receipt, and at the end on the stick next to the tree.
 - **When you do nothing, he does something.** He sits down, polishes the seed, shows it the view, hums the song Mom was humming.
 - **The seed grows, but only at the very end.** For two hours it is a stone. In the last scene it opens.
-- **He gets older.** The best freshness he can reach drops with every chapter: 100, 90, 85, 75, 65, 55. Scars stay.
+- **He gets older.** The best freshness he can reach drops with every chapter: 100, 90, 85, 75, 65. In the middle of chapter 5 Old Lemon gives him his own, back up to 90. After that it only goes down. Scars stay.
 - **Mom is a person.** She hums, she yawns, she pats vegetables on the head. She is not the villain. She just has a list.
 - **The kid is the only one who sees him.** And he forgets things. Mostly plants. That is why the last scene is what it is.
 
 ## Made for streams
 
-- **Losing is a place.** When the cat wins, it carries him to its secret stash under the sideboard. When the hamster wins, he tastes of fridge and ends up under the bed. Every chapter gets its own: inside the dust bag, in the crow's nest.
-- **One moment per chapter that people want to share:** the popcorn kernel, the football game in a cheek, rolling down the stairs, riding the cat, letting go.
+- **Losing is a place.** When the cat wins, it carries him to its secret stash under the sideboard. When the hamster wins, he tastes of fridge and ends up under the bed. The robot's dust box is warm and full of friends, and in the bread bin a banana has a lot to say. In chapter 6 it will be the crow's nest.
+- **One moment per chapter that people want to share:** the popcorn kernel, the football game in a cheek, rolling into a strike, the bowl, riding the cat, letting go.
 - **The receipt.** One button saves it as a picture. The credits are one long receipt with everything the player broke in the whole game.
 - **Overripe mode.** One life, no lime, and a clock. For now it ends at the cat flap.
 - **Hidden stickers with hats.** A few more in every chapter.
 
-Parked for now: viewers in the chat vote what the cat pushes off the counter next, and the freshness bar that tells the joke everybody knows (not yet, not yet, not yet, EAT ME NOW, too late).
+Parked for now: viewers in the chat vote what the cat pushes off the counter next. The joke everybody knows (not yet, not yet, NOW, too late) has moved into the loading screen.
 
 ## Also out there
 
@@ -216,4 +230,6 @@ Ionuț's ideas from 23 December, and what this game already does for them.
 - 23 December, afternoon: Ionuț likes all the toys, so all of them get a chapter. Not everything happens in the kitchen any more: seven chapters instead of six, and the counter became two of them, the kid's room and guacamole. The kid is not named after him and does not look like him. The puppy, the big truck and the shoe full of coins are things he grew up with, without any brand on them.
 - 23 December, night: Ionuț played chapter 3 in 15 minutes. The kid no longer hands him a magnet, he finds it. The kid is bad with plants, and that is why he has to save the seed himself. The hamster gets more energy and is full for a while after every meal. The other half needs a big entrance: his label, his scar, "who is that?".
 - 24 December: chapter 4 is built around one sentence, "he follows dirt". The other half does not carry a toy yet, and the living room stays shut. The robot vacuum has a name, because the kid gives one to everything.
+- 26 December: Ionuț played chapter 4 in 15 to 20 minutes. Too much text at once, so tips are small and in the corner now, H switches them off, and nobody talks while somebody else is talking. The hug looked like a kiss: now it is a hug with a clap on the back, and "This stays between us." The loading screen plays the joke about the avocado that is never ripe at the right time. That is one of the two things that were parked before.
+- 27 December: chapter 5 has salt as a third thing for the pocket, because the first version of BLENDA needed something hard, and it had to be something that a kitchen has. The race against the recipe is gone: the recipe is a list of what they have survived. The freshness of Old Lemon replaces the limes the player has eaten since chapter 1.
 - Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin. The toys are in `scripts/toys`, and the verdicts go into the sheet "Toys" in `roadmap.xlsx`.

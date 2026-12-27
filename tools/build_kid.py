@@ -51,6 +51,8 @@ def hand_flat():
 def hand_hold(): return M.hand_hold()
 @part
 def hand_fist(): return M.hand_fist()
+@part
+def hand_point(): return M.hand_point()
 
 
 @part

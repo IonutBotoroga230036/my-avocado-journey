@@ -5,14 +5,15 @@ extends Node
 signal heard(what: String, at: Vector3, volume: float)  ## someone in this kitchen has very good ears. INF: wherever the avocado is
 
 const DIR := "res://assets/audio/"
-const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow", "robot"]
+const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow", "robot", "diva"]
 const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore", "yawn"]  ## these follow the cat slider
 const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "pop", "door", "knife", "hum", "crinkle", "mumble", "power", "slide", "print", "register", "throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
 	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small", "fridge_hum", "squeak", "beep", "yawn", "tick", "birds", "rip", "whoosh",
 	"peas", "splash", "power_down", "cork", "sticker", "heel", "slipper", "toaster", "blast", "fire", "caw", "flap", "squish", "rolling", "ding", "spring",
 	"plop", "skid", "clang", "shing", "wobble", "toy_note", "sizzle", "tock", "sniff", "nom", "hamster", "squeal", "grumble", "spit", "inhale", "crack", "engine", "wind_up", "school",
 	"music_sneak", "music_home", "music_fridge", "music_cat", "music_ice", "music_room", "music_hamster", "reunion",
-	"vacuum", "boot", "good_night", "powder", "gulp", "strike", "music_two", "music_vacuum"]
+	"vacuum", "boot", "good_night", "powder", "gulp", "strike", "music_two", "music_vacuum",
+	"clap", "chop", "stream", "gurgle", "blender", "jam", "lid", "wind", "zap", "music_dinner", "music_blender", "goodbye", "music_alone"]
 const IN_TUNE := ["toy_note"]  ## everything else is a bit different every time
 
 var _streams := {}
@@ -156,6 +157,19 @@ func tune(n: String) -> void:
 		_music.stop()
 		_music.stream = _looping(n)
 	music(true)
+
+
+## The same song in another version. It goes on at the same place, as if somebody just stopped playing along.
+func hand_over(n: String) -> void:
+	if _tune == n:
+		return
+	var at := _music.get_playback_position()
+	var was_on := _music.playing
+	_tune = n
+	_music.stop()
+	_music.stream = _looping(n)
+	if was_on:
+		_music.play(fmod(at, _music.stream.get_length()))
 
 
 ## A little faster and higher every time the boss gets serious. 1 is normal.

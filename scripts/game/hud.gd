@@ -9,7 +9,14 @@ const GREEN := Color(0.55, 0.78, 0.27)
 const ROT := Color(0.42, 0.26, 0.13)
 const SEED_COLOR := Color(1.0, 0.62, 0.22)
 const DANGER := Color(0.95, 0.30, 0.22)
-const HINT_STAYS := 1.3  ## seconds a new tip is shown big before it goes to its corner
+const HINT_STAYS := 1.1  ## seconds the very first tips are shown big before they go to their corner
+const FIRST_TIPS := 4  ## after that everybody knows where to look
+enum Tips { CORNER, MIDDLE, OFF }
+
+static var tips_shown := 0
+
+const TASK_AT := 40.0
+const TIP_AT := Vector2(34.0, 86.0)
 
 var hero: Avocado
 var seed_body: Seed
@@ -27,6 +34,7 @@ var thief: Node3D  ## who has his seed, when it is not the cat, and what it says
 var thief_label := ""
 var pocket: Pocket  ## what is in his belly is shown next to the seed
 var hugs := false  ## there is somebody to hug
+var slots_aside := false  ## the row of things is a shopping list: small, in the corner, and with ticks
 var warm := -1.0  ## 0..1 around the crosshair: something in his belly is getting warm...
 var fuse := -1.0  ## ...or it is hot, and this is how many seconds are left
 var tags := []  ## words that hang in the air: [place, text, bright]
@@ -45,6 +53,9 @@ var _hint := ""
 var _hint_time := 0.0
 var _hint_in := 0.0
 var _hint_age := 0.0  ## seconds since this one was new
+var _hint_big := false  ## it starts in the middle
+var _waiting := []  ## a tip that came while somebody was talking
+var _silence := 0.0  ## for how long nobody has said anything
 var _subtitle := ""
 var _letters := 0.0
 var _speaker := ""
@@ -109,7 +120,7 @@ func _ready() -> void:
 		if _new_look != "":
 			Sticker.paint(_sticker_view, Story.hero_name(), _new_look, Vector2(300, 200)))
 	add_child(_sticker_view)
-	_icon = _make_icon()
+	_icon = portrait()
 	_paper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_draw_faces()
 
@@ -158,7 +169,7 @@ func _place_caption() -> void:
 
 
 ## A tiny portrait, taken straight from the avocado's own voxels.
-func _make_icon(with_face := true) -> ImageTexture:
+static func portrait(with_face := true) -> ImageTexture:
 	var g := VoxelGrid.load_vox(HeroModel.BODY)
 	var img := Image.create(g.nx + 4, g.ny + 4, false, Image.FORMAT_RGBA8)
 	for y in g.ny:
@@ -195,6 +206,10 @@ func _make_icon(with_face := true) -> ImageTexture:
 # --- called by the game ----------------------------------------------------------
 
 func fade(to_dark: bool, seconds: float, color := Color(0.09, 0.11, 0.08)) -> void:
+	if not to_dark and Loading.is_opening():  # one curtain is enough
+		_fade.color = Color(color, 0.0)
+		await get_tree().create_timer(seconds, false).timeout
+		return
 	var from := _fade.color.a
 	_fade.color = Color(color, from)
 	var t := create_tween()
@@ -210,15 +225,42 @@ func blink(color: Color, seconds: float) -> void:
 
 
 ## A few words and the keys they are about, like "Hold {use} Throw". See prompt.gd.
-func hint(text: String, seconds := 4.0) -> void:
+##
+## Nobody can read two things at once: while somebody talks, a tip waits for the end of the
+## conversation. Only what is urgent does not.
+func hint(text: String, seconds := 4.0, urgent := false) -> void:
 	var line := _fill(text)
-	if line != _hint or _hint_time <= 0.0:
+	var is_new := line != _hint or _hint_time <= 0.0
+	if is_new and not urgent and (_subtitle != "" or _silence < 0.4):
+		_waiting = [text, seconds]
+		return
+	_waiting.clear()
+	if is_new:
 		Playtest.write("hint", text)
-		Sfx.play("ui", 0.35, 1.35)
 		_hint_age = 0.0
+		_hint_in = 0.0
+		_hint_big = tips_shown < FIRST_TIPS
+		if tips() != Tips.OFF:
+			tips_shown += 1
+			Sfx.play("ui", 0.35, 1.35)
 	_hint = line
-	_hint_time = seconds
+	_hint_time = maxf(seconds * 1.4, 5.0)
+
+
+static func tips() -> int:
+	return int(Save.read("game", "tips"))
+
+
+## One key for people who do not want to be told, and for people who do.
+func toggle_tips() -> void:
+	var on := tips() == Tips.OFF
+	Save.write("game", "tips", Tips.CORNER if on else Tips.OFF)
+	Playtest.write("tips on" if on else "tips off")
+	Sfx.play("ui", 0.5, 1.2 if on else 0.8)
+	_hint_age = 0.0
 	_hint_in = 0.0
+	_hint_big = false
+	note(tr(Story.TIPS_ON if on else Story.TIPS_OFF))
 
 
 func _fill(text: String) -> String:
@@ -239,6 +281,7 @@ func is_hinting(text: String) -> bool:
 
 func clear_hint() -> void:
 	_hint_time = 0.0
+	_waiting.clear()
 
 
 func say(text: String) -> void:
@@ -393,6 +436,11 @@ func _process(delta: float) -> void:
 	_empty -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
 	_hint_age += delta
+	_silence = 0.0 if _subtitle != "" else _silence + delta
+	if _subtitle != "" and _hint_big and _hint_age < HINT_STAYS:  # make room
+		_hint_age = HINT_STAYS
+	if not _waiting.is_empty() and _silence >= 0.4:
+		hint(_waiting[0], _waiting[1])
 	_letters += delta * 34.0
 	_mumble -= delta
 	if _speaker != "" and _letters < _subtitle.length() and _mumble <= 0.0:
@@ -495,7 +543,7 @@ func _draw_title(y: float) -> void:
 	const SIZE := 118
 	const TALL := 116.0
 	if _half == null:
-		_half = _make_icon(false)
+		_half = portrait(false)
 	var wide := TALL * _half.get_width() / _half.get_height()
 	var text := _title[0]
 	var word := text.find("AVOCADO")
@@ -571,17 +619,23 @@ func _draw_limes() -> void:
 
 
 func _draw_slots(s: Vector2) -> void:
-	var size := 84.0
-	var x := s.x * 0.5 - _slots.size() * (size + 14.0) * 0.5
+	if slots_aside and not fighting:
+		return
+	var size := 56.0 if slots_aside else 84.0
+	var x := s.x - 34.0 - _slots.size() * (size + 14.0) + 14.0 if slots_aside else s.x * 0.5 - _slots.size() * (size + 14.0) * 0.5
 	for model: String in _slots:
 		var found: bool = _slots[model]
-		var r := Rect2(x, 28, size, size)
+		var r := Rect2(x, 34 if slots_aside else 28, size, size)
 		_paper.draw_rect(r.grow(4), INK)
 		_paper.draw_rect(r, PAPER if found else Color(0.30, 0.28, 0.27))
 		var icon: ImageTexture = _slot_icons[model]
 		var fit := minf((size - 20.0) / icon.get_width(), (size - 20.0) / icon.get_height())
 		var dims := icon.get_size() * fit
-		_paper.draw_texture_rect(icon, Rect2(r.get_center() - dims * 0.5, dims), false, Color.WHITE if found else Color(0.12, 0.11, 0.11, 0.9))
+		_paper.draw_texture_rect(icon, Rect2(r.get_center() - dims * 0.5, dims), false, Color.WHITE if found or slots_aside else Color(0.12, 0.11, 0.11, 0.9))
+		if slots_aside and found:  # ticked off
+			var c := r.position + Vector2(size * 0.62, size * 0.72)
+			for pen: Array in [[INK, 11.0], [Color(0.36, 0.74, 0.28), 6.0]]:
+				_paper.draw_polyline([c + Vector2(-10, -2), c + Vector2(-1, 8), c + Vector2(17, -17)], pen[0], pen[1])
 		x += size + 14.0
 
 
@@ -711,7 +765,7 @@ func _draw_sneak(s: Vector2) -> void:
 ## What to do, small and out of the way.
 func _draw_task(s: Vector2) -> void:
 	var a := smoothstep(0.0, 1.0, _task_in)
-	var top := 40.0 if int(Save.read("game", "tips")) == 0 else s.y * 0.30
+	const top := TASK_AT
 	_paper.draw_rect(Rect2(34, top, 14, 14), Color(INK, 0.9 * a))
 	_paper.draw_rect(Rect2(37, top + 3, 8, 8), Color(SEED_COLOR, a))
 	_text(FONT, Vector2(60, top + 15), _fill(task), 26, Color(PAPER, 0.92 * a), HORIZONTAL_ALIGNMENT_LEFT, s.x * 0.3)
@@ -936,33 +990,48 @@ func _marker(s: Vector2, at: Vector3, color: Color, label: String) -> void:
 	_paper.draw_colored_polygon([e + dir * 18, e - dir * 7 + side * 13, e - dir * 7 - side * 13], color)
 
 
-## Jumps up big in the middle, where the eyes are, and then flies to its corner. There it keeps
-## pressing its own key until he does it.
+## Small and under the task, out of the way of everything else. There it keeps pressing its own key
+## until he does it. The very first ones start big in the middle and fly there, so he knows where
+## to look from then on. The little key at its end puts all of them away.
 func _draw_hint(s: Vector2) -> void:
+	var how := tips()
 	var fresh := (1.0 - _hint_in) * (1.0 - _hint_in)
 	var a := clampf(_hint_time * 3.0, 0.0, 1.0) * clampf(_hint_in * 4.0, 0.0, 1.0)
+	var fold := Prompt.cut("{tips}")
+	if how == Tips.OFF:  # there would be one
+		var from := Vector2(TIP_AT.x + 14.0, TIP_AT.y + 20.0)
+		Prompt.draw(_paper, fold, from, 0.46, a * 0.55)
+		_text(_bold, from + Vector2(Prompt.width(fold, 0.46) + 10.0, 9.0), "?", 26, Color(PAPER, a * 0.55), HORIZONTAL_ALIGNMENT_LEFT)
+		return
 	var line := Prompt.cut(_hint)
-	var home := smoothstep(HINT_STAYS, HINT_STAYS + 0.4, _hint_age) if int(Save.read("game", "tips")) == 1 else 0.0
-	var big := 1.1 * minf(1.0, s.x * 0.60 / maxf(Prompt.width(line, 1.1), 1.0))
-	var small := 0.76 * minf(1.0, s.x * 0.32 / maxf(Prompt.width(line, 0.76), 1.0))
-	var k := lerpf(big, small, home) * (1.0 + 0.25 * fresh)
+	var home := 0.0 if how == Tips.MIDDLE else (smoothstep(HINT_STAYS, HINT_STAYS + 0.4, _hint_age) if _hint_big else 1.0)
+	var big := 1.0 * minf(1.0, s.x * 0.56 / maxf(Prompt.width(line, 1.0), 1.0))
+	var small := 0.66 * minf(1.0, s.x * 0.26 / maxf(Prompt.width(line, 0.66), 1.0))
+	var k := lerpf(big, small, home)
 	var wide := Prompt.width(line, k)
 	var beat := fposmod(_time * 0.75, 1.0)
 	var push := smoothstep(0.45, 0.58, beat) * (1.0 - smoothstep(0.80, 0.93, beat))
+	var pad := lerpf(28.0, 18.0, home)
 	var middle := Vector2(s.x * 0.5, s.y * 0.80)
-	if _subtitle != "":  # somebody is talking down there
+	if _subtitle != "":
 		middle.y = minf(middle.y, _caption.position.y - 58.0)
-	middle = middle.lerp(Vector2(62.0 + wide * 0.5, 74.0), home)
-	var box := Rect2(middle - Vector2(wide * 0.5 + 28.0, 44.0 * k), Vector2(wide + 56.0, 86.0 * k))
-	_paper.draw_rect(box, Color(INK.lerp(SEED_COLOR, fresh), 0.72 * a))
-	_paper.draw_rect(Rect2(box.position.x, box.end.y - 5.0, box.size.x, 5.0), Color(SEED_COLOR, a))
+	middle = middle.lerp(Vector2(TIP_AT.x + pad + wide * 0.5 - fresh * 60.0 * home, TIP_AT.y + 22.0), home)
+	var box := Rect2(middle - Vector2(wide * 0.5 + pad, lerpf(43.0 * k, 24.0, home)), Vector2(wide + pad * 2.0, lerpf(84.0 * k, 48.0, home)))
+	_paper.draw_rect(box, Color(INK.lerp(SEED_COLOR, maxf(fresh, 0.55 * maxf(0.0, 1.0 - _hint_age * 1.6) * home)), 0.74 * a))
+	_paper.draw_rect(Rect2(box.position, Vector2(6.0, box.size.y)) if home > 0.5 else Rect2(box.position.x, box.end.y - 5.0, box.size.x, 5.0), Color(SEED_COLOR, a))
 	Prompt.draw(_paper, line, middle - Vector2(wide * 0.5, 0), k, a, push)
+	if home > 0.5:
+		var at := Vector2(box.end.x + 12.0, middle.y)
+		Prompt.draw(_paper, fold, at, 0.40, a * 0.5)
+		var x := at.x + Prompt.width(fold, 0.40) + 11.0
+		for way: float in [-1.0, 1.0]:
+			_paper.draw_line(Vector2(x - 5.0, at.y - 5.0 * way), Vector2(x + 5.0, at.y + 5.0 * way), Color(PAPER, a * 0.5), 3.0)
 
 
 func _draw_help(s: Vector2) -> void:
 	var rows := [["Walk", "{move}"], ["Jump", "{jump}"], ["Dash", "{dash}"], ["Seed: throw", "{use}"], ["Seed: slam", "{alt}"], ["Call the seed", "{call}"],
 		["Bow: fly there", "{use}"], ["Bow: pull it here", "{alt}"], ["Seed or bow", "{swap}"], ["Magnet: pull, throw", "{use}"], ["Seed or magnet", "{swap}"], ["Hug", "{swap}"],
-		["Through his eyes", "{view}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["This list", "{help}"]]
+		["Through his eyes", "{view}"], ["Pause", "{pause}"], ["Start over", "{restart}"], ["Tips on or off", "{tips}"], ["This list", "{help}"]]
 	var toy := "Magnet, magnet" if pocket else ("Hug" if hugs else "Bow, bow")  # what the others are called does not matter now
 	rows = rows.filter(func(row: Array) -> bool:
 		return not ["Bow", "bow", "Magnet", "magnet", "Hug"].any(func(t: String) -> bool: return t in str(row[0]) and not t in toy))

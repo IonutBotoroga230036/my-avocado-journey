@@ -88,7 +88,7 @@ func _ready() -> void:
 		var spot: Vector3 = [BUNNY, Vector3(-11.6, 0, 3.8), Vector3(4.6, 0, -2.0), Vector3(8.8, 0, 0.6), Vector3(-2.8, 0, 1.6)][i]
 		var b := make("fine/dust_bunny", spot, 0.115 if i == 0 else [0.06, 0.075, 0.055, 0.05][i - 1], VoxelBody.Anchor.FLOOR, "paper", i * 1.3)
 		b.surface = "soft"
-		b.toughness = 60.0
+		b.unbreakable = true
 		if i == 0:
 			bunny = b
 			b.rotation.y = 1.2

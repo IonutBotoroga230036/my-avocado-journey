@@ -52,7 +52,7 @@ func _ready() -> void:
 	_add_blocker(Vector3(10.6, 4.2, 0), Vector3(1.0, 6.0, 6.0))
 	for thing: Array in THINGS:
 		var b := make(thing[0], thing[1], thing[2], VoxelBody.Anchor.LOOSE, thing[3], randf() * TAU)
-		b.toughness = 60.0
+		b.unbreakable = true
 	_light_it()
 	finish_building()
 	visible = false

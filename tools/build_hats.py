@@ -133,6 +133,36 @@ def fluff():
     for x in (7.6, 13.4): m.ball(x, 7, 15.2, 1.2, 1.6, 1.0, BLACK)
     r = np.random.default_rng(3); m.speckle(A, B, .34); m.speckle(A, (190, 186, 182), .2); return m
 @hat
+def goggles():
+    """For onions. Or for a sink."""
+    m = Model(25, 12, 25); r = np.hypot(m.X - 12.5, m.Z - 12.5); m.where((r < 11.2) & (r > 9.4) & (m.Y > 3) & (m.Y < 7), (40, 44, 58))
+    for x in (7.4, 17.6):
+        d = np.hypot(m.X - x, m.Y - 5.4); m.where((d < 5.2) & (m.Z > 19) & (m.Z < 24), (232, 92, 60)); m.where((d < 3.9) & (m.Z > 22) & (m.Z < 25), (150, 214, 240)); m.paint((d < 3.9) & (m.Z > 24) & (np.abs(m.X - x + 1.2) + np.abs(m.Y - 6.6) < 1.6), WHITE)
+    m.box(11, 4, 21, 14, 6, 23, (232, 92, 60)); return m
+@hat
+def flame():
+    """It does not hurt. It tickles."""
+    m = Model(21, 30, 21); t = np.arctan2(m.Z - 10.5, m.X - 10.5); r = np.hypot(m.X - 10.5 - 1.4 * np.sin(m.Y * .32), m.Z - 10.5); w = np.interp(m.Y, [0, 4, 9, 17, 25, 30], [6.4, 8.6, 8.2, 5.2, 2.2, 0]) * (1 + .16 * np.sin(t * 5 + m.Y * .6))
+    m.where(r < w, (226, 64, 28, 1)); m.where(r < w - 1.9, (250, 138, 34, 1)); m.where((r < w * .62) & (m.Y < 19), (255, 206, 82, 1)); m.where((r > w * .62) & (r < w) & (np.sin(t * 5 + m.Y * .6) > .25), (226, 64, 28, 1)); return m
+@hat
+def foam():
+    """Nobody has rinsed him."""
+    m = Model(23, 18, 23); rr = np.random.default_rng(8)
+    for x, y, z, q in ((11.5, 4, 11.5, 8.4), (6.5, 5, 8, 5), (16.5, 4.6, 8.5, 5.2), (7, 4.6, 16, 5), (16, 5, 15.6, 5.4), (11, 10, 11, 5.6), (13.6, 13.6, 10.4, 3.6)): m.ball(x, y, z, q, q * .8, q, (244, 250, 254))
+    m.speckle((244, 250, 254), (206, 230, 246), .24); m.speckle((244, 250, 254), (236, 214, 244), .10)
+    for _ in range(9): x, y, z = rr.uniform(3, 20), rr.uniform(6, 15), rr.uniform(3, 20); m.paint(np.sqrt((m.X - x) ** 2 + (m.Y - y) ** 2 + (m.Z - z) ** 2) < 1.7, (176, 214, 240))
+    return m
+@hat
+def loaf():
+    """Straight out of the bin."""
+    m = Model(25, 15, 17); q = (np.abs(m.X - 12.5) / 12) ** 3.2 + (np.abs(m.Z - 8.5) / 8) ** 3.2; top = 13.6 - 4.6 * (np.abs(m.X - 12.5) / 12) ** 4 - 3.0 * (np.abs(m.Z - 8.5) / 8) ** 4; m.where((q < 1) & (m.Y < top), (206, 142, 74)); m.paint(m.Y < 3, (228, 178, 112)); m.speckle((206, 142, 74), (180, 116, 56), .2)
+    for x in (6, 12.5, 19): m.paint((np.abs(m.X - x - (m.Z - 8.5) * .35) < 1.0) & (m.Y > top - 1.8), (246, 214, 158))
+    return m
+@hat
+def other():
+    """A piece of somebody."""
+    m = Model(23, 17, 23); G, G2 = (58, 88, 40), (44, 70, 32); dome(m, 11.5, 11.0, 14.4, G, 2.4); m.speckle(G, G2, .4); a = np.arctan2(m.Z - 11.5, m.X - 11.5); r = np.hypot(m.X - 11.5, m.Z - 11.5); m.paint((m.Y < 2.4) & (r > 7.6), (206, 214, 118)); m.paint((m.Y < 1.2), (178, 190, 92)); m.box(10, 14, 10, 13, 17, 13, (120, 88, 52)); return m
+@hat
 def halo():
     m = Model(21, 15, 21); r = np.hypot(np.hypot(m.X - 10.5, m.Z - 10.5) - 8, m.Y - 13); m.where(r < 1.7, (255, 226, 120, 1)); return m
 

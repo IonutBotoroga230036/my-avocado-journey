@@ -35,7 +35,7 @@ func _build() -> void:
 		line.mesh = rod
 		line.position = (t[0] as Vector3) + Vector3.UP * (high * 0.5 + 2.2)
 		add_child(line)
-	kitchen.finish_building()
+	await kitchen.finish_building()
 
 
 func _begin() -> void:

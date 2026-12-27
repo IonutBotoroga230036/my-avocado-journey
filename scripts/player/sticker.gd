@@ -33,6 +33,11 @@ const LOOKS := {
 	"duck": {"colors": [Color("fff4b8"), Color("e08a1e"), Color("fffbe2")], "top": "UNSINKABLE", "bottom": "DO NOT EAT", "hat": "ducky", "where": "The Other Half. In the corner where the soap goes when nobody looks."},
 	"mail": {"colors": [Color("f2ead6"), Color("2c4880"), Color("ffffff")], "top": "RETURN TO SENDER", "bottom": "NO SUCH FRUIT", "hat": "post", "where": "The Other Half. Somebody should open the mail."},
 	"dust": {"colors": [Color("dedad6"), Color("5b5754"), Color("f4f2f0")], "top": "ALLERGY FREE", "bottom": "MAY CONTAIN DUST", "hat": "fluff", "where": "The Other Half. You only find this one if he finds you first."},
+	"tears": {"colors": [Color("eaf6fb"), Color("6a4a8c"), Color("ffffff")], "top": "TEAR FREE", "bottom": "ALMOST", "hat": "goggles", "where": "Guacamole. On top of what makes everybody cry."},
+	"wash": {"colors": [Color("e6f4ff"), Color("2d7fb8"), Color("ffffff")], "top": "WASH WELL", "bottom": "NO SOAP PLEASE", "hat": "foam", "where": "Guacamole. Behind the tap, where it drips."},
+	"fire": {"colors": [Color("ffe2a0"), Color("c4261c"), Color("fff0c8")], "top": "EXTRA HOT", "bottom": "HAVE MILK READY", "hat": "flame", "where": "Guacamole. High up in the flames at the back."},
+	"bread": {"colors": [Color("f6e4c0"), Color("93562a"), Color("fff6e0")], "top": "A DAY OLD", "bottom": "STILL GOOD", "hat": "loaf", "where": "Guacamole. You only find this one when you have gone too brown for dinner."},
+	"half": {"colors": [Color("e4edc0"), Color("40622c"), Color("f8fbe6")], "top": "ONE OF TWO", "bottom": "BETTER TOGETHER", "hat": "other", "where": "Guacamole. Stay a little longer."},
 	"over": {"colors": [Color("e8cf9a"), Color("5a3a1e"), Color("f7e3b8")], "top": "OVERRIPE", "bottom": "BEST BEFORE: NO", "hat": "halo", "where": "Finish the Fridge and the Kitchen in overripe mode."},
 }
 

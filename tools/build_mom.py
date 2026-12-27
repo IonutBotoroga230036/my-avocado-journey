@@ -109,6 +109,20 @@ def hand_fist():
     m.line((13.0, 17, 7), (13.2, 14.6, 12.4), 2.0, SKIN); m.line((13.2, 14.6, 12.4), (8.0, 14.4, 14.2), 1.8, SKIN); m.box(6, 14, 14, 9, 16, 16, NAIL); m.speckle(SKIN, SKIN2, .06); return m
 
 
+@part
+def hand_point():
+    """One finger is out, to find out whether something is soft. It points down, the thumb is at +x."""
+    m = Model(18, 31, 16); m.box(1, 16, 1, 14, 26, 6, SKIN); m.box(3, 26, 1, 12, 31, 6, SKIN)
+    for x in (2.6, 5.9, 9.2):  # three fingers sleep in the palm
+        p = [(x, 17, 3.2), (x, 13.0, 5.4), (x, 13.4, 9.6), (x, 17.4, 9.4)]
+        for i in range(3): m.line(p[i], p[i + 1], 1.8, SKIN)
+        m.paint((np.abs(m.X - x - 1.68) < .5) & (m.Y < 17) & (m.Z > 5), SKIN2)
+    m.line((12.5, 18, 3.4), (12.5, 9.6, 3.6), 1.95, SKIN); m.line((12.5, 9.6, 3.6), (12.5, 1.9, 4.2), 1.75, SKIN)
+    m.box(11, 0, 1, 14, 3, 3, NAIL); m.where((m.Z < 2.2) & (m.Y < 4) & (np.abs(m.X - 12.5) > 1.6), None)
+    m.line((14.6, 23, 4.6), (14.4, 17.6, 9.6), 2.1, SKIN); m.line((14.4, 17.6, 9.6), (8.6, 15.8, 12.0), 1.8, SKIN); m.box(7, 15, 13, 10, 17, 14, NAIL)
+    m.speckle(SKIN, SKIN2, .06); return m
+
+
 # ------------------------------------------------------------ the face. Small parts, so it can move
 @part
 def eye():

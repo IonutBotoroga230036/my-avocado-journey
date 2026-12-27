@@ -43,7 +43,7 @@ func _build() -> void:
 		var level_ := 0 if i < 4 else (1 if i < 7 else (2 if i < 9 else 3))
 		var n := i if i < 4 else (i - 4 if i < 7 else (i - 7 if i < 9 else 0))
 		kitchen.make(["fine/can_red", "fine/can_green", "fine/can_blue"][i % 3], Vector3(4.0 + (n - (3 - level_) * 0.5) * 2.05, level_ * 2.17, 26.0), 0.12, VoxelBody.Anchor.LOOSE, "metal", i)
-	kitchen.finish_building()
+	await kitchen.finish_building()
 
 
 ## A piece of race track that goes up.

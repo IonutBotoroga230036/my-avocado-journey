@@ -55,7 +55,6 @@ var in_glass := false  ## his seed still hangs in the glass
 var _socket: Node3D  ## holds it there
 var _picks: MeshInstance3D
 var _quiet := 0.0
-var _speaking: Node3D
 var _tower := {}  ## where the blocks were
 var _fell := false
 var _tipping := false
@@ -88,6 +87,7 @@ func _setup() -> void:
 		if what == magnet and step == Step.FIND:
 			_found_the_magnet())
 	_draw_pad()
+	await Loading.breath()
 	for at in KERNELS:
 		var k := PocketKernel.new()
 		k.position = at
@@ -100,16 +100,18 @@ func _setup() -> void:
 		var way: Array[Vector3] = []
 		way.assign(ROUNDS[i])
 		robots.append(TinRobot.wind_up(room, hero, way))
+		await Loading.breath()
 	for n: String in ["BlockA", "BlockV", "BlockO", "BlockC", "BlockA2", "BlockD", "BlockO2"]:
 		_tower[room.body(n)] = room.body(n).global_position
 		room.body(n).knocked.connect(_topple)
-	room.body("CarRed").toughness = 60.0  # the first thing he ever pulls has to survive that
+	room.body("CarRed").unbreakable = true  # the first thing he ever pulls has to survive that
 	_spread_tacks()
 	_hang_up_seed()
 	_people_of_this_room()
+	await Loading.breath()
 	piano = ToyPiano.complete(room, room.body("ToyPiano"), hero)
 	piano.played_the_tune.connect(func() -> void: found_sticker("song"))
-	room.finish_building()  # the small things need something to stand on right away
+	await room.finish_building()  # the small things need something to stand on right away
 	hide_sticker("space", room.body("Mobile").global_position + Vector3(2.6, -6.6, -2.2))
 	hide_sticker("corn", Vector3(15.5, 1.25, 9.0), room.body("KernelBag"))
 	for at: Vector3 in LIMES:
@@ -118,6 +120,7 @@ func _setup() -> void:
 	films = RoomFilms.new()
 	films.game = self
 	add_child(films)
+	await Loading.breath()
 	truck = Truck.park(room)
 	truck.going.connect(func() -> void:
 		if stage == Stage.PLAY and hero.has_seed and truck.has_on_board(hero):
@@ -125,7 +128,7 @@ func _setup() -> void:
 	truck.at_the_door.connect(_at_the_door)
 	truck.started.connect(func() -> void: hud.hint(Story.K_YOUR_SEED if not hero.has_seed else Story.K_HOLD_ON, 4.0))
 	remote = room.make("room/remote", REMOTE_UP, 0.075, VoxelBody.Anchor.FLOOR, "stone")
-	remote.toughness = 60.0
+	remote.unbreakable = true
 	hamster = Hamster.new()
 	hamster.room = room
 	hamster.hero = hero
@@ -133,6 +136,7 @@ func _setup() -> void:
 	hamster.visible = false
 	hamster.position = Vector3(0, -40, 0)
 	add_child(hamster)
+	await Loading.breath()
 	hamster.ate.connect(_it_ate)
 	hamster.burst.connect(func() -> void:
 		_told["full of it"] = 1
@@ -455,8 +459,7 @@ func _move_to(where: Level) -> void:
 func _sock_talks() -> void:
 	await get_tree().create_timer(0.8, false).timeout
 	if stash != null and stash.active:
-		_speaking = stash.sock
-		_chat(Story.SOCK, Story.SOCK_SAYS[mini(visits - 1, Story.SOCK_SAYS.size() - 1)])
+		_chat(Story.SOCK, Story.SOCK_SAYS[mini(visits - 1, Story.SOCK_SAYS.size() - 1)], stash.sock)
 
 
 ## Back into the light. The hamster had a snack in the meantime.
@@ -501,8 +504,9 @@ func put_remote_down() -> void:
 	remote.rotation = Vector3(0, 0.35, 0)
 	remote.reset_physics_interpolation()
 	stick = room.make("room/stick", remote.global_transform * Vector3(1.2, 0.82, 0.3), 0.085, VoxelBody.Anchor.FLOOR, "wood", 0.35)
-	stick.toughness = 60.0
-	stick.knocked.connect(func(_speed: float) -> void: _hit_the_stick())
+	stick.unbreakable = true
+	for part: VoxelBody in [stick, remote]:  # nobody has to be that precise
+		part.knocked.connect(func(_speed: float) -> void: _hit_the_stick())
 	var target := Node3D.new()
 	target.position = Vector3(0, 1.2, 0)
 	stick.add_child(target)
@@ -682,7 +686,7 @@ func _spread_tacks() -> void:
 			at = tin + Vector3(-1.4 + (i - 7) * 1.6, 0.5, 2.6 + 0.3 * (i % 2))
 		var t := room.make(looks[i % 3], at, 0.042, VoxelBody.Anchor.LOOSE, "metal", a)
 		t.set_meta("sharp", true)
-		t.toughness = 60.0
+		t.unbreakable = true
 
 
 ## Three toothpicks and a glass of water. Everybody has done this once.
@@ -740,9 +744,7 @@ func _ouch(_speed: float, p: Dictionary) -> void:
 		return
 	(p.node as VoxelBody).wobble(1.0)
 	Sfx.play_at("squeak", (p.node as Node3D).global_position, 0.7, 1.2)
-	_talk += 1
-	_speaking = p.node
-	_chat(p.who, [(p.ouch as Array).pick_random()])
+	_remark(p.who, (p.ouch as Array).pick_random(), p.node, 3.0)
 
 
 func _meet_people(delta: float) -> void:
@@ -761,8 +763,7 @@ func _listen_to(p: Dictionary) -> void:
 	var lines: Array = p.lines[p.told]
 	p.told += 1
 	_quiet = 5.0 + 14.0 * int(p.told > 1)
-	_speaking = p.node
-	_chat(p.who, lines)
+	_chat(p.who, lines, p.node)
 
 
 ## Whoever talks moves a bit, so everybody knows who it is.
@@ -804,8 +805,7 @@ func _launch(_speed: float) -> void:
 	t.tween_callback(func() -> void:
 		_launched = false
 		if stage == Stage.PLAY and not _talking:
-			_speaking = room.body("Astronaut")
-			_chat(Story.BUTTON, [Story.BUTTON_LAUNCH]))
+			_chat(Story.BUTTON, [Story.BUTTON_LAUNCH], room.body("Astronaut")))
 
 
 func _wake_robots() -> void:
@@ -881,9 +881,8 @@ func _follow_steps(delta: float) -> void:
 			_point_at(room.body("Puppy").global_position + Vector3.UP * 2.8, Story.MARK_PSST)
 			if int(people[0].told) == 0 and _tried > 1.6 and not _told.has("psst"):
 				_told["psst"] = 1
-				_speaking = room.body("Puppy")
-				Sfx.play_at("squeak", _speaking.global_position, 1.0, 1.3)
-				_chat(Story.DOMINO, [Story.DOMINO_PSST])
+				Sfx.play_at("squeak", room.body("Puppy").global_position, 1.0, 1.3)
+				_chat(Story.DOMINO, [Story.DOMINO_PSST], room.body("Puppy"))
 			if int(people[0].told) == 0 and _tried > 14.0 and not _talking:
 				_listen_to(people[0])  # then he says it a bit louder
 			if int(people[0].told) > 0 and (not _talking or _quiet <= 0.0):  # he can listen on the way

@@ -14,6 +14,7 @@ const PIVOT := {
 	VoxelBody.Anchor.LOOSE: Vector3(0.5, 0.0, 0.5),
 	VoxelBody.Anchor.ROOM: Vector3(0.5, 0.0, 0.5),
 }
+const ROUND := ["counter/onion_half", "counter/bowl"]  ## here he has to be able to walk on every single voxel
 
 @export_file("*.vox") var model := "":
 	set(value):
@@ -68,6 +69,7 @@ func build() -> VoxelBody:
 	b.kind = sound
 	b.loot = "" if loot == "none" else loot
 	b.surface = "" if surface == "none" else surface
+	b.exact = model.trim_prefix("res://assets/props/").trim_suffix(".vox") in ROUND
 	b.setup(VoxelGrid.load_vox(model).duplicate_grid(), voxel_size, anchor, PIVOT[anchor])
 	b.transform = global_transform.orthonormalized()
 	return b

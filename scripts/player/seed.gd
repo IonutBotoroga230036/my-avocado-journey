@@ -21,6 +21,7 @@ var since_thrown := 0.0
 var charge := 0.0
 var ice: IceCube  ## what it is frozen into
 var wants_home := true  ## rolls towards him when he is close
+var in_film := false  ## no ring around it
 
 var _before := Vector3.ZERO
 var _smash_wait := 0.0
@@ -85,6 +86,44 @@ func _ready() -> void:
 	_trail.material_override = streak
 	add_child(_trail)
 	hold()
+
+
+## The same seed with a crack from top to bottom. Who looks very closely sees something green in it.
+static func cracked() -> VoxelGrid:
+	var g := VoxelGrid.load_vox(MODEL).duplicate_grid()
+	var pal := g.palette.duplicate()
+	pal[230] = Color8(44, 18, 8).srgb_to_linear()
+	pal[231] = Color8(126, 178, 66).srgb_to_linear()
+	pal[232] = Color8(222, 170, 116).srgb_to_linear()
+	for i in [230, 231, 232]:
+		pal[i].a = 0.0
+	g.palette = pal
+	for y in g.ny:
+		var middle := g.nx * 0.5 + 1.6 * sin(y * 0.55) + 0.8 * sin(y * 1.3)
+		var wide := 1.35 * sin(PI * clampf((y - 1.0) / (g.ny - 2.0), 0.0, 1.0)) + 0.25
+		for x in g.nx:
+			var off := absf(x + 0.5 - middle)
+			if off > wide + 1.0:
+				continue
+			for side in 2:  # it goes all the way through
+				var deep := 0
+				for k in g.nz:
+					var z := g.nz - 1 - k if side == 0 else k
+					var at := g.index(x, y, z)
+					if g.cells[at] == 0:
+						continue
+					if off > wide:
+						g.cells[at] = 232
+						break
+					deep += 1
+					g.cells[at] = 0 if deep < 3 else (231 if side == 0 and y > 9 and y < 15 and off < 0.7 else 230)
+					if deep >= 3:
+						break
+	return g
+
+
+func crack() -> void:
+	_mesh.mesh = VoxelMesher.whole_mesh(cracked(), RADIUS * 2.0 / 28.0)
 
 
 func _set_physics(on: bool) -> void:
@@ -229,7 +268,7 @@ func _physics_process(delta: float) -> void:
 			var p := global_position
 			if level and not level.has_inside(p):
 				_release(level.back_inside(p), Vector3.ZERO)
-	if state in [State.FREE, State.FROZEN] or (state == State.STOLEN and carrier):
+	if not in_film and (state in [State.FREE, State.FROZEN] or (state == State.STOLEN and carrier)):
 		_draw_ring()
 	else:
 		_ring.visible = false

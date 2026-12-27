@@ -240,6 +240,8 @@ func _in_the_window() -> void:
 
 
 func _how_to_make_a_tree() -> void:
+	const HIGH := 1.4  # how far above the water it starts
+	const FINGERS := Vector3(-0.12, 0.50, 0.0)  # the hand holds the seed from above
 	var hero := game.hero
 	var glass := KidsRoom.GLASSES[2]
 	var rest := game._socket.position
@@ -248,12 +250,12 @@ func _how_to_make_a_tree() -> void:
 		game._socket.position = rest + Vector3.UP * high
 		game._picks.position = picks + Vector3.UP * high
 		game.seed_body.global_position = game._socket.global_position
-	kid.position = Vector3(32.2, 2.3, 1.6)  # on a stool
+	kid.position = Vector3(32.0, 6.9, 2.0)  # on a chair, so this can be done from above
 	kid.rotation.y = PI * 0.5
 	kid.crouch = 0.0
-	kid.lean = 0.10
+	kid.lean = 0.06
 	kid.brows = 0.4
-	kid.most_turn = Vector2(0.7, 0.45)
+	kid.most_turn = Vector2(0.7, 0.62)
 	kid.look_at_point = glass + Vector3(0, 2.6, 0)
 	hero.model.disguised = false
 	hero.place(Vector3(36.2, SILL, -3.6), PI)
@@ -261,24 +263,25 @@ func _how_to_make_a_tree() -> void:
 	hero.model.move(0.0, true)
 	hero.model.panic = false
 	hero.model.set_mood(HeroModel.Mood.WORRIED, 60.0)
-	drop.call(1.7)
-	kid.elbow[1] = Vector3(1.0, -0.5, -0.4)
-	kid.reach[1] = 0.0
-	_hand_is(0, "claw", rest + Vector3(-0.45, 2.45, 0.1))
-	# The glass, and behind it a very big face.
-	_shot(Vector3(38.8, 16.4, -5.2), Vector3(35.2, 16.0, 0.8), 54.0, 9.0)
-	game._glide(Vector3(38.7, 15.9, -4.6), Vector3(35.2, 15.4, 0.8), 5.0, 50.0)
+	drop.call(HIGH)
+	kid.elbow[1] = Vector3(0.6, -1.0, -0.5)
+	kid.reach[0] = 0.0
+	_hand_is(1, "claw", rest + FINGERS + Vector3.UP * HIGH)
+	# The glass, and above it a very big face.
+	_shot(Vector3(38.9, 15.8, -6.6), Vector3(35.1, 16.6, 1.0), 60.0, 9.0)
+	game._glide(Vector3(38.7, 15.4, -5.6), Vector3(35.3, 15.7, 1.0), 4.6, 58.0)
 	await game.hud.fade(false, 0.5)
 	kid.talking = true
 	game._say(Story.KID_SEED, Story.KID)
 	await game._wait(0.9)
-	_hand_to(0, rest + Vector3(-0.45, 0.75, 0.1), 1.5)
-	_move(func(k: float) -> void: drop.call(1.7 * (1.0 - k)), 1.5)
-	await game._wait(1.42)
+	_hand_to(1, rest + FINGERS, 1.6)
+	_move(func(k: float) -> void: drop.call(HIGH * (1.0 - k)), 1.6)
+	await game._wait(1.52)
 	Sfx.play_at("plop", glass, 0.7)
 	Debris.puff(glass + Vector3.UP * 2.0, Color("9fd4f0"), 7, 0.05, 1.8, Vector3.UP * 2.0)
-	kid.shape_hand(0, "flat")
-	_move(func(k: float) -> void: kid.reach[0] = 1.0 - k, 0.7)
+	await game._wait(0.35)
+	kid.shape_hand(1, "flat")  # let go, and up
+	_hand_to(1, rest + FINGERS + Vector3(-2.0, 0.5, -1.5), 0.7)
 	kid.talking = false
 	await game._read()
 	drop.call(0.0)
@@ -288,8 +291,8 @@ func _how_to_make_a_tree() -> void:
 	hero.model.rotation = Vector3(0, PI * 0.80, 0)
 	kid.position = Vector3(30.6, 0, -1.2)
 	kid.look_at_point = glass + Vector3(0, 1.6, 0)
+	kid.reach[1] = 0.0
 	kid.step(0.0)
-	kid.reach[0] = 0.0
 	_shot(chest + Vector3(0.9, 0.5, -3.4), chest + Vector3(-0.5, 0.5, 1.6), 46.0, 5.0)
 	game._glide(chest + Vector3(1.2, 0.5, -3.7), chest + Vector3(-0.5, 0.5, 1.6), 4.0, 45.0)
 	kid.talking = true
@@ -315,7 +318,9 @@ func _how_to_make_a_tree() -> void:
 	kid.rotation.y = PI * 0.42
 	kid.look_at_point = hero.global_position + Vector3.UP
 	kid.brows = 1.0
-	_hand_is(0, "pat", Vector3(32.4, 13.4, -7.4), "flat")
+	kid.lean = 0.10
+	kid.reach[0] = 0.0
+	kid.step(0.0)
 	_shot(chest + Vector3(1.7, 0.5, 3.6), chest + Vector3(-1.4, 0.5, -0.6), 48.0, 6.5)
 	game._glide(chest + Vector3(1.5, 0.45, 3.3), chest + Vector3(-1.4, 0.5, -0.6), 3.0, 46.0)
 	kid.talking = true

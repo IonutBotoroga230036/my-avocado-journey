@@ -56,7 +56,7 @@ props = [
     ("LampBath", "fine/lamp", (-99.0, 28.05, 6.0), 0, dict(anchor=CEILING, sound="metal")),
     # ------------------------------------------------ the stairs
     ("Rail", "house/rail_slope", (-103.5, -31.05 / 13 * 6, -18.05), 0, stands(0.15, toughness=60.0)),
-    ("PlantBig", "house/plant_big", (-119.2, PLATFORM, -27.9), 0, stands(0.12, "stone", toughness=0.9)),
+    ("PlantBig", "house/plant_big", (-126.6, PLATFORM, -27.7), 0, stands(0.12, "stone", toughness=0.9)),
     ("PhotoStairs", "fine/photo_family", (-111.0, -2.0, -31.5), NORTH, wall()),
     ("PhotoStairs2", "fine/photo_cat", (-104.0, 2.6, -31.5), NORTH, wall()),
     # ------------------------------------------------ the hall

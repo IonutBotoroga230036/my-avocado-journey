@@ -65,11 +65,13 @@ func _setup() -> void:
 	RenderingServer.global_shader_parameter_set("view_target", Vector3(0, -1000, 0))
 	mom = Mom.new()
 	add_child(mom)
+	await Loading.breath()
 	mom.stepped.connect(func(_side: int) -> void:
 		Sfx.play_at("slipper" if _slippers else "heel", mom.global_position, 0.7, randf_range(0.9, 1.1)))
 	cat = CatRig.new()
 	cat.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(cat)
+	await Loading.breath()
 	avo = Node3D.new()
 	avo.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(avo)
@@ -87,7 +89,9 @@ func _setup() -> void:
 		if b:
 			b.queue_free()
 	kitchen.before_thursday()
+	await Loading.breath()
 	_fill_the_fridge()
+	await Loading.breath()
 	for lamp: Array in [[Vector3(12.0, 16.0, 0.5), 3.0, 34.0], [Vector3(4.0, 12.0, 20.0), 3.2, 30.0], [Vector3(-24.0, 16.0, -10.0), 2.6, 30.0]]:
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.76, 0.48)

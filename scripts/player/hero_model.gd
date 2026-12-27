@@ -100,6 +100,7 @@ var _spoon: MeshInstance3D
 var _spoon_held: Node3D
 var _loaded: MeshInstance3D  ## the toothpick on the string
 var _hand: BoneAttachment3D
+var _back: Node3D
 var loaded := true
 var _shot := 0.0
 var _hide := 0.0
@@ -139,17 +140,9 @@ func _ready() -> void:
 	body = _skinned_mesh()
 	_show_body(_build_body())
 	belly_seed = _skinned_mesh()
-	var pip := VoxelGrid.load_vox(SEED)
-	var dims := Vector3i(pip.nx, pip.ny, pip.nz)
-	var stiff := []
-	for y in pip.ny + 1:
-		stiff.append(_weights_at(3.1))
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, VoxelMesher.build_skinned(pip.cells, dims, pip.palette, Vector3i.ZERO, dims, SEED_VOXEL, SEED_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, stiff))
-	belly_seed.mesh = mesh
 	belly_seed.material_override = VoxelBody.MATERIAL
 	overhead_seed = MeshInstance3D.new()
-	overhead_seed.mesh = VoxelMesher.whole_mesh(pip, SEED_VOXEL * UNIT * 1.35)
+	_wear_seed(VoxelGrid.load_vox(SEED))
 	overhead_seed.material_override = VoxelBody.MATERIAL
 	overhead_seed.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(overhead_seed)
@@ -181,11 +174,28 @@ func _ready() -> void:
 	_hand = BoneAttachment3D.new()  # knows about the arm poses, unlike the skeleton itself
 	_hand.bone_name = "Hand.L"
 	_skeleton.add_child(_hand)
+	_back = back
 	if is_the_other:
 		_make_spoon(back)
 	_show_bow()
 	_update_seed()
 	_anim.play("Idle")
+
+
+func _wear_seed(pip: VoxelGrid) -> void:
+	var dims := Vector3i(pip.nx, pip.ny, pip.nz)
+	var stiff := []
+	for y in pip.ny + 1:
+		stiff.append(_weights_at(3.1))
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, VoxelMesher.build_skinned(pip.cells, dims, pip.palette, Vector3i.ZERO, dims, SEED_VOXEL, SEED_ORIGIN - Vector3.UP * ARMATURE_HEIGHT, Vector3i.ZERO, stiff))
+	belly_seed.mesh = mesh
+	overhead_seed.mesh = VoxelMesher.whole_mesh(pip, SEED_VOXEL * UNIT * 1.35)
+
+
+## It has been in there with BLENDA.
+func crack_seed() -> void:
+	_wear_seed(Seed.cracked())
 
 
 ## What is left of the sticker with his name, on his back where the knife went through. The rest of
@@ -265,6 +275,20 @@ func _make_spoon(back: Node3D) -> void:
 	held.mesh = VoxelMesher.whole_mesh(g, v, Vector3(-g.nx * 0.5, -g.ny * 0.14, -g.nz * 0.5) * v)
 	held.material_override = VoxelBody.MATERIAL
 	_spoon_held.add_child(held)
+
+
+## Somebody gave it to him. He carries it from now on.
+func take_spoon() -> void:
+	if _spoon == null:
+		_make_spoon(_back)
+	has_spoon = true
+
+
+## The other way round: legs, arms, face. One after the other, and then he is just half an avocado.
+func close_up(eyes: int, mouth: bool, arms: float, legs: float) -> void:
+	show_face(eyes, mouth)
+	pose.arms = Vector2.ONE * arms
+	pose.legs = legs
 
 
 func _exit_tree() -> void:

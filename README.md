@@ -22,13 +22,17 @@ A story-driven game in which everything is made of voxels and everything can be 
 
 ![DUSTIN](docs/dustin.jpg)
 
+![BLENDA](docs/blenda.jpg)
+
+![Guacamole](docs/guacamole.jpg)
+
 ## Play it
 
 1. Open Godot 4.8 and choose **Import**, then pick `project.godot` in this folder.
 2. Wait a few seconds the first time while it imports.
 3. Press **F5**. The game starts in the main menu.
 
-To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_4.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
+To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_5.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|
@@ -44,13 +48,16 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Tiptoe (while sneaking) | Ctrl | B |
 | Call the seed or take something, hold | E | Y |
 | Through his eyes, and back | V | Press the right stick |
+| Tips on or off | H | D-pad up |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
 
 Every key can be changed: Settings > Keys. There is also a ready-made set for playing without a mouse: arrows to walk, W A S D to look around, Enter to throw. The tips on screen always show the keys that are set.
 
 **V** switches between looking at him from behind and looking through his eyes, at any time and in every room. Then he also sees his own arms. Two things are always shown from behind, because they would make you seasick: rolling, and tumbling after a crash. The field of view starts at 55 and goes down to 40: Settings > Field of view.
 
-Talking goes on with Space (or A), and with Enter (or Y) while you play. Hold Enter (or Y) to skip a whole scene. How long texts stay on screen, and whether tips appear at the bottom or in the corner, is up to you: Settings > Time to read and Tips.
+Talking goes on with Space (or A), and with Enter (or Y) while you play. Hold Enter (or Y) to skip a whole scene. How long texts stay on screen is up to you: Settings > Time to read.
+
+Tips are small and wait in the corner on the left. The very first ones start big, so that nobody misses where they live. As long as somebody talks they stay away, and whoever wants to talk waits until the others have finished. **H** switches the tips off and on, Settings > Tips can also put them in the middle.
 
 The game speaks English, German, Spanish, French, Dutch and Romanian. It starts in the language of your computer. To change that: the button with the globe in the main menu, or Settings.
 
@@ -137,6 +144,27 @@ Whoever goes brown ends up inside his dust box. It is warm in there, and everybo
 
 At four o'clock somebody comes home.
 
+## Chapter 5: Guacamole
+
+Thursday evening. Two halves lie on a plate next to a recipe, and the last line of it says "1 avocado". On the other side of the counter a window is open.
+
+**The pocket is back**, and this time nobody has to leave the seed behind: whatever goes into his belly, the other half holds the seed. When there is nothing to put in, **Q** is a high five. It costs nothing and it does nothing.
+
+- **The knife** only looks where it is going. Walk behind it, never in front of it. When the onion gets to Mom she has to wipe her eyes. That is the moment.
+- **Ice:** water freezes under him. Don't stop, and stay on top. Tomatoes float. Somebody will pull the plug.
+- **Chili:** nothing burns him any more. Hold the throw button for a rocket, and the flames fill it up again. Old Lemon is waiting on top of the bread bin.
+
+**BLENDA** was a wedding present. She has been in her box for eleven years, and tonight is her night. Whoever listens to Mom reading the manual knows everything about her.
+
+- **Speed one:** "Never put anything hard into it." Salt also makes him so heavy that her wind can't pull him in.
+- **Speed two:** "Nothing spicy, please." From above.
+- **Speed three:** the page is missing.
+- When she chokes, her button is open. That is what the seed is for. Three times.
+
+Whoever goes too brown for dinner ends up in the bread bin, next to a banana who has a lot to say about bread.
+
+In the end there is one thing left on the list.
+
 ## The wishbone bow
 
 - The sight shows what a toothpick would hit. **Green arrow up**: "take me there" works. **Blue arrow down**: "come here" works. **Red cross**: toothpicks do not stick in metal and glass.
@@ -149,11 +177,11 @@ At the end of each chapter you get a receipt with everything you did.
 
 ## Hidden stickers
 
-There are 24 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
+There are 29 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
 ## Test rooms
 
-Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy has a room of its own, before anything gets built around it. The magnet and the popcorn have already moved into chapter 3, and rolling into chapter 4. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
+Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy has a room of its own, before anything gets built around it. The magnet and the popcorn have already moved into chapter 3, rolling into chapter 4, and ice, chili and the toaster into chapter 5. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
 
 ![Test rooms](docs/test_rooms.jpg)
 
@@ -171,7 +199,7 @@ What is fun and what isn't goes into the sheet **Toys** in `docs/roadmap.xlsx`.
 
 One life. No lime. From the bottom of the fridge to the cat flap, against the clock. It opens in the main menu when you have finished chapter 2 (in the editor it is always open), and it never touches your normal journey. Whoever makes it gets the last sticker.
 
-He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 85 %, in chapter 4 75 %, and every later chapter takes a bit more.
+He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 85 %, in chapter 4 75 %. In chapter 5 somebody gives him the last freshness there is.
 
 ## Change things without code
 
@@ -200,8 +228,14 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | The films in chapter 4 | `scripts/game/house_films.gd`, one function per film |
 | What happens after what in chapter 4 | `Step` and `_follow_steps` in `scripts/game/house_chapter.gd` |
 | What DUSTIN keeps in his dust box | `FOUND` in `scripts/level/dust_box.gd` |
+| What happens after what in chapter 5, and where ice, chili and salt lie | `Step`, `_follow_steps` and the lists at the top of `scripts/game/dinner_chapter.gd` |
+| BLENDA: how long she sucks, spits and stays open, how often one has to hit her button | The numbers at the top of `scripts/blender/blenda.gd`. Her faces: `blenda_rig.gd` |
+| The knife: how fast, how long she cries | The numbers at the top of `scripts/counter/chopper.gd` |
+| How long an ice cube lasts, how many rockets are in a chili | `MELTS` in `scripts/toys/pocket_ice.gd`, `ROCKETS` in `pocket_chili.gd` |
+| The films in chapter 5 | `scripts/game/dinner_films.gd`, one function per film |
+| The loading screen: the jokes, who plays in them | `SHOWS` in `scripts/game/ripe_test.gd`. When it opens and closes: `loading.gd` |
 | What happens after what in chapter 3 | `Step` and `_follow_steps` in `scripts/game/room_chapter.gd` |
-| Where food and furniture stand | Open `scenes/fridge.tscn`, `kitchen.tscn`, `kids_room.tscn` or `house.tscn` and drag it around |
+| Where food and furniture stand | Open `scenes/fridge.tscn`, `kitchen.tscn`, `kids_room.tscn`, `house.tscn` or `counter.tscn` and drag it around |
 | How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
 | How well the cat hears, and how loud everything is | The list at the top of `scripts/game/sneak.gd` |
 | The light in the kitchen, dark and sunny | `scenes/kitchen_light.tscn`, and `MOODS` in `scripts/level/kitchen.gd` |
@@ -209,7 +243,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | How long it takes to freeze, how slippery ice is | `CHILL` in `scripts/level/freezer.gd`, **Butter and ice** on the Avocado |
 | Which bottles stand in the door, and when they tip over | The top of `scripts/level/door_rack.gd` |
 | Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: look for `hide_sticker` in the chapter scripts |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house` |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house`, the kitchen counter in `assets/props/counter` |
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
@@ -225,6 +259,8 @@ scripts/player/  avocado, seed, bow and string, camera
 scripts/cat/     cat.gd is the brain, cat_rig.gd is the body
 scripts/hamster/ the same for the hamster
 scripts/vacuum/  the same for the robot vacuum
+scripts/blender/ the same for BLENDA
+scripts/counter/ the knife, the sink, the stove, the recipe and the bread bin
 scripts/level/   the rooms and pickups
 scripts/toys/    one script for every new toy. toy.gd explains how they work
 scripts/rooms/   the test rooms
@@ -235,17 +271,19 @@ tools/           Python scripts that generated the assets
 docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list. playtest.xlsx: how to test with other people
 ```
 
+The game starts in `scenes/start.tscn`, which only shows somebody running until the menu is there. A big room gets built piece by piece while the loading screen plays: `_build()` in the script of the room, with `await Loading.breath()` between two pieces.
+
 `game.gd` is what all chapters share. A new chapter is a script that extends `Game` plus a scene, and one line in `Story.CHAPTERS`.
 
 Settings, progress and statistics are stored in `user://save.cfg` (Project > Open User Data Folder).
 
 **How it stays fast:** neighbouring voxels that look the same are drawn as one bigger face, a whole piece of furniture is one draw call, and a wall nobody has hit yet is a single picture. Only what breaks turns into real voxels. The kitchen has about 4 million of them and needs about 200 draw calls.
 
-`tools/build_kitchen_scene.py`, `build_fridge_scene.py`, `build_kids_room_scene.py` and `build_house_scene.py` overwrite `kitchen.tscn`, `fridge.tscn`, `kids_room.tscn` and `house.tscn`. Do not run them after you have moved things by hand.
+`tools/build_kitchen_scene.py`, `build_fridge_scene.py`, `build_kids_room_scene.py`, `build_house_scene.py` and `build_counter_scene.py` overwrite `kitchen.tscn`, `fridge.tscn`, `kids_room.tscn`, `house.tscn` and `counter.tscn`. Do not run them after you have moved things by hand.
 
 ## Testing it with other people
 
-`docs/playtest.xlsx` has everything: what to say, what to write down, what to ask afterwards, and a list that works out what to fix first.
+`docs/playtest.xlsx` has everything: what to say, what to write down, what to ask afterwards, and a list that works out what to fix first. The sheet **Online test** is the plan for somebody who is not in the same room, with every step, every message and every date.
 
 The game helps. While somebody plays it writes a small table: how long every part took, where they were, which hints they needed, where they lost. **F9** opens a box for a note, together with a picture of the moment. Nothing is ever sent anywhere: it all stays on their computer, and **Settings > Show my notes** packs it into one file they can send you. `python tools/read_playtests.py <folder or zip>` turns what you get into one table, and into a map of every chapter that shows where people spent their time.
 
@@ -254,7 +292,7 @@ All of that is in `scripts/game/playtest.gd`. Set `ON` to `false` before the gam
 ## Before this goes on Steam
 
 - The avocado, his rig and his three animations are Ionut's own work.
-- The cat, the hamster, the robot vacuum, the food, the furniture, Mom, the kid, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
+- The cat, the hamster, the robot vacuum, the blender, the food, the furniture, Mom, the kid, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
 - The translations are AI-made too. Let somebody who speaks the language read each one before the release.
 - The font is Pixelify Sans, free for commercial use under the Open Font License, with the digits 2 and 5 redrawn. Keep `PixelifySans-OFL.txt` next to it.
 

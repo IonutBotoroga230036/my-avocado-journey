@@ -4,11 +4,14 @@ extends Node3D
 ## What every place in the game has in common: destructible bodies, a size,
 ## and (for places with a cat) a map of where one can walk.
 
+signal built
 signal loot_dropped(what: String, at: Vector3)
 signal damaged_anything(b: VoxelBody)
 
 const CAT_HEIGHT := 4.6
+const DOORS := ["Door", "HallDoor", "BackDoor", "MomDoor", "LivingDoor", "FrontDoor"]  ## nobody shoots holes in these, there is nothing behind them
 
+var is_built := false
 var bodies: Array[VoxelBody] = []
 var bounds := AABB(Vector3(-10, 0, -10), Vector3(20, 10, 20))  ## the space inside the walls
 var walk := AStarGrid2D.new()
@@ -17,6 +20,23 @@ var fat := 1.15  ## half the width of who walks here
 var _walk_dirty := false
 var _walk_wait := 0.0
 var _walks := false
+
+
+func _ready() -> void:
+	await _build()
+	is_built = true
+	built.emit()
+
+
+## A big room puts everything in its place here, with a breath in between, see Loading.
+func _build() -> void:
+	await Loading.breath()
+
+
+## Comes back when everything stands. That is right away, unless there is a loading screen to look at.
+func wait_until_built() -> void:
+	if not is_built:
+		await built
 
 
 ## The camera stays above this...
@@ -72,6 +92,7 @@ func add_body(b: VoxelBody, parent: Node3D = null) -> VoxelBody:
 func make(model: String, at: Vector3, size: float, how := VoxelBody.Anchor.LOOSE, sound := "wood", yaw := 0.0, parent: Node3D = null) -> VoxelBody:
 	var b := VoxelBody.new()
 	b.kind = sound
+	b.exact = model in VoxelProp.ROUND
 	b.setup(VoxelGrid.load_vox("res://assets/props/%s.vox" % model).duplicate_grid(), size, how, VoxelProp.PIVOT[how])
 	b.transform = Transform3D(Basis(Vector3.UP, yaw), at)
 	return add_body(b, parent)
@@ -91,6 +112,13 @@ func _add_room_part(made: Array, at: Vector3, side: int, polish := {}, voxel := 
 	b.setup(made[0], voxel, VoxelBody.Anchor.ROOM)
 	b.position = at
 	return add_body(b, parent)
+
+
+## The same for the big ones, and then a breath.
+func _add_wall(made: Array, at: Vector3, side: int, polish := {}, voxel := 0.15, parent: Node3D = null) -> VoxelBody:
+	var b := _add_room_part(made, at, side, polish, voxel, parent)
+	await Loading.breath()
+	return b
 
 
 ## A wall is one solid box for whoever runs into it. This makes openings in it, `holes` as in
@@ -130,6 +158,24 @@ func _add_blocker(at: Vector3, size: Vector3) -> void:
 	add_child(block)
 
 
+## Trees and fences outside. Nobody ever gets there, so they are only pictures: model, place, size
+## of a voxel, turned by.
+func _add_scenery(things: Array) -> void:
+	var made := {}  # a fence has six times the same piece
+	for t: Array in things:
+		var key := [t[0], t[2]]
+		if not made.has(key):
+			made[key] = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/fine/%s.vox" % t[0]), t[2])
+			await Loading.breath()
+		var mi := MeshInstance3D.new()
+		mi.mesh = made[key]
+		mi.material_override = VoxelBody.MATERIAL
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.position = t[1]
+		mi.rotation.y = t[3]
+		add_child(mi)
+
+
 func _flat_box(at: Vector3, size: Vector3, color: Color, unshaded: bool) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
@@ -155,17 +201,28 @@ func _shadow_box(at: Vector3, size: Vector3) -> MeshInstance3D:
 
 ## Swaps every VoxelProp for the real thing.
 func build_props() -> void:
-	for prop: VoxelProp in find_children("*", "VoxelProp", true, false):
+	var props := find_children("*", "VoxelProp", true, false)
+	for i in props.size():
+		var prop: VoxelProp = props[i]
 		var b := prop.build()
 		prop.queue_free()
 		prop.name = prop.name + "Marker"
 		add_body(b)
+		await Loading.breath(0.30 + 0.35 * i / props.size())
 
 
 ## Everything is meshed in parallel; this waits for the results before the first frame.
 func finish_building() -> void:
-	for b in bodies:
-		b.finish_job()
+	for n: String in DOORS:
+		if body(n):
+			body(n).unbreakable = true
+	var list := living_bodies().duplicate()
+	for i in list.size():
+		while Loading.screen and is_instance_valid(list[i]) and list[i].is_busy():
+			await Loading.pause()
+		if is_instance_valid(list[i]):
+			list[i].finish_job()
+		await Loading.breath(0.65 + 0.30 * i / list.size())
 	Debris.bounds = AABB(bounds.position, bounds.size + Vector3.UP * 40.0)
 	Debris.floors = Callable()
 

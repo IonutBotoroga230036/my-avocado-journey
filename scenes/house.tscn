@@ -373,7 +373,7 @@ voxel_size = 0.15
 toughness = 60.0
 
 [node name="PlantBig" type="Node3D" parent="."]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -119.2, -16.71923076923077, -27.9)
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -126.6, -16.71923076923077, -27.7)
 script = ExtResource("2")
 model = "res://assets/props/house/plant_big.vox"
 voxel_size = 0.12

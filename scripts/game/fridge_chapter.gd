@@ -315,9 +315,9 @@ func _shout(text: String, who := Story.LEMON) -> void:
 
 
 ## In the freezer it is rude to let somebody freeze while you talk to him.
-func _chat(who: String, lines: Array) -> void:
+func _chat(who: String, lines: Array, node: Node3D = null) -> void:
 	fridge.freezer.polite = true
-	await super(who, lines)
+	await super(who, lines, node)
 	if not _talking:
 		fridge.freezer.polite = false
 

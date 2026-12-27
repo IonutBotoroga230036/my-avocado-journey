@@ -133,12 +133,7 @@ func _node(parent: Node3D, at: Vector3) -> Node3D:
 func _mesh(parent: Node3D, part: String, big: float, middle: Vector3, mirrored := false) -> MeshInstance3D:
 	var g := VoxelGrid.load_vox(_file(part))
 	if mirrored:
-		var flipped := g.duplicate_grid()
-		for z in g.nz:
-			for y in g.ny:
-				for x in g.nx:
-					flipped.cells[flipped.index(g.nx - 1 - x, y, z)] = g.cells[g.index(x, y, z)]
-		g = flipped
+		g = g.mirrored()
 		middle.x = g.nx - middle.x
 	var mi := MeshInstance3D.new()
 	mi.material_override = VoxelBody.MATERIAL
@@ -175,26 +170,30 @@ func _build_face() -> void:
 func dress(what: String) -> void:
 	outfit = what
 	_mess.visible = what == "pyjamas"
-	var from: Array = CLOTHES.jumper
-	var to: Array = CLOTHES[what]
 	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		if not mi.has_meta("grid"):
 			continue
 		var g: VoxelGrid = mi.get_meta("grid")
-		var pal := g.palette.duplicate()
-		var changed := false
-		for i in range(1, 64):
-			for k in from.size():
-				var c := (from[k] as Color).srgb_to_linear()
-				if absf(pal[i].r - c.r) + absf(pal[i].g - c.g) + absf(pal[i].b - c.b) < 0.004:
-					var n := (to[k] as Color).srgb_to_linear()
-					n.a = 0.0
-					pal[i] = n
-					changed = true
-					break
-		if changed:
+		var pal := dyed(g.palette, what)
+		if pal != g.palette:
 			var big: float = mi.get_meta("size")
 			mi.mesh = VoxelMesher.whole_mesh(g, big, -(mi.get_meta("middle") as Vector3) * big, pal)
+
+
+## The colours of a piece of clothing in another outfit. All models are drawn in the first one.
+static func dyed(colors: PackedColorArray, what: String) -> PackedColorArray:
+	var from: Array = CLOTHES.jumper
+	var to: Array = CLOTHES[what]
+	var pal := colors.duplicate()
+	for i in range(1, 64):
+		for k in from.size():
+			var c := (from[k] as Color).srgb_to_linear()
+			if absf(pal[i].r - c.r) + absf(pal[i].g - c.g) + absf(pal[i].b - c.b) < 0.004:
+				var n := (to[k] as Color).srgb_to_linear()
+				n.a = 0.0
+				pal[i] = n
+				break
+	return pal
 
 
 ## "flat", "hold" or "fist".

@@ -77,7 +77,7 @@ var daylight := 1.0:
 		_show_daylight()
 
 
-func _ready() -> void:
+func _build() -> void:
 	bounds = AABB(Vector3(-WIDTH * 0.5, 0, -DEPTH * 0.5), Vector3(WIDTH, HEIGHT, DEPTH))
 	if Engine.is_editor_hint():
 		_editor_preview()
@@ -95,16 +95,18 @@ func _ready() -> void:
 			3: g = _wall_west_east(pal, false)
 			4: g = _wall_west_east(pal, true)
 		made[i] = [g, VoxelMesher.picture(g, [2, 4, 5, 0, 1][i])], 5, -1, true)
-	_load_models()
-	WorkerThreadPool.wait_for_group_task_completion(work)
-	_add_room_part(made[0], Vector3(0, -2 * V, 0), 2, {"rough": 0.3, "shine": 0.5, "rug": Vector3(RUG.x, RUG.z, RUG_SIZE)})
-	_add_room_part(made[1], Vector3(0, 0, -DEPTH * 0.5 - 1.5 * V), 4)
-	_add_room_part(made[2], Vector3(0, 0, DEPTH * 0.5 + 1.5 * V), 5)
-	_add_room_part(made[3], Vector3(-WIDTH * 0.5 - 1.5 * V, 0, 0), 0)
-	_add_room_part(made[4], Vector3(WIDTH * 0.5 + 1.5 * V, 0, 0), 1)
+	await _load_models()
+	await Loading.wait_for_group(work)
+	await Loading.breath(0.20)
+	await _add_wall(made[0], Vector3(0, -2 * V, 0), 2, {"rough": 0.3, "shine": 0.5, "rug": Vector3(RUG.x, RUG.z, RUG_SIZE)})
+	await _add_wall(made[1], Vector3(0, 0, -DEPTH * 0.5 - 1.5 * V), 4)
+	await _add_wall(made[2], Vector3(0, 0, DEPTH * 0.5 + 1.5 * V), 5)
+	await _add_wall(made[3], Vector3(-WIDTH * 0.5 - 1.5 * V, 0, 0), 0)
+	await _add_wall(made[4], Vector3(WIDTH * 0.5 + 1.5 * V, 0, 0), 1)
 	_add_blocker(Vector3(0, HEIGHT + 1.0, 0), Vector3(WIDTH + 4, 2, DEPTH + 4))
-	_add_ceiling_and_garden()
-	build_props()
+	await _add_ceiling_and_garden()
+	await Loading.breath(0.28)
+	await build_props()
 	for b: VoxelBody in find_children("*", "VoxelBody", true, false):
 		b.casts_shadow = b.anchor == VoxelBody.Anchor.LOOSE or _is_in_the_sun(b)
 	_lamp = body("Lamp")
@@ -124,7 +126,7 @@ func _ready() -> void:
 	_tie_curtains()
 	_leave_a_trail()
 	dim(false)
-	finish_building()
+	await finish_building()
 	start_walk_map()
 
 
@@ -313,7 +315,7 @@ func _load_models() -> void:
 	var names := {}
 	for prop: VoxelProp in find_children("*", "VoxelProp", true, false):
 		names[prop.model] = true
-	VoxelGrid.load_many(names.keys())
+	await VoxelGrid.load_many(names.keys())
 
 
 func _on_damaged(b: VoxelBody, lost: int) -> void:
@@ -355,7 +357,7 @@ func _add_ceiling_and_garden() -> void:
 	_shadow_box(Vector3(x, (y0 + y1) * 0.5, 0), Vector3(0.3, 0.36, DEPTH))
 	for i in range(1, 4):
 		_shadow_box(Vector3(x, (y0 + y1) * 0.5, z0 + (z1 - z0) * i / 4.0), Vector3(0.3, y1 - y0, 0.48))
-	_plant_garden()
+	await _plant_garden()
 	var fx := (FLAP.position.x + FLAP.size.x * 0.5) * V - WIDTH * 0.5
 	garden_glow = _flat_box(Vector3(fx, 3.6, DEPTH * 0.5 + 2.8), Vector3(11.0, 9.0, 0.1), Color(1.0, 0.95, 0.78), true)
 	flap_place = Vector3(fx, 0, DEPTH * 0.5)
@@ -429,14 +431,8 @@ func _plant_garden() -> void:
 	_flat_box(Vector3(78, 1.0, 0), Vector3(66, 2, 220), Color8(150, 188, 92), false)
 	_flat_box(Vector3(128, 9.0, 40), Vector3(20, 16, 90), Color8(128, 170, 96), false)
 	_flat_box(Vector3(132, 13.0, -50), Vector3(20, 22, 80), Color8(116, 160, 100), false)
-	for thing: Array in [["tree_out", Vector3(70, 14.0, -26), 0.27], ["tree_out", Vector3(86, 17.0, 27), 0.34], ["fence", Vector3(62, 4.6, -22), 0.27], ["fence", Vector3(62, 4.6, 10), 0.27], ["fence", Vector3(62, 4.6, 42), 0.27]]:
-		var mi := MeshInstance3D.new()
-		mi.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/fine/%s.vox" % thing[0]), thing[2])
-		mi.material_override = VoxelBody.MATERIAL
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.position = thing[1]
-		mi.rotation.y = -PI * 0.5 if thing[0] == "fence" else (thing[1] as Vector3).z
-		add_child(mi)
+	await _add_scenery([["tree_out", Vector3(70, 14.0, -26), 0.27, -26.0], ["tree_out", Vector3(86, 17.0, 27), 0.34, 27.0],
+		["fence", Vector3(62, 4.6, -22), 0.27, -PI * 0.5], ["fence", Vector3(62, 4.6, 10), 0.27, -PI * 0.5], ["fence", Vector3(62, 4.6, 42), 0.27, -PI * 0.5]])
 	var sky := _flat_box(Vector3(150, 40, 0), Vector3(0.4, 200, 420), Color.WHITE, true)
 	var blend := Gradient.new()
 	blend.colors = PackedColorArray([Color(0.38, 0.62, 0.86), Color(0.58, 0.76, 0.90), Color(0.92, 0.80, 0.62)])
