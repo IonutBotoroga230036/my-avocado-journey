@@ -1,8 +1,9 @@
 @tool
 class_name Counter
 extends Level
-## Thursday evening, on the kitchen counter. Plate, board, sink, stove, shelf, and at the end of it a
-## blender in front of an open window. The things live in scenes/counter.tscn.
+## Thursday evening, on the kitchen counter. Plate, board, sink, stove, bread bin, and at the end of it
+## a blender in front of a window. Only the small part at the very top of it is open. The things live in
+## scenes/counter.tscn.
 ##
 ## Everything is two and a half times as big as in the kitchen of chapter 2, like inside the fridge.
 ## The worktop is at y = 0. In the south it just ends, and there is nothing behind it for a long time,
@@ -63,8 +64,10 @@ const FAR_AWAY := [
 const LAMPS: Array[float] = [-88.0, -62.0, -36.0, -6.0, 20.0, 46.0, 68.0, 92.0]  ## x of the ones under the cupboards
 
 var last_safe := Vector3(-87.0, 1.4, 4.0)  ## where he comes back to
-var mom_x := INF  ## the camera stays out of her apron
-var wing: Node3D  ## the part of the window that is open
+var mom_x := INF  ## the camera stays out of her apron...
+var mom_hand := Vector3.INF  ## ...and out of her hand
+var wing: Node3D  ## the part of the window that is open...
+var _no_way_out: StaticBody3D  ## ...and nobody gets through before it is time
 var power := 1.0:
 	set(value):
 		power = value
@@ -138,7 +141,7 @@ func _build() -> void:
 	_hang_up_the_moon()
 	await Loading.breath(0.28)
 	await build_props()
-	for n: String in ["PotA", "KettleA", "Tap", "Shelf", "Toaster", "BurnerA", "BurnerB", "BurnerC", "BurnerD"]:
+	for n: String in ["PotA", "KettleA", "Tap", "Shelf", "Toaster", "BurnerA", "BurnerB", "BurnerC", "BurnerD", "BurnerE", "Tin", "Rack", "DryRed", "DryGreen", "DryBlue"]:
 		if body(n):
 			body(n).unbreakable = true
 	_lights()
@@ -271,6 +274,7 @@ func _edges() -> void:
 	_flat_box(Vector3(-126, 6, 64), Vector3(1, 74, 170), COLORS[PAINT], false)
 	_flat_box(Vector3(EAST + 1.0, -16, 80), Vector3(1.4, 28, 132), COLORS[PAINT], false)
 	_flat_box(Vector3(EAST + 1.0, 6, 110), Vector3(1.4, 74, 72), COLORS[PAINT], false)
+	_flat_box(Vector3((WEST + EAST) * 0.5, (WALL + UP) * 0.5, BACK - 0.2), Vector3(EAST - WEST + 4.0, UP - WALL + 1.0, 0.5), COLORS[PAINT], false)  # above the tiles
 	# Cupboards over the first half of it, with a strip of light under them.
 	for i in 3:
 		_cupboard(-87.0 + i * 25.0)
@@ -320,26 +324,36 @@ func _build_window() -> void:
 		_flat_box(Vector3(x, y, (z0 + z1) * 0.5), Vector3(1.3, 1.2, WINDOW.size.x), white, false)
 	for i in 5:
 		_flat_box(Vector3(x, (y0 + y1) * 0.5, z0 + 0.4 + i * (PANE - 0.2)), Vector3(1.3, WINDOW.size.y, 1.2), white, false)
-	for i in range(1, 4):
+	var sill := (y0 + y1) * 0.5 + 3.0  # of the small windows at the top
+	for i in 4:
 		var glass := MeshInstance3D.new()
 		var quad := BoxMesh.new()
-		quad.size = Vector3(0.12, WINDOW.size.y - 1.6, PANE - 1.2)
+		var top := y1 - 0.8 if i > 0 else sill
+		quad.size = Vector3(0.12, top - y0 - 0.8, PANE - 1.2)
 		quad.material = KidsRoom.clear_glass(Color(0.72, 0.84, 1.0, 0.07))
 		glass.mesh = quad
 		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		glass.position = Vector3(x, (y0 + y1) * 0.5, z0 + (i + 0.5) * PANE)
+		glass.position = Vector3(x, (top + y0 + 0.8) * 0.5, z0 + (i + 0.5) * PANE)
 		add_child(glass)
-		_add_blocker(glass.position, Vector3(0.8, WINDOW.size.y, PANE))
-		_flat_box(Vector3(x, (y0 + y1) * 0.5 + 3.0, z0 + (i + 0.5) * PANE), Vector3(0.7, 0.7, PANE - 1.0), white, false)
+		_add_blocker(glass.position, Vector3(0.8, top - y0 + 0.4, PANE))
+		_flat_box(Vector3(x, sill, z0 + (i + 0.5) * PANE), Vector3(0.7, 0.7, PANE - 1.0), white, false)
 	# The one that is open. It looks at the garden.
 	wing = Node3D.new()
 	wing.position = Vector3(x + 0.7, 0, z0 + 0.6)
 	wing.rotation.y = 1.25
 	add_child(wing)
 	var frame := white.darkened(0.03)
-	for part: Array in [[Vector3(0, y0 + 1.0, PANE * 0.5), Vector3(0.8, 1.2, PANE - 1.0)], [Vector3(0, y1 - 1.0, PANE * 0.5), Vector3(0.8, 1.2, PANE - 1.0)], [Vector3(0, (y0 + y1) * 0.5, 0.8), Vector3(0.8, WINDOW.size.y - 1.6, 1.2)], [Vector3(0, (y0 + y1) * 0.5, PANE - 1.0), Vector3(0.8, WINDOW.size.y - 1.6, 1.2)], [Vector3(0, (y0 + y1) * 0.5 + 3.0, PANE * 0.5), Vector3(0.7, 0.7, PANE - 1.4)]]:
+	var high := y1 - sill
+	for part: Array in [[Vector3(0, sill + 1.0, PANE * 0.5), Vector3(0.8, 1.2, PANE - 1.0)], [Vector3(0, y1 - 1.0, PANE * 0.5), Vector3(0.8, 1.2, PANE - 1.0)], [Vector3(0, sill + high * 0.5, 0.8), Vector3(0.8, high - 1.6, 1.2)], [Vector3(0, sill + high * 0.5, PANE - 1.0), Vector3(0.8, high - 1.6, 1.2)]]:
 		var bar := _flat_box(part[0], part[1], frame, false)
 		bar.reparent(wing, false)
+	_no_way_out = StaticBody3D.new()
+	var plug := CollisionShape3D.new()
+	plug.shape = BoxShape3D.new()
+	(plug.shape as BoxShape3D).size = Vector3(0.8, high, PANE)
+	_no_way_out.add_child(plug)
+	_no_way_out.position = Vector3(x, sill + high * 0.5, z0 + PANE * 0.5)
+	add_child(_no_way_out)
 	# Moonlight only comes in through here.
 	_shadow_box(Vector3(EAST + 1.0, UP * 0.5 + 40, 40), Vector3(0.6, (UP - y1) + 80.0, 240)).position.y = y1 + ((UP - y1) + 80.0) * 0.5
 	_shadow_box(Vector3(EAST + 1.0, y0 - 25.0, 40), Vector3(0.6, 50.0, 240))
@@ -347,9 +361,15 @@ func _build_window() -> void:
 	_shadow_box(Vector3(EAST + 1.0, 20, z1 + 50.0), Vector3(0.6, 90.0, 100.0))
 	for i in 5:
 		_shadow_box(Vector3(EAST + 0.6, 20, z0 + 0.4 + i * (PANE - 0.2)), Vector3(1.2, 40.0, 1.2))
-	for i in range(1, 4):
-		_shadow_box(Vector3(EAST + 0.6, (y0 + y1) * 0.5 + 3.0, z0 + (i + 0.5) * PANE), Vector3(0.7, 0.8, PANE))
+	for i in 4:
+		_shadow_box(Vector3(EAST + 0.6, sill, z0 + (i + 0.5) * PANE), Vector3(0.7, 0.8, PANE))
 	_flat_box(Vector3(300, GROUND - 3.0, 40), Vector3(384, 1, 560), Color8(66, 92, 64), false)
+
+
+## Dinner is over, and there is somebody in the toaster.
+func open_the_way() -> void:
+	if is_instance_valid(_no_way_out):
+		_no_way_out.queue_free()
 
 
 ## The last light of the day is on the other side of the house. Over here it is already evening.
@@ -496,6 +516,11 @@ func ceiling_at(_at: Vector3) -> float:
 
 
 func keep_camera(at: Vector3, _from: Vector3) -> Vector3:
+	if mom_hand != Vector3.INF:
+		var gap := at - mom_hand
+		gap.z = minf(gap.z, -0.5)
+		if gap.length() < 6.5:
+			at = mom_hand + gap.normalized() * 6.5
 	var south := 17.5 if absf(at.x - mom_x) > 14.0 else 15.5
 	return Vector3(clampf(at.x, WEST + 0.6, EAST - 0.8), at.y, minf(at.z, south))
 

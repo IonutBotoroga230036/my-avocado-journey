@@ -21,7 +21,7 @@ enum Tool { SEED, BOW }
 @export var push_limit := 5.0  ## heavier things hardly move when he walks into them
 @export var heavy_speed := 6.4
 @export var heavy_jump := 9.2
-@export var tiptoe_speed := 2.7
+@export var tiptoe_speed := 3.3
 @export_group("Without the seed")
 @export var light_speed := 9.4
 @export var light_jump := 10.6
@@ -751,7 +751,7 @@ func _after_move(delta: float, wish: Vector3, flat: Vector3) -> void:
 		Stats.best("highest", global_position.y / HeroModel.HEIGHT)
 	if not has_seed and controllable:
 		Stats.add("apart", delta)
-	if is_on_floor() and (flat.length() > 3.0 or (_under == "crisps" and flat.length() > 0.5)):
+	if is_on_floor() and ((flat.length() > 3.0 and not tiptoe) or (_under == "crisps" and flat.length() > 0.5)):
 		_step -= flat.length() * delta
 		if _step <= 0.0:
 			_step = 2.1

@@ -2,26 +2,31 @@ class_name Basin
 extends Node3D
 ## The sink, full to a hand below the edge, with tomatoes in it that go round and round.
 ##
-## He can not swim. But with an ice cube in his belly the water freezes under his feet, and then all
-## he has to do is not to stand still. Without it he can hop from one tomato to the next. And when he
-## is halfway across, somebody pulls the plug.
+## He can not swim. But with an ice cube in his belly the water freezes under his feet. And a tomato
+## is made of rubber: whoever skates into one sends it across the whole sink. Somewhere at the edge
+## there is a hand that wants two of them. After that somebody pulls the plug.
 
 signal fell_in(at: Vector3)
 signal plug_pulled
 signal bumped  ## into a tomato
+signal caught(which: int)  ## a tomato he has pushed came close enough to the hand
+signal touched  ## he skated into the hand
 
 const JET := Vector2(0.0, -3.4)
 const FLOE := 7.0  ## seconds a piece of ice stays
 const APART := 1.05  ## a new one every so many units
 const MOST := 90
 const FAT := 2.65  ## a tomato, from its middle
-const ROUND := Vector2(12.6, 7.2)  ## the way they swim
+const ROUND := Vector2(12.0, 6.0)  ## the way they swim
 const CALM := 0.13  ## radians per second
 const WILD := 0.62
+const GRAB := 4.2  ## how far the hand reaches
+const ASSIST := 0.55  ## a tomato that flies more or less towards the hand flies there
 
 var hero: Avocado
 var counter: Counter
 var icy := false  ## is there an ice cube in his belly?
+var hand := Vector3.INF  ## Mom's, waiting for a tomato
 var whirl := 0.0
 var level_y := Counter.WATER
 
@@ -32,7 +37,10 @@ var _jet: MeshInstance3D
 var _ground: StaticBody3D  ## what he walks on while the water freezes under him. It is there for nobody else
 var _tomatoes: Array[AnimatableBody3D] = []
 var _turn := 0.0
-var _kick: Array[Vector2] = []  ## pushed out of their way, and slowly back
+var _at: Array[Vector2] = []  ## where each of them swims...
+var _way: Array[Vector2] = []  ## ...and how fast
+var _pushed: Array[float] = []  ## seconds since it was his doing, counted down
+var _taken: Array[bool] = []
 var _sink: Array[float] = []  ## how far down he pushes them
 var _floes: Array[MeshInstance3D] = []
 var _age: Array[float] = []
@@ -112,7 +120,11 @@ func _make_tomatoes() -> void:
 		b.add_child(mi)
 		add_child(b)
 		_tomatoes.append(b)
-		_kick.append(Vector2.ZERO)
+		var a := i * TAU / 5.0 + 0.5
+		_at.append(Counter.SINK.get_center() + Vector2(cos(a) * ROUND.x, sin(a) * ROUND.y))
+		_way.append(Vector2.ZERO)
+		_pushed.append(0.0)
+		_taken.append(false)
 		_sink.append(0.0)
 		b.global_position = _seat(i)
 
@@ -169,10 +181,61 @@ func fill_up() -> void:
 
 
 func _seat(i: int) -> Vector3:
+	return Vector3(_at[i].x, level_y + 0.55 - _sink[i], _at[i].y)
+
+
+func tomato(i: int) -> Node3D:
+	return _tomatoes[i]
+
+
+## Somebody has it. From now on it goes where she goes.
+func hand_over(i: int) -> void:
+	_taken[i] = true
+	_tomatoes[i].collision_layer = 0
+
+
+## Round and round, a bit faster when the plug is out. Whoever was pushed comes back slowly.
+func _swim(delta: float) -> void:
 	var c := Counter.SINK.get_center()
-	var a := _turn + i * TAU / 5.0
-	var k := 1.0 - 0.22 * whirl
-	return Vector3(c.x + cos(a) * ROUND.x * k + _kick[i].x, level_y + 0.55 - _sink[i], c.y + sin(a) * ROUND.y * k + _kick[i].y)
+	var round_ := ROUND * (1.0 - 0.22 * whirl)
+	var turn := lerpf(CALM, WILD, whirl)
+	var pool := Counter.SINK.grow(-FAT - 0.1)
+	for i in _tomatoes.size():
+		if _taken[i]:
+			continue
+		_pushed[i] -= delta
+		var p := _at[i] - c
+		var far := Vector2(p.x / round_.x, p.y / round_.y).length()
+		var drift := Vector2(-p.y * round_.x / round_.y, p.x * round_.y / round_.x) * turn - p.normalized() * (far - 1.0) * 2.4
+		_way[i] = _way[i].lerp(drift, 1.0 - exp(-lerpf(0.85, 2.6, whirl) * delta))
+		if hand != Vector3.INF and _pushed[i] > 0.0:
+			var to := Vector2(hand.x, hand.z) - _at[i]
+			if to.length() < GRAB:
+				_pushed[i] = 0.0
+				caught.emit(i)
+				continue
+			if to.length() < 9.0:
+				_way[i] += to.normalized() * 16.0 * delta
+		for j in i:
+			if _taken[j]:
+				continue
+			var gap := _at[i] - _at[j]
+			if gap.length() < FAT * 2.0 - 0.3 and gap.length() > 0.01:  # they bump into each other, too
+				var push := gap.normalized() * (FAT * 2.0 - 0.3 - gap.length()) * 0.5
+				_at[i] += push
+				_at[j] -= push
+				var hit := (_way[j] - _way[i]).dot(gap.normalized())
+				if hit > 0.0:
+					_way[i] += gap.normalized() * hit * 0.9
+					_way[j] -= gap.normalized() * hit * 0.9
+					_pushed[i] = maxf(_pushed[i], _pushed[j])
+					if hit > 3.0:
+						Sfx.play_at("boing", _tomatoes[i].global_position, 0.35, 1.2)
+		_at[i] += _way[i] * delta
+		for axis in 2:
+			if _at[i][axis] < pool.position[axis] or _at[i][axis] > pool.end[axis]:
+				_at[i][axis] = clampf(_at[i][axis], pool.position[axis], pool.end[axis])
+				_way[i][axis] *= -0.75
 
 
 func _physics_process(delta: float) -> void:
@@ -191,22 +254,25 @@ func _physics_process(delta: float) -> void:
 	_turn += lerpf(CALM, WILD, whirl) * delta
 	_bump -= delta
 	_move_tomatoes(delta)
+	_mind_the_hand()
 	_carry_him(delta)
 	_grow_ice(delta)
 	_spray(delta)
 
 
 func _move_tomatoes(delta: float) -> void:
+	_swim(delta)
 	var at := hero.global_position
 	for i in _tomatoes.size():
+		if _taken[i]:
+			continue
 		var t := _tomatoes[i]
 		var gap := Vector2(at.x - t.global_position.x, at.z - t.global_position.z)
 		var on_top := gap.length() < FAT and at.y > t.global_position.y + 1.6 and at.y < t.global_position.y + 3.0 and hero.is_on_floor()
 		_sink[i] = move_toward(_sink[i], 0.75 if on_top else 0.0, delta * (1.1 if on_top else 0.8))
-		_kick[i] = _kick[i].lerp(Vector2.ZERO, 1.0 - exp(-0.9 * delta))
 		t.global_position = _seat(i)
 		var mi := t.get_child(1) as Node3D
-		mi.rotation.y += lerpf(0.12, 1.1, whirl) * delta
+		mi.rotation.y += (lerpf(0.12, 1.1, whirl) + 0.12 * _way[i].length()) * delta
 		mi.rotation.x = lerpf(mi.rotation.x, (0.16 * gap.y if on_top else 0.10 * sin(_turn * 5.0 + i)), 1.0 - exp(-4.0 * delta))
 		mi.rotation.z = lerpf(mi.rotation.z, (-0.16 * gap.x if on_top else 0.10 * cos(_turn * 4.0 + i)), 1.0 - exp(-4.0 * delta))
 		var chest := t.global_position.y + 2.1
@@ -220,12 +286,33 @@ func _move_tomatoes(delta: float) -> void:
 		_bump = 0.25
 		var back := speed.bounce(way) * 0.92 + way * 2.5
 		hero.velocity = Vector3(back.x, maxf(hero.velocity.y, 3.5), back.z)
-		_kick[i] -= Vector2(way.x, way.z) * clampf(speed.length() * 0.22, 0.8, 3.4)
+		var off := -Vector2(way.x, way.z)
+		if hand != Vector3.INF:
+			var there := (Vector2(hand.x, hand.z) - _at[i]).normalized()
+			if absf(off.angle_to(there)) < 0.95:
+				off = off.rotated(off.angle_to(there) * ASSIST)
+		_way[i] = off * clampf(speed.length() * 1.15, 8.0, 21.0)
+		_pushed[i] = 4.0
 		hero.model.squash(0.35)
 		Sfx.play_at("boing", t.global_position, 0.7, 0.9)
 		Sfx.play_at("splash", t.global_position, 0.4, 1.5)
 		Stats.add("tomatoes")
 		bumped.emit()
+
+
+## It is warm, it is busy, and it does not know what is so cold all of a sudden.
+func _mind_the_hand() -> void:
+	if hand == Vector3.INF or not icy or _bump > 0.0:
+		return
+	var gap := Vector2(hero.global_position.x - hand.x, hero.global_position.z - hand.z)
+	if gap.length() > 3.4 or hero.global_position.y > level_y + 2.6:
+		return
+	_bump = 0.4
+	var way := Vector3(gap.x, 0, gap.y).normalized()
+	hero.velocity = way * maxf(8.0, Vector2(hero.velocity.x, hero.velocity.z).length() * 0.8) + Vector3.UP * 5.0
+	hero.model.squash(0.35)
+	Sfx.play_at("boing", hero.global_position, 0.6, 1.3)
+	touched.emit()
 
 
 ## Is he on it, or in it?
@@ -252,6 +339,12 @@ func _carry_him(delta: float) -> void:
 		Sfx.play_at("splash", at, 1.1)
 		Debris.puff(Vector3(at.x, level_y + 0.3, at.z), Color("cfeaf4"), 34, 0.14, 5.0, Vector3.UP * 6.0)
 		fell_in.emit(at)
+
+
+## He has been standing here for a while.
+func freeze_here() -> void:
+	if icy and Counter.SINK.has_point(Vector2(hero.global_position.x, hero.global_position.z)):
+		_freeze(hero.global_position)
 
 
 func _freeze(at: Vector3) -> void:

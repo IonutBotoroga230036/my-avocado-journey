@@ -22,6 +22,7 @@ const LAYER_PROPS := 2
 
 static var _shape_cache := {}
 static var _loose: Array[VoxelBody] = []
+static var _left_behind := []  ## [task, job] of bodies that are gone already
 static var destroyed_total := 0
 static var most_loose := 70  ## more loose things than this, and the smallest one falls apart
 static var lowest := -12.0  ## whatever falls deeper than this has left the world
@@ -133,8 +134,17 @@ func setup(voxels: VoxelGrid, voxel_size: float, how: Anchor, pivot := Vector3(0
 func _exit_tree() -> void:
 	_loose.erase(self)
 	if _task >= 0:
-		WorkerThreadPool.wait_for_task_completion(_task)
+		_left_behind.append([_task, _job])  # nobody waits for a job that nobody needs any more
 		_task = -1
+		_job = null
+	_tidy_up()
+
+
+static func _tidy_up() -> void:
+	for i in range(_left_behind.size() - 1, -1, -1):
+		if WorkerThreadPool.is_task_completed(_left_behind[i][0]):
+			WorkerThreadPool.wait_for_task_completion(_left_behind[i][0])
+			_left_behind.remove_at(i)
 
 
 func _ready() -> void:
@@ -181,6 +191,8 @@ func finish_job() -> void:
 		return
 	WorkerThreadPool.wait_for_task_completion(_task)
 	_task = -1
+	if not _left_behind.is_empty():
+		_tidy_up()
 	_apply(_job)
 	_job = null
 	if is_queued_for_deletion():

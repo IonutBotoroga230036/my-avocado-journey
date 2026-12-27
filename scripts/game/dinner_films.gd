@@ -335,6 +335,55 @@ func _a_wedding_present() -> void:
 
 # --- a lemon will do -----------------------------------------------------------------------------------------------
 
+## Two tomatoes are enough. The board she takes was the only thing between the sink and the rest of
+## the evening. He stays where he is, on his ice.
+func water_out() -> void:
+	game.start_film()
+	game.hero.set_physics_process(false)
+	var mom := game.mom
+	var board := game.counter.body("DryGreen")
+	mom.put(15.0)
+	mom.fishing = false
+	mom.reach[0] = 0.0
+	if board:
+		board.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		var home := board.global_position
+		var grip := Node3D.new()
+		game.add_child(grip)
+		_made.append(grip)
+		grip.global_position = home + Vector3(2.0, 14.0, 14.0)
+		mom.palm[0] = Vector3(0.6, -0.8, 0.2)
+		mom.take(0, grip, "hold", 0.01)
+		_shot(Vector3(3.0, 6.6, -7.4), Vector3(20.4, 5.6, 1.6), 52.0, 60.0)
+		game._say(Story.M_CHECK.tomato, Story.MOM)
+		await game._wait(0.5)
+		var there := home + Vector3(0.2, 10.2, 1.2)
+		var from := grip.global_position
+		_move(func(k: float) -> void: grip.global_position = from.lerp(there, k), 0.8)
+		await game._wait(0.85)
+		if game._skip: return
+		Sfx.play_at("clunk", there, 0.9, 1.5)
+		game._say(Story.M_BOARD, Story.MOM)
+		_move(func(k: float) -> void:
+			board.global_position = home + Vector3(1.6 * k, 11.5 * sin(minf(k * 1.25, 1.0) * PI * 0.5) - 4.0 * maxf(k - 0.6, 0.0), 19.0 * k * k)
+			board.rotation.x = 0.35 * k
+			grip.global_position = board.global_position + board.global_basis.y * 10.2 + Vector3(0.2, 0, 1.2), 1.7)
+		await game._wait(1.75)
+		if game._skip: return
+		board.visible = false
+		mom.let_go(0, 0.3)
+	_shot(Vector3(7.0, 3.4, -0.6), Vector3(30.0, 2.6, 0.2), 46.0, 60.0)
+	game._glide(Vector3(11.0, 3.0, -0.4), Vector3(30.0, 2.4, 0.2), 3.0, 44.0)
+	await _o(Story.O_WAY)
+	if game._skip: return
+	_shot(Vector3(-10.5, 11.0, 7.5), Vector3(1.0, -2.6, -2.6), 50.0, 60.0)
+	game._say(Story.M_PLUG, Story.MOM)
+	await game._wait(0.7)
+	if game._skip: return
+	game.basin.pull_the_plug()
+	await game._wait(1.9)
+
+
 func a_lemon_will_do() -> void:
 	_action()
 	var hero := game.hero
@@ -441,8 +490,8 @@ func is_it_time() -> void:
 	rig.face = BlendaRig.Face.ASLEEP
 	rig.spin = 0.0
 	blenda.turn_to(Vector3(74, 0, 5))
-	_place(hero, Vector3(74.6, 0.02, 4.4), EAST)
-	_place(other, Vector3(74.4, 0.02, 6.2), EAST)
+	_place(hero, Vector3(74.6, 0.02, 3.0), EAST)
+	_place(other, Vector3(74.4, 0.02, 4.7), EAST)
 	game.mom.put(home.x + 3.0)
 	if game.mom.book:
 		game.mom.book.visible = false
@@ -452,8 +501,8 @@ func is_it_time() -> void:
 	_made.append(finger)
 	finger.global_position = home + Vector3(-3.0, 14.0, 12.0)
 	game.mom.take(1, finger, "hold", 0.01)
-	_fill(Vector3(76.4, 4.6, 7.0))
-	_shot(Vector3(75.4, 2.4, 12.4), home + Vector3(-1.4, 6.0, 1.0), 48.0, 50.0)
+	_fill(Vector3(76.4, 4.6, 5.6))
+	_shot(Vector3(74.6, 2.6, 6.4), home + Vector3(-1.4, 6.0, 0.4), 48.0, 50.0)
 	await game._wait(0.3)
 	game._say(Story.M_ON, Story.MOM)
 	_move(func(k: float) -> void: finger.global_position = (home + Vector3(-3.0, 14.0, 12.0)).lerp(rig.button_place() + Vector3(0, 0.2, 0.6), k), 1.3)
@@ -485,7 +534,7 @@ func is_it_time() -> void:
 	await _b(Story.B_WAKES[2], BlendaRig.Face.GLEE)
 	if game._skip: return
 	# She has seen them.
-	var pair := Vector3(74.5, 1.0, 5.3)
+	var pair := Vector3(74.5, 1.0, 3.85)
 	_shot(pair + Vector3(4.6, 0.7, -1.4), pair + Vector3(0, -0.05, 0), 38.0)
 	rig.face = BlendaRig.Face.HUNGRY
 	hero.model.set_mood(HeroModel.Mood.WORRIED, 6.0)
@@ -494,11 +543,56 @@ func is_it_time() -> void:
 	_shake_head(other)
 	await _o(Story.O_NOT_US)
 	if game._skip: return
-	_shot(Vector3(77.0, 0.9, 8.0), home + Vector3(-1.0, 8.5, 0), 54.0, 60.0)
-	game._glide(Vector3(78.6, 0.9, 7.4), home + Vector3(-0.5, 8.0, 0), 3.0, 58.0)
+	_shot(Vector3(77.0, 0.9, 5.4), home + Vector3(-1.0, 8.5, 0), 54.0, 60.0)
+	game._glide(Vector3(78.6, 0.9, 5.0), home + Vector3(-0.5, 8.0, 0), 3.0, 58.0)
 	_move(func(k: float) -> void: rig.spin = 2.0 + 7.0 * k, 1.8, Tween.EASE_IN)
 	await _b(Story.B_COME, BlendaRig.Face.GLEE)
 	if game._skip: return
+	# A grain of salt. And that is how they find out what she can not stand.
+	game.hud.say("")
+	var at := home + ahead * 9.4 + Vector3(0, 0.55, 0.6)
+	var grain := _mesh("counter/salt_rock", 0.13, at)
+	_shot(at + ahead * 4.4 + Vector3(0.3, 0.7, 1.3), at + Vector3(0, 0.55, 0), 44.0, 30.0)
+	blenda.wind = 0.7
+	Sfx.play_at("inhale", home, 1.0, 0.7)
+	Sfx.play_at("rolling", at, 0.4, 1.7)
+	_move(func(k: float) -> void:
+		grain.rotation = Vector3(0.12 * sin(k * 60.0), 0, 0.12 * cos(k * 47.0))
+		grain.global_position = at - ahead * 0.5 * k, 0.9, Tween.EASE_IN)
+	await game._wait(0.9)
+	if game._skip: return
+	var from := grain.global_position - home
+	var a0 := atan2(from.z, from.x)
+	_move(func(k: float) -> void:
+		var a := a0 + k * TAU * 1.12
+		grain.global_position = home + Vector3(cos(a), 0, sin(a)) * lerpf(Vector2(from.x, from.z).length(), 4.8, minf(k * 1.6, 1.0)) * (1.0 - smoothstep(0.9, 1.0, k)) + Vector3.UP * lerpf(0.6, BlendaRig.RIM + 2.4, smoothstep(0.05, 0.88, k))
+		grain.rotation = Vector3(k * 16.0, k * 9.0, k * 5.0), 1.3, Tween.EASE_IN, Tween.TRANS_SINE)
+	await game._wait(0.35)
+	_shot(home + ahead * 17.0 + Vector3(0, 9.0, 0), home + Vector3(0, 10.4, 0), 56.0, 60.0)
+	await game._wait(0.97)
+	grain.visible = false
+	blenda.wind = 0.0
+	rig.spin = 0.0
+	if game._skip: return
+	Sfx.play_at("jam", rig.mouth(), 1.3)
+	Debris.puff(rig.mouth(), Color("fff2c0"), 26, 0.12, 6.0, Vector3.UP * 5.0)
+	game.eye.shake(0.4)
+	rig.face = BlendaRig.Face.JAM
+	await game._wait(0.45)
+	Sfx.play_at("boing", rig.button_place(), 1.0, 0.8)
+	_move(func(_k: float) -> void:
+		rig.pop = 1.0
+		rig.shake = 1.0, 3.4)
+	_shot(home + ahead * 13.4 + Vector3(1.6, 3.4, 1.2), home + Vector3(0, 3.0, 0), 38.0, 60.0)
+	await _b(Story.B_SALT, BlendaRig.Face.JAM)
+	if game._skip: return
+	rig.shake = 0.0
+	_shot(pair + Vector3(4.4, 0.7, 0.6), pair + Vector3(0, -0.05, 0), 38.0)
+	other.model.set_mood(HeroModel.Mood.HAPPY, 3.0)
+	_nod(other.model)
+	await _o(Story.O_SAW)
+	if game._skip: return
+	rig.face = BlendaRig.Face.ANGRY
 	# And that is why Mom does not notice anything.
 	if game.mom.book:
 		game.mom.book.visible = true
@@ -591,19 +685,35 @@ func he_slips() -> void:
 	var blenda := game.blenda
 	var home := Blenda.HOME
 	blenda.turn_to(Vector3(74, 0, 6))
-	other.model.spoon_in_hand = true
-	other.model.point_spoon(Vector3(-0.2, 0.2, -1.0))
-	_place(hero, Vector3(75.6, 0.02, 3.8), WEST)
-	_place(other, Vector3(77.6, 0.02, 5.6), WEST)
-	hero.model.move(9.0, true)
-	other.model.move(9.0, true)
-	hero.model.panic = true
-	_shot(Vector3(72.6, 1.6, 9.4), Vector3(77.0, 1.4, 4.6), 48.0, 40.0)
+	# One of them stands, the other one flies. And then there is a bit of air between their hands.
+	var stand := Vector3(76.0, 0.02, 3.6)
+	var way := Vector3(home.x - stand.x, 0, home.z - stand.z).normalized()
+	_place(hero, stand, atan2(-way.x, -way.z))
+	_place(other, stand, EAST)
+	blenda.wind = 0.88
+	hero.model.set_mood(HeroModel.Mood.EFFORT, 9.0)
+	_fill(stand + Vector3(1.6, 3.2, 3.6), 1.6, 9.0)
+	var slip := {"t": 0.0, "far": 0.0}
+	_shot(stand + way * 2.0 + Vector3(1.4, 1.9, 5.2), stand + way * 1.7 + Vector3.UP * 1.5, 40.0, 12.0)
+	game._glide(stand + way * 2.0 + Vector3(0.9, 1.8, 3.9), stand + way * 1.5 + Vector3.UP * 1.6, 2.2, 36.0)
+	Sfx.play("heart", 0.9)
+	while slip.t < 2.3 and not game._skip:
+		slip.t += get_process_delta_time()
+		slip.far = 0.42 * smoothstep(0.7, 2.2, slip.t)
+		for s in 2:
+			hero.model.pose.point[s] = Vector3(0.10 if s == 1 else -0.10, 0.34, -1.0)
+		hero.model.rotation.x = 0.10 + 0.02 * sin(slip.t * 31.0)
+		Storm.kite(other, stand + way * slip.far, way, slip.t)
+		if fmod(slip.t, 0.7) < get_process_delta_time():
+			Sfx.play("heart", 0.9)
+		await game._frame()
+	for s in 2:
+		hero.model.pose.point[s] = Vector3.ZERO
+	if game._skip: return
+	other.model.hanging = false
 	var from := other.global_position
-	_move(func(k: float) -> void: other.global_position = from + Vector3(2.4 * k, 0, 0), 1.1, Tween.EASE_IN)
-	await game._wait(1.1)
-	from = other.global_position
 	other.model.panic = true
+	hero.model.panic = true
 	Sfx.play_at("whoosh", from, 1.2, 1.2)
 	var goal := home + RIM + Vector3(0, -1.5, 0)
 	game._glide(Vector3(72.6, 2.0, 10.4), home + Vector3(-2, 12.0, 0), 1.5, 58.0)
@@ -666,7 +776,11 @@ func a_stone() -> void:
 	blenda.wind = 0.7
 	hero.set_physics_process(false)
 	hero.velocity = Vector3.ZERO
-	var from := pip.global_position
+	var from := hero.global_position + Vector3.UP * 2.3  # it was over his head a moment ago
+	hero.has_seed = false
+	hero.model.has_seed = false
+	hero.model.squash(-0.35)
+	Sfx.play("throw", 1.0, 0.7)
 	var hand := Node3D.new()
 	hand.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	game.add_child(hand)
@@ -863,6 +977,19 @@ func one_avocado() -> void:
 	await game._wait(1.1)
 	hero.model.spoon_in_hand = false
 	hero.model.pose.point[0] = Vector3.ZERO
+	# How somebody without wings gets up there.
+	_shot(Vector3(79.0, 3.0, 12.6), Vector3(106.0, 22.5, 7.6), 56.0, 200.0)
+	other.model.pose.point[1] = Vector3(0.1, 0.8, -0.9)
+	await _o(Story.O_TOASTER[0])
+	if game._skip: return
+	var toast := DinnerChapter.TOASTER
+	_fill(toast + Vector3(-3.0, 4.6, -2.2), 2.4, 9.0, MOON)
+	_shot(toast + Vector3(-10.5, 7.6, -5.4), toast + Vector3(0, 1.7, 0), 40.0)
+	game._glide(toast + Vector3(-9.0, 7.8, -4.6), toast + Vector3(0, 1.9, 0), 4.0, 38.0)
+	await _o(Story.O_TOASTER[1])
+	game.hud.say("")
+	other.model.pose.point[1] = Vector3.ZERO
+	if game._skip: return
 	# Two of them, a last time, and what they have between them.
 	_shot(middle + Vector3(0.0, 0.15, 3.8), middle + Vector3(0, 0.1, 0), 34.0, 12.0)
 	for m: HeroModel in [hero.model, other.model]:
@@ -1129,7 +1256,7 @@ func one_avocado_check() -> void:
 		_shot(place + Vector3(1.9, 5.7, 6.2), place + Vector3(1.7, 0.3, -0.2), 46.0)
 		await game._wait(0.9)
 		card.tick(6)
-		game.hud._slots[DinnerChapter.SLOTS[5]] = true
+		game.hud.tick_slot(DinnerChapter.SLOTS[5], true)
 		await game._wait(0.4)
 		await _mom(Story.M_LAST)
 		await game._wait(0.5)

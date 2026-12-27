@@ -56,9 +56,6 @@ def everything():
         for one in ([t] if isinstance(t, str) else t): add(one, "menu_ui.gd")
     for path in glob.glob(os.path.join(ROOT, "scripts/**/*.gd"), recursive=True):
         for t in re.findall(r'\btr\("([^"]+)"\)', open(path, encoding="utf-8").read()): add(t, os.path.basename(path))
-    show = open(os.path.join(ROOT, "scripts/game/ripe_test.gd"), encoding="utf-8").read(); show = show[show.index("const SHOWS"):]; show = show[:show.index("\n}")]
-    for part in re.findall(r'"(?:ask|marks)": \[([^\]]*)\]|"(?:now|late)": ("[^"]*")', show):
-        for t in re.findall(r'"([^"]*)"', part[0] or part[1]): add(t, "ripe_test.gd, loading screen, short!")
     keys = open(os.path.join(ROOT, "scripts/game/controls.gd"), encoding="utf-8").read(); keys = keys[keys.index("const LIST"):]; keys = keys[:keys.index("]]")]
     for t in re.findall(r'\["\w+", "([^"]+)"', keys): add(t, "controls.gd, list of keys")
     hud = open(os.path.join(ROOT, "scripts/game/hud.gd"), encoding="utf-8").read(); rows = hud[hud.index("func _draw_help"):]; rows = rows[:rows.index("]]")]

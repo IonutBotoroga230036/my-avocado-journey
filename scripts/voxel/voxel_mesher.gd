@@ -15,6 +15,7 @@ const ROW_IS_U := [false, true, true, false, false, true]  ## which of the two a
 
 const PATTERN_FACES := 32768
 
+static var _models := {}
 static var _noise := _make_grain()
 static var _pattern := _make_pattern(PATTERN_FACES)
 static var _random := _make_random()
@@ -140,6 +141,14 @@ static func whole_mesh(grid: VoxelGrid, scale: float, origin := Vector3.INF, pal
 	if not arrays.is_empty():
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
+
+
+## The same for a file, and only once: whoever asks again gets the same mesh.
+static func model(path: String, scale: float, origin := Vector3.INF) -> ArrayMesh:
+	var key := [path, scale, origin]
+	if not _models.has(key):
+		_models[key] = whole_mesh(VoxelGrid.load_vox(path), scale, origin)
+	return _models[key]
 
 
 ## Builds surface arrays for the voxels in [from, to). Returns [] when there is nothing to draw.

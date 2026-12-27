@@ -23,6 +23,7 @@ var state := State.OUT
 var charge := -1.0  ## 0..1 while the lever is down
 var fire: Flames
 var far := 0.0  ## how far this flight went
+var goal := Vector3.INF  ## whoever looks more or less at this place flies there, if the lever is down long enough
 
 var _box: Node3D  ## leans and turns
 var _yaw := 0.0
@@ -130,8 +131,16 @@ func moves_him(delta: float, wish: Vector3) -> bool:
 
 func _wait_inside(delta: float) -> void:
 	var eye := hero.camera_rig
-	_yaw = lerp_angle(_yaw, eye.yaw, 1.0 - exp(-14.0 * delta))
-	_lift = lerpf(_lift, clampf(0.56 + eye.pitch * 1.15, 0.10, 1.35), 1.0 - exp(-12.0 * delta))
+	var yaw := eye.yaw
+	var lift := clampf(0.56 + eye.pitch * 1.15, 0.10, 1.35)
+	if goal != Vector3.INF:
+		var off := (-eye.camera.global_basis.z).angle_to(goal - eye.camera.global_position)
+		var help := smoothstep(0.42, 0.20, off)
+		var to := goal - _start_point()
+		yaw = lerp_angle(yaw, atan2(-to.x, -to.z), help)
+		lift = lerpf(lift, _solve(to, lerpf(SLOWEST, FASTEST, maxf(charge, 0.0))), help)
+	_yaw = lerp_angle(_yaw, yaw, 1.0 - exp(-14.0 * delta))
+	_lift = lerpf(_lift, lift, 1.0 - exp(-12.0 * delta))
 	if Input.is_action_just_pressed("use"):
 		charge = 0.0
 		Sfx.play("click", 0.9, 0.7)
@@ -148,8 +157,19 @@ func _wait_inside(delta: float) -> void:
 			_launch()
 			return
 	_put_him_in(maxf(charge, 0.0))
-	hero.camera_rig.distance = lerpf(hero.camera_rig.distance, 11.0, 1.0 - exp(-5.0 * delta))
-	hero.camera_rig.height = lerpf(hero.camera_rig.height, 3.4, 1.0 - exp(-5.0 * delta))
+	var high := goal != Vector3.INF  # he looks up, and still wants to see himself
+	hero.camera_rig.distance = lerpf(hero.camera_rig.distance, 10.0 if high else 11.0, 1.0 - exp(-5.0 * delta))
+	hero.camera_rig.height = lerpf(hero.camera_rig.height, 7.4 if high else 3.4, 1.0 - exp(-5.0 * delta))
+
+
+## How steep, to get there with this speed. When it is too slow for that: as far as it goes.
+func _solve(to: Vector3, speed: float) -> float:
+	var flat := Vector2(to.x, to.z).length()
+	var v := speed * speed
+	var root := v * v - G * (G * flat * flat + 2.0 * to.y * v)
+	if root < 0.0:
+		return PI * 0.25 + atan2(to.y, flat) * 0.5
+	return atan2(v - sqrt(root), G * flat)
 
 
 func _put_him_in(down: float) -> void:

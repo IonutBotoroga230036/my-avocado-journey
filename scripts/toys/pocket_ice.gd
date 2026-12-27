@@ -6,6 +6,7 @@ extends PocketItem
 const MELTS := 20.0
 const FAST := 1.75
 
+var melts := true  ## not while the tap is running
 var _left := MELTS
 var _before := Vector3.ZERO  ## how fast he was before he hit something
 var _trail := 0.0
@@ -29,7 +30,7 @@ func _start() -> void:
 
 
 func meter() -> float:
-	return _left / MELTS
+	return _left / MELTS if melts else -1.0
 
 
 func meter_name() -> String:
@@ -37,7 +38,8 @@ func meter_name() -> String:
 
 
 func power(delta: float) -> void:
-	_left -= delta
+	if melts:
+		_left -= delta
 	_bump -= delta
 	pocket.swell(lerpf(0.45, 1.0, clampf(_left / MELTS, 0.0, 1.0)))
 	var flat := Vector3(hero.velocity.x, 0, hero.velocity.z)

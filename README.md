@@ -81,9 +81,9 @@ He steps out of the fridge at the very top. The curtains are closed, the cat is 
 
 **First he sneaks.**
 
-- The cat hears every sound that you hear. The meter with the cat's face shows how much more it takes. Steps are quiet, falling off things is not, glass is terrible.
-- **Tiptoe** makes no sound at all. Towels, laundry and rugs swallow the noise. While the **fridge hums** the cat hears nothing: run.
-- One eye opens? **Stand still.** He pulls in his legs and is just an avocado.
+- The cat hears every sound that you hear. The meter with the cat's face shows how much more it takes. A few steps are fine, a few more are not, falling off things is loud, glass is terrible.
+- **Tiptoe** makes no sound at all. Towels, laundry and rugs swallow the noise. While the **fridge hums** the cat hears nothing: run, as long as the blue bar lasts.
+- One eye opens? **Stand still.** He pulls in his legs and is just an avocado. Once in each half of the kitchen the cat believes that it was a dream.
 - Open the curtain and the cat moves into the sun. Then take the tag from its collar. What could go wrong.
 
 **Then they fight**, one way or another.
@@ -146,24 +146,24 @@ At four o'clock somebody comes home.
 
 ## Chapter 5: Guacamole
 
-Thursday evening. Two halves lie on a plate next to a recipe, and the last line of it says "1 avocado". On the other side of the counter a window is open.
+Thursday evening. Two halves lie on a plate next to a recipe, and the last line of it says "1 avocado". On the other side of the counter there is a window, and at the very top of it a small part is open.
 
 **The pocket is back**, and this time nobody has to leave the seed behind: whatever goes into his belly, the other half holds the seed. When there is nothing to put in, **Q** is a high five. It costs nothing and it does nothing.
 
 - **The knife** only looks where it is going. Walk behind it, never in front of it. When the onion gets to Mom she has to wipe her eyes. That is the moment.
-- **Ice:** water freezes under him. Don't stop, and stay on top. Tomatoes float. Somebody will pull the plug.
-- **Chili:** nothing burns him any more. Hold the throw button for a rocket, and the flames fill it up again. Old Lemon is waiting on top of the bread bin.
+- **Ice:** water freezes under him, and he slides. Mom's hand waits in the water for two tomatoes. A tomato is made of rubber: skate into it and it flies. When she has both, she takes a clean board, and there is the way out. Then she pulls the plug.
+- **Chili:** hold the throw button for a rocket, first up onto the coffee tin. Nothing burns him any more, so walk through the flames. They fill the rockets up again. Old Lemon is waiting on top of the bread bin.
 
 **BLENDA** was a wedding present. She has been in her box for eleven years, and tonight is her night. Whoever listens to Mom reading the manual knows everything about her.
 
 - **Speed one:** "Never put anything hard into it." Salt also makes him so heavy that her wind can't pull him in.
 - **Speed two:** "Nothing spicy, please." From above.
-- **Speed three:** the page is missing.
-- When she chokes, her button is open. That is what the seed is for. Three times.
+- When she chokes, her button is open. That is what the seed is for. Three times. The three pictures under her name show what comes next.
+- **Speed three:** the page is missing. Run to him when the wind comes, and hold on to him with **Q**.
 
 Whoever goes too brown for dinner ends up in the bread bin, next to a banana who has a lot to say about bread.
 
-In the end there is one thing left on the list.
+In the end there is one thing left on the list. And a toaster.
 
 ## The wishbone bow
 
@@ -229,11 +229,12 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | What happens after what in chapter 4 | `Step` and `_follow_steps` in `scripts/game/house_chapter.gd` |
 | What DUSTIN keeps in his dust box | `FOUND` in `scripts/level/dust_box.gd` |
 | What happens after what in chapter 5, and where ice, chili and salt lie | `Step`, `_follow_steps` and the lists at the top of `scripts/game/dinner_chapter.gd` |
-| BLENDA: how long she sucks, spits and stays open, how often one has to hit her button | The numbers at the top of `scripts/blender/blenda.gd`. Her faces: `blenda_rig.gd` |
+| BLENDA: how long she sucks, spits and stays open, how often one has to hit her button | The numbers at the top of `scripts/blender/blenda.gd`. Her faces: `blenda_rig.gd`. Speed three: `storm.gd` |
 | The knife: how fast, how long she cries | The numbers at the top of `scripts/counter/chopper.gd` |
 | How long an ice cube lasts, how many rockets are in a chili | `MELTS` in `scripts/toys/pocket_ice.gd`, `ROCKETS` in `pocket_chili.gd` |
 | The films in chapter 5 | `scripts/game/dinner_films.gd`, one function per film |
-| The loading screen: the jokes, who plays in them | `SHOWS` in `scripts/game/ripe_test.gd`. When it opens and closes: `loading.gd` |
+| The loading screen: its colors, how fast the seed hops | `scripts/game/loading_show.gd`. When it opens and closes: `loading.gd` |
+| The title with the seed that can be pulled out | `scripts/game/title.gd` |
 | What happens after what in chapter 3 | `Step` and `_follow_steps` in `scripts/game/room_chapter.gd` |
 | Where food and furniture stand | Open `scenes/fridge.tscn`, `kitchen.tscn`, `kids_room.tscn`, `house.tscn` or `counter.tscn` and drag it around |
 | How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
@@ -271,7 +272,7 @@ tools/           Python scripts that generated the assets
 docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list. playtest.xlsx: how to test with other people
 ```
 
-The game starts in `scenes/start.tscn`, which only shows somebody running until the menu is there. A big room gets built piece by piece while the loading screen plays: `_build()` in the script of the room, with `await Loading.breath()` between two pieces.
+The game starts in `scenes/start.tscn`, which only shows the loading screen until the menu is there. A big room gets built piece by piece while the loading screen plays: `_build()` in the script of the room, with `await Loading.breath()` between two pieces.
 
 `game.gd` is what all chapters share. A new chapter is a script that extends `Game` plus a scene, and one line in `Story.CHAPTERS`.
 

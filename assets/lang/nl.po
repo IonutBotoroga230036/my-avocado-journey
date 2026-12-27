@@ -658,6 +658,10 @@ msgstr "De koelkast bromt. Rennen!"
 msgid "Don't move!"
 msgstr "Niet bewegen!"
 
+#. story.gd S_ALMOST
+msgid "Close! Next time it wakes up"
+msgstr "Op het nippertje! De volgende keer wordt ze wakker"
+
 #. story.gd S_CORD
 msgid "{jump} Grab the cord"
 msgstr "{jump} Grijp het koord"
@@ -1970,9 +1974,13 @@ msgstr "RENNEN!"
 msgid "{swap} Ice cube into your belly"
 msgstr "{swap} IJsblokje in je buik"
 
-#. story.gd D_SKATE
-msgid "Water freezes under you. Don't stop!"
-msgstr "Water bevriest onder je. Niet stoppen!"
+#. story.gd D_TOMATO
+msgid "Bump 2 tomatoes into Mom's hand"
+msgstr "Bots 2 tomaten in mama's hand"
+
+#. story.gd D_OUT
+msgid "Out of the sink! The ice is melting"
+msgstr "Uit de gootsteen! Het ijs smelt"
 
 #. story.gd D_WHIRL
 msgid "{dash} Get out of the whirl!"
@@ -1982,11 +1990,19 @@ msgstr "{dash} Weg uit de draaikolk!"
 msgid "{swap} Take a chili"
 msgstr "{swap} Pak een chilipeper"
 
-#. story.gd D_FIRE
-msgid "Fireproof! Into the flames"
-msgstr "Vuurvast! De vlammen in"
-
 #. story.gd D_ROCKET
+msgid "Hold {use} Rocket"
+msgstr "Houd {use} Raket"
+
+#. story.gd D_FIRE
+msgid "Fire can't hurt you now. Walk in!"
+msgstr "Vuur doet je nu niets. Loop erin!"
+
+#. story.gd D_HOT
+msgid "Too hot. Take a chili first"
+msgstr "Te heet. Pak eerst een peper"
+
+#. story.gd D_UP
 msgid "Hold {use} Rocket. Up there!"
 msgstr "Hou {use} Raket. Daar omhoog!"
 
@@ -2030,17 +2046,25 @@ msgstr "{swap} Laat hem erin vallen!"
 msgid "Mind the circles!"
 msgstr "Let op de cirkels!"
 
-#. story.gd D_HOLD_ON
-msgid "Run! Away from her"
-msgstr "Ren! Weg van haar"
+#. story.gd D_HOLD
+msgid "Hold {swap} Hold on to him!"
+msgstr "Houd {swap} Houd hem vast!"
 
 #. story.gd D_HARD
 msgid "Only one thing here is hard enough."
 msgstr "Er is hier maar één ding hard genoeg."
 
 #. story.gd D_THROW
-msgid "Hold {use} Throw it"
-msgstr "Hou {use} Gooi hem"
+msgid "Hold {use} Throw your seed"
+msgstr "Houd {use} Gooi je pit"
+
+#. story.gd D_LET_FLY
+msgid "Now let go"
+msgstr "Nu loslaten"
+
+#. story.gd D_SHUT
+msgid "Shut. Only the top one is open"
+msgstr "Dicht. Alleen het bovenste staat open"
 
 #. story.gd D_FIVE
 msgid "{swap} High five"
@@ -2070,6 +2094,10 @@ msgstr "Ga naar het open raam"
 msgid "Get past the knife"
 msgstr "Kom langs het mes"
 
+#. story.gd TASK_TOMATO
+msgid "Push 2 tomatoes to Mom"
+msgstr "Duw 2 tomaten naar mama"
+
 #. story.gd TASK_SINK
 msgid "Get across the sink"
 msgstr "Kom over de gootsteen"
@@ -2086,6 +2114,10 @@ msgstr "Iemand roept je"
 msgid "Switch her off"
 msgstr "Zet haar uit"
 
+#. story.gd TASK_STORM
+msgid "Don't lose him"
+msgstr "Raak hem niet kwijt"
+
 #. story.gd TASK_BREAD
 msgid "Find a way out of the bread bin"
 msgstr "Vind een weg uit de broodtrommel"
@@ -2101,6 +2133,10 @@ msgstr "ijs"
 #. story.gd MARK_SHORE
 msgid "over there"
 msgstr "daarheen"
+
+#. story.gd MARK_HAND
+msgid "Mom's hand"
+msgstr "mama's hand"
 
 #. story.gd MARK_CHILI
 msgid "chili"
@@ -2125,6 +2161,10 @@ msgstr "hierin"
 #. story.gd MARK_TOASTER
 msgid "toaster"
 msgstr "broodrooster"
+
+#. story.gd MARK_HOLD
+msgid "hold him!"
+msgstr "houd hem vast!"
 
 #. story.gd RECIPE
 msgid "1 onion"
@@ -2183,8 +2223,24 @@ msgid "Onion. Check!"
 msgstr "Ui. Check!"
 
 #. story.gd M_CHECK
-msgid "Tomatoes. Check!"
-msgstr "Tomaten. Check!"
+msgid "Two tomatoes. Check!"
+msgstr "Twee tomaten. Check!"
+
+#. story.gd M_ONE
+msgid "Come here, you. That is one."
+msgstr "Kom hier, jij. Dat is er één."
+
+#. story.gd M_COLD
+msgid "Brr! That one is cold."
+msgstr "Brr! Die is koud."
+
+#. story.gd M_COLD
+msgid "Did I buy frozen ones?"
+msgstr "Heb ik diepvriestomaten gekocht?"
+
+#. story.gd M_BOARD
+msgid "And now a clean board."
+msgstr "En nu een schone plank."
 
 #. story.gd M_PLUG
 msgid "Clean enough. Water out!"
@@ -2278,6 +2334,10 @@ msgstr "Jij geeft mij de pit. Jij neemt het ijs. Vertrouw me."
 msgid "Ahoy!"
 msgstr "Ahoi!"
 
+#. story.gd O_WAY
+msgid "There! That is our way out."
+msgstr "Daar! Daar kunnen we eruit."
+
 #. story.gd O_CHILI
 msgid "That is a chili. Don't."
 msgstr "Dat is een chilipeper. Niet doen."
@@ -2306,13 +2366,37 @@ msgstr "Keihard, dat spul. Wedden dat ze het niet kan kauwen?"
 msgid "And now something she really won't like."
 msgstr "En nu iets wat ze echt niet lekker vindt."
 
+#. story.gd O_STORM
+msgid "Thanks. That was close."
+msgstr "Bedankt. Dat was op het nippertje."
+
+#. story.gd O_STORM
+msgid "Just... don't let go."
+msgstr "Gewoon... niet loslaten."
+
+#. story.gd O_LEFT
+msgid "Where WERE you?"
+msgstr "Waar WAS je?"
+
+#. story.gd O_LEFT
+msgid "Twice? Really?"
+msgstr "Twee keer? Echt waar?"
+
 #. story.gd O_FINE
 msgid "I'm fine! It's FINE!"
 msgstr "Niks aan de hand! Alles GOED!"
 
+#. story.gd O_DONT
+msgid "Not the seed. NOT THE SEED!"
+msgstr "Niet de pit. NIET DE PIT!"
+
 #. story.gd O_NOT_US
 msgid "We are not in it. We were just leaving."
 msgstr "Wij horen er niet in. We wilden net gaan."
+
+#. story.gd O_SAW
+msgid "Salt! Did you see that? She can't chew it."
+msgstr "Zout! Zag je dat? Dat krijgt ze niet gekauwd."
 
 #. story.gd LEMON_SHELF
 msgid "Look at you. Still a bit green around the edges."
@@ -2385,6 +2469,10 @@ msgstr "O! En daar komt de avocado!"
 #. story.gd B_COME
 msgid "Don't be shy, darling. In you go!"
 msgstr "Niet zo verlegen, schat. Hup, erin!"
+
+#. story.gd B_SALT
+msgid "Khh! What was THAT?"
+msgstr "Khh! Wat was DAT?"
 
 #. story.gd B_TALK
 msgid "Come closer! I don't bite. I BLEND."
@@ -2521,6 +2609,14 @@ msgstr "Nee. Jij hebt een pit. Ik heb een lepel."
 #. story.gd O_SPOON
 msgid "Here. You will need something to dig with."
 msgstr "Hier. Je zult iets nodig hebben om mee te graven."
+
+#. story.gd O_TOASTER
+msgid "See the little window up there? It is open."
+msgstr "Zie je dat raampje daarboven? Dat staat open."
+
+#. story.gd O_TOASTER
+msgid "And that is a toaster. It throws things."
+msgstr "En dat is een broodrooster. Die gooit met dingen."
 
 #. story.gd O_BOWL
 msgid "Oh. That is nice, actually. It's soft."
@@ -2717,6 +2813,10 @@ msgstr "Dingen in Blenda gestopt"
 #. story.gd RECEIPT
 msgid "High fives"
 msgstr "High fives"
+
+#. story.gd RECEIPT
+msgid "Times you held on to him"
+msgstr "Hem vastgehouden"
 
 #. story.gd RECEIPT
 msgid "Hands held out"
@@ -3470,153 +3570,9 @@ msgstr "tot nu toe"
 msgid "Hug"
 msgstr "Knuffel"
 
-#. ripe_test.gd, loading screen, short!
-msgid "Not yet."
-msgstr "Nog niet."
-
-#. ripe_test.gd, loading screen, short!
-msgid "Still not."
-msgstr "Nog steeds niet."
-
-#. ripe_test.gd, loading screen, short!
-msgid "Nope."
-msgstr "Nee."
-
-#. ripe_test.gd, loading screen, short!
-msgid "NOW!"
-msgstr "NU!"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Too late."
-msgstr "Te laat."
-
-#. ripe_test.gd, loading screen, short!
-msgid "NOT YET"
-msgstr "NOG NIET"
-
-#. ripe_test.gd, loading screen, short!
-msgid "NOW"
-msgstr "NU"
-
-#. ripe_test.gd, loading screen, short!
-msgid "TOO LATE"
-msgstr "TE LAAT"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Not a mouse."
-msgstr "Geen muis."
-
-#. ripe_test.gd, loading screen, short!
-msgid "Still no mouse."
-msgstr "Nog steeds geen muis."
-
-#. ripe_test.gd, loading screen, short!
-msgid "Hm."
-msgstr "Hm."
-
-#. ripe_test.gd, loading screen, short!
-msgid "MOUSE!"
-msgstr "MUIS!"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Oh. Fruit."
-msgstr "O. Fruit."
-
-#. ripe_test.gd, loading screen, short!
-msgid "FRUIT"
-msgstr "FRUIT"
-
-#. ripe_test.gd, loading screen, short!
-msgid "MOUSE"
-msgstr "MUIS"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Are we there yet?"
-msgstr "Zijn we er al?"
-
-#. ripe_test.gd, loading screen, short!
-msgid "And now?"
-msgstr "En nu?"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Now?"
-msgstr "Nu?"
-
-#. ripe_test.gd, loading screen, short!
-msgid "We're there!"
-msgstr "We zijn er!"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Can we go home?"
-msgstr "Kunnen we naar huis?"
-
-#. ripe_test.gd, loading screen, short!
-msgid "THERE"
-msgstr "ER"
-
-#. ripe_test.gd, loading screen, short!
-msgid "HOME"
-msgstr "NAAR HUIS"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Psst."
-msgstr "Psst."
-
-#. ripe_test.gd, loading screen, short!
-msgid "Psst!"
-msgstr "Psst!"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Hey."
-msgstr "Hé."
-
-#. ripe_test.gd, loading screen, short!
-msgid "WHAT?!"
-msgstr "WAT?!"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Nothing."
-msgstr "Niks."
-
-#. ripe_test.gd, loading screen, short!
-msgid "ASLEEP"
-msgstr "SLAAPT"
-
-#. ripe_test.gd, loading screen, short!
-msgid "AWAKE"
-msgstr "WAKKER"
-
-#. ripe_test.gd, loading screen, short!
-msgid "ANNOYED"
-msgstr "BOOS"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Tomorrow."
-msgstr "Morgen."
-
-#. ripe_test.gd, loading screen, short!
-msgid "Maybe tomorrow."
-msgstr "Misschien morgen."
-
-#. ripe_test.gd, loading screen, short!
-msgid "TODAY!"
-msgstr "VANDAAG!"
-
-#. ripe_test.gd, loading screen, short!
-msgid "Dinner."
-msgstr "Avondeten."
-
-#. ripe_test.gd, loading screen, short!
-msgid "TOMORROW"
-msgstr "MORGEN"
-
-#. ripe_test.gd, loading screen, short!
-msgid "TODAY"
-msgstr "VANDAAG"
-
-#. ripe_test.gd, loading screen, short!
-msgid "DINNER"
-msgstr "AVONDETEN"
+#. loading_show.gd
+msgid "Loading"
+msgstr "Laden"
 
 #. controls.gd, list of keys
 msgid "Walk forward"

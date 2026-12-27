@@ -56,6 +56,7 @@ func _setup() -> void:
 		_tell("eye", Story.S_EYE, 3.0)
 		if int(_told.get("eye", 0)) > 0 and sneak.peeks > 1:
 			_tell("eye again", Story.S_EYE, 1.6, 2))
+	sneak.almost.connect(func() -> void: hud.hint(Story.S_ALMOST, 4.0, true))
 	sneak.hummed.connect(func(on: bool) -> void:
 		if on:
 			_tell("hum", Story.S_HUM, 5.0))
@@ -202,8 +203,11 @@ func morning() -> void:
 func _sneak_along(delta: float) -> void:
 	var at := hero.global_position
 	_little_noises(delta)
-	if played > 9.0 and not sunny:
-		_tell("tiptoe", Story.S_TIPTOE, 5.0)
+	if not hero.tiptoe and not sneak.humming:
+		if played > 9.0 or sneak.noise > 0.36:
+			_tell("tiptoe", Story.S_TIPTOE, 5.0)
+		if sneak.noise > 0.58 and played > 14.0:
+			_tell("tiptoe again", Story.S_TIPTOE, 3.0, 3)
 	if at.y < 11.4 and at.y > 9.0 and at.x < -15.0 and not sunny:
 		_tell("soft", Story.S_SOFT, 5.0)
 	if not sunny:

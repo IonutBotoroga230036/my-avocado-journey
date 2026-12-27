@@ -163,10 +163,20 @@ func _add_blocker(at: Vector3, size: Vector3) -> void:
 func _add_scenery(things: Array) -> void:
 	var made := {}  # a fence has six times the same piece
 	for t: Array in things:
+		made[[t[0], t[2]]] = null
+	var kinds := made.keys()
+	var files := kinds.map(func(k: Array) -> String: return "res://assets/props/fine/%s.vox" % k[0])
+	await VoxelGrid.load_many(files)
+	var grids := files.map(func(f: String) -> VoxelGrid: return VoxelGrid.load_vox(f))
+	var ready_ones := []
+	ready_ones.resize(kinds.size())
+	await Loading.wait_for_group(WorkerThreadPool.add_group_task(func(i: int) -> void:
+		ready_ones[i] = VoxelMesher.whole_mesh(grids[i], kinds[i][1]), kinds.size(), -1, true))
+	for i in kinds.size():
+		made[kinds[i]] = ready_ones[i]
+	await Loading.breath()
+	for t: Array in things:
 		var key := [t[0], t[2]]
-		if not made.has(key):
-			made[key] = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/fine/%s.vox" % t[0]), t[2])
-			await Loading.breath()
 		var mi := MeshInstance3D.new()
 		mi.mesh = made[key]
 		mi.material_override = VoxelBody.MATERIAL

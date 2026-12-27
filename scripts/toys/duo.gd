@@ -12,6 +12,7 @@ const WAIT := 0.45  ## seconds between letting go of something and getting the s
 
 var other: OtherHalf
 var together := true  ## off at the end of the chapter
+var busy := false  ## somebody else needs the key right now
 
 var _back := -1.0
 var _five := 0.0
@@ -28,6 +29,8 @@ func _begin() -> void:
 
 
 func swap() -> void:
+	if busy:
+		return
 	if nearest:
 		take(nearest)
 	elif inside:

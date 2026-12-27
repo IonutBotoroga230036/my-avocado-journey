@@ -98,6 +98,7 @@ var _bow: MeshInstance3D
 var _bow_held: Node3D
 var _spoon: MeshInstance3D
 var _spoon_held: Node3D
+static var _fresh := {}  ## what everybody of his kind looks like before the first bite
 var _loaded: MeshInstance3D  ## the toothpick on the string
 var _hand: BoneAttachment3D
 var _back: Node3D
@@ -138,11 +139,18 @@ func _ready() -> void:
 	for y in _full.ny + 1:
 		_weights.append(_weights_at(BODY_ORIGIN.y + y * BODY_VOXEL))
 	body = _skinned_mesh()
-	_show_body(_build_body())
+	if not _fresh.has(spooned):  # the second one of them looks the same, and so does he in the next room
+		_show_body(_build_body())
+		_fresh[spooned] = body.mesh
+	body.mesh = _fresh[spooned]
 	belly_seed = _skinned_mesh()
 	belly_seed.material_override = VoxelBody.MATERIAL
 	overhead_seed = MeshInstance3D.new()
-	_wear_seed(VoxelGrid.load_vox(SEED))
+	if not _fresh.has("seed"):
+		_wear_seed(VoxelGrid.load_vox(SEED))
+		_fresh.seed = [belly_seed.mesh, overhead_seed.mesh]
+	belly_seed.mesh = _fresh.seed[0]
+	overhead_seed.mesh = _fresh.seed[1]
 	overhead_seed.material_override = VoxelBody.MATERIAL
 	overhead_seed.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(overhead_seed)
@@ -150,7 +158,7 @@ func _ready() -> void:
 	_skeleton.add_child(pose)
 	_stick_on()
 	_bow = MeshInstance3D.new()
-	_bow.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/bow.vox"), BOW_VOXEL / UNIT)
+	_bow.mesh = VoxelMesher.model("res://assets/props/bow.vox", BOW_VOXEL / UNIT)
 	_bow.material_override = VoxelBody.MATERIAL
 	var back := BoneAttachment3D.new()
 	back.bone_name = "Spine2"
@@ -162,12 +170,12 @@ func _ready() -> void:
 	add_child(_bow_held)
 	var grid := VoxelGrid.load_vox("res://assets/props/bow.vox")
 	var held := MeshInstance3D.new()
-	held.mesh = VoxelMesher.whole_mesh(grid, BOW_VOXEL, Vector3(-grid.nx * 0.5, -grid.ny * 0.5, -BOW_GRIP) * BOW_VOXEL)
+	held.mesh = VoxelMesher.model("res://assets/props/bow.vox", BOW_VOXEL, Vector3(-grid.nx * 0.5, -grid.ny * 0.5, -BOW_GRIP) * BOW_VOXEL)
 	held.material_override = VoxelBody.MATERIAL
 	held.rotation.y = PI
 	_bow_held.add_child(held)
 	_loaded = MeshInstance3D.new()
-	_loaded.mesh = VoxelMesher.whole_mesh(VoxelGrid.load_vox("res://assets/props/arrow.vox"), 0.05)
+	_loaded.mesh = VoxelMesher.model("res://assets/props/arrow.vox", 0.05)
 	_loaded.material_override = VoxelBody.MATERIAL
 	_loaded.position = Vector3(0, 0.06, -0.02)
 	_bow_held.add_child(_loaded)
@@ -233,8 +241,9 @@ func wear(look: String) -> void:
 	_hat.visible = hat != ""
 	if hat != "":
 		_hat.position = _hat_place.origin - _hat_place.basis.y.normalized() * float(HAT_DROP.get(hat, 0.0))
-		var g := VoxelGrid.load_vox("res://assets/props/hats/%s.vox" % hat)
-		_hat.mesh = VoxelMesher.whole_mesh(g, HAT_VOXEL / UNIT, Vector3(-g.nx * 0.5, 0, -(19.5 if hat == "headband" else g.nz * 0.5)) * HAT_VOXEL / UNIT)
+		var file := "res://assets/props/hats/%s.vox" % hat
+		var g := VoxelGrid.load_vox(file)
+		_hat.mesh = VoxelMesher.model(file, HAT_VOXEL / UNIT, Vector3(-g.nx * 0.5, 0, -(19.5 if hat == "headband" else g.nz * 0.5)) * HAT_VOXEL / UNIT)
 
 
 ## Everything that would be in front of his own eyes. The shadow on the floor keeps all of it.

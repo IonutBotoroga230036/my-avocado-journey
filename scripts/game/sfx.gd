@@ -21,6 +21,7 @@ var _loops := {}
 var _near: Array[AudioStreamPlayer3D] = []
 var _flat: Array[AudioStreamPlayer] = []
 var _last := {}
+var _clock := 0.0  ## seconds, also in a test that runs faster than real time
 var _music: AudioStreamPlayer
 var _purr: AudioStreamPlayer
 var _reel: AudioStreamPlayer
@@ -62,6 +63,10 @@ func _ready() -> void:
 	Save.apply()
 
 
+func _process(delta: float) -> void:
+	_clock += delta / maxf(Engine.time_scale, 0.01)
+
+
 ## A copy that goes round and round. The original must never loop: play() uses it, and then nothing
 ## would ever stop it again.
 func _looping(n: String) -> AudioStreamWAV:
@@ -88,10 +93,9 @@ func _pick(n: String) -> AudioStream:
 		push_warning("No sound called '%s'" % n)
 		return null
 	# Ten things breaking in the same instant should not be ten times as loud.
-	var now := Time.get_ticks_msec()
-	if now - int(_last.get(n, -1000)) < 45:
+	if _clock - float(_last.get(n, -1.0)) < 0.045:
 		return null
-	_last[n] = now
+	_last[n] = _clock
 	return list.pick_random()
 
 

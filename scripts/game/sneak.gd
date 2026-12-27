@@ -6,8 +6,11 @@ extends Node
 ## `noise`. Too loud? Then one eye opens, and he had better be an ordinary avocado for a
 ## moment: no legs, no face, no moving. If he moves while it can see him, it wakes up.
 ## While the fridge hums it hears next to nothing.
+##
+## A few normal steps are fine, a few more are not. So he tiptoes, and he runs when it hums.
 
 signal woke
+signal almost  ## it would have woken up, but this once it thinks it was a dream
 signal peeked  ## an eye opened
 signal relaxed  ## and closed again, nothing but fruit
 signal hummed(on: bool)
@@ -17,10 +20,11 @@ enum State { OFF, ASLEEP, PEEKING }
 ## How much each sound bothers a sleeping cat. What is not in here it does not care about.
 const LOUD := {"glass": 0.60, "metal": 0.50, "wood": 0.34, "stone": 0.50, "paper": 0.16, "plant": 0.14, "crunch": 0.26, "squeak": 0.62, "clunk": 0.50,
 	"dash": 0.24, "jump": 0.07, "jump2": 0.07, "throw": 0.06, "seed_hit": 0.32, "slam": 1.0, "twang": 0.06, "stick": 0.07, "tink": 0.14, "climb": 0.02, "splat": 0.20, "hurt": 0.30, "crash": 1.0}
-const STEP := 0.056
+const STEP := 0.088
 const PEEK_AT := 0.72  ## one eye opens
 const PEEK_TIME := 2.7
 const CLOSE := 15.0  ## nearer than this it is restless and looks by itself now and then
+const HUM := 7.0  ## seconds
 
 var hero: Avocado
 var cat: Cat
@@ -31,9 +35,11 @@ var humming := false
 var eye_open := 0.0  ## for the picture on the screen
 var ears := 0.0
 var peeks := 0
+var mercy := 1  ## how often it goes back to sleep although it saw him
 var heard_from := Vector3.INF
 
 var _t := 0.0
+var _stood := 0.0  ## seconds he has been on the ground since the eye opened
 var _quiet := 9.0
 var _hum := 6.0
 var _restless := 8.0
@@ -56,6 +62,7 @@ func start() -> void:
 	noise = 0.0
 	_quiet = 9.0
 	_restless = 9.0
+	mercy = 1
 	_bed = kitchen.body("CatBed")
 	if _motor == null:
 		_motor = Sfx.ambience("fridge_hum", kitchen, Kitchen.DOORSTEP + Vector3(0, -9, 0), 0.02, 26.0)
@@ -94,7 +101,7 @@ func _on_heard(what: String, at: Vector3, volume: float) -> void:
 
 func disturb(much: float, at: Vector3) -> void:
 	var gap := at.distance_to(cat.rig.head.global_position)
-	much *= clampf(1.5 - gap / 45.0, 0.35, 1.5)
+	much *= clampf(1.5 - gap / 62.0, 0.62, 1.5)
 	if humming:
 		much *= 0.12
 	noise = minf(noise + much, 1.0 if state == State.PEEKING and _t > 0.5 else 0.97)
@@ -118,12 +125,20 @@ func _physics_process(delta: float) -> void:
 			if noise > PEEK_AT or _restless < 0.0:
 				_peek()
 		State.PEEKING:
+			_stood += delta if hero.is_on_floor() else 0.0
 			if _t > 0.6 and _is_moving() and can_see():
 				noise = minf(noise + delta * 0.8, 1.0)
 				_quiet = 0.0
 			elif _quiet > 0.3:
 				noise = maxf(noise - delta * 0.10, 0.0)
-			if noise >= 1.0:
+			if noise >= 1.0 and mercy > 0:
+				mercy -= 1
+				noise = 0.45
+				_t = -1.2  # it has a good long look
+				_stood = 0.0
+				Sfx.play_at("yawn", cat.global_position + Vector3.UP * 2.0, 0.5, 1.1)
+				almost.emit()
+			elif noise >= 1.0:
 				var where := heard_from
 				stop()
 				heard_from = where
@@ -141,6 +156,7 @@ func _physics_process(delta: float) -> void:
 func _peek() -> void:
 	state = State.PEEKING
 	_t = 0.0
+	_stood = 0.0
 	_restless = 99.0
 	noise = minf(noise, 0.8)
 	peeks += 1
@@ -149,8 +165,16 @@ func _peek() -> void:
 	peeked.emit()
 
 
+## Nobody can stop in the middle of a jump, so the one he was in does not count.
 func _is_moving() -> bool:
-	return Vector2(hero.velocity.x, hero.velocity.z).length() > 0.8 or not hero.is_on_floor()
+	if not hero.is_on_floor():
+		return _stood > 0.0
+	return _stood > 0.22 and Vector2(hero.velocity.x, hero.velocity.z).length() > 0.8
+
+
+## How much of the humming is left, 1..0.
+func hum_left() -> float:
+	return clampf(_hum / HUM, 0.0, 1.0) if humming else 0.0
 
 
 ## A straight line from its eye to him, with nothing in between.
@@ -168,8 +192,10 @@ func _keep_humming(delta: float) -> void:
 	_hum -= delta
 	if _hum <= 0.0:
 		humming = not humming
-		_hum = 9.0 if humming else randf_range(10.0, 14.0)
+		_hum = HUM if humming else randf_range(11.0, 14.0)
+		var before := noise
 		Sfx.play_at("clunk", Kitchen.DOORSTEP + Vector3(0, -9, 0), 0.25, 1.4)
+		noise = before  # that was not him
 		hummed.emit(humming)
 	_motor.volume_db = lerpf(_motor.volume_db, linear_to_db(1.1 if humming else 0.02), 1.0 - exp(-3.0 * delta))
 

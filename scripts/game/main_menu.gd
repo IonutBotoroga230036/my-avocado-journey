@@ -6,8 +6,7 @@ extends Node3D
 var _menu: MenuUi
 var _hud: Hud
 var _time := 0.0
-var _title: Array[String] = [Story.TITLE, "", ""]
-var _no_title: Array[String] = []
+var _title: GameTitle
 const SPOT := Vector3(19.2, 9.02, 3.5)
 
 var _cat: CatRig
@@ -48,7 +47,9 @@ func _ready() -> void:
 		eye.attributes = _blur
 	_hud = Hud.new()
 	add_child(_hud)
-	_hud.title(_title)
+	_title = GameTitle.new()
+	add_child(_title)
+	_title.landed.connect(func() -> void: _hero.squash(-0.22))
 	_menu = MenuUi.new()
 	add_child(_menu)
 	_menu.open("main")
@@ -56,7 +57,7 @@ func _ready() -> void:
 	_menu.dressed.connect(func(look: String) -> void:
 		_hero.wear(look)
 		_hero.squash(-0.25))
-	_menu.turned.connect(func(page: String) -> void: _hud.title(_no_title if page in ["settings", "stickers", "keys", "rooms"] else _title))
+	_menu.turned.connect(func(page: String) -> void: _title.show_title(page not in ["settings", "stickers", "keys", "rooms"]))
 	await Loading.over()
 	_hud.fade(false, 1.0)
 	Sfx.tune("music_home")
@@ -87,7 +88,7 @@ func _pick(what: String) -> void:
 	elif what.begins_with("chapter:"):
 		number = int(what.trim_prefix("chapter:"))
 	_menu.close()
-	_hud.title(_no_title)
+	_title.show_title(false)
 	VoxelBody.forget_everything()
 	Debris.clear()
 	if what.begins_with("room:"):

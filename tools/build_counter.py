@@ -110,6 +110,45 @@ def drain():
     return m
 
 
+# ------------------------------------------------------------------ 2b. what stands on the far side of the sink to dry
+def drying(color, dark, light, icon):
+    """A plastic cutting board on its edge. The front looks at the sink."""
+    m = Model(33, 44, 3); r = 5
+    corner = (np.clip(np.abs(m.X - 16.5) - (16.5 - r), 0, None) ** 2 + np.clip(np.abs(m.Y - 22) - (22 - r), 0, None) ** 2) <= r * r
+    m.where(corner, color); m.where((np.abs(m.X - 16.5) < 6.4) & (np.abs(m.Y - 38) < 1.9), None)
+    rim = (np.abs(m.X - 16.5) > 13.6) | (np.abs(m.Y - 22) > 19.2); m.paint(rim & (m.Z > 2), dark)
+    for _ in range(26):  # what is left of many dinners
+        x, y = K.rng.integers(4, 28), K.rng.integers(4, 30); n = K.rng.integers(3, 9); m.paint((np.abs(m.X - x - .5) < .6) & (m.Y > y) & (m.Y < y + n) & (m.Z > 2) & ~rim, light)
+    for y, row in enumerate(icon.split("/")):
+        for x, c in enumerate(row):
+            if c == "#": m.paint((np.abs(m.X - (16.5 - len(row) * .75 + x * 1.5 + .75)) < .8) & (np.abs(m.Y - (24.5 - y * 1.5)) < .8) & (m.Z > 2), (250, 246, 236))
+    return m
+@part
+def dry_red(): return drying((206, 74, 66), (168, 54, 52), (224, 112, 98), "..####.../.######../###..###./##....###/###..####/.#######./..#####.")  # meat
+@part
+def dry_green(): return drying((96, 170, 96), (70, 136, 74), (134, 198, 124), "......##/...#####/..######/.###.###/.##.###./.#.####./#..##.../#.......")  # a leaf
+@part
+def dry_blue(): return drying((74, 132, 196), (52, 104, 164), (116, 166, 218), ".........../..#####...#/.#######.##/##.########/###########/.#######.##/..#####...#")  # fish
+@part
+def dish_rack():
+    """Wires, and loops between the boards. Low enough to hop over."""
+    m = Model(100, 13, 12)
+    for z in (1, 10): m.line((1, 1.4, z), (99, 1.4, z), 1.0, CHROME)
+    for x in range(1, 100, 7): m.line((x, .8, 1), (x, .8, 10), .8, CHROME2)
+    for x in (1, 34, 66, 98):
+        for z in (3.6, 8.4): m.line((x, 1, z), (x, 11, z), .9, CHROME); m.ball(x, 11.4, z, 1.4, 1.4, 1.4, (60, 62, 70))
+        m.line((x, 9, 3.6), (x, 9, 8.4), .8, CHROME)
+    return m
+@part
+def coffee_tin():
+    """High enough that nobody gets up there without a chili."""
+    m = Model(32, 38, 32); d = np.hypot(m.X - 16, m.Z - 16); teal, teal2, cream = (46, 104, 104), (34, 82, 86), (244, 232, 204)
+    m.where((d < 15.6) & (m.Y < 35), teal); m.paint((d > 14.2) & ((m.Y < 2) | ((m.Y > 32) & (m.Y < 34))), BRASS); m.where((d < 15.9) & (m.Y > 34), BRASS); m.paint((d < 12.6) & (m.Y > 37), BRASS2)
+    a = np.arctan2(m.X - 16, m.Z - 16); label = (np.abs(((a + np.pi / 4) % (np.pi / 2)) - np.pi / 4) < .5) & (m.Y > 8) & (m.Y < 28) & (d > 14); m.paint(label, cream)
+    u = (((a + np.pi / 4) % (np.pi / 2)) - np.pi / 4) * 15.6; bean = label & ((u / 4.4) ** 2 + ((m.Y - 18) / 6.4) ** 2 < 1); m.paint(bean, WALNUT); m.paint(bean & (np.abs(u - 1.1 * np.sin((m.Y - 18) * .5)) < .8), WALNUT2)
+    m.speckle(teal, teal2, .08); return m
+
+
 # ------------------------------------------------------------------ 3. the stove
 @part
 def burner():

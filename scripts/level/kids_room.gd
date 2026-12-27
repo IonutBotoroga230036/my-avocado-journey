@@ -67,6 +67,7 @@ var _lens: MeshInstance3D
 var _time := 0.0
 var _upstairs := []  ## parts of the landing that are not in the scene yet
 var _upstairs_task := -1
+var _dressed := 0  ## how many things in there are in their place
 
 
 func _build() -> void:
@@ -117,7 +118,7 @@ func _build() -> void:
 func _process(delta: float) -> void:
 	if beam == null:
 		return
-	if not _upstairs.is_empty():
+	if landing and _dressed < HALLWAY.size():
 		_finish_landing()
 	_time += delta
 	beam.scale = Vector3.ONE * (1.0 + 0.03 * sin(_time * 7.0))
@@ -395,27 +396,35 @@ func _finish_landing() -> void:
 		WorkerThreadPool.wait_for_group_task_completion(_upstairs_task)
 		_upstairs_task = -1
 	if _upstairs.is_empty():
+		_dress_landing(HALLWAY[_dressed])
+		_dressed += 1
+		if _dressed == HALLWAY.size():
+			_light_landing()
 		return
 	var made: Array = _upstairs.pop_back()
 	var is_floor: bool = made[2] == 2
 	var b := _add_room_part(made, made[3], made[2], {"rough": 0.36, "shine": 0.4} if is_floor and made[0].nz > 100 else {}, 0.15, landing)
 	if not is_floor:
 		b.collision_layer = 0  # pieces of the door fly through here
-	if _upstairs.is_empty():
-		_dress_landing()
 
 
-func _dress_landing() -> void:
-	for thing: Array in [["room/door_frame", 0.15, Vector3(HouseWalls.EAST - 0.55, 0, HouseWalls.MIDDLE), -PI * 0.5], ["house/gate", 0.118, Vector3(HouseWalls.WELL, 0, -25.5), PI * 0.5], ["house/banister", 0.12, Vector3(HouseWalls.WELL, 0, -12.9), PI * 0.5],
-		["house/console", 0.12, Vector3(-69.0, 0, -8.3), PI], ["house/vase_a", 0.09, Vector3(-72.0, 9.36, -8.4), 0.0], ["house/vase_d", 0.09, Vector3(-68.6, 9.36, -8.2), 0.6], ["house/vase_c", 0.09, Vector3(-66.0, 9.36, -8.6), PI],
-		["house/vase_b", 0.09, Vector3(-91.6, 0, -9.2), 0.0], ["fine/photo_sea", 0.13, Vector3(-58.0, 12.4, -31.3), 0.0], ["fine/photo_cat", 0.13, Vector3(-71.0, 13.0, -31.3), 0.0], ["fine/photo_family", 0.13, Vector3(-84.0, 12.6, -31.3), 0.0]]:
-		var g := VoxelGrid.load_vox("res://assets/props/%s.vox" % thing[0])
-		var mi := MeshInstance3D.new()
-		mi.mesh = VoxelMesher.whole_mesh(g, thing[1], Vector3(-g.nx * 0.5, 0, 0.0 if String(thing[0]).contains("photo") else -g.nz * 0.5) * float(thing[1]))
-		mi.material_override = VoxelBody.MATERIAL
-		mi.position = thing[2]
-		mi.rotation.y = thing[3]
-		landing.add_child(mi)
+## Everything that stands and hangs there: model, size, place, turned by.
+const HALLWAY := [["room/door_frame", 0.15, Vector3(HouseWalls.EAST - 0.55, 0, HouseWalls.MIDDLE), -PI * 0.5], ["house/gate", 0.118, Vector3(HouseWalls.WELL, 0, -25.5), PI * 0.5], ["house/banister", 0.12, Vector3(HouseWalls.WELL, 0, -12.9), PI * 0.5],
+	["house/console", 0.12, Vector3(-69.0, 0, -8.3), PI], ["house/vase_a", 0.09, Vector3(-72.0, 9.36, -8.4), 0.0], ["house/vase_d", 0.09, Vector3(-68.6, 9.36, -8.2), 0.6], ["house/vase_c", 0.09, Vector3(-66.0, 9.36, -8.6), PI],
+	["house/vase_b", 0.09, Vector3(-91.6, 0, -9.2), 0.0], ["fine/photo_sea", 0.13, Vector3(-58.0, 12.4, -31.3), 0.0], ["fine/photo_cat", 0.13, Vector3(-71.0, 13.0, -31.3), 0.0], ["fine/photo_family", 0.13, Vector3(-84.0, 12.6, -31.3), 0.0]]
+
+
+func _dress_landing(thing: Array) -> void:
+	var g := VoxelGrid.load_vox("res://assets/props/%s.vox" % thing[0])
+	var mi := MeshInstance3D.new()
+	mi.mesh = VoxelMesher.whole_mesh(g, thing[1], Vector3(-g.nx * 0.5, 0, 0.0 if String(thing[0]).contains("photo") else -g.nz * 0.5) * float(thing[1]))
+	mi.material_override = VoxelBody.MATERIAL
+	mi.position = thing[2]
+	mi.rotation.y = thing[3]
+	landing.add_child(mi)
+
+
+func _light_landing() -> void:
 	const FAR := HouseWalls.WEST
 	var mid := (HouseWalls.EAST + FAR) * 0.5
 	var wide := HouseWalls.EAST - FAR

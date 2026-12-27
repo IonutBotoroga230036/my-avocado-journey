@@ -34,7 +34,7 @@ var thief: Node3D  ## who has his seed, when it is not the cat, and what it says
 var thief_label := ""
 var pocket: Pocket  ## what is in his belly is shown next to the seed
 var hugs := false  ## there is somebody to hug
-var slots_aside := false  ## the row of things is a shopping list: small, in the corner, and with ticks
+var slots_aside := false  ## the row of things is a shopping list: small, in the corner, and only there when something happens to it
 var warm := -1.0  ## 0..1 around the crosshair: something in his belly is getting warm...
 var fuse := -1.0  ## ...or it is hot, and this is how many seconds are left
 var tags := []  ## words that hang in the air: [place, text, bright]
@@ -44,7 +44,6 @@ var task := ""  ## what he is trying to do right now
 var _paper: Control
 var _bold: Font
 var _icon: ImageTexture
-var _half: ImageTexture  ## the same one without a face, for the title
 var _energy := 1.0
 var _energy_ghost := 1.0
 var _fresh_ghost := 1.0
@@ -70,7 +69,6 @@ var _want_bars := 0.0
 var _boss_in := 0.0
 var _card: Array[String] = []
 var _card_light := false  ## dark letters on a bright background
-var _title: Array[String] = []
 var _card_in := 0.0
 var _card_dark := 0.0
 var _name_card := 0.0
@@ -86,6 +84,13 @@ var _skip_show := 0.0
 var _note_time := 0.0
 var _slots := {}
 var _slot_icons := {}
+var _slot_words := {}  ## "1/2" on one of them
+var _slot_pop := {}  ## something has just happened to it, 1..0
+var _slots_for := 0.0  ## seconds the shopping list stays
+var _slots_in := 0.0
+var _steps := []  ## what to do about somebody, in pictures, see show_steps()
+var _step_now := -1
+var _step_pop := 0.0
 var _tool_size := [96.0, 66.0]
 var _bow_icon: ImageTexture
 var _faces := {}  ## the cat on the noise meter: asleep, peeking, awake
@@ -347,6 +352,54 @@ func set_slots(list: Dictionary) -> void:
 			_slot_icons[model] = _icon_of("res://assets/props/%s.vox" % model)
 
 
+## The shopping list comes in from above and goes away again.
+func show_slots(seconds: float) -> void:
+	_slots_for = maxf(_slots_for, seconds)
+
+
+func tick_slot(model: String, quietly := false) -> void:
+	_slots[model] = true
+	_slot_words.erase(model)
+	if not quietly:
+		_slot_pop[model] = 1.0
+		show_slots(4.5)
+
+
+## So many of them, and so many there should be.
+func count_slot(model: String, many: int, of: int) -> void:
+	_slot_words[model] = "%d/%d" % [many, of]
+	_slot_pop[model] = 1.0
+	show_slots(4.0)
+
+
+## What to do about her, in three pictures, and which one of them it is right now. [] and it is gone.
+## A picture is the name of a model, and what goes on there: ">" in it goes, "v" from above.
+func show_steps(list: Array, now: int) -> void:
+	if list != _steps:
+		_steps = list
+		_step_now = -1
+		for one: String in list:
+			var model := one.get_slice(" ", 0)
+			if not _slot_icons.has(model):
+				_slot_icons[model] = _blender_icon() if model == "blender" else _icon_of("res://assets/props/%s.vox" % model)
+	if now != _step_now:
+		_step_now = now
+		_step_pop = 1.0
+
+
+## From the front she is mostly glass, and nobody would see that.
+func _blender_icon() -> ImageTexture:
+	const ROWS := ["................", "..ggggggggggg...", "..gwwwwwwwwwghh.", "..gw.......wg.h.", "..gw.......wg.h.", "...gw.....wg..h.", "...gw.....wg.hh.", "...gwooooowghh..", "...gwooooowg....", "....gooooog.....", "....kkkkkkk.....", "...rrrrrrrrr....", "...rryrrryrr....", "..rrrrrrrrrrr...", "..rrryyyyyrrr...", "..kkkkkkkkkkk..."]
+	const INKS := {"g": Color("5b7f92"), "w": Color("cfe6ef"), "h": Color("33333b"), "o": Color("e2814f"), "k": Color("33333b"), "r": Color("c62c2e"), "y": Color("ffe27a")}
+	var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	for y in 16:
+		for x in 16:
+			var c: String = ROWS[y][x]
+			if INKS.has(c):
+				img.set_pixel(x, y, INKS[c])
+	return ImageTexture.create_from_image(img)
+
+
 ## The front of a voxel model as a small picture.
 func _icon_of(path: String) -> ImageTexture:
 	var g := VoxelGrid.load_vox(path)
@@ -366,11 +419,6 @@ func _icon_of(path: String) -> ImageTexture:
 					img.set_pixel(x, y if from_top else tall - 1 - y, c)
 					break
 	return ImageTexture.create_from_image(img)
-
-
-## Title at the top, last line at the bottom, room for a face in between.
-func title(lines: Array[String]) -> void:
-	_title = lines
 
 
 func card(lines: Array[String], dark := 0.55, on_light := false) -> void:
@@ -447,6 +495,11 @@ func _process(delta: float) -> void:
 		_mumble = randf_range(0.10, 0.16)
 		Sfx.play("mumble", 0.6, randf_range(1.05, 1.45))
 	_bars = lerpf(_bars, _want_bars, 1.0 - exp(-7.0 * delta))
+	_slots_for -= delta
+	_slots_in = lerpf(_slots_in, 1.0 if _slots_for > 0.0 and fighting else 0.0, 1.0 - exp(-7.0 * delta))
+	for model: String in _slot_pop:
+		_slot_pop[model] = maxf(float(_slot_pop[model]) - delta * 1.4, 0.0)
+	_step_pop = maxf(_step_pop - delta * 2.5, 0.0)
 	_boss_in = lerpf(_boss_in, 1.0 if fighting and boss_awake and _boss_energy() > 0.0 else 0.0, 1.0 - exp(-6.0 * delta))
 	_sneak_in = lerpf(_sneak_in, 1.0 if fighting and sneak and sneak.state != Sneak.State.OFF else 0.0, 1.0 - exp(-7.0 * delta))
 	if task != _task_was:
@@ -502,6 +555,8 @@ func _draw_all() -> void:
 		_marker(s, exit_point, Color(1.0, 0.92, 0.55), exit_label)
 	if _boss_in > 0.02:
 		_draw_boss(s)
+		if not _steps.is_empty():
+			_draw_steps(s)
 	if _sneak_in > 0.02:
 		_draw_sneak(s)
 	if fighting and task != "":
@@ -530,58 +585,8 @@ func _draw_all() -> void:
 		_centered(FONT, s.y * _name_y + 52, _name_line, 34, Color(SEED_COLOR, a))
 	if _help:
 		_draw_help(s)
-	if not _title.is_empty():
-		_draw_title(s.y * 0.19)
-		_centered(FONT, s.y * 0.19 + 56, _title[1], 36, PAPER)
-		_centered(FONT, s.y * 0.92, _title[2], 34, Color(SEED_COLOR, 0.65 + 0.35 * sin(_time * 3.5)))
 	if not _card.is_empty():
 		_draw_card(s)
-
-
-## The name of the game. Both O's in AVOCADO are avocados: one with a seed, one without.
-func _draw_title(y: float) -> void:
-	const SIZE := 118
-	const TALL := 116.0
-	if _half == null:
-		_half = portrait(false)
-	var wide := TALL * _half.get_width() / _half.get_height()
-	var text := _title[0]
-	var word := text.find("AVOCADO")
-	var pieces := []  # words, and halves in between
-	var run := ""
-	for i in text.length():
-		if text[i] == "O" and word >= 0 and i > word and i < word + 7:
-			pieces.append_array([run, i < word + 6])
-			run = ""
-		else:
-			run += text[i]
-	pieces.append(run)
-	var total := 0.0
-	for p: Variant in pieces:
-		total += wide + 10.0 if p is bool else _bold.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE).x
-	var x := (_paper.size.x - total) * 0.5
-	for p: Variant in pieces:
-		if p is bool:
-			var turn := sin(_time * 1.7 + (0.0 if p else 1.9)) * 0.07
-			var middle := Vector2(x + wide * 0.5 + 5.0, y - 42.0)
-			var size := Vector2(wide, TALL)
-			_paper.draw_set_transform(middle, turn, Vector2.ONE)
-			for d: Vector2 in [Vector2(9, 0), Vector2(-9, 0), Vector2(0, 9), Vector2(0, -9), Vector2(6, 6), Vector2(-6, 6), Vector2(6, -6), Vector2(-6, -6)]:
-				_paper.draw_texture_rect(_half, Rect2(d - size * 0.5, size), false, Color(INK, 1.0).darkened(1.0))
-			_paper.draw_texture_rect(_half, Rect2(-size * 0.5, size), false)
-			var pit := Vector2(0, TALL * 0.13)
-			if p:
-				_paper.draw_circle(pit, 18.5, Color(0.42, 0.18, 0.05))
-				_paper.draw_circle(pit, 15.0, Color(0.72, 0.33, 0.10))
-				_paper.draw_rect(Rect2(pit + Vector2(-9, -10), Vector2(8, 5)), Color(0.92, 0.55, 0.28))
-			else:
-				_paper.draw_circle(pit, 17.0, Color(0.62, 0.66, 0.28))
-				_paper.draw_circle(pit + Vector2(1.5, 2.0), 14.0, Color(0.76, 0.78, 0.42))
-			_paper.draw_set_transform(Vector2.ZERO)
-			x += wide + 10.0
-		else:
-			_text(_bold, Vector2(x, y), p, SIZE, PAPER, HORIZONTAL_ALIGNMENT_LEFT, -1, 26)
-			x += _bold.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE).x
 
 
 func _draw_skip(s: Vector2) -> void:
@@ -618,14 +623,50 @@ func _draw_limes() -> void:
 			_text(_bold, cam.unproject_position(at) - Vector2(100, 4), tr(Story.LIME), 24, Color(0.80, 0.98, 0.42, clampf((15.0 - gap) * 0.4, 0.0, 1.0)), HORIZONTAL_ALIGNMENT_CENTER, 200)
 
 
+## Three pictures below her name. One of them is big and bright: that is what to do now.
+func _draw_steps(s: Vector2) -> void:
+	const SIZE := 58.0
+	const APART := 46.0
+	var y := lerpf(-90.0, 96.0, _boss_in)
+	var x := s.x * 0.5 - (_steps.size() * SIZE + (_steps.size() - 1) * APART) * 0.5
+	for i in _steps.size():
+		var one: String = _steps[i]
+		var now := i == _step_now
+		var c := Vector2(x + SIZE * 0.5, y + SIZE * 0.5)
+		var half := SIZE * 0.5 * ((1.16 + 0.30 * _step_pop + 0.03 * sin(_time * 5.0)) if now else 0.86)
+		var r := Rect2(c - Vector2.ONE * half, Vector2.ONE * half * 2.0)
+		_paper.draw_rect(r.grow(5.0 if now else 3.0), SEED_COLOR if now else INK)
+		_paper.draw_rect(r, PAPER if now else Color(0.36, 0.34, 0.32))
+		var icon: ImageTexture = _slot_icons[one.get_slice(" ", 0)]
+		var fit := minf((half * 2.0 - 12.0) / icon.get_width(), (half * 2.0 - 12.0) / icon.get_height())
+		var dims := icon.get_size() * fit
+		var way := one.get_slice(" ", 1) if one.contains(" ") else ""
+		var aside := Vector2(5, 0) if way == ">" else (Vector2(0, 6) if way == "v" else Vector2.ZERO)
+		_paper.draw_texture_rect(icon, Rect2(c + aside - dims * 0.5, dims), false, Color.WHITE if now else Color(0.62, 0.60, 0.58))
+		if way != "":
+			var tip := c + (Vector2(-half * 0.30, -half * 0.42) if way == ">" else Vector2(0, -half * 0.40)) + (Vector2(3.0 * sin(_time * 7.0), 0) if way == ">" else Vector2(0, 3.0 * sin(_time * 7.0))) * float(now)
+			var d := Vector2.RIGHT if way == ">" else Vector2.DOWN
+			for pen: Array in [[4.0, INK], [0.0, SEED_COLOR if now else Color(0.6, 0.5, 0.4)]]:
+				var side := d.orthogonal() * (7.0 + float(pen[0]))
+				_paper.draw_line(tip - d * (17.0 + float(pen[0])), tip - d * 6.0, pen[1], 5.0 + float(pen[0]) * 1.6)
+				_paper.draw_colored_polygon([tip + d * (2.0 + float(pen[0]) * 1.3), tip - d * (8.0 + float(pen[0]) * 0.6) + side, tip - d * (8.0 + float(pen[0]) * 0.6) - side], pen[1])
+		x += SIZE + APART
+		if i < _steps.size() - 1:
+			var m := Vector2(x - APART * 0.5, c.y)
+			for pen: Array in [[3.0, INK], [0.0, PAPER]]:
+				_paper.draw_colored_polygon([m + Vector2(7.0 + float(pen[0]), 0), m + Vector2(-6.0 - float(pen[0]) * 0.7, -8.0 - float(pen[0])), m + Vector2(-6.0 - float(pen[0]) * 0.7, 8.0 + float(pen[0]))], pen[1])
+
+
 func _draw_slots(s: Vector2) -> void:
-	if slots_aside and not fighting:
+	if slots_aside and _slots_in < 0.01:
 		return
 	var size := 56.0 if slots_aside else 84.0
+	var top := lerpf(-90.0, 34.0, _slots_in) if slots_aside else 28.0
 	var x := s.x - 34.0 - _slots.size() * (size + 14.0) + 14.0 if slots_aside else s.x * 0.5 - _slots.size() * (size + 14.0) * 0.5
 	for model: String in _slots:
 		var found: bool = _slots[model]
-		var r := Rect2(x, 34 if slots_aside else 28, size, size)
+		var pop: float = _slot_pop.get(model, 0.0)
+		var r := Rect2(x, top, size, size).grow(10.0 * pop * absf(sin(pop * 9.0)))
 		_paper.draw_rect(r.grow(4), INK)
 		_paper.draw_rect(r, PAPER if found else Color(0.30, 0.28, 0.27))
 		var icon: ImageTexture = _slot_icons[model]
@@ -636,6 +677,8 @@ func _draw_slots(s: Vector2) -> void:
 			var c := r.position + Vector2(size * 0.62, size * 0.72)
 			for pen: Array in [[INK, 11.0], [Color(0.36, 0.74, 0.28), 6.0]]:
 				_paper.draw_polyline([c + Vector2(-10, -2), c + Vector2(-1, 8), c + Vector2(17, -17)], pen[0], pen[1])
+		elif _slot_words.has(model):
+			_text(_bold, Vector2(r.position.x, r.end.y - 4.0), _slot_words[model], 28, SEED_COLOR, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 		x += size + 14.0
 
 
@@ -757,6 +800,8 @@ func _draw_sneak(s: Vector2) -> void:
 	_paper.draw_rect(Rect2(r.position.x + r.size.x * Sneak.PEEK_AT - 1.5, r.position.y, 3, r.size.y), INK)
 	if sneak.humming:
 		_text(_bold, Vector2(r.end.x + 20.0 + sin(_time * 40.0) * 1.2, r.end.y + 2.0), tr(Story.HUM), 24, Color(0.62, 0.86, 1.0), HORIZONTAL_ALIGNMENT_LEFT)
+		_paper.draw_rect(Rect2(r.end.x + 17.0, r.end.y + 9.0, 74.0, 10.0), INK)
+		_paper.draw_rect(Rect2(r.end.x + 20.0, r.end.y + 12.0, 68.0 * sneak.hum_left(), 4.0), Color(0.62, 0.86, 1.0))
 	elif not peeking and loud < 0.3:
 		var z := fposmod(_time * 0.6, 1.0)
 		_text(_bold, at + Vector2(82.0 + z * 14.0, 10.0 - z * 26.0), "z", 24, Color(PAPER, sin(z * PI)), HORIZONTAL_ALIGNMENT_LEFT, -1, 6)

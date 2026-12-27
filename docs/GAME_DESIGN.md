@@ -114,7 +114,7 @@ At four o'clock the kid comes home. He finds both of them, puts them together, a
 
 ### 5. Guacamole: he is an ingredient
 
-Six in the evening. They lie on a plate, on the kitchen counter, and Mom reads the recipe out loud: one onion, two tomatoes, a chili, a lime, salt, and **one avocado**. "One avocado. That's us. You and me. One." On the other side of the counter the window is open: garden, moon, soil. "All we have to do is get past dinner." Every line that Mom ticks off is one part of the way.
+Six in the evening. They lie on a plate, on the kitchen counter, and Mom reads the recipe out loud: one onion, two tomatoes, a chili, a lime, salt, and **one avocado**. "One avocado. That's us. You and me. One." On the other side of the counter there is a window, and the small part at the top is open: garden, moon, soil. "All we have to do is get past dinner." Every line that Mom ticks off is one part of the way.
 
 The pocket is back, and this time nobody has to leave the seed behind: whatever goes into his belly, **the other half holds the seed** and gives it back when there is room for it. When there is nothing to put in, the same key is a high five. It costs nothing and it does nothing. That is the whole trick of this chapter: for a quarter of an hour the player learns that there is always somebody at the end of that key.
 
@@ -125,15 +125,15 @@ The pocket is back, and this time nobody has to leave the seed behind: whatever 
 | **Salt**, as big as a rock | So heavy that no wind can pull him away | "Never put anything hard into it" |
 
 - **The knife.** It only looks where it is going, so one walks behind it. The onion makes everybody cry, on this counter too: the picture gets blurred, and tears fly. When Mom wipes her eyes, that is the moment. Then the knife pushes the whole board empty, and they run. "I'm not crying. It's the onion."
-- **The sink.** Ice, tomatoes, and somebody pulls the plug. The other half can't swim, but he can sail: half an egg shell, and his spoon is the paddle.
-- **The stove.** Up the flames, from burner to burner, on top of the bread bin.
+- **The sink.** First it is only fun: he skates, nothing melts, and he bumps tomatoes into Mom's hand, like air hockey. She wants two. Then she takes a clean board from the rack, which was the only thing in the way, and pulls the plug, and now the ice does melt. The other half can't swim, but he can sail: half an egg shell, and his spoon is the paddle.
+- **The stove.** One thing after the other: a rocket up onto the coffee tin, just to see how that feels. Then a wall of fire that never takes a break, and he walks through it. Then up, on top of the bread bin.
 - **Old Lemon.** Mom took him out this morning. The very top shelf, the one thing he has been waiting for all his life, and he had his eyes closed. Now she looks for limes. She bought six, and the player knows where they went. "Oh well. A lemon will do." Ninety-seven days, and nobody has ever needed him. He gives the two of them everything he has left, and then a hand takes him up, higher and higher. "Kid! KID! I can see the TOP!" It is the last freshness there is in this game.
 
 **BLENDA** was a wedding present. Eleven years in a box, next to the fondue set, and tonight is her night. She is not evil, she has never been so happy. Mom stands next to her and reads the manual out loud, and whoever listens knows everything:
 
 1. **Speed one.** She sucks. Salt in his belly makes him heavy enough to walk into the wind, and right in front of her he lets it go. She chokes, her button comes out, and the seed hits it. Three times, then the lid flies off.
 2. **Speed two.** Without a lid everybody gets some. A chili takes him up over her, and he drops it in. Three times, then the glass cracks.
-3. **Speed three.** The page is missing. A storm, everything flies, the two of them run. Then the other half slips. He hangs on her rim by his spoon, "I'm fine! It's FINE!", and there is nothing left that is hard enough. Except for one thing. Nobody tells the player to throw it, at least not for the first five seconds.
+3. **Speed three.** The page is missing. The wind comes in gusts, and the other half weighs next to nothing. Three times the player has to run to him and **hold on to him**, with the key that was a high five all evening, while he flies from his hand like a kite. The third time two arms are not enough. He hangs on her rim by his spoon, "I'm fine! It's FINE!", and there is nothing left that is hard enough. Except for one thing. It can't be thrown by accident: the longer the key is held, the slower the world gets, and only then he lets go.
 
 "Oh. That was a stone. It was the best evening of my life." The fuse blows, and it is dark. The seed rolls all the way back to him. "He had kept it through a fridge, a cat, a hamster and a robot. Now it had a crack from top to bottom. It still weighed the same." Deep inside the crack there is a bit of green. Nobody says so. In the last scene the sprout comes out of exactly that crack.
 
@@ -141,7 +141,7 @@ The pocket is back, and this time nobody has to leave the seed behind: whatever 
 
 After that the player is free to go, or to stay. Whoever stays hears a little more, and gets half a sticker. **The key still works:** he holds out his hand, and nobody takes it.
 
-**The toaster** stands on the window sill. This time nobody aims for him. While he flies, Mom comes back with a candle, finds an avocado in the bowl ("Funny. I could have sworn there were two") and ticks off the last line.
+**The toaster** stands in the light of the moon, and it is the only way up to the small window. This time nobody aims for him. While he flies, Mom comes back with a candle, finds an avocado in the bowl ("Funny. I could have sworn there were two") and ticks off the last line.
 
 Outside smells of soil, for a lot longer than two seconds. He flies past a very big moon. Then somebody switches it off.
 
@@ -201,7 +201,7 @@ Black. A fridge hums. Two pairs of eyes open.
 - **Overripe mode.** One life, no lime, and a clock. For now it ends at the cat flap.
 - **Hidden stickers with hats.** A few more in every chapter.
 
-Parked for now: viewers in the chat vote what the cat pushes off the counter next. The joke everybody knows (not yet, not yet, NOW, too late) has moved into the loading screen.
+Parked for now: viewers in the chat vote what the cat pushes off the counter next. And the joke everybody knows: not yet, not yet, NOW, too late. It was in the loading screen for a day.
 
 ## Also out there
 
@@ -232,4 +232,5 @@ Ionuț's ideas from 23 December, and what this game already does for them.
 - 24 December: chapter 4 is built around one sentence, "he follows dirt". The other half does not carry a toy yet, and the living room stays shut. The robot vacuum has a name, because the kid gives one to everything.
 - 26 December: Ionuț played chapter 4 in 15 to 20 minutes. Too much text at once, so tips are small and in the corner now, H switches them off, and nobody talks while somebody else is talking. The hug looked like a kiss: now it is a hug with a clap on the back, and "This stays between us." The loading screen plays the joke about the avocado that is never ripe at the right time. That is one of the two things that were parked before.
 - 27 December: chapter 5 has salt as a third thing for the pocket, because the first version of BLENDA needed something hard, and it had to be something that a kitchen has. The race against the recipe is gone: the recipe is a list of what they have survived. The freshness of Old Lemon replaces the limes the player has eaten since chapter 1.
+- 27 December, afternoon: Ionuț played chapter 5. The evening at the window is what he likes most. Too fast, too many things at once, and the toaster was easy to miss, so every toy now has a moment without danger first, then a job, and only then a hurry. The window at the bottom is shut. Speed three is no longer something that just happens. The loading screen is only a loading screen: nothing to press, nothing to understand. Tiptoeing matters now. The seed in the title can be pulled out, that was his idea.
 - Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin. The toys are in `scripts/toys`, and the verdicts go into the sheet "Toys" in `roadmap.xlsx`.

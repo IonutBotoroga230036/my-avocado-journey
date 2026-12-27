@@ -15,22 +15,25 @@ const OPEN_IN := 0.62
 static var screen: Loading  ## the one that is on right now
 static var hurry := false  ## for tests: no show, and no waiting
 
-var show_: RipeTest
+var show_: LoadingShow
 var _curtain: TextureRect
 var _paint: ShaderMaterial
 var _since := 0
 var _go_on := false
+var _quick := false
+var _wants_out := false  ## somebody has closed the window. Not in the middle of this
 var _log := false
 
 
-## Changes the scene behind a curtain. `who` is the number of the chapter, somebody else pokes him in
-## every one of them, see RipeTest. `quick` is for starting over: no show, as short as it can be.
-## `shut` is for when there is nothing to see yet.
+## Changes the scene behind a curtain. `who` is the number of the chapter, its name is on the
+## curtain, see LoadingShow. `quick` is for starting over: no name, as short as it can be. `shut` is
+## for when there is nothing to see yet.
 static func go(tree: SceneTree, path: String, who := 0, quick := false, shut := false) -> void:
 	if screen:
 		return
 	screen = Loading.new()
-	screen.show_ = RipeTest.new(who, quick or hurry)
+	screen.show_ = LoadingShow.new(who, quick or hurry)
+	screen._quick = quick
 	tree.root.add_child(screen)
 	screen._run(path, shut)
 
@@ -91,8 +94,8 @@ func _ready() -> void:
 	_curtain.material = _paint
 	_curtain.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_curtain)
-	_open(1.0)
 	_fit()
+	_open(1.0)
 	get_viewport().size_changed.connect(_fit)
 
 
@@ -103,24 +106,32 @@ func _fit() -> void:
 	show_.size_2d_override_stretch = true
 
 
+## The hole grows out of the half that waits, and then it is everywhere.
 func _open(how_far: float) -> void:
 	_paint.set_shader_parameter("open", how_far)
+	var all := get_viewport().get_visible_rect().size
+	_paint.set_shader_parameter("middle", (show_.waiting_place() / all).lerp(Vector2(0.5, 0.53), how_far))
 
 
 ## Nobody presses anything in the scene behind it.
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if _go_on:
 		return
-	if event.is_action_pressed("jump") and not event.is_echo():
-		show_.hop()
 	get_viewport().set_input_as_handled()
+
+
+## Other threads are busy with the next room, and they do not like it when everything is gone.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_wants_out = true
 
 
 func _run(path: String, shut: bool) -> void:
 	var tree := get_tree()
 	tree.paused = true
+	tree.auto_accept_quit = false
 	ResourceLoader.load_threaded_request(path)
-	await _slide(1.0, 0.0, 0.0 if hurry or shut else (SHUT_IN * 0.6 if show_.quick else SHUT_IN))
+	await _slide(1.0, 0.0, 0.0 if hurry or shut else (SHUT_IN * 0.6 if _quick else SHUT_IN))
 	tree.root.disable_3d = true  # nobody can see it
 	show_.play()
 	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -133,9 +144,12 @@ func _run(path: String, shut: bool) -> void:
 	for i in 2:  # the first picture of a new room is the slowest one
 		await tree.process_frame
 	tree.paused = false
+	tree.auto_accept_quit = true
+	if _wants_out:
+		tree.quit()
 	_go_on = true
 	await tree.process_frame
-	await _slide(0.0, 1.0, 0.0 if hurry else (OPEN_IN * 0.6 if show_.quick else OPEN_IN))
+	await _slide(0.0, 1.0, 0.0 if hurry else (OPEN_IN * 0.6 if _quick else OPEN_IN))
 	screen = null
 	queue_free()
 
