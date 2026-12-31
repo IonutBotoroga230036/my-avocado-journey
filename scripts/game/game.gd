@@ -189,6 +189,7 @@ func _wait(seconds: float) -> void:
 ## A line of text in a film. Follow it with _read() before showing the next one.
 func _say(text: String, who := "") -> void:
 	if who == "":
+		hud.say("")  # the narrator has no name
 		hud.say(text)
 	else:
 		hud.talk(who, text)

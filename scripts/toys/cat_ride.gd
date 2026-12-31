@@ -8,8 +8,9 @@ extends Toy
 
 signal jumped
 signal landed
+signal calm  ## it has stopped running around
 
-enum State { RUN, CROUCH, JUMP, LAND }
+enum State { RUN, CROUCH, JUMP, LAND, SPOOK }
 
 const FAST := 18.0
 const SHORT := 3.3  ## how far in front of its nose the string hangs when nobody touches the keys
@@ -27,7 +28,11 @@ var lure := Vector3.ZERO  ## where the yarn is right now
 var prey: Node3D  ## something that flies. He aims a bit in front of it.
 var prey_speed := Vector3.ZERO
 var speed := 0.0
+var rod := "bow"  ## what the string is tied to. "spoon" when he has nothing better
+var sharp := 9.0  ## how well he has to aim at something that flies, in degrees
 
+var _spook := 0.0  ## seconds of not listening to anybody
+var _spook_way := 0.0
 var _swing := Vector3.ZERO
 var _t := 0.0
 var _goal := Vector3.ZERO  ## of the jump that is going on
@@ -41,6 +46,10 @@ var _stare := 0.0
 var _far := 7.0
 var _high := 2.3
 var _hop_wait := 0.0
+var _was_at := Vector3.ZERO  ## half a second ago
+var _since := 0.0
+var _around := 0.0  ## seconds that it still walks around something
+var _side := 1.0
 
 
 func _begin() -> void:
@@ -100,8 +109,12 @@ func _begin() -> void:
 	hero.camera_rig.height = 1.4
 	hero.collision_layer = 0
 	hero.collision_mask = 0
-	hero.model.has_bow = true
-	hero.model.bow_in_hand = true
+	if rod == "spoon":
+		hero.model.take_spoon()
+		hero.model.spoon_in_hand = true
+	else:
+		hero.model.has_bow = true
+		hero.model.bow_in_hand = true
 
 
 ## Puts the cat here, with him on top.
@@ -121,6 +134,9 @@ func take_away() -> void:
 	hero.collision_layer = 0b100
 	hero.collision_mask = Avocado.MASK
 	hero.model.rotation = Vector3(0, hero._facing, 0)
+	hero.model.spoon_in_hand = false
+	hero.model.pose.point[0] = Vector3.ZERO
+	hero.model.pose.point[1] = Vector3.ZERO
 	super()
 
 
@@ -149,10 +165,12 @@ func moves_him(delta: float, wish: Vector3) -> bool:
 		State.CROUCH: _crouch(delta)
 		State.JUMP: _fly(delta)
 		State.LAND: _settle(delta)
+		State.SPOOK: _run_around(delta)
 	_swing_lure(delta, wish)
 	rig.speed = Vector2(cat.velocity.x, cat.velocity.z).length() if cat.is_on_floor() else 0.0
 	rig.step(delta)
 	_sit()
+	Stats.add("ridden", rig.speed * delta / HeroModel.HEIGHT)
 	_bell -= rig.speed * delta
 	if _bell < 0.0:
 		_bell = 5.0
@@ -169,7 +187,19 @@ func _sit() -> void:
 	hero._facing = turn.get_euler().y
 	hero.model.global_basis = turn
 	hero.model.move(0.0, true)
-	hero.model._shot = 0.3
+	if rod == "spoon":
+		hero.model.point_spoon(Vector3(0.10, 0.62, -0.80))
+		hero.model.pose.point[0] = Vector3(-0.10, 0.35, -0.9)
+		hero.model.pose.point[1] = Vector3(0.10, 0.35, -0.9)
+	else:
+		hero.model._shot = 0.3
+
+
+## Where the string begins.
+func _tip() -> Vector3:
+	if rod == "spoon":
+		return hero.model._spoon_held.global_transform * Vector3(0, 1.30, 0)
+	return hero.bow.string_from(hero.model._bow_held.global_position + Vector3.UP * 0.35)
 
 
 # --- the string ---------------------------------------------------------------------------
@@ -198,7 +228,7 @@ func _aim() -> Dictionary:
 	if is_instance_valid(prey) and prey.visible:
 		var to := prey.global_position - from
 		var gap := cat.global_position.distance_to(prey.global_position)
-		if gap < FLICK + 4.0 and look.angle_to(to) < deg_to_rad(9.0):
+		if gap < FLICK + 4.0 and look.angle_to(to) < deg_to_rad(sharp):
 			var soon := prey.global_position + prey_speed * clampf(gap / 34.0, 0.15, 0.6)
 			return {"at": soon, "prey": true}
 	var space := cat.get_world_3d().direct_space_state
@@ -239,6 +269,8 @@ func _run(delta: float, wish: Vector3) -> void:
 	to.y = 0.0
 	var gap := to.length()
 	var going := wish.length() > 0.1
+	if _gets_nowhere(delta, going):
+		to = to.rotated(Vector3.UP, 1.1 * _side)
 	var want := clampf((gap - 3.6) * 4.0, 0.0, FAST) if going else 0.0
 	_turn(to, lerpf(8.0, 3.6, clampf(speed / FAST, 0.0, 1.0)) if going or gap > 1.5 else 0.0, delta)
 	var straight := clampf(forward().dot(to.normalized()), 0.15, 1.0)
@@ -278,16 +310,42 @@ func _turn(way: Vector3, rate: float, delta: float) -> void:
 	cat.rotation.y = rotate_toward(cat.rotation.y, want, rate * delta)
 
 
+## It wants to go on, and there is something in its way that it can't jump over. So it walks around it.
+func _gets_nowhere(delta: float, going: bool) -> bool:
+	_around -= delta
+	_since += delta
+	if _since > 0.5:
+		_since = 0.0
+		var moved := Vector2(cat.global_position.x - _was_at.x, cat.global_position.z - _was_at.z).length()
+		_was_at = cat.global_position
+		if going and moved < 1.2 and _around <= 0.0 and cat.is_on_wall():
+			var space := cat.get_world_3d().direct_space_state
+			var from := cat.global_position + Vector3.UP * 1.6
+			var room := [0.0, 0.0]
+			for i in 2:
+				var way := forward().rotated(Vector3.UP, 1.1 * [1.0, -1.0][i])
+				var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + way * 9.0, 0b11, [cat.get_rid()]))
+				room[i] = from.distance_to(hit.position) if hit else 9.0 + randf()
+			_side = 1.0 if room[0] > room[1] else -1.0
+			_around = 0.6
+	return _around > 0.0 and going
+
+
 ## Whatever is lower than its chest is not in the way.
 func _hop_over() -> void:
 	var space := cat.get_world_3d().direct_space_state
-	var over := cat.global_position + forward() * 2.0
-	var ray := PhysicsRayQueryParameters3D.create(over + Vector3.UP * 5.6, over + Vector3.UP * 0.3, 0b11, [cat.get_rid()])
-	var hit := space.intersect_ray(ray)
-	if hit.is_empty():
+	var high := 0.0
+	for side: float in [-0.95, 0.0, 0.95]:
+		for ahead: float in [1.5, 2.3]:
+			var over := cat.global_position + forward() * ahead + cat.global_basis.x * side
+			var ray := PhysicsRayQueryParameters3D.create(over + Vector3.UP * 6.0, over + Vector3.UP * 0.3, 0b11, [cat.get_rid()])
+			ray.hit_from_inside = true
+			var hit := space.intersect_ray(ray)
+			if hit:
+				high = maxf(high, (hit.position as Vector3).y - cat.global_position.y)
+	if high < 0.3 or high > 5.6:
 		return
 	_hop_wait = 0.5
-	var high: float = (hit.position as Vector3).y - cat.global_position.y
 	cat.velocity.y = sqrt(2.0 * FALL * (high + 1.2))
 	cat.global_position.y += 0.1
 
@@ -323,6 +381,7 @@ func _leap() -> void:
 	cat.collision_mask = 0b1  # up past the edge first
 	speed = Vector2(cat.velocity.x, cat.velocity.z).length()
 	Sfx.play_at("whoosh", cat.global_position, 0.8, 1.1)
+	Stats.add("leaps")
 	jumped.emit()
 
 
@@ -367,6 +426,50 @@ func _settle(delta: float) -> void:
 		_t = 0.0
 
 
+## Water. Or a crow. It has to run in circles now, and nobody can do anything about it.
+func spook(away: Vector3, seconds := 1.5) -> void:
+	state = State.SPOOK
+	_t = 0.0
+	_spook = seconds
+	_spook_way = atan2(-away.x, -away.z)
+	cat.collision_mask = 0b11
+	cat.velocity.y = 9.0
+	rig.wiggle = 0.0
+	rig.swipe = -1.0
+	rig.leap = 0.0
+
+
+## The other way: straight to a dry place.
+func jump_to(at: Vector3) -> void:
+	_goal = at
+	_at_prey = false
+	state = State.CROUCH
+	_t = 1.0
+
+
+func _run_around(delta: float) -> void:
+	_spook -= delta
+	_spook_way += delta * 4.4
+	var way := Vector3(-sin(_spook_way), 0, -cos(_spook_way))
+	_turn(way, 9.0, delta)
+	speed = lerpf(speed, FAST * 0.95, 1.0 - exp(-6.0 * delta))
+	cat.velocity.x = forward().x * speed
+	cat.velocity.z = forward().z * speed
+	cat.velocity.y = -2.0 if cat.is_on_floor() and cat.velocity.y <= 0.0 else cat.velocity.y - FALL * delta
+	cat.move_and_slide()
+	rig.tail_puff = 1.0
+	rig.tail_lift = 1.0
+	rig.ears_back = 1.0
+	rig.jaw = 0.8
+	rig.height = CatRig.STAND * 0.9
+	if _spook <= 0.0:
+		rig.jaw = 0.0
+		rig.tail_puff = 0.0
+		state = State.RUN
+		_t = 0.0
+		calm.emit()
+
+
 ## Loose things fly when a cat comes through.
 func _bash(at: Vector3, r: float) -> void:
 	var way := cat.velocity.normalized()
@@ -393,7 +496,7 @@ func _process(_delta: float) -> void:
 		return
 	var im: ImmediateMesh = _twine.mesh
 	im.clear_surfaces()
-	var hand := hero.bow.string_from(hero.model._bow_held.global_position + Vector3.UP * 0.35)
+	var hand := _tip()
 	var end := _yarn.get_global_transform_interpolated().origin
 	Bow.draw_twine(im, hand, end + Vector3.UP * 0.4, 0.03 * hand.distance_to(end), hero.camera_rig.camera, 0.05)
 	var aim := _aim() if state == State.RUN and hero.controllable else {}

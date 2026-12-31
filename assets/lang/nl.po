@@ -660,7 +660,7 @@ msgstr "Niet bewegen!"
 
 #. story.gd S_ALMOST
 msgid "Close! Next time it wakes up"
-msgstr "Op het nippertje! De volgende keer wordt ze wakker"
+msgstr "Bijna! De volgende keer is ze wakker"
 
 #. story.gd S_CORD
 msgid "{jump} Grab the cord"
@@ -2690,6 +2690,526 @@ msgstr "Ik had een neef die smoothie is geworden. We hebben het er nooit over."
 msgid "The lid, dear."
 msgstr "Het deksel, schat."
 
+#. story.gd Y_LOOK
+msgid "Climb out and look through the window"
+msgstr "Klim eruit en kijk door het raam"
+
+#. story.gd Y_GLUE
+msgid "Hold {use} Glue"
+msgstr "Houd {use} Lijm"
+
+#. story.gd Y_RIDE
+msgid "{move} The cat follows the string"
+msgstr "{move} De kat volgt het touwtje"
+
+#. story.gd Y_FLICK
+msgid "{use} Flick it. The cat jumps there"
+msgstr "{use} Gooi het uit. De kat springt erheen"
+
+#. story.gd Y_WATER
+msgid "Cats hate water!"
+msgstr "Katten haten water!"
+
+#. story.gd Y_HUNT
+msgid "Get close, aim at her, {use}"
+msgstr "Kom dichtbij, richt op haar, {use}"
+
+#. story.gd Y_DIVE
+msgid "She is coming! {use} Jump at her"
+msgstr "Daar komt ze! {use} Spring op haar af"
+
+#. story.gd Y_STEP
+msgid "Hold {use} Glue the tree, and climb on it"
+msgstr "Houd {use} Lijm op de boom, en klim erop"
+
+#. story.gd Y_SOON
+msgid "Up! It won't hold for long"
+msgstr "Omhoog! Het houdt niet lang"
+
+#. story.gd Y_KITE
+msgid "Ants eat glue. Put some on the kite"
+msgstr "Mieren eten lijm. Doe wat op de vlieger"
+
+#. story.gd Y_THEY_COME
+msgid "They can smell it"
+msgstr "Ze kunnen het ruiken"
+
+#. story.gd Y_PUDDLE
+msgid "Hold {use} A puddle of glue"
+msgstr "Houd {use} Een plas lijm"
+
+#. story.gd Y_BAIT
+msgid "{swap} Something shiny into the glue"
+msgstr "{swap} Iets glimmends in de lijm"
+
+#. story.gd Y_BACK
+msgid "Now step back and wait"
+msgstr "Nu achteruit, en wachten"
+
+#. story.gd Y_CALL
+msgid "She is stuck! {call} Call your seed"
+msgstr "Ze zit vast! {call} Roep je pit"
+
+#. story.gd Y_NEAR
+msgid "Closer to the nest"
+msgstr "Dichter bij het nest"
+
+#. story.gd Y_THIN
+msgid "That was not sticky enough"
+msgstr "Dat was niet plakkerig genoeg"
+
+#. story.gd Y_GIVE
+msgid "Hold {use} Throw the seed into the nest"
+msgstr "Houd {use} Gooi de pit in het nest"
+
+#. story.gd Y_MEND
+msgid "Hold {use} Mend her nest"
+msgstr "Houd {use} Repareer haar nest"
+
+#. story.gd Y_TAKE
+msgid "{call}"
+msgstr "{call}"
+
+#. story.gd Y_AIR
+msgid "The night air is good for you"
+msgstr "De nachtlucht doet je goed"
+
+#. story.gd TASK_LOOK
+msgid "Look through the window"
+msgstr "Kijk door het raam"
+
+#. story.gd TASK_BRIDGE
+msgid "Mend the bridge"
+msgstr "Repareer de brug"
+
+#. story.gd TASK_SHINY
+msgid "Follow what glitters"
+msgstr "Volg wat glinstert"
+
+#. story.gd TASK_HUNT
+msgid "Catch the crow"
+msgstr "Vang de kraai"
+
+#. story.gd TASK_CLIMB
+msgid "Up to her nest"
+msgstr "Omhoog naar haar nest"
+
+#. story.gd TASK_KITE
+msgid "Get past the kite"
+msgstr "Langs de vlieger"
+
+#. story.gd TASK_NEST
+msgid "Hold it together"
+msgstr "Hou het heel"
+
+#. story.gd TASK_GUTTER
+msgid "Find a way down from the roof"
+msgstr "Zoek een weg van het dak af"
+
+#. story.gd MARK_LIGHT
+msgid "light"
+msgstr "licht"
+
+#. story.gd MARK_BRIDGE
+msgid "bridge"
+msgstr "brug"
+
+#. story.gd MARK_SHINY
+msgid "shiny"
+msgstr "glimt"
+
+#. story.gd MARK_NEST
+msgid "nest"
+msgstr "nest"
+
+#. story.gd MARK_KITE
+msgid "kite"
+msgstr "vlieger"
+
+#. story.gd MARK_HATCH
+msgid "way down"
+msgstr "naar beneden"
+
+#. story.gd MARK_CRACK
+msgid "glue"
+msgstr "lijm"
+
+#. story.gd R_SOIL
+msgid "He had made it."
+msgstr "Hij had het gehaald."
+
+#. story.gd R_SOIL
+msgid "Soil. All around him. Just like the old lemon had said."
+msgstr "Aarde. Overal om hem heen. Precies zoals de oude citroen had gezegd."
+
+#. story.gd R_SOIL
+msgid "There was just one thing missing."
+msgstr "Er ontbrak maar één ding."
+
+#. story.gd M_BEST
+msgid "This is the best guacamole I have ever made."
+msgstr "Dit is de beste guacamole die ik ooit heb gemaakt."
+
+#. story.gd M_EAT
+msgid "Don't you want any, sweetheart?"
+msgstr "Wil jij niets, schat?"
+
+#. story.gd KID_NO
+msgid "I'm not hungry."
+msgstr "Ik heb geen honger."
+
+#. story.gd R_I
+msgid "I wasn't hungry."
+msgstr "Ik had geen honger."
+
+#. story.gd R_I
+msgid "I knew who was in there."
+msgstr "Ik wist wie erin zat."
+
+#. story.gd KID_WINDOW
+msgid "Mom! He's at the window!"
+msgstr "Mam! Hij staat voor het raam!"
+
+#. story.gd M_NICE
+msgid "That's nice, dear."
+msgstr "Wat leuk, schat."
+
+#. story.gd R_ARROW
+msgid "I had seen where that crow lives."
+msgstr "Ik had gezien waar die kraai woont."
+
+#. story.gd R_ARROW
+msgid "So I showed him."
+msgstr "Dus ik liet het hem zien."
+
+#. story.gd R_CLUMSY
+msgid "It was not a good start."
+msgstr "Het was geen goed begin."
+
+#. story.gd R_SOFT
+msgid "He was two days old, and he was getting soft."
+msgstr "Hij was twee dagen oud, en hij werd zacht."
+
+#. story.gd R_SOFT
+msgid "It was sticky, too."
+msgstr "En plakkerig."
+
+#. story.gd R_LIKE
+msgid "They liked their new bridge. They liked it a lot."
+msgstr "Ze vonden hun nieuwe brug lekker. Heel lekker."
+
+#. story.gd R_ANTS
+msgid "Ants never say anything."
+msgstr "Mieren zeggen nooit iets."
+
+#. story.gd R_ANTS
+msgid "They never forget anything, either."
+msgstr "Ze vergeten ook nooit iets."
+
+#. story.gd R_STRING
+msgid "This morning he had left it his string."
+msgstr "Vanochtend had hij de kat zijn touwtje gegeven."
+
+#. story.gd R_STRING
+msgid "It had been waiting all day for somebody to pull."
+msgstr "Die had de hele dag gewacht tot iemand eraan trok."
+
+#. story.gd R_STEER
+msgid "You don't steer a cat. You steer the string."
+msgstr "Een kat stuur je niet. Je stuurt het touwtje."
+
+#. story.gd R_BRIGADE
+msgid "The cat could have climbed after her."
+msgstr "De kat had achter haar aan kunnen klimmen."
+
+#. story.gd R_BRIGADE
+msgid "It had done that once. It had taken the fire brigade two hours."
+msgstr "Dat had hij één keer gedaan. De brandweer was er twee uur mee bezig."
+
+#. story.gd R_COULD
+msgid "He had his seed. And the way down was right there."
+msgstr "Hij had zijn pit. En de weg naar beneden was vlakbij."
+
+#. story.gd R_COULD
+msgid "He could have gone."
+msgstr "Hij had kunnen gaan."
+
+#. story.gd R_FAR
+msgid "This is how far he got."
+msgstr "Tot hier is hij gekomen."
+
+#. story.gd R_EMPTY
+msgid "There was nothing left of him to give."
+msgstr "Er was niets meer van hem over om te geven."
+
+#. story.gd R_THEY
+msgid "Ants never forget anything."
+msgstr "Mieren vergeten nooit iets."
+
+#. story.gd R_LOOKED
+msgid "She looked at him for a while."
+msgstr "Ze keek een tijdje naar hem."
+
+#. story.gd R_LOOKED
+msgid "Then she looked the other way."
+msgstr "Toen keek ze de andere kant op."
+
+#. story.gd R_SKY
+msgid "The first time he saw the sky, it was for two seconds."
+msgstr "De eerste keer zag hij de hemel twee seconden lang."
+
+#. story.gd R_SKY
+msgid "This time it was all of it."
+msgstr "Deze keer zag hij hem helemaal."
+
+#. story.gd R_DOWN
+msgid "And it smelled of soil."
+msgstr "En het rook naar aarde."
+
+#. story.gd CROW
+msgid "LENORE"
+msgstr "LENORE"
+
+#. story.gd CROW_LINE
+msgid "is going to be a mother"
+msgstr "wordt moeder"
+
+#. story.gd CROW_EGG
+msgid "The moon has laid an EGG!"
+msgstr "De maan heeft een EI gelegd!"
+
+#. story.gd CROW_EGG
+msgid "Right in front of my beak! For ME!"
+msgstr "Recht voor mijn snavel! Voor MIJ!"
+
+#. story.gd CROW_SIT
+msgid "He's MINE! I found him!"
+msgstr "Hij is van MIJ! Ik heb hem gevonden!"
+
+#. story.gd CROW_SIT
+msgid "Shhh. Mommy is here."
+msgstr "Ssst. Mama is hier."
+
+#. story.gd CROW_SIT
+msgid "Take that CAT away from my child!"
+msgstr "Haal die KAT bij mijn kind weg!"
+
+#. story.gd CROW_SIT
+msgid "He has my eyes. Look at him."
+msgstr "Hij heeft mijn ogen. Kijk dan."
+
+#. story.gd CROW_HIT
+msgid "My TAIL!"
+msgstr "Mijn STAART!"
+
+#. story.gd CROW_HIT
+msgid "Not in front of the baby!"
+msgstr "Niet waar de baby bij is!"
+
+#. story.gd CROW_DIVE
+msgid "Get AWAY from him!"
+msgstr "Ga WEG bij hem!"
+
+#. story.gd CROW_WORM
+msgid "He must be hungry."
+msgstr "Hij zal wel honger hebben."
+
+#. story.gd CROW_WORM
+msgid "Ooh! A WORM!"
+msgstr "Oeh! Een WORM!"
+
+#. story.gd CROW_NEST
+msgid "I have tried it with a marble."
+msgstr "Ik heb het met een knikker geprobeerd."
+
+#. story.gd CROW_NEST
+msgid "I have tried it with a golf ball."
+msgstr "Ik heb het met een golfbal geprobeerd."
+
+#. story.gd CROW_NEST
+msgid "I have sat on a Christmas ball for eleven weeks."
+msgstr "Ik heb elf weken op een kerstbal gezeten."
+
+#. story.gd CROW_NEST
+msgid "But YOU have a crack. YOU are hatching!"
+msgstr "Maar JIJ hebt een barst. JIJ komt uit!"
+
+#. story.gd CROW_AWAY
+msgid "Not one step closer!"
+msgstr "Geen stap dichterbij!"
+
+#. story.gd CROW_AWAY
+msgid "He's SLEEPING!"
+msgstr "Hij SLAAPT!"
+
+#. story.gd CROW_OOH
+msgid "Ooh. What is THAT?"
+msgstr "Oeh. Wat is DAT?"
+
+#. story.gd CROW_OOH
+msgid "Ooh. ANOTHER one?"
+msgstr "Oeh. NOG een?"
+
+#. story.gd CROW_OOH
+msgid "Don't look. Don't look. Oh, it's PRETTY."
+msgstr "Niet kijken. Niet kijken. O, wat MOOI."
+
+#. story.gd CROW_WAITS
+msgid "I'm not coming while you stand there."
+msgstr "Ik kom niet zolang jij daar staat."
+
+#. story.gd CROW_THANKS
+msgid "For me? How nice of you."
+msgstr "Voor mij? Wat aardig van je."
+
+#. story.gd CROW_THANKS
+msgid "Thank you. Now go away."
+msgstr "Bedankt. En nu wegwezen."
+
+#. story.gd CROW_STUCK
+msgid "What... my FEET!"
+msgstr "Wat... mijn POTEN!"
+
+#. story.gd CROW_STUCK
+msgid "Not AGAIN!"
+msgstr "Niet WEER!"
+
+#. story.gd CROW_STUCK
+msgid "Is this GUACAMOLE?"
+msgstr "Is dit GUACAMOLE?"
+
+#. story.gd CROW_FREE
+msgid "Ha! Free!"
+msgstr "Ha! Vrij!"
+
+#. story.gd CROW_BACK
+msgid "MY BABY!"
+msgstr "MIJN BABY!"
+
+#. story.gd CROW_BACK
+msgid "Never do that to your mother again!"
+msgstr "Doe dat je moeder nooit meer aan!"
+
+#. story.gd CROW_NO
+msgid "No. No, no, no. The NEST!"
+msgstr "Nee. Nee, nee, nee. Het NEST!"
+
+#. story.gd CROW_NO
+msgid "GREGORY!"
+msgstr "GERRIT!"
+
+#. story.gd CROW_GIVE
+msgid "You are... giving him back?"
+msgstr "Je... geeft hem terug?"
+
+#. story.gd CROW_HOLD
+msgid "It's breaking!"
+msgstr "Het breekt!"
+
+#. story.gd CROW_HOLD
+msgid "Over there! OVER THERE!"
+msgstr "Daar! DAAR!"
+
+#. story.gd CROW_HOLD
+msgid "Don't you dare fall down."
+msgstr "Waag het niet om te vallen."
+
+#. story.gd CROW_BROWN
+msgid "You are all brown."
+msgstr "Je bent helemaal bruin."
+
+#. story.gd CROW_BROWN
+msgid "Sit down. You'll get wet."
+msgstr "Ga zitten. Je wordt nat."
+
+#. story.gd CROW_GREEN
+msgid "There is something green in there."
+msgstr "Er zit iets groens in."
+
+#. story.gd CROW_GREEN
+msgid "That's not a beak, is it?"
+msgstr "Dat is geen snavel, hè?"
+
+#. story.gd CROW_DIRT
+msgid "Down THERE? In the dirt?"
+msgstr "Daar BENEDEN? In de grond?"
+
+#. story.gd CROW_DIRT
+msgid "But it's dark down there."
+msgstr "Maar daar is het donker."
+
+#. story.gd CROW_HANDS
+msgid "Hold him with both hands."
+msgstr "Hou hem met twee handen vast."
+
+#. story.gd CROW_UP
+msgid "Come on. I know a nicer way down."
+msgstr "Kom. Ik weet een mooiere weg naar beneden."
+
+#. story.gd SNAIL
+msgid "Presto"
+msgstr "Presto"
+
+#. story.gd SNAIL_SAYS
+msgid "Out of my way! I'm in a race!"
+msgstr "Aan de kant! Ik doe mee aan een race!"
+
+#. story.gd SNAIL_SAYS
+msgid "You again? Keep up!"
+msgstr "Jij weer? Hou me bij!"
+
+#. story.gd SNAIL_SAYS
+msgid "I know a short cut."
+msgstr "Ik weet een kortere weg."
+
+#. story.gd SNAIL_SAYS
+msgid "Halfway there. Personal best!"
+msgstr "Halverwege. Persoonlijk record!"
+
+#. story.gd SNAIL_SAYS
+msgid "Wrong turn. Don't ask."
+msgstr "Verkeerd afgeslagen. Vraag maar niets."
+
+#. story.gd SNAIL_SAYS
+msgid "There you are. What took you so long?"
+msgstr "Daar ben je. Waar bleef je zo lang?"
+
+#. story.gd GLORIA
+msgid "Gloria"
+msgstr "Gloria"
+
+#. story.gd GLORIA_SAYS
+msgid "Oh, a new one. Did you hatch? No. None of us did."
+msgstr "O, een nieuwe. Ben jij uitgekomen? Nee. Niemand van ons."
+
+#. story.gd GLORIA_SAYS
+msgid "She sat on me for eleven weeks. ELEVEN. I'm made of GLASS, darling."
+msgstr "Ze heeft elf weken op mij gezeten. ELF. Ik ben van GLAS, lieverd."
+
+#. story.gd GLORIA_SAYS
+msgid "I'm not an egg. I'm a DECORATION."
+msgstr "Ik ben geen ei. Ik ben een DECORATIE."
+
+#. story.gd GLORIA_SAYS
+msgid "Back again? You did not hatch this time, either."
+msgstr "Alweer terug? Ook deze keer niet uitgekomen."
+
+#. story.gd GLORIA_SAYS
+msgid "That is Howard over there. He is a golf ball. He misses her."
+msgstr "Dat daar is Howard. Hij is een golfbal. Hij mist haar."
+
+#. story.gd GLORIA_SAYS
+msgid "Do you know what I think? She doesn't want an egg."
+msgstr "Weet je wat ik denk? Ze wil helemaal geen ei."
+
+#. story.gd GLORIA_SAYS
+msgid "She just doesn't want to sit up there on her own."
+msgstr "Ze wil daarboven gewoon niet alleen zitten."
+
+#. story.gd GLORIA_SAYS
+msgid "The pipe, darling. At the end. Mind the leaves."
+msgstr "De pijp, lieverd. Aan het eind. Pas op voor de bladeren."
+
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
 msgstr "MAMA'S KRUIDENIER"
@@ -2821,6 +3341,38 @@ msgstr "Hem vastgehouden"
 #. story.gd RECEIPT
 msgid "Hands held out"
 msgstr "Handen uitgestoken"
+
+#. story.gd RECEIPT
+msgid "Spoonfuls of himself"
+msgstr "Lepels van zichzelf"
+
+#. story.gd RECEIPT
+msgid "Ridden on a cat, in avocados"
+msgstr "Op een kat gereden, in avocado's"
+
+#. story.gd RECEIPT
+msgid "Jumps on a cat"
+msgstr "Sprongen op een kat"
+
+#. story.gd RECEIPT
+msgid "Shiny things found"
+msgstr "Glimmende dingen gevonden"
+
+#. story.gd RECEIPT
+msgid "Times the cat got wet"
+msgstr "Kat werd nat"
+
+#. story.gd RECEIPT
+msgid "Times the crow met a paw"
+msgstr "Kraai kreeg een poot"
+
+#. story.gd RECEIPT
+msgid "Times she got stuck"
+msgstr "Kraai zat vast"
+
+#. story.gd RECEIPT
+msgid "Things mended"
+msgstr "Dingen gerepareerd"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -2977,6 +3529,18 @@ msgstr "HET GEHEIME INGREDIENT"
 #. story.gd TITLES
 msgid "It would not have been the same without him."
 msgstr "Zonder hem was het niet hetzelfde geweest."
+
+#. story.gd TITLES
+msgid "THE COWBOY"
+msgstr "DE COWBOY"
+
+#. story.gd TITLES
+msgid "THE GLUE"
+msgstr "DE LIJM"
+
+#. story.gd TITLES
+msgid "Everything held together because of him."
+msgstr "Alles hield het dankzij hem."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -3333,6 +3897,78 @@ msgstr "SAMEN BETER"
 #. sticker.gd half, hint
 msgid "Guacamole. Stay a little longer."
 msgstr "Guacamole. Blijf nog even."
+
+#. sticker.gd gnome, top of the sticker, short!
+msgid "GARDEN SIZE"
+msgstr "TUINFORMAAT"
+
+#. sticker.gd gnome, bottom of the sticker, short!
+msgid "DOES NOT MOVE"
+msgstr "BEWEEGT NIET"
+
+#. sticker.gd gnome, hint
+msgid "The Garden. Where somebody used to stand."
+msgstr "De tuin. Waar vroeger iemand stond."
+
+#. sticker.gd night, top of the sticker, short!
+msgid "BEST AT NIGHT"
+msgstr "'S NACHTS OP Z'N BEST"
+
+#. sticker.gd night, bottom of the sticker, short!
+msgid "GLOWS A LITTLE"
+msgstr "GEEFT EEN BEETJE LICHT"
+
+#. sticker.gd night, hint
+msgid "The Garden. The corner that is furthest away from all the lights."
+msgstr "De tuin. De hoek die het verst van alle lichtjes is."
+
+#. sticker.gd slow, top of the sticker, short!
+msgid "SLOW FOOD"
+msgstr "SLOWFOOD"
+
+#. sticker.gd slow, bottom of the sticker, short!
+msgid "NO RUSH"
+msgstr "GEEN HAAST"
+
+#. sticker.gd slow, hint
+msgid "The Garden. Sit down next to somebody who is in a hurry."
+msgstr "De tuin. Ga naast iemand zitten die haast heeft."
+
+#. sticker.gd acorn, top of the sticker, short!
+msgid "ADD WATER"
+msgstr "WATER TOEVOEGEN"
+
+#. sticker.gd acorn, bottom of the sticker, short!
+msgid "WAIT 80 YEARS"
+msgstr "80 JAAR WACHTEN"
+
+#. sticker.gd acorn, hint
+msgid "The Garden. Nobody is at home, but the door is round."
+msgstr "De tuin. Er is niemand thuis, maar de deur is rond."
+
+#. sticker.gd bauble, top of the sticker, short!
+msgid "NOT AN EGG"
+msgstr "GEEN EI"
+
+#. sticker.gd bauble, bottom of the sticker, short!
+msgid "WE ARE SURE"
+msgstr "ECHT NIET"
+
+#. sticker.gd bauble, hint
+msgid "The Garden. You only find this one where everything goes that did not hatch."
+msgstr "De tuin. Deze vind je alleen waar alles belandt dat niet is uitgekomen."
+
+#. sticker.gd feather, top of the sticker, short!
+msgid "AIRMAIL"
+msgstr "LUCHTPOST"
+
+#. sticker.gd feather, bottom of the sticker, short!
+msgid "FLOWN ONCE"
+msgstr "ÉÉN KEER GEVLOGEN"
+
+#. sticker.gd feather, hint
+msgid "The Garden. A present from somebody with wings."
+msgstr "De tuin. Een cadeautje van iemand met vleugels."
 
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"

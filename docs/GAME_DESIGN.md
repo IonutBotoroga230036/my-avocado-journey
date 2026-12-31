@@ -34,10 +34,10 @@ Mom has a list. It hangs in the kitchen, next to the back door, and the whole ga
 | 3 | The Kid's Room (done) | 8:00 | he has a hole | the pocket: magnet and popcorn | the hamster | 15 |
 | 4 | The Other Half (done) | 15:30 | he is only half | rolling together | the robot vacuum | 15 |
 | 5 | Guacamole (done) | evening | he is an ingredient | the pocket again: ice, chili, salt. The toaster | the blender | 15 |
-| 6 | The Garden | dusk | he is getting old | the cat as a horse, glue | the crow | 25 |
+| 6 | The Garden (done) | night | he is getting old | the cat as a horse, glue | the crow | 20 |
 | 7 | Soil | night, rain | he is a tree | none. Just hands | | 10 |
 
-The minutes are for somebody who plays for the first time. On 23 December Ionuț needed 10 to 15 minutes for chapters 1 and 2, when he already knew the way, 15 minutes for chapter 3 the first time, and 15 to 20 minutes for chapter 4. The rest are estimates. Together that is a bit less than two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
+The minutes are for somebody who plays for the first time. On 23 December Ionuț needed 10 to 15 minutes for chapters 1 and 2, when he already knew the way, 15 minutes for chapter 3 the first time, and 15 to 20 minutes for chapter 4. In chapter 5 the fight with BLENDA alone took him 5 minutes. The rest are estimates. Together that is a bit less than two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
 
 ## The house
 
@@ -149,13 +149,31 @@ Whoever loses ends up in the bread bin, next to a banana who is too brown for th
 
 ### 6. The Garden: he is getting old
 
-The beak has the seed. He lands on the terrace. Through the living room window he sees movie night: Mom, a blanket, a bowl. The kid isn't eating. "I wasn't hungry." It is the first time that the voice telling this story says "I".
+He lands in a flower pot. "He had made it. Soil. All around him. Just like the old lemon had said. There was just one thing missing." The crow has it.
 
-Then the cat brings back his string. He sits on its head and dangles it in front of its nose, and it runs wherever the string goes. **You don't steer the cat, you steer the string.**
+**Movie night.** The pot stands under the living room window. Behind it: Mom, a blanket, a bowl. "This is the best guacamole I have ever made." The kid isn't eating. "I'm not hungry", he says, and the voice that has been telling this story for two hours says: **"I wasn't hungry. I knew who was in there."** It is the first time that it says "I". The kid breathes on the glass and draws a tree with a bird on top. "I had seen where that crow lives. So I showed him."
 
-He is old and soft now, so he can smear a bit of himself on things: **guacamole glue** sticks broken pieces together. It costs freshness, turns brown and falls apart after 15 seconds. **Ants** march along any line of juice and eat through whatever is in the way.
+**Ants.** He turns around, the spoon slips off his back, and it goes right through somebody's bridge. The bridge is a popsicle stick, the one that never made it across the street, and the ones who built it are ants. Now he finds out that he is two days old, soft, and sticky. That is the new toy, and the first thing he does with it is to repair what he broke. The rule comes free with it: **ants love glue, and they never forget anything.** They bring his spoon back.
 
-**The crow** thinks the seed is her egg. They hunt her, up the tree, to a nest full of everything this family ever lost. Chili doesn't help: birds [hardly notice what makes it hot](https://www.scientificamerican.com/article/chilis-heat-deters-poor-s/). Then the storm breaks her nest, and he mends it with the last of his glue. She looks at him for a while. Then she looks the other way.
+**The cat.** This morning he left it his string. It has been waiting all day for somebody to pull. Spoon plus string is a fishing rod, and he sits down on its head. **You don't steer a cat, you steer the string.** First six shiny things, one after the other: through the grass, up into the sandpit, over the water lilies, along the top of the garden wall, and the last one while the sprinkler is on. Cats hate water. Then the crow herself.
+
+**Glue** has three jobs, and then a fourth. It mends what is broken. It makes a way: on a wall it grows upwards like ivy, he sticks to it himself, and he can climb on it as long as it is fresh. It holds what steps into it. And at the end it is not for him at all. Every blob is a bit of him, so all of it costs freshness, and the most he can ever reach drops with every step of this chapter.
+
+**LENORE** ("is going to be a mother") saw how the moon laid an egg, right in front of her beak. She has tried it with a marble, with a golf ball, and for eleven weeks with a Christmas ball. "But YOU have a crack. YOU are hatching!" She is right about that, just not about what. Three stages, like everybody:
+
+1. **The hunt.** She flies from perch to perch with the seed in her claws, and the cat has to touch her three times. She dives at him, and that is the best moment to jump. Then she takes the ball of yarn in the grass for a worm. "He must be hungry." It hangs in the tree now, out of reach, and the cat will sit below it all night.
+2. **The tree house** that has been nothing but a floor for three years. A puddle of glue, something shiny in the middle of it, a few steps back. When she sticks, he calls his seed. It comes when it is called, like always. Three times, and every time she is a bit more suspicious, and every time it is a bit prettier.
+3. **The storm.** He has his seed, and the way down is right there. "He could have gone." The game lets the player walk up to the hatch, and there the voice says: "This is how far he got." Her nest is breaking. He throws the seed back into it, because the driest place in the whole garden is under a crow, and he holds the nest together with the only thing he has. There are four cracks, and there is enough of him for three. "There was nothing left of him to give." Then the ants come, with their bridge.
+
+She doesn't lose. He lets her win, and that is why she lets go.
+
+**Under her wing.** Two of them in the rain, and a seed between them with something green in its crack. "That's not a beak, is it?" He points down. "Down THERE? In the dirt? But it's dark down there." She looks at him for a while. Then she looks the other way, and the game waits until the player calls the seed. "Hold him with both hands. Come on. I know a nicer way down." The first time he saw the sky it was for two seconds. This time it is all of it, with a full moon.
+
+She puts him down next to the compost. On the wood there is a green arrow that points down, and the paint is two days old. Nobody says a word about it. But the other half always knew suspiciously well where the soil is. (Did he find it on the very first night, and then go back for the one with the seed? That is for chapter 7.) A snail who has been in a race all evening is already there. "What took you so long?"
+
+Whoever loses ends up in **the rain gutter**, where she puts everything that did not hatch. The Christmas ball is called Gloria, she is made of GLASS, darling, and she has a theory: "She doesn't want an egg. She just doesn't want to sit up there on her own."
+
+**Hidden:** a garden gnome who never moves. He is just not always where he was.
 
 ### 7. Soil
 
@@ -171,7 +189,7 @@ Black. A fridge hums. Two pairs of eyes open.
 
 | Toy | Where | What for |
 |---|---|---|
-| Bow and string | 1, 2 | Up, across, and to tempt the cat. In 6 the cat brings the string back |
+| Bow and string | 1, 2 | Up, across, and to tempt the cat. In 6 the cat brings the string back, and with the spoon it becomes a fishing rod |
 | Magnet | 3 | Ladder, flying, the hamster's ball. In 4 the whole ball is magnetic |
 | Popcorn | 3 | The wardrobe, the hamster. In 4 it is what gets them over the stair rail |
 | Rolling together | 4 | Speed, the half-pipe, the vacuum |
@@ -181,7 +199,7 @@ Black. A fridge hums. Two pairs of eyes open.
 | The teaspoon | 4, 5 | It bats, it paddles, it holds on. In 7 it digs |
 | Toaster | 5 | The way out |
 | The cat as a horse | 6 | The garden is big, and he is old |
-| Glue | 6 | Bridges, and then something that isn't his |
+| Glue | 6 | A bridge that isn't his, a way up, a trap, and then her nest |
 | Nothing | 7 | |
 
 ## Making people care about him
@@ -189,13 +207,13 @@ Black. A fridge hums. Two pairs of eyes open.
 - **His name.** Every avocado in a shop has a little sticker. The player writes a name on it in the first minute, and half of it is on his back from then on. It is on every receipt, and at the end on the stick next to the tree.
 - **When you do nothing, he does something.** He sits down, polishes the seed, shows it the view, hums the song Mom was humming.
 - **The seed grows, but only at the very end.** For two hours it is a stone. In the last scene it opens.
-- **He gets older.** The best freshness he can reach drops with every chapter: 100, 90, 85, 75, 65. In the middle of chapter 5 Old Lemon gives him his own, back up to 90. After that it only goes down. Scars stay.
+- **He gets older.** The best freshness he can reach drops with every chapter: 100, 90, 85, 75, 65, 55. In the middle of chapter 5 Old Lemon gives him his own, back up to 90. After that it only goes down. Scars stay.
 - **Mom is a person.** She hums, she yawns, she pats vegetables on the head. She is not the villain. She just has a list.
 - **The kid is the only one who sees him.** And he forgets things. Mostly plants. That is why the last scene is what it is.
 
 ## Made for streams
 
-- **Losing is a place.** When the cat wins, it carries him to its secret stash under the sideboard. When the hamster wins, he tastes of fridge and ends up under the bed. The robot's dust box is warm and full of friends, and in the bread bin a banana has a lot to say. In chapter 6 it will be the crow's nest.
+- **Losing is a place.** When the cat wins, it carries him to its secret stash under the sideboard. When the hamster wins, he tastes of fridge and ends up under the bed. The robot's dust box is warm and full of friends, and in the bread bin a banana has a lot to say. In chapter 6 it is the rain gutter, where a crow puts everything that never hatched.
 - **One moment per chapter that people want to share:** the popcorn kernel, the football game in a cheek, rolling into a strike, the bowl, riding the cat, letting go.
 - **The receipt.** One button saves it as a picture. The credits are one long receipt with everything the player broke in the whole game.
 - **Overripe mode.** One life, no lime, and a clock. For now it ends at the cat flap.
@@ -233,4 +251,5 @@ Ionuț's ideas from 23 December, and what this game already does for them.
 - 26 December: Ionuț played chapter 4 in 15 to 20 minutes. Too much text at once, so tips are small and in the corner now, H switches them off, and nobody talks while somebody else is talking. The hug looked like a kiss: now it is a hug with a clap on the back, and "This stays between us." The loading screen plays the joke about the avocado that is never ripe at the right time. That is one of the two things that were parked before.
 - 27 December: chapter 5 has salt as a third thing for the pocket, because the first version of BLENDA needed something hard, and it had to be something that a kitchen has. The race against the recipe is gone: the recipe is a list of what they have survived. The freshness of Old Lemon replaces the limes the player has eaten since chapter 1.
 - 27 December, afternoon: Ionuț played chapter 5. The evening at the window is what he likes most. Too fast, too many things at once, and the toaster was easy to miss, so every toy now has a moment without danger first, then a job, and only then a hurry. The window at the bottom is shut. Speed three is no longer something that just happens. The loading screen is only a loading screen: nothing to press, nothing to understand. Tiptoeing matters now. The seed in the title can be pulled out, that was his idea.
+- 27 December, evening: chapter 6. The first plan had chili against the crow and ants against everything, but every new thing needs its own quiet minute, so it is only the cat, the string and the glue. Glue works differently than in the test room: it grows up walls like ivy and he climbs on it himself, because building steps in the dark was fiddly and climbing on yourself is the point of the chapter. The crow is not beaten, she is given something. The kid is the voice that tells the story, and here he says so for the first time.
 - Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin. The toys are in `scripts/toys`, and the verdicts go into the sheet "Toys" in `roadmap.xlsx`.

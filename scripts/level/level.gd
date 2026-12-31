@@ -165,7 +165,7 @@ func _add_scenery(things: Array) -> void:
 	for t: Array in things:
 		made[[t[0], t[2]]] = null
 	var kinds := made.keys()
-	var files := kinds.map(func(k: Array) -> String: return "res://assets/props/fine/%s.vox" % k[0])
+	var files := kinds.map(func(k: Array) -> String: return "res://assets/props/%s.vox" % (k[0] if "/" in k[0] else "fine/" + k[0]))
 	await VoxelGrid.load_many(files)
 	var grids := files.map(func(f: String) -> VoxelGrid: return VoxelGrid.load_vox(f))
 	var ready_ones := []

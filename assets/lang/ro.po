@@ -2690,6 +2690,526 @@ msgstr "Am avut un văr care a ajuns smoothie. Nu vorbim niciodată despre asta.
 msgid "The lid, dear."
 msgstr "Capacul, dragule."
 
+#. story.gd Y_LOOK
+msgid "Climb out and look through the window"
+msgstr "Ieși din ghiveci și uită-te pe geam"
+
+#. story.gd Y_GLUE
+msgid "Hold {use} Glue"
+msgstr "Ține {use} Lipici"
+
+#. story.gd Y_RIDE
+msgid "{move} The cat follows the string"
+msgstr "{move} Pisica urmează sfoara"
+
+#. story.gd Y_FLICK
+msgid "{use} Flick it. The cat jumps there"
+msgstr "{use} Aruncă sfoara. Pisica sare acolo"
+
+#. story.gd Y_WATER
+msgid "Cats hate water!"
+msgstr "Pisicile urăsc apa!"
+
+#. story.gd Y_HUNT
+msgid "Get close, aim at her, {use}"
+msgstr "Apropie-te, țintește cioara, {use}"
+
+#. story.gd Y_DIVE
+msgid "She is coming! {use} Jump at her"
+msgstr "Vine! {use} Sari la ea"
+
+#. story.gd Y_STEP
+msgid "Hold {use} Glue the tree, and climb on it"
+msgstr "Ține {use} Lipici pe copac, apoi urcă pe el"
+
+#. story.gd Y_SOON
+msgid "Up! It won't hold for long"
+msgstr "Sus! Nu ține mult"
+
+#. story.gd Y_KITE
+msgid "Ants eat glue. Put some on the kite"
+msgstr "Furnicile mănâncă lipici. Pune-l pe zmeu"
+
+#. story.gd Y_THEY_COME
+msgid "They can smell it"
+msgstr "I-au simțit mirosul"
+
+#. story.gd Y_PUDDLE
+msgid "Hold {use} A puddle of glue"
+msgstr "Ține {use} O baltă de lipici"
+
+#. story.gd Y_BAIT
+msgid "{swap} Something shiny into the glue"
+msgstr "{swap} Ceva strălucitor în lipici"
+
+#. story.gd Y_BACK
+msgid "Now step back and wait"
+msgstr "Acum dă-te înapoi și așteaptă"
+
+#. story.gd Y_CALL
+msgid "She is stuck! {call} Call your seed"
+msgstr "S-a lipit! {call} Cheamă sâmburele"
+
+#. story.gd Y_NEAR
+msgid "Closer to the nest"
+msgstr "Mai aproape de cuib"
+
+#. story.gd Y_THIN
+msgid "That was not sticky enough"
+msgstr "N-a fost destul de lipicios"
+
+#. story.gd Y_GIVE
+msgid "Hold {use} Throw the seed into the nest"
+msgstr "Ține {use} Aruncă sâmburele în cuib"
+
+#. story.gd Y_MEND
+msgid "Hold {use} Mend her nest"
+msgstr "Ține {use} Repară-i cuibul"
+
+#. story.gd Y_TAKE
+msgid "{call}"
+msgstr "{call}"
+
+#. story.gd Y_AIR
+msgid "The night air is good for you"
+msgstr "Aerul nopții îți face bine"
+
+#. story.gd TASK_LOOK
+msgid "Look through the window"
+msgstr "Uită-te pe geam"
+
+#. story.gd TASK_BRIDGE
+msgid "Mend the bridge"
+msgstr "Repară podul"
+
+#. story.gd TASK_SHINY
+msgid "Follow what glitters"
+msgstr "Urmează ce strălucește"
+
+#. story.gd TASK_HUNT
+msgid "Catch the crow"
+msgstr "Prinde cioara"
+
+#. story.gd TASK_CLIMB
+msgid "Up to her nest"
+msgstr "Sus, la cuibul ei"
+
+#. story.gd TASK_KITE
+msgid "Get past the kite"
+msgstr "Treci de zmeu"
+
+#. story.gd TASK_NEST
+msgid "Hold it together"
+msgstr "Să nu se rupă"
+
+#. story.gd TASK_GUTTER
+msgid "Find a way down from the roof"
+msgstr "Găsește drumul în jos de pe acoperiș"
+
+#. story.gd MARK_LIGHT
+msgid "light"
+msgstr "lumină"
+
+#. story.gd MARK_BRIDGE
+msgid "bridge"
+msgstr "pod"
+
+#. story.gd MARK_SHINY
+msgid "shiny"
+msgstr "strălucește"
+
+#. story.gd MARK_NEST
+msgid "nest"
+msgstr "cuib"
+
+#. story.gd MARK_KITE
+msgid "kite"
+msgstr "zmeu"
+
+#. story.gd MARK_HATCH
+msgid "way down"
+msgstr "drumul în jos"
+
+#. story.gd MARK_CRACK
+msgid "glue"
+msgstr "lipici"
+
+#. story.gd R_SOIL
+msgid "He had made it."
+msgstr "Reușise."
+
+#. story.gd R_SOIL
+msgid "Soil. All around him. Just like the old lemon had said."
+msgstr "Pământ. De jur împrejur. Exact cum spusese Moș Lămâie."
+
+#. story.gd R_SOIL
+msgid "There was just one thing missing."
+msgstr "Lipsea un singur lucru."
+
+#. story.gd M_BEST
+msgid "This is the best guacamole I have ever made."
+msgstr "E cel mai bun guacamole pe care l-am făcut vreodată."
+
+#. story.gd M_EAT
+msgid "Don't you want any, sweetheart?"
+msgstr "Tu nu vrei, scumpule?"
+
+#. story.gd KID_NO
+msgid "I'm not hungry."
+msgstr "Nu mi-e foame."
+
+#. story.gd R_I
+msgid "I wasn't hungry."
+msgstr "Nu-mi era foame."
+
+#. story.gd R_I
+msgid "I knew who was in there."
+msgstr "Știam cine e înăuntru."
+
+#. story.gd KID_WINDOW
+msgid "Mom! He's at the window!"
+msgstr "Mama! E la geam!"
+
+#. story.gd M_NICE
+msgid "That's nice, dear."
+msgstr "Ce frumos, puiule."
+
+#. story.gd R_ARROW
+msgid "I had seen where that crow lives."
+msgstr "Văzusem unde locuiește cioara aia."
+
+#. story.gd R_ARROW
+msgid "So I showed him."
+msgstr "Așa că i-am arătat."
+
+#. story.gd R_CLUMSY
+msgid "It was not a good start."
+msgstr "N-a fost un început bun."
+
+#. story.gd R_SOFT
+msgid "He was two days old, and he was getting soft."
+msgstr "Avea două zile și începea să se înmoaie."
+
+#. story.gd R_SOFT
+msgid "It was sticky, too."
+msgstr "Era și lipicios."
+
+#. story.gd R_LIKE
+msgid "They liked their new bridge. They liked it a lot."
+msgstr "Le plăcea podul cel nou. Le plăcea foarte mult."
+
+#. story.gd R_ANTS
+msgid "Ants never say anything."
+msgstr "Furnicile nu spun niciodată nimic."
+
+#. story.gd R_ANTS
+msgid "They never forget anything, either."
+msgstr "Dar nici nu uită niciodată nimic."
+
+#. story.gd R_STRING
+msgid "This morning he had left it his string."
+msgstr "De dimineață îi lăsase pisicii sfoara lui."
+
+#. story.gd R_STRING
+msgid "It had been waiting all day for somebody to pull."
+msgstr "Toată ziua așteptase pe cineva care să tragă de ea."
+
+#. story.gd R_STEER
+msgid "You don't steer a cat. You steer the string."
+msgstr "O pisică nu se conduce. Se conduce sfoara."
+
+#. story.gd R_BRIGADE
+msgid "The cat could have climbed after her."
+msgstr "Pisica s-ar fi putut cățăra după ea."
+
+#. story.gd R_BRIGADE
+msgid "It had done that once. It had taken the fire brigade two hours."
+msgstr "O făcuse o dată. Pompierilor le-a luat două ore."
+
+#. story.gd R_COULD
+msgid "He had his seed. And the way down was right there."
+msgstr "Avea sâmburele. Iar drumul în jos era chiar acolo."
+
+#. story.gd R_COULD
+msgid "He could have gone."
+msgstr "Ar fi putut să plece."
+
+#. story.gd R_FAR
+msgid "This is how far he got."
+msgstr "Până aici a ajuns."
+
+#. story.gd R_EMPTY
+msgid "There was nothing left of him to give."
+msgstr "Nu mai rămăsese nimic din el de dat."
+
+#. story.gd R_THEY
+msgid "Ants never forget anything."
+msgstr "Furnicile nu uită niciodată nimic."
+
+#. story.gd R_LOOKED
+msgid "She looked at him for a while."
+msgstr "L-a privit o vreme."
+
+#. story.gd R_LOOKED
+msgid "Then she looked the other way."
+msgstr "Apoi s-a uitat în altă parte."
+
+#. story.gd R_SKY
+msgid "The first time he saw the sky, it was for two seconds."
+msgstr "Prima dată a văzut cerul doar două secunde."
+
+#. story.gd R_SKY
+msgid "This time it was all of it."
+msgstr "De data asta l-a văzut tot."
+
+#. story.gd R_DOWN
+msgid "And it smelled of soil."
+msgstr "Și mirosea a pământ."
+
+#. story.gd CROW
+msgid "LENORE"
+msgstr "LENORE"
+
+#. story.gd CROW_LINE
+msgid "is going to be a mother"
+msgstr "o să fie mamă"
+
+#. story.gd CROW_EGG
+msgid "The moon has laid an EGG!"
+msgstr "Luna a făcut un OU!"
+
+#. story.gd CROW_EGG
+msgid "Right in front of my beak! For ME!"
+msgstr "Fix în fața ciocului meu! Pentru MINE!"
+
+#. story.gd CROW_SIT
+msgid "He's MINE! I found him!"
+msgstr "E AL MEU! Eu l-am găsit!"
+
+#. story.gd CROW_SIT
+msgid "Shhh. Mommy is here."
+msgstr "Șșș. Mami e aici."
+
+#. story.gd CROW_SIT
+msgid "Take that CAT away from my child!"
+msgstr "Ia PISICA aia de lângă copilul meu!"
+
+#. story.gd CROW_SIT
+msgid "He has my eyes. Look at him."
+msgstr "Are ochii mei. Uită-te la el."
+
+#. story.gd CROW_HIT
+msgid "My TAIL!"
+msgstr "COADA mea!"
+
+#. story.gd CROW_HIT
+msgid "Not in front of the baby!"
+msgstr "Nu de față cu copilul!"
+
+#. story.gd CROW_DIVE
+msgid "Get AWAY from him!"
+msgstr "Pleacă de LÂNGĂ el!"
+
+#. story.gd CROW_WORM
+msgid "He must be hungry."
+msgstr "O fi flămând."
+
+#. story.gd CROW_WORM
+msgid "Ooh! A WORM!"
+msgstr "Uuu! Un VIERME!"
+
+#. story.gd CROW_NEST
+msgid "I have tried it with a marble."
+msgstr "Am încercat cu o bilă."
+
+#. story.gd CROW_NEST
+msgid "I have tried it with a golf ball."
+msgstr "Am încercat cu o minge de golf."
+
+#. story.gd CROW_NEST
+msgid "I have sat on a Christmas ball for eleven weeks."
+msgstr "Am clocit un glob de Crăciun unsprezece săptămâni."
+
+#. story.gd CROW_NEST
+msgid "But YOU have a crack. YOU are hatching!"
+msgstr "Dar TU ai o crăpătură. TU ieși din ou!"
+
+#. story.gd CROW_AWAY
+msgid "Not one step closer!"
+msgstr "Nici un pas mai aproape!"
+
+#. story.gd CROW_AWAY
+msgid "He's SLEEPING!"
+msgstr "DOARME!"
+
+#. story.gd CROW_OOH
+msgid "Ooh. What is THAT?"
+msgstr "Uuu. Ce-i AIA?"
+
+#. story.gd CROW_OOH
+msgid "Ooh. ANOTHER one?"
+msgstr "Uuu. ÎNCĂ una?"
+
+#. story.gd CROW_OOH
+msgid "Don't look. Don't look. Oh, it's PRETTY."
+msgstr "Nu te uita. Nu te uita. Of, ce FRUMOASĂ e."
+
+#. story.gd CROW_WAITS
+msgid "I'm not coming while you stand there."
+msgstr "Nu vin cât timp stai tu acolo."
+
+#. story.gd CROW_THANKS
+msgid "For me? How nice of you."
+msgstr "Pentru mine? Ce drăguț din partea ta."
+
+#. story.gd CROW_THANKS
+msgid "Thank you. Now go away."
+msgstr "Mulțumesc. Acum pleacă."
+
+#. story.gd CROW_STUCK
+msgid "What... my FEET!"
+msgstr "Ce... PICIOARELE mele!"
+
+#. story.gd CROW_STUCK
+msgid "Not AGAIN!"
+msgstr "Iar? NU!"
+
+#. story.gd CROW_STUCK
+msgid "Is this GUACAMOLE?"
+msgstr "Ăsta e GUACAMOLE?"
+
+#. story.gd CROW_FREE
+msgid "Ha! Free!"
+msgstr "Ha! Liberă!"
+
+#. story.gd CROW_BACK
+msgid "MY BABY!"
+msgstr "COPILUL MEU!"
+
+#. story.gd CROW_BACK
+msgid "Never do that to your mother again!"
+msgstr "Să nu-i mai faci niciodată asta mamei tale!"
+
+#. story.gd CROW_NO
+msgid "No. No, no, no. The NEST!"
+msgstr "Nu. Nu, nu, nu. CUIBUL!"
+
+#. story.gd CROW_NO
+msgid "GREGORY!"
+msgstr "GRIGORE!"
+
+#. story.gd CROW_GIVE
+msgid "You are... giving him back?"
+msgstr "Tu... mi-l dai înapoi?"
+
+#. story.gd CROW_HOLD
+msgid "It's breaking!"
+msgstr "Se rupe!"
+
+#. story.gd CROW_HOLD
+msgid "Over there! OVER THERE!"
+msgstr "Acolo! ACOLO!"
+
+#. story.gd CROW_HOLD
+msgid "Don't you dare fall down."
+msgstr "Să nu îndrăznești să cazi."
+
+#. story.gd CROW_BROWN
+msgid "You are all brown."
+msgstr "Ești maro de tot."
+
+#. story.gd CROW_BROWN
+msgid "Sit down. You'll get wet."
+msgstr "Stai jos. O să te uzi."
+
+#. story.gd CROW_GREEN
+msgid "There is something green in there."
+msgstr "E ceva verde acolo, înăuntru."
+
+#. story.gd CROW_GREEN
+msgid "That's not a beak, is it?"
+msgstr "Ăla nu e un cioc, nu?"
+
+#. story.gd CROW_DIRT
+msgid "Down THERE? In the dirt?"
+msgstr "Acolo JOS? În pământ?"
+
+#. story.gd CROW_DIRT
+msgid "But it's dark down there."
+msgstr "Dar e întuneric acolo jos."
+
+#. story.gd CROW_HANDS
+msgid "Hold him with both hands."
+msgstr "Ține-l cu amândouă mâinile."
+
+#. story.gd CROW_UP
+msgid "Come on. I know a nicer way down."
+msgstr "Hai. Știu un drum mai frumos în jos."
+
+#. story.gd SNAIL
+msgid "Presto"
+msgstr "Presto"
+
+#. story.gd SNAIL_SAYS
+msgid "Out of my way! I'm in a race!"
+msgstr "La o parte! Sunt într-o cursă!"
+
+#. story.gd SNAIL_SAYS
+msgid "You again? Keep up!"
+msgstr "Iar tu? Ține pasul!"
+
+#. story.gd SNAIL_SAYS
+msgid "I know a short cut."
+msgstr "Știu o scurtătură."
+
+#. story.gd SNAIL_SAYS
+msgid "Halfway there. Personal best!"
+msgstr "Jumătate de drum. Record personal!"
+
+#. story.gd SNAIL_SAYS
+msgid "Wrong turn. Don't ask."
+msgstr "Am luat-o greșit. Nu întreba."
+
+#. story.gd SNAIL_SAYS
+msgid "There you are. What took you so long?"
+msgstr "În sfârșit. De ce ți-a luat atât?"
+
+#. story.gd GLORIA
+msgid "Gloria"
+msgstr "Gloria"
+
+#. story.gd GLORIA_SAYS
+msgid "Oh, a new one. Did you hatch? No. None of us did."
+msgstr "O, unul nou. Ai ieșit din ou? Nu. Niciunul dintre noi n-a ieșit."
+
+#. story.gd GLORIA_SAYS
+msgid "She sat on me for eleven weeks. ELEVEN. I'm made of GLASS, darling."
+msgstr "A stat pe mine unsprezece săptămâni. UNSPREZECE. Sunt din STICLĂ, dragă."
+
+#. story.gd GLORIA_SAYS
+msgid "I'm not an egg. I'm a DECORATION."
+msgstr "Nu sunt un ou. Sunt o DECORAȚIUNE."
+
+#. story.gd GLORIA_SAYS
+msgid "Back again? You did not hatch this time, either."
+msgstr "Iar aici? Nici de data asta n-ai ieșit din ou."
+
+#. story.gd GLORIA_SAYS
+msgid "That is Howard over there. He is a golf ball. He misses her."
+msgstr "Acolo e Howard. E o minge de golf. Îi e dor de ea."
+
+#. story.gd GLORIA_SAYS
+msgid "Do you know what I think? She doesn't want an egg."
+msgstr "Știi ce cred eu? Ea nu vrea un ou."
+
+#. story.gd GLORIA_SAYS
+msgid "She just doesn't want to sit up there on her own."
+msgstr "Doar că nu vrea să stea singură acolo sus."
+
+#. story.gd GLORIA_SAYS
+msgid "The pipe, darling. At the end. Mind the leaves."
+msgstr "Burlanul, dragă. La capăt. Atenție la frunze."
+
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
 msgstr "ALIMENTARA MAMEI"
@@ -2821,6 +3341,38 @@ msgstr "Dăți când l-ai ținut"
 #. story.gd RECEIPT
 msgid "Hands held out"
 msgstr "Mâini întinse"
+
+#. story.gd RECEIPT
+msgid "Spoonfuls of himself"
+msgstr "Linguri din el însuși"
+
+#. story.gd RECEIPT
+msgid "Ridden on a cat, in avocados"
+msgstr "Călare pe pisică, în avocado"
+
+#. story.gd RECEIPT
+msgid "Jumps on a cat"
+msgstr "Sărituri pe pisică"
+
+#. story.gd RECEIPT
+msgid "Shiny things found"
+msgstr "Lucruri strălucitoare găsite"
+
+#. story.gd RECEIPT
+msgid "Times the cat got wet"
+msgstr "Pisica s-a udat"
+
+#. story.gd RECEIPT
+msgid "Times the crow met a paw"
+msgstr "Cioara a dat de o labă"
+
+#. story.gd RECEIPT
+msgid "Times she got stuck"
+msgstr "Cioara s-a lipit"
+
+#. story.gd RECEIPT
+msgid "Things mended"
+msgstr "Lucruri reparate"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -2977,6 +3529,18 @@ msgstr "INGREDIENTUL SECRET"
 #. story.gd TITLES
 msgid "It would not have been the same without him."
 msgstr "Fără el n-ar fi fost la fel."
+
+#. story.gd TITLES
+msgid "THE COWBOY"
+msgstr "COWBOY-UL"
+
+#. story.gd TITLES
+msgid "THE GLUE"
+msgstr "LIPICIUL"
+
+#. story.gd TITLES
+msgid "Everything held together because of him."
+msgstr "Totul s-a ținut laolaltă datorită lui."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -3333,6 +3897,78 @@ msgstr "MAI BINE ÎMPREUNĂ"
 #. sticker.gd half, hint
 msgid "Guacamole. Stay a little longer."
 msgstr "Guacamole. Mai stai puțin."
+
+#. sticker.gd gnome, top of the sticker, short!
+msgid "GARDEN SIZE"
+msgstr "MĂRIME DE GRĂDINĂ"
+
+#. sticker.gd gnome, bottom of the sticker, short!
+msgid "DOES NOT MOVE"
+msgstr "NU SE MIȘCĂ"
+
+#. sticker.gd gnome, hint
+msgid "The Garden. Where somebody used to stand."
+msgstr "Grădina. Unde stătea cineva mai înainte."
+
+#. sticker.gd night, top of the sticker, short!
+msgid "BEST AT NIGHT"
+msgstr "CEL MAI BUN NOAPTEA"
+
+#. sticker.gd night, bottom of the sticker, short!
+msgid "GLOWS A LITTLE"
+msgstr "LUMINEAZĂ PUȚIN"
+
+#. sticker.gd night, hint
+msgid "The Garden. The corner that is furthest away from all the lights."
+msgstr "Grădina. Colțul cel mai departe de toate luminile."
+
+#. sticker.gd slow, top of the sticker, short!
+msgid "SLOW FOOD"
+msgstr "SLOW FOOD"
+
+#. sticker.gd slow, bottom of the sticker, short!
+msgid "NO RUSH"
+msgstr "FĂRĂ GRABĂ"
+
+#. sticker.gd slow, hint
+msgid "The Garden. Sit down next to somebody who is in a hurry."
+msgstr "Grădina. Stai lângă cineva care se grăbește."
+
+#. sticker.gd acorn, top of the sticker, short!
+msgid "ADD WATER"
+msgstr "ADAUGĂ APĂ"
+
+#. sticker.gd acorn, bottom of the sticker, short!
+msgid "WAIT 80 YEARS"
+msgstr "AȘTEAPTĂ 80 DE ANI"
+
+#. sticker.gd acorn, hint
+msgid "The Garden. Nobody is at home, but the door is round."
+msgstr "Grădina. Nu e nimeni acasă, dar ușa e rotundă."
+
+#. sticker.gd bauble, top of the sticker, short!
+msgid "NOT AN EGG"
+msgstr "NU E OU"
+
+#. sticker.gd bauble, bottom of the sticker, short!
+msgid "WE ARE SURE"
+msgstr "SUNTEM SIGURI"
+
+#. sticker.gd bauble, hint
+msgid "The Garden. You only find this one where everything goes that did not hatch."
+msgstr "Grădina. O găsești doar acolo unde ajunge tot ce n-a ieșit din ou."
+
+#. sticker.gd feather, top of the sticker, short!
+msgid "AIRMAIL"
+msgstr "PAR AVION"
+
+#. sticker.gd feather, bottom of the sticker, short!
+msgid "FLOWN ONCE"
+msgstr "A ZBURAT O DATĂ"
+
+#. sticker.gd feather, hint
+msgid "The Garden. A present from somebody with wings."
+msgstr "Grădina. Un cadou de la cineva cu aripi."
 
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"

@@ -13,7 +13,7 @@ const CHAPTERS := [
 	{"name": "The Kid's Room", "scene": "res://scenes/chapter_3.tscn", "best": 85},
 	{"name": "The Other Half", "scene": "res://scenes/chapter_4.tscn", "best": 75},
 	{"name": "Guacamole", "scene": "res://scenes/chapter_5.tscn", "best": 65},
-	{"name": "The Garden", "scene": "", "best": 55},
+	{"name": "The Garden", "scene": "res://scenes/chapter_6.tscn", "best": 55},
 	{"name": "Soil", "scene": ""},
 ]
 
@@ -618,6 +618,102 @@ const BANANA_SAYS := [
 	["They say the spots are where it is sweetest.", "Go on. I'll keep your place warm."],
 	["I had a cousin who became a smoothie. We never talk about it.", "The lid, dear."]]
 
+# Chapter 6. The same night, outside.
+const Y_LOOK := "Climb out and look through the window"
+const Y_GLUE := "Hold {use} Glue"
+const Y_RIDE := "{move} The cat follows the string"
+const Y_FLICK := "{use} Flick it. The cat jumps there"
+const Y_WATER := "Cats hate water!"
+const Y_HUNT := "Get close, aim at her, {use}"
+const Y_DIVE := "She is coming! {use} Jump at her"
+const Y_STEP := "Hold {use} Glue the tree, and climb on it"
+const Y_SOON := "Up! It won't hold for long"
+const Y_KITE := "Ants eat glue. Put some on the kite"
+const Y_THEY_COME := "They can smell it"
+const Y_PUDDLE := "Hold {use} A puddle of glue"
+const Y_BAIT := "{swap} Something shiny into the glue"
+const Y_BACK := "Now step back and wait"
+const Y_CALL := "She is stuck! {call} Call your seed"
+const Y_NEAR := "Closer to the nest"
+const Y_THIN := "That was not sticky enough"
+const Y_GIVE := "Hold {use} Throw the seed into the nest"
+const Y_MEND := "Hold {use} Mend her nest"
+const Y_TAKE := "{call}"
+const Y_AIR := "The night air is good for you"
+const TASK_LOOK := "Look through the window"
+const TASK_BRIDGE := "Mend the bridge"
+const TASK_SHINY := "Follow what glitters"
+const TASK_HUNT := "Catch the crow"
+const TASK_CLIMB := "Up to her nest"
+const TASK_KITE := "Get past the kite"
+const TASK_TRAP := "Get your seed back"
+const TASK_NEST := "Hold it together"
+const TASK_GUTTER := "Find a way down from the roof"
+const MARK_LIGHT := "light"
+const MARK_BRIDGE := "bridge"
+const MARK_SHINY := "shiny"
+const MARK_NEST := "nest"
+const MARK_KITE := "kite"
+const MARK_HATCH := "way down"
+const MARK_PIPE := "down"
+const MARK_CRACK := "glue"
+const R_SOIL := ["He had made it.", "Soil. All around him. Just like the old lemon had said.", "There was just one thing missing."]
+const M_BEST := "This is the best guacamole I have ever made."
+const M_EAT := "Don't you want any, sweetheart?"
+const KID_NO := "I'm not hungry."
+const R_I := ["I wasn't hungry.", "I knew who was in there."]
+const KID_WINDOW := "Mom! He's at the window!"
+const M_NICE := "That's nice, dear."
+const R_ARROW := ["I had seen where that crow lives.", "So I showed him."]
+const R_CLUMSY := "It was not a good start."
+const R_SOFT := ["He was two days old, and he was getting soft.", "It was sticky, too."]
+const R_LIKE := "They liked their new bridge. They liked it a lot."
+const R_ANTS := ["Ants never say anything.", "They never forget anything, either."]
+const R_STRING := ["This morning he had left it his string.", "It had been waiting all day for somebody to pull."]
+const R_STEER := "You don't steer a cat. You steer the string."
+const R_BRIGADE := ["The cat could have climbed after her.", "It had done that once. It had taken the fire brigade two hours."]
+const R_COULD := ["He had his seed. And the way down was right there.", "He could have gone."]
+const R_FAR := "This is how far he got."
+const R_EMPTY := "There was nothing left of him to give."
+const R_THEY := "Ants never forget anything."
+const R_LOOKED := ["She looked at him for a while.", "Then she looked the other way."]
+const R_SKY := ["The first time he saw the sky, it was for two seconds.", "This time it was all of it."]
+const R_DOWN := "And it smelled of soil."
+# The crow. Tonight the moon has laid an egg.
+const CROW := "LENORE"
+const CROW_LINE := "is going to be a mother"
+const CROW_EGG := ["The moon has laid an EGG!", "Right in front of my beak! For ME!"]
+const CROW_SIT := ["He's MINE! I found him!", "Shhh. Mommy is here.", "Take that CAT away from my child!", "He has my eyes. Look at him."]
+const CROW_HIT := ["My TAIL!", "Not in front of the baby!"]
+const CROW_DIVE := "Get AWAY from him!"
+const CROW_WORM := ["He must be hungry.", "Ooh! A WORM!"]
+const CROW_NEST := ["I have tried it with a marble.", "I have tried it with a golf ball.", "I have sat on a Christmas ball for eleven weeks.", "But YOU have a crack. YOU are hatching!"]
+const CROW_AWAY := ["Not one step closer!", "He's SLEEPING!"]
+const CROW_OOH := ["Ooh. What is THAT?", "Ooh. ANOTHER one?", "Don't look. Don't look. Oh, it's PRETTY."]
+const CROW_WAITS := "I'm not coming while you stand there."
+const CROW_THANKS := ["For me? How nice of you.", "Thank you. Now go away."]
+const CROW_STUCK := ["What... my FEET!", "Not AGAIN!", "Is this GUACAMOLE?"]
+const CROW_FREE := "Ha! Free!"
+const CROW_BACK := ["MY BABY!", "Never do that to your mother again!"]
+const CROW_NO := ["No. No, no, no. The NEST!", "GREGORY!"]
+const CROW_GIVE := "You are... giving him back?"
+const CROW_HOLD := ["It's breaking!", "Over there! OVER THERE!", "Don't you dare fall down."]
+const CROW_BROWN := ["You are all brown.", "Sit down. You'll get wet."]
+const CROW_GREEN := ["There is something green in there.", "That's not a beak, is it?"]
+const CROW_DIRT := ["Down THERE? In the dirt?", "But it's dark down there."]
+const CROW_HANDS := "Hold him with both hands."
+const CROW_UP := "Come on. I know a nicer way down."
+# He is in a race. Nobody knows who else is.
+const SNAIL := "Presto"
+const SNAIL_SAYS := ["Out of my way! I'm in a race!", "You again? Keep up!", "I know a short cut.", "Halfway there. Personal best!", "Wrong turn. Don't ask.", "There you are. What took you so long?"]
+# In the rain gutter. None of them has ever hatched.
+const GLORIA := "Gloria"
+const GLORIA_SAYS := [
+	["Oh, a new one. Did you hatch? No. None of us did.", "She sat on me for eleven weeks. ELEVEN. I'm made of GLASS, darling.", "I'm not an egg. I'm a DECORATION."],
+	["Back again? You did not hatch this time, either.", "That is Howard over there. He is a golf ball. He misses her."],
+	["Do you know what I think? She doesn't want an egg.", "She just doesn't want to sit up there on her own."],
+	["The pipe, darling. At the end. Mind the leaves."]]
+
 # The receipt at the end of every chapter. Each line: what Stats counts, what it is called.
 const SHOP := "MOM'S GROCERIES"
 const SHOP_LINE := "one avocado, sold in halves"
@@ -653,6 +749,14 @@ const RECEIPT := [
 	["fives", "High fives"],
 	["held", "Times you held on to him"],
 	["reached", "Hands held out"],
+	["glued", "Spoonfuls of himself"],
+	["ridden", "Ridden on a cat, in avocados"],
+	["leaps", "Jumps on a cat"],
+	["shiny", "Shiny things found"],
+	["wet", "Times the cat got wet"],
+	["paws", "Times the crow met a paw"],
+	["sticky", "Times she got stuck"],
+	["mended", "Things mended"],
 	["hurt", "Times you got hurt"],
 	["limes", "Limes eaten"],
 	["browned", "Times gone brown"],
@@ -684,6 +788,8 @@ const TITLES := [
 	["THE GOOD PASS", "There is always somebody to throw to.", "passed", 0.8],
 	["THE HOT ONE", "Everything he touched was on fire.", "rockets", 1.0],
 	["THE SECRET INGREDIENT", "It would not have been the same without him.", "seasoned", 0.27],
+	["THE COWBOY", "You don't steer a cat. You steer the string.", "ridden", 95],
+	["THE GLUE", "Everything held together because of him.", "glued", 34],
 	["THE JUMPING BEAN", "Technically still an avocado.", "jumps", 24.0],
 	["ALMOST GUACAMOLE", "Took every hit and kept going.", "hurt", 2.4],
 	["A VERY FINE AVOCADO", "Ripe, calm and in one piece."],

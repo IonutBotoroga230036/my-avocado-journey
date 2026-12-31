@@ -382,6 +382,14 @@ func _paint_the_sky(dome: MeshInstance3D) -> void:
 const MOON_AT := Vector3(330.0, 92.0, 150.0)
 
 func _hang_up_the_moon() -> void:
+	var moon := moon_disc(58.0)
+	moon.name = "MoonDisc"
+	add_child(moon)
+	moon.look_at_from_position(MOON_AT, MOON_AT * 2.0 - Vector3(70, 6, 10))
+
+
+## It is the same one in every room.
+static func moon_disc(wide: float) -> MeshInstance3D:
 	const N := 30
 	var img := Image.create(N, N, false, Image.FORMAT_RGBA8)
 	var holes := [Vector3(10, 11, 4.2), Vector3(19, 8, 2.6), Vector3(20, 18, 4.6), Vector3(10, 21, 2.8), Vector3(15, 15, 1.6), Vector3(6, 16, 1.7), Vector3(24, 13, 1.6), Vector3(15, 25, 1.8)]
@@ -401,9 +409,8 @@ func _hang_up_the_moon() -> void:
 				c = c.darkened(0.06)
 			img.set_pixel(x, y, c)
 	var moon := MeshInstance3D.new()
-	moon.name = "MoonDisc"
 	var quad := QuadMesh.new()
-	quad.size = Vector2(58, 58)
+	quad.size = Vector2.ONE * wide
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_texture = ImageTexture.create_from_image(img)
@@ -414,8 +421,7 @@ func _hang_up_the_moon() -> void:
 	quad.material = mat
 	moon.mesh = quad
 	moon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(moon)
-	moon.look_at_from_position(MOON_AT, MOON_AT * 2.0 - Vector3(70, 6, 10))
+	return moon
 
 
 # --- light ----------------------------------------------------------------------------------------------

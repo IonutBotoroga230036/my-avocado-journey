@@ -8,6 +8,11 @@ const LIFE := 16.0
 const OLD := 5.0  ## for so many seconds before the end it is brown and trembles
 
 var mesh: Mesh
+var big := 1.0
+var life := LIFE
+var forever := false  ## it is where it belongs, and there it stays
+var normal := Vector3.ZERO  ## of what it sticks to, when it lies flat on something
+var root := Vector3.ZERO  ## and exactly where
 
 var _age := 0.0
 var _view: MeshInstance3D
@@ -15,9 +20,15 @@ var _held: Array[VoxelBody] = []
 var _life := LIFE
 
 
+func is_on_wall() -> bool:
+	return normal != Vector3.ZERO and absf(normal.y) < 0.6
+
+
 func _ready() -> void:
-	collision_layer = VoxelBody.LAYER_PROPS
+	collision_layer = 0 if is_on_wall() else VoxelBody.LAYER_PROPS  # he sticks to a wall of it, he does not bump into it
 	collision_mask = 0
+	if is_on_wall():
+		basis = Basis(Quaternion(Vector3.UP, normal))
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
 	(shape.shape as BoxShape3D).size = SIZE
@@ -29,8 +40,8 @@ func _ready() -> void:
 	_view.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(_view)
 	_view.scale = Vector3.ONE * 0.3
-	create_tween().tween_property(_view, "scale", Vector3.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_life = LIFE * randf_range(0.92, 1.12)
+	create_tween().tween_property(_view, "scale", Vector3.ONE * big, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_life = life * randf_range(0.92, 1.12)
 	Sfx.play_at("splat", global_position, 0.35, randf_range(1.2, 1.6))
 
 
@@ -48,7 +59,14 @@ func stick_to(what: Object) -> void:
 		_held.append(b)
 
 
+## Green, and still wet.
+func is_fresh() -> bool:
+	return forever or _age < _life - OLD - 2.0
+
+
 func _process(delta: float) -> void:
+	if forever:
+		return
 	_age += delta
 	var brown := smoothstep(_life - OLD - 3.0, _life - 1.0, _age)
 	_view.set_instance_shader_parameter("tint", Color.WHITE.lerp(Color(0.46, 0.30, 0.18), brown))

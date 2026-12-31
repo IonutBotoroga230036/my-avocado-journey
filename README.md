@@ -26,13 +26,17 @@ A story-driven game in which everything is made of voxels and everything can be 
 
 ![Guacamole](docs/guacamole.jpg)
 
+![The garden](docs/garden.jpg)
+
+![Lenore](docs/lenore.jpg)
+
 ## Play it
 
 1. Open Godot 4.8 and choose **Import**, then pick `project.godot` in this folder.
 2. Wait a few seconds the first time while it imports.
 3. Press **F5**. The game starts in the main menu.
 
-To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_5.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
+To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_6.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|
@@ -40,7 +44,7 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Jump (twice when you are without the seed) | Space | A |
 | Climb | Walk or jump against any edge | same |
 | Dash | Shift | X |
-| Switch between seed and bow. Later: the pocket, and the hug | Q, mouse wheel, 1, 2 | LB |
+| Switch between seed and bow. Later: the pocket, the hug, and something shiny | Q, mouse wheel, 1, 2 | LB |
 | Seed: throw, hold for power | Left mouse | RT |
 | Seed: slam | Right mouse, Ctrl | LT, B |
 | Bow: take me there, hold to fly | Left mouse | RT |
@@ -165,6 +169,25 @@ Whoever goes too brown for dinner ends up in the bread bin, next to a banana who
 
 In the end there is one thing left on the list. And a toaster.
 
+## Chapter 6: The Garden
+
+The same night, outside, and there is soil everywhere. Now a crow has his seed. She is sure that the moon has laid it, and that it is about to hatch.
+
+- **Glue:** hold the throw button. He is two days old, soft and sticky, and every blob is a bit of him. On a wall it grows upwards, and he can climb on it himself. On the ground it becomes a puddle. A ring shows where something is broken: in there it holds for good, everywhere else it crumbles after a while. The night air makes him a bit fresher again, and so do drops of dew.
+- **Ants** love glue. Whatever is covered in it is gone a minute later. And they never forget anything.
+- **The cat** follows the string, wherever it goes. Walk to swing it, the throw button flicks it, and the cat jumps there: onto the wall, over the pond, at a crow. Cats hate water.
+- **Follow what glitters.** There are six things, always one at a time. He will need them.
+
+**LENORE** is going to be a mother.
+
+- **On the lawn:** get close, aim at her, jump. When she comes down at you, jump at her.
+- **Up in the tree house:** a puddle of glue, something shiny in the middle of it (**Q**), a few steps back. When she is stuck, hold **E** close to her nest. The three pictures show what comes next.
+- What happens after that is up to you. Sort of.
+
+Whoever goes brown ends up in the rain gutter, with everything that did not hatch, and with Gloria, who is made of glass.
+
+There is a garden gnome. He does not move.
+
 ## The wishbone bow
 
 - The sight shows what a toothpick would hit. **Green arrow up**: "take me there" works. **Blue arrow down**: "come here" works. **Red cross**: toothpicks do not stick in metal and glass.
@@ -177,11 +200,11 @@ At the end of each chapter you get a receipt with everything you did.
 
 ## Hidden stickers
 
-There are 29 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
+There are 35 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
 ## Test rooms
 
-Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy has a room of its own, before anything gets built around it. The magnet and the popcorn have already moved into chapter 3, rolling into chapter 4, and ice, chili and the toaster into chapter 5. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
+Main menu > **Test rooms** (also in the pause menu once you are in one). Every new toy has a room of its own, before anything gets built around it. The magnet and the popcorn have already moved into chapter 3, rolling into chapter 4, ice, chili and the toaster into chapter 5, and the cat and the glue into chapter 6. Nothing is counted in there and you can't lose. The keys are on screen, R starts again. They only exist in test builds, so no player will ever see them.
 
 ![Test rooms](docs/test_rooms.jpg)
 
@@ -199,7 +222,7 @@ What is fun and what isn't goes into the sheet **Toys** in `docs/roadmap.xlsx`.
 
 One life. No lime. From the bottom of the fridge to the cat flap, against the clock. It opens in the main menu when you have finished chapter 2 (in the editor it is always open), and it never touches your normal journey. Whoever makes it gets the last sticker.
 
-He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 85 %, in chapter 4 75 %. In chapter 5 somebody gives him the last freshness there is.
+He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 85 %, in chapter 4 75 %. In chapter 5 somebody gives him the last freshness there is. In the garden he starts with 55 %, and from there it only goes down.
 
 ## Change things without code
 
@@ -233,10 +256,17 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | The knife: how fast, how long she cries | The numbers at the top of `scripts/counter/chopper.gd` |
 | How long an ice cube lasts, how many rockets are in a chili | `MELTS` in `scripts/toys/pocket_ice.gd`, `ROCKETS` in `pocket_chili.gd` |
 | The films in chapter 5 | `scripts/game/dinner_films.gd`, one function per film |
+| What happens after what in chapter 6, where the shiny things lie, how much glue her nest needs | `Step`, `_follow_steps` and the lists at the top of `scripts/game/garden_chapter.gd` |
+| The films in chapter 6 | `scripts/game/garden_films.gd`, one function per film |
+| LENORE: how patient she is, how long she sticks, how hard she dives | The numbers at the top of `scripts/crow/lenore.gd`. Her eyes, wings and beak: `crow_rig.gd` |
+| The cat ride: how fast it runs, how far it jumps | The numbers at the top of `scripts/toys/cat_ride.gd` |
+| Glue: how fast it comes, how fast he climbs on it | The numbers at the top of `scripts/toys/glue.gd` |
+| The tree, the planks, the pond, the wall, the lamps, the weather | The lists at the top of `scripts/level/garden.gd`. Clouds, rain and wind are three numbers from 0 to 1 |
+| The sprinkler, the snail, the ants | `scripts/garden` |
 | The loading screen: its colors, how fast the seed hops | `scripts/game/loading_show.gd`. When it opens and closes: `loading.gd` |
 | The title with the seed that can be pulled out | `scripts/game/title.gd` |
 | What happens after what in chapter 3 | `Step` and `_follow_steps` in `scripts/game/room_chapter.gd` |
-| Where food and furniture stand | Open `scenes/fridge.tscn`, `kitchen.tscn`, `kids_room.tscn`, `house.tscn` or `counter.tscn` and drag it around |
+| Where food and furniture stand | Open `scenes/fridge.tscn`, `kitchen.tscn`, `kids_room.tscn`, `house.tscn`, `counter.tscn` or `garden.tscn` and drag it around |
 | How big the kitchen is, where the window and the cat flap are | The numbers at the top of `scripts/level/kitchen.gd` |
 | How well the cat hears, and how loud everything is | The list at the top of `scripts/game/sneak.gd` |
 | The light in the kitchen, dark and sunny | `scenes/kitchen_light.tscn`, and `MOODS` in `scripts/level/kitchen.gd` |
@@ -244,7 +274,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | How long it takes to freeze, how slippery ice is | `CHILL` in `scripts/level/freezer.gd`, **Butter and ice** on the Avocado |
 | Which bottles stand in the door, and when they tip over | The top of `scripts/level/door_rack.gd` |
 | Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: look for `hide_sticker` in the chapter scripts |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house`, the kitchen counter in `assets/props/counter` |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house`, the kitchen counter in `assets/props/counter`, everything outside in `assets/props/garden` |
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
@@ -262,6 +292,8 @@ scripts/hamster/ the same for the hamster
 scripts/vacuum/  the same for the robot vacuum
 scripts/blender/ the same for BLENDA
 scripts/counter/ the knife, the sink, the stove, the recipe and the bread bin
+scripts/crow/    the same for LENORE
+scripts/garden/  ants, the sprinkler, the snail, her nest, and everything that glitters
 scripts/level/   the rooms and pickups
 scripts/toys/    one script for every new toy. toy.gd explains how they work
 scripts/rooms/   the test rooms

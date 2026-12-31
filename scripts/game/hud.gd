@@ -33,6 +33,7 @@ var boss_name := Story.BOSS_NAME
 var thief: Node3D  ## who has his seed, when it is not the cat, and what it says there
 var thief_label := ""
 var pocket: Pocket  ## what is in his belly is shown next to the seed
+var bag := []  ## [model, how many]: what he carries around in his belly
 var hugs := false  ## there is somebody to hug
 var slots_aside := false  ## the row of things is a shopping list: small, in the corner, and only there when something happens to it
 var warm := -1.0  ## 0..1 around the crosshair: something in his belly is getting warm...
@@ -299,6 +300,7 @@ func say(text: String) -> void:
 	_caption_text.text = _subtitle
 	var wide := _paper.size.x * 0.66
 	_caption_text.custom_minimum_size.x = minf(FONT.get_string_size(_subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 8.0, wide)
+	_caption_text.size = Vector2(_caption_text.custom_minimum_size.x, 0.0)  # or it is as narrow as the last line for one frame, and very tall
 	_place_caption()
 
 
@@ -731,6 +733,8 @@ func _draw_freshness(s: Vector2) -> void:
 		_draw_tools(s)
 	elif pocket:
 		_draw_pocket(s)
+	elif not bag.is_empty():
+		_draw_bag(s)
 	if Game.overripe:
 		_text(_bold, Vector2(s.x - 334, 62), Ui.clock(Game.clock), 40, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 300)
 
@@ -893,6 +897,23 @@ func _draw_pocket(s: Vector2) -> void:
 		right = r.position.x - 22.0
 	var key := Prompt.cut("{swap}")
 	Prompt.draw(_paper, key, Vector2(right + 6.0 - Prompt.width(key, 0.6), s.y - 62.0), 0.6)
+
+
+## Whatever he has picked up, and how much of it.
+func _draw_bag(s: Vector2) -> void:
+	var what: String = bag[0]
+	if not _slot_icons.has(what):
+		_slot_icons[what] = _icon_of("res://assets/props/%s.vox" % what)
+	var r := Rect2(s.x - 34.0 - 96.0, s.y - 34.0 - 96.0, 96.0, 96.0)
+	_paper.draw_rect(r.grow(5), SEED_COLOR if int(bag[1]) > 0 else INK)
+	_paper.draw_rect(r, PAPER)
+	var icon: ImageTexture = _slot_icons[what]
+	var dims := icon.get_size() * 60.0 / maxf(icon.get_height(), icon.get_width())
+	_paper.draw_texture_rect(icon, Rect2(r.get_center() + Vector2(0, -8) - dims * 0.5, dims), false, Color(1, 1, 1, 1.0 if int(bag[1]) > 0 else 0.35))
+	_text(_bold, Vector2(r.position.x, r.end.y - 4.0), "%d" % int(bag[1]), 30, SEED_COLOR, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	if bag.size() > 2:  # and he can do something with it
+		var key := Prompt.cut("{swap}")
+		Prompt.draw(_paper, key, Vector2(r.position.x - 16.0 - Prompt.width(key, 0.6), s.y - 62.0), 0.6)
 
 
 func _draw_tags() -> void:

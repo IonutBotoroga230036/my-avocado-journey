@@ -163,6 +163,35 @@ def other():
     """A piece of somebody."""
     m = Model(23, 17, 23); G, G2 = (58, 88, 40), (44, 70, 32); dome(m, 11.5, 11.0, 14.4, G, 2.4); m.speckle(G, G2, .4); a = np.arctan2(m.Z - 11.5, m.X - 11.5); r = np.hypot(m.X - 11.5, m.Z - 11.5); m.paint((m.Y < 2.4) & (r > 7.6), (206, 214, 118)); m.paint((m.Y < 1.2), (178, 190, 92)); m.box(10, 14, 10, 13, 17, 13, (120, 88, 52)); return m
 @hat
+def gnome():
+    """He has never moved. The hat has."""
+    m = Model(21, 34, 23); lean = np.clip((m.Y - 12) / 22, 0, 1) ** 1.6 * 4.6; r = np.hypot(m.X - 10.5, m.Z - 10.5 + lean); w = np.interp(m.Y, [0, 3, 12, 24, 34], [9.4, 9.2, 6.6, 3.2, .8]); m.where(r < w, RED); m.where((r < w - 2.2) & (m.Y < 9), None)
+    m.paint((m.Y < 2.4), RED2); m.speckle(RED, RED2, .16); m.speckle(RED, (246, 120, 96), .05); m.paint((r > w - 1.6) & (np.sin(m.X * 1.1 + 2) * np.sin(m.Y * .7) * np.sin(m.Z * .9) > .72), (120, 146, 78)); return m
+@hat
+def moon():
+    """It comes along wherever he goes."""
+    m = Model(25, 27, 9); r = np.hypot(m.X - 12.5, m.Y - 15.5); q = np.hypot(m.X - 17.0, m.Y - 17.5); m.where((r < 10.8) & (q > 8.6) & (np.abs(m.Z - 4.5) < 2.4), (255, 236, 170, 1)); m.where((np.hypot(m.X - 6.4, m.Y - 12) < 1.7) & (r < 10.8) & (q > 8.6) & (np.abs(m.Z - 4.5) < 2.4), (236, 204, 130, 1)); m.where((np.hypot(m.X - 10.6, m.Y - 7.4) < 1.3) & (r < 10.8) & (q > 8.6) & (np.abs(m.Z - 4.5) < 2.4), (236, 204, 130, 1))
+    for x, y in ((18.5, 17.5), (21.5, 11.5)): m.where((np.abs(m.X - x) + np.abs(m.Y - y) < 1.9) & (np.abs(m.Z - 4.5) < 1), (255, 250, 220, 1))
+    return m
+@hat
+def snail():
+    """Somebody else is going to be late now."""
+    m = Model(13, 25, 25); r = np.hypot(m.Y - 12, m.Z - 12.5); t = np.arctan2(m.Y - 12, m.Z - 12.5); thick = np.interp(r, [0, 6, 12], [6.2, 5.0, 2.6]); A, B, C = (196, 122, 72), (150, 84, 50), (232, 178, 120); m.where((r < 11.8) & (np.abs(m.X - 6.5) < thick), A)
+    s = (r / 11.8 * 2.6 - t / (2 * np.pi)) % 1.0; m.paint(s < .24, B); m.paint((s > .42) & (s < .60), C); m.speckle(A, B, .10); return m
+@hat
+def cupule():
+    """The rest of it is going to be a tree."""
+    m = Model(23, 18, 23); A, B = (150, 112, 70), (118, 84, 50); dome(m, 11.5, 11.0, 13.0, A, 2.6); a = np.arctan2(m.Z - 11.5, m.X - 11.5); m.paint((np.sin(a * 14 + (m.Y.astype(int) // 2 % 2) * np.pi) > .1) & (m.Y.astype(int) % 2 == 0), B); m.paint(m.Y < 1.6, (186, 146, 98)); m.line((11.5, 12, 11.5), (12.6, 17, 11.5), 1.3, (104, 76, 46)); return m
+@hat
+def bauble():
+    """She says she is a decoration."""
+    m = Model(21, 27, 21); r = np.sqrt((m.X - 10.5) ** 2 + (m.Y - 10) ** 2 + (m.Z - 10.5) ** 2); m.where((r < 10) & (r > 7.4) & (m.Y > 1), (206, 44, 66)); a = np.arctan2(m.Z - 10.5, m.X - 10.5); m.paint((np.abs(m.Y - 10 - 1.7 * np.sin(a * 6)) < 1.2) & (r < 10), GOLD); m.paint((np.hypot(m.X - 14.5, m.Y - 15) < 2.0) & (m.Z > 15), (255, 216, 224)); m.tube(10.5, 10.5, 3.2, 19, 22, GOLD); t = np.hypot(np.hypot(m.X - 10.5, m.Y - 23.6) - 2.2, m.Z - 10.5); m.where(t < .9, GOLD2); return m
+@hat
+def feather():
+    """A present. It is the only one she has lost on purpose."""
+    m = Model(21, 33, 21); r = np.hypot(m.X - 10.5, m.Z - 10.5); m.where((r < 9.6) & (r > 7.8) & (m.Y > 1) & (m.Y < 5), (150, 104, 62)); m.paint((m.Y > 2) & (m.Y < 4) & (np.sin(np.arctan2(m.Z - 10.5, m.X - 10.5) * 12) > 0), (222, 184, 110))
+    B, B2 = (40, 42, 60), (72, 80, 118); L = np.clip((m.Y - 3) / 29, 0, 1); x0 = 10.5 + 3.4 * L ** 2; w = 4.4 * np.sin(np.pi * np.clip(L * .94 + .05, 0, 1)) ** .6 * (m.Y > 5); m.where((np.abs(m.X - x0) < w) & (np.abs(m.Z - 1.9) < .9), B); m.paint((np.abs(m.Z - 1.9) < .9) & (m.Y > 5) & (((m.Y + np.abs(m.X - x0)).astype(int) % 4) == 0) & (np.abs(m.X - x0) < w), B2); m.where((np.abs(m.X - x0) < .8) & (np.abs(m.Z - 1.9) < 1.2) & (m.Y > 2), (196, 200, 214)); return m
+@hat
 def halo():
     m = Model(21, 15, 21); r = np.hypot(np.hypot(m.X - 10.5, m.Z - 10.5) - 8, m.Y - 13); m.where(r < 1.7, (255, 226, 120, 1)); return m
 

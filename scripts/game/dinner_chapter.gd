@@ -1043,16 +1043,8 @@ func _gone_with_the_wind() -> void:
 	_show_receipt()
 
 
-var _goodbye := false
-
 func _after_the_end() -> void:
-	if _goodbye:
-		super()
-		return
-	_goodbye = true
-	receipt.queue_free()
-	receipt = null
-	hud.card([Story.CONTINUED, tr(Story.CHAPTER_LINE) % [6, tr(Story.CHAPTERS[5].name)], "", tr(Story.ANY_KEY)], 0.0, true)
+	_next(6)
 
 
 # --- losing is a place ---------------------------------------------------------------------------------------------------------

@@ -1,0 +1,361 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/garden.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/voxel/voxel_prop.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/garden_light.tscn" id="3"]
+
+[node name="Garden" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Light" parent="." instance=ExtResource("3")]
+
+[node name="PotBig" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 7.4, 2.4, 18.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/pot_big.vox"
+voxel_size = 0.2
+sound = "stone"
+
+[node name="BackDoor" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 52.05, 14.85, 0.0)
+script = ExtResource("2")
+model = "res://assets/props/fine/back_door.vox"
+voxel_size = 0.15
+anchor = 2
+
+[node name="Lavender" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 4.6, 2.4, 32.2)
+script = ExtResource("2")
+model = "res://assets/props/garden/pot_lavender.vox"
+voxel_size = 0.18
+sound = "stone"
+
+[node name="Tulips" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 21.0, 2.4, 4.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/pot_tulips.vox"
+voxel_size = 0.18
+sound = "stone"
+
+[node name="BallA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 40.4, 2.4, 4.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/pot_ball.vox"
+voxel_size = 0.17
+sound = "stone"
+
+[node name="BallB" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 69.6, 2.4, 4.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/pot_ball.vox"
+voxel_size = 0.17
+sound = "stone"
+
+[node name="Wellies" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 74.6, 2.4, 6.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/wellies.vox"
+voxel_size = 0.12
+sound = "paper"
+
+[node name="Table" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 62.0, 2.4, 22.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/garden_table.vox"
+voxel_size = 0.24
+
+[node name="Parasol" type="Node3D" parent="."]
+transform = Transform3D(0.98163, 0, 0.19081, 0, 1, 0, -0.19081, 0, 0.98163, 62.0, 2.4, 22.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/parasol.vox"
+voxel_size = 0.3
+toughness = 1.3
+sound = "paper"
+
+[node name="ChairA" type="Node3D" parent="."]
+transform = Transform3D(0.24192, 0, 0.9703, 0, 1, 0, -0.9703, 0, 0.24192, 48.4, 2.4, 23.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/garden_chair.vox"
+voxel_size = 0.15
+
+[node name="ChairB" type="Node3D" parent="."]
+transform = Transform3D(0.99452, 0, 0.10453, 0, 1, 0, -0.10453, 0, 0.99452, 66.6, 2.4, 9.8)
+script = ExtResource("2")
+model = "res://assets/props/garden/garden_chair.vox"
+voxel_size = 0.15
+
+[node name="Lantern" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 58.6, 11.52, 19.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/lantern.vox"
+voxel_size = 0.14
+anchor = 3
+sound = "metal"
+
+[node name="Can" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 74.0, 2.4, 30.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/watering_can.vox"
+voxel_size = 0.11
+anchor = 3
+sound = "metal"
+
+[node name="Castle" type="Node3D" parent="."]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, 18.4, 0.5, 56.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/sandcastle.vox"
+voxel_size = 0.2
+toughness = 0.8
+sound = "stone"
+
+[node name="Bucket" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 26.4, 0.5, 49.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/bucket.vox"
+voxel_size = 0.12
+anchor = 3
+sound = "paper"
+
+[node name="Gnome" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 15.6, 0, 99.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/gnome.vox"
+voxel_size = 0.09
+sound = "stone"
+
+[node name="MoleA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 44.0, -0.2, 63.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/molehill.vox"
+voxel_size = 0.2
+toughness = 0.7
+sound = "plant"
+
+[node name="MoleB" type="Node3D" parent="."]
+transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, 80.6, -0.2, 72.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/molehill.vox"
+voxel_size = 0.24
+toughness = 0.7
+sound = "plant"
+
+[node name="MoleC" type="Node3D" parent="."]
+transform = Transform3D(-0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, -0.98481, 66.4, -0.2, 88.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/molehill.vox"
+voxel_size = 0.18
+toughness = 0.7
+sound = "plant"
+
+[node name="Rock1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 19.4, -0.7, 88.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.22
+sound = "stone"
+
+[node name="Rock2" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 48.4, -0.8, 88.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.24
+sound = "stone"
+
+[node name="Rock3" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 48.8, -0.8, 108.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.22
+sound = "stone"
+
+[node name="Rock4" type="Node3D" parent="."]
+transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, 19.6, -0.9, 108.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.24
+sound = "stone"
+
+[node name="Rock5" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 30.0, -1.3, 86.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.17
+sound = "stone"
+
+[node name="Rock6" type="Node3D" parent="."]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, 40.6, -1.3, 109.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.17
+sound = "stone"
+
+[node name="Rock7" type="Node3D" parent="."]
+transform = Transform3D(-0.64279, 0, 0.76604, 0, 1, 0, -0.76604, 0, -0.64279, 49.8, -1.2, 97.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.18
+sound = "stone"
+
+[node name="Rock8" type="Node3D" parent="."]
+transform = Transform3D(-0.34202, 0, -0.93969, 0, 1, 0, 0.93969, 0, -0.34202, 36.4, -1.4, 86.2)
+script = ExtResource("2")
+model = "res://assets/props/garden/rock.vox"
+voxel_size = 0.16
+sound = "stone"
+
+[node name="PoleA" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 62.0, 0, 111.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/line_pole.vox"
+voxel_size = 0.22
+toughness = 2.0
+sound = "metal"
+
+[node name="PoleB" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 98.0, 0, 114.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/line_pole.vox"
+voxel_size = 0.22
+toughness = 2.0
+sound = "metal"
+
+[node name="Pumpkin" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 81.6, 0, 88.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/pumpkin.vox"
+voxel_size = 0.18
+sound = "plant"
+
+[node name="PumpkinB" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 87.0, 0, 86.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/pumpkin.vox"
+voxel_size = 0.13
+sound = "plant"
+
+[node name="PumpkinC" type="Node3D" parent="."]
+transform = Transform3D(-0.64279, 0, 0.76604, 0, 1, 0, -0.76604, 0, -0.64279, 80.6, 0, 95.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/pumpkin.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="TomA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 92.0, 0, 87.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/tomato_plant.vox"
+voxel_size = 0.17
+toughness = 0.7
+sound = "plant"
+
+[node name="TomB" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 99.0, 0, 87.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/tomato_plant.vox"
+voxel_size = 0.17
+toughness = 0.7
+sound = "plant"
+
+[node name="TomC" type="Node3D" parent="."]
+transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, 106.0, 0, 87.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/tomato_plant.vox"
+voxel_size = 0.17
+toughness = 0.7
+sound = "plant"
+
+[node name="SaladA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 89.0, 0, 96.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/salad.vox"
+voxel_size = 0.19
+sound = "plant"
+
+[node name="SaladB" type="Node3D" parent="."]
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, 94.6, 0, 96.8)
+script = ExtResource("2")
+model = "res://assets/props/garden/salad.vox"
+voxel_size = 0.19
+sound = "plant"
+
+[node name="SaladC" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 100.2, 0, 96.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/salad.vox"
+voxel_size = 0.19
+sound = "plant"
+
+[node name="SaladD" type="Node3D" parent="."]
+transform = Transform3D(-0.64279, 0, 0.76604, 0, 1, 0, -0.76604, 0, -0.64279, 105.8, 0, 96.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/salad.vox"
+voxel_size = 0.19
+sound = "plant"
+
+[node name="CarrotA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 87.4, 0, 101.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/carrot_top.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="CarrotB" type="Node3D" parent="."]
+transform = Transform3D(0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, 0.34202, 91.6, 0, 101.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/carrot_top.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="CarrotC" type="Node3D" parent="."]
+transform = Transform3D(-0.64279, 0, 0.76604, 0, 1, 0, -0.76604, 0, -0.64279, 95.8, 0, 101.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/carrot_top.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="CarrotD" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 100.0, 0, 101.4)
+script = ExtResource("2")
+model = "res://assets/props/garden/carrot_top.vox"
+voxel_size = 0.15
+sound = "plant"
+
+[node name="LampA" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 48.6, 0, 46.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/solar_lamp.vox"
+voxel_size = 0.14
+sound = "metal"
+
+[node name="LampB" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 72.0, 0, 55.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/solar_lamp.vox"
+voxel_size = 0.14
+sound = "metal"
+
+[node name="LampC" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 92.6, 0, 70.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/solar_lamp.vox"
+voxel_size = 0.14
+sound = "metal"
+
+[node name="LampD" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 113.0, 0, 93.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/solar_lamp.vox"
+voxel_size = 0.14
+sound = "metal"
+
+[node name="Compost" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 125.0, 0, 116.0)
+script = ExtResource("2")
+model = "res://assets/props/garden/compost.vox"
+voxel_size = 0.28
+
+[node name="Birdhouse" type="Node3D" parent="."]
+transform = Transform3D(-0.10453, 0, 0.99452, 0, 1, 0, -0.99452, 0, -0.10453, 72.6, 29.4, 46.6)
+script = ExtResource("2")
+model = "res://assets/props/garden/birdhouse.vox"
+voxel_size = 0.13

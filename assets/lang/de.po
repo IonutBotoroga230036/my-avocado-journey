@@ -2690,6 +2690,526 @@ msgstr "Ich hatte einen Cousin, der wurde ein Smoothie. Wir reden nie darüber."
 msgid "The lid, dear."
 msgstr "Der Deckel, Schätzchen."
 
+#. story.gd Y_LOOK
+msgid "Climb out and look through the window"
+msgstr "Kletter raus und schau durchs Fenster"
+
+#. story.gd Y_GLUE
+msgid "Hold {use} Glue"
+msgstr "Halte {use} Kleber"
+
+#. story.gd Y_RIDE
+msgid "{move} The cat follows the string"
+msgstr "{move} Die Katze folgt der Schnur"
+
+#. story.gd Y_FLICK
+msgid "{use} Flick it. The cat jumps there"
+msgstr "{use} Wirf sie aus. Die Katze springt hin"
+
+#. story.gd Y_WATER
+msgid "Cats hate water!"
+msgstr "Katzen hassen Wasser!"
+
+#. story.gd Y_HUNT
+msgid "Get close, aim at her, {use}"
+msgstr "Geh nah ran, ziel auf sie, {use}"
+
+#. story.gd Y_DIVE
+msgid "She is coming! {use} Jump at her"
+msgstr "Sie kommt! {use} Spring sie an"
+
+#. story.gd Y_STEP
+msgid "Hold {use} Glue the tree, and climb on it"
+msgstr "Halte {use} Kleber an den Baum, dann rauf"
+
+#. story.gd Y_SOON
+msgid "Up! It won't hold for long"
+msgstr "Hoch! Das hält nicht lange"
+
+#. story.gd Y_KITE
+msgid "Ants eat glue. Put some on the kite"
+msgstr "Kleber an den Drachen. Ameisen fressen ihn"
+
+#. story.gd Y_THEY_COME
+msgid "They can smell it"
+msgstr "Sie können es riechen"
+
+#. story.gd Y_PUDDLE
+msgid "Hold {use} A puddle of glue"
+msgstr "Halte {use} Eine Pfütze Kleber"
+
+#. story.gd Y_BAIT
+msgid "{swap} Something shiny into the glue"
+msgstr "{swap} Etwas Glitzerndes in den Kleber"
+
+#. story.gd Y_BACK
+msgid "Now step back and wait"
+msgstr "Jetzt zurück, und warten"
+
+#. story.gd Y_CALL
+msgid "She is stuck! {call} Call your seed"
+msgstr "Sie klebt fest! {call} Ruf deinen Kern"
+
+#. story.gd Y_NEAR
+msgid "Closer to the nest"
+msgstr "Näher ans Nest"
+
+#. story.gd Y_THIN
+msgid "That was not sticky enough"
+msgstr "Das war nicht klebrig genug"
+
+#. story.gd Y_GIVE
+msgid "Hold {use} Throw the seed into the nest"
+msgstr "Halte {use} Wirf den Kern ins Nest"
+
+#. story.gd Y_MEND
+msgid "Hold {use} Mend her nest"
+msgstr "Halte {use} Flick ihr Nest"
+
+#. story.gd Y_TAKE
+msgid "{call}"
+msgstr "{call}"
+
+#. story.gd Y_AIR
+msgid "The night air is good for you"
+msgstr "Die Nachtluft tut dir gut"
+
+#. story.gd TASK_LOOK
+msgid "Look through the window"
+msgstr "Schau durchs Fenster"
+
+#. story.gd TASK_BRIDGE
+msgid "Mend the bridge"
+msgstr "Reparier die Brücke"
+
+#. story.gd TASK_SHINY
+msgid "Follow what glitters"
+msgstr "Folge dem, was glitzert"
+
+#. story.gd TASK_HUNT
+msgid "Catch the crow"
+msgstr "Fang die Krähe"
+
+#. story.gd TASK_CLIMB
+msgid "Up to her nest"
+msgstr "Hoch zu ihrem Nest"
+
+#. story.gd TASK_KITE
+msgid "Get past the kite"
+msgstr "Am Drachen vorbei"
+
+#. story.gd TASK_NEST
+msgid "Hold it together"
+msgstr "Halt es zusammen"
+
+#. story.gd TASK_GUTTER
+msgid "Find a way down from the roof"
+msgstr "Finde einen Weg vom Dach"
+
+#. story.gd MARK_LIGHT
+msgid "light"
+msgstr "Licht"
+
+#. story.gd MARK_BRIDGE
+msgid "bridge"
+msgstr "Brücke"
+
+#. story.gd MARK_SHINY
+msgid "shiny"
+msgstr "glitzert"
+
+#. story.gd MARK_NEST
+msgid "nest"
+msgstr "Nest"
+
+#. story.gd MARK_KITE
+msgid "kite"
+msgstr "Drachen"
+
+#. story.gd MARK_HATCH
+msgid "way down"
+msgstr "Weg nach unten"
+
+#. story.gd MARK_CRACK
+msgid "glue"
+msgstr "Kleber"
+
+#. story.gd R_SOIL
+msgid "He had made it."
+msgstr "Er hatte es geschafft."
+
+#. story.gd R_SOIL
+msgid "Soil. All around him. Just like the old lemon had said."
+msgstr "Erde. Überall um ihn herum. Genau wie die alte Zitrone gesagt hatte."
+
+#. story.gd R_SOIL
+msgid "There was just one thing missing."
+msgstr "Nur eines fehlte noch."
+
+#. story.gd M_BEST
+msgid "This is the best guacamole I have ever made."
+msgstr "Das ist die beste Guacamole, die ich je gemacht habe."
+
+#. story.gd M_EAT
+msgid "Don't you want any, sweetheart?"
+msgstr "Magst du keine, Schatz?"
+
+#. story.gd KID_NO
+msgid "I'm not hungry."
+msgstr "Ich hab keinen Hunger."
+
+#. story.gd R_I
+msgid "I wasn't hungry."
+msgstr "Ich hatte keinen Hunger."
+
+#. story.gd R_I
+msgid "I knew who was in there."
+msgstr "Ich wusste, wer da drin war."
+
+#. story.gd KID_WINDOW
+msgid "Mom! He's at the window!"
+msgstr "Mama! Er ist am Fenster!"
+
+#. story.gd M_NICE
+msgid "That's nice, dear."
+msgstr "Schön, Schatz."
+
+#. story.gd R_ARROW
+msgid "I had seen where that crow lives."
+msgstr "Ich hatte gesehen, wo diese Krähe wohnt."
+
+#. story.gd R_ARROW
+msgid "So I showed him."
+msgstr "Also hab ich es ihm gezeigt."
+
+#. story.gd R_CLUMSY
+msgid "It was not a good start."
+msgstr "Es war kein guter Anfang."
+
+#. story.gd R_SOFT
+msgid "He was two days old, and he was getting soft."
+msgstr "Er war zwei Tage alt, und er wurde weich."
+
+#. story.gd R_SOFT
+msgid "It was sticky, too."
+msgstr "Und klebrig."
+
+#. story.gd R_LIKE
+msgid "They liked their new bridge. They liked it a lot."
+msgstr "Ihre neue Brücke schmeckte ihnen. Sie schmeckte ihnen sehr."
+
+#. story.gd R_ANTS
+msgid "Ants never say anything."
+msgstr "Ameisen sagen nie etwas."
+
+#. story.gd R_ANTS
+msgid "They never forget anything, either."
+msgstr "Sie vergessen auch nie etwas."
+
+#. story.gd R_STRING
+msgid "This morning he had left it his string."
+msgstr "Heute Morgen hatte er der Katze seine Schnur dagelassen."
+
+#. story.gd R_STRING
+msgid "It had been waiting all day for somebody to pull."
+msgstr "Sie hatte den ganzen Tag gewartet, dass jemand daran zieht."
+
+#. story.gd R_STEER
+msgid "You don't steer a cat. You steer the string."
+msgstr "Eine Katze lenkt man nicht. Man lenkt die Schnur."
+
+#. story.gd R_BRIGADE
+msgid "The cat could have climbed after her."
+msgstr "Die Katze hätte ihr nachklettern können."
+
+#. story.gd R_BRIGADE
+msgid "It had done that once. It had taken the fire brigade two hours."
+msgstr "Das hatte sie einmal getan. Die Feuerwehr brauchte zwei Stunden."
+
+#. story.gd R_COULD
+msgid "He had his seed. And the way down was right there."
+msgstr "Er hatte seinen Kern. Und der Weg nach unten war gleich da."
+
+#. story.gd R_COULD
+msgid "He could have gone."
+msgstr "Er hätte gehen können."
+
+#. story.gd R_FAR
+msgid "This is how far he got."
+msgstr "Bis hierhin ist er gekommen."
+
+#. story.gd R_EMPTY
+msgid "There was nothing left of him to give."
+msgstr "Es war nichts mehr von ihm übrig, das er geben konnte."
+
+#. story.gd R_THEY
+msgid "Ants never forget anything."
+msgstr "Ameisen vergessen nie etwas."
+
+#. story.gd R_LOOKED
+msgid "She looked at him for a while."
+msgstr "Sie sah ihn eine Weile an."
+
+#. story.gd R_LOOKED
+msgid "Then she looked the other way."
+msgstr "Dann sah sie in die andere Richtung."
+
+#. story.gd R_SKY
+msgid "The first time he saw the sky, it was for two seconds."
+msgstr "Beim ersten Mal sah er den Himmel zwei Sekunden lang."
+
+#. story.gd R_SKY
+msgid "This time it was all of it."
+msgstr "Diesmal sah er ihn ganz."
+
+#. story.gd R_DOWN
+msgid "And it smelled of soil."
+msgstr "Und es roch nach Erde."
+
+#. story.gd CROW
+msgid "LENORE"
+msgstr "LENORE"
+
+#. story.gd CROW_LINE
+msgid "is going to be a mother"
+msgstr "wird Mutter"
+
+#. story.gd CROW_EGG
+msgid "The moon has laid an EGG!"
+msgstr "Der Mond hat ein EI gelegt!"
+
+#. story.gd CROW_EGG
+msgid "Right in front of my beak! For ME!"
+msgstr "Direkt vor meinen Schnabel! Für MICH!"
+
+#. story.gd CROW_SIT
+msgid "He's MINE! I found him!"
+msgstr "Er gehört MIR! Ich hab ihn gefunden!"
+
+#. story.gd CROW_SIT
+msgid "Shhh. Mommy is here."
+msgstr "Schhh. Mami ist da."
+
+#. story.gd CROW_SIT
+msgid "Take that CAT away from my child!"
+msgstr "Nimm diese KATZE weg von meinem Kind!"
+
+#. story.gd CROW_SIT
+msgid "He has my eyes. Look at him."
+msgstr "Er hat meine Augen. Schau ihn dir an."
+
+#. story.gd CROW_HIT
+msgid "My TAIL!"
+msgstr "Mein SCHWANZ!"
+
+#. story.gd CROW_HIT
+msgid "Not in front of the baby!"
+msgstr "Nicht vor dem Kleinen!"
+
+#. story.gd CROW_DIVE
+msgid "Get AWAY from him!"
+msgstr "WEG von ihm!"
+
+#. story.gd CROW_WORM
+msgid "He must be hungry."
+msgstr "Er hat bestimmt Hunger."
+
+#. story.gd CROW_WORM
+msgid "Ooh! A WORM!"
+msgstr "Uuh! Ein WURM!"
+
+#. story.gd CROW_NEST
+msgid "I have tried it with a marble."
+msgstr "Ich hab es mit einer Murmel versucht."
+
+#. story.gd CROW_NEST
+msgid "I have tried it with a golf ball."
+msgstr "Ich hab es mit einem Golfball versucht."
+
+#. story.gd CROW_NEST
+msgid "I have sat on a Christmas ball for eleven weeks."
+msgstr "Ich hab elf Wochen auf einer Christbaumkugel gesessen."
+
+#. story.gd CROW_NEST
+msgid "But YOU have a crack. YOU are hatching!"
+msgstr "Aber DU hast einen Riss. DU schlüpfst!"
+
+#. story.gd CROW_AWAY
+msgid "Not one step closer!"
+msgstr "Keinen Schritt näher!"
+
+#. story.gd CROW_AWAY
+msgid "He's SLEEPING!"
+msgstr "Er SCHLÄFT!"
+
+#. story.gd CROW_OOH
+msgid "Ooh. What is THAT?"
+msgstr "Uuh. Was ist DAS?"
+
+#. story.gd CROW_OOH
+msgid "Ooh. ANOTHER one?"
+msgstr "Uuh. NOCH eins?"
+
+#. story.gd CROW_OOH
+msgid "Don't look. Don't look. Oh, it's PRETTY."
+msgstr "Nicht hinsehen. Nicht hinsehen. Oh, ist das SCHÖN."
+
+#. story.gd CROW_WAITS
+msgid "I'm not coming while you stand there."
+msgstr "Ich komme nicht, solange du da stehst."
+
+#. story.gd CROW_THANKS
+msgid "For me? How nice of you."
+msgstr "Für mich? Wie nett von dir."
+
+#. story.gd CROW_THANKS
+msgid "Thank you. Now go away."
+msgstr "Danke. Und jetzt geh."
+
+#. story.gd CROW_STUCK
+msgid "What... my FEET!"
+msgstr "Was... meine FÜSSE!"
+
+#. story.gd CROW_STUCK
+msgid "Not AGAIN!"
+msgstr "Nicht SCHON WIEDER!"
+
+#. story.gd CROW_STUCK
+msgid "Is this GUACAMOLE?"
+msgstr "Ist das GUACAMOLE?"
+
+#. story.gd CROW_FREE
+msgid "Ha! Free!"
+msgstr "Ha! Frei!"
+
+#. story.gd CROW_BACK
+msgid "MY BABY!"
+msgstr "MEIN KLEINER!"
+
+#. story.gd CROW_BACK
+msgid "Never do that to your mother again!"
+msgstr "Mach das nie wieder mit deiner Mutter!"
+
+#. story.gd CROW_NO
+msgid "No. No, no, no. The NEST!"
+msgstr "Nein. Nein, nein, nein. Das NEST!"
+
+#. story.gd CROW_NO
+msgid "GREGORY!"
+msgstr "GREGOR!"
+
+#. story.gd CROW_GIVE
+msgid "You are... giving him back?"
+msgstr "Du... gibst ihn zurück?"
+
+#. story.gd CROW_HOLD
+msgid "It's breaking!"
+msgstr "Es bricht!"
+
+#. story.gd CROW_HOLD
+msgid "Over there! OVER THERE!"
+msgstr "Da drüben! DA DRÜBEN!"
+
+#. story.gd CROW_HOLD
+msgid "Don't you dare fall down."
+msgstr "Wag es ja nicht umzufallen."
+
+#. story.gd CROW_BROWN
+msgid "You are all brown."
+msgstr "Du bist ganz braun."
+
+#. story.gd CROW_BROWN
+msgid "Sit down. You'll get wet."
+msgstr "Setz dich. Du wirst nass."
+
+#. story.gd CROW_GREEN
+msgid "There is something green in there."
+msgstr "Da drin ist etwas Grünes."
+
+#. story.gd CROW_GREEN
+msgid "That's not a beak, is it?"
+msgstr "Das ist kein Schnabel, oder?"
+
+#. story.gd CROW_DIRT
+msgid "Down THERE? In the dirt?"
+msgstr "Da RUNTER? In den Dreck?"
+
+#. story.gd CROW_DIRT
+msgid "But it's dark down there."
+msgstr "Aber da unten ist es dunkel."
+
+#. story.gd CROW_HANDS
+msgid "Hold him with both hands."
+msgstr "Halt ihn mit beiden Händen."
+
+#. story.gd CROW_UP
+msgid "Come on. I know a nicer way down."
+msgstr "Komm. Ich kenne einen schöneren Weg nach unten."
+
+#. story.gd SNAIL
+msgid "Presto"
+msgstr "Presto"
+
+#. story.gd SNAIL_SAYS
+msgid "Out of my way! I'm in a race!"
+msgstr "Aus dem Weg! Das hier ist ein Rennen!"
+
+#. story.gd SNAIL_SAYS
+msgid "You again? Keep up!"
+msgstr "Schon wieder du? Bleib dran!"
+
+#. story.gd SNAIL_SAYS
+msgid "I know a short cut."
+msgstr "Ich kenne eine Abkürzung."
+
+#. story.gd SNAIL_SAYS
+msgid "Halfway there. Personal best!"
+msgstr "Halbzeit. Persönliche Bestzeit!"
+
+#. story.gd SNAIL_SAYS
+msgid "Wrong turn. Don't ask."
+msgstr "Falsch abgebogen. Frag nicht."
+
+#. story.gd SNAIL_SAYS
+msgid "There you are. What took you so long?"
+msgstr "Da bist du ja. Wo warst du so lange?"
+
+#. story.gd GLORIA
+msgid "Gloria"
+msgstr "Gloria"
+
+#. story.gd GLORIA_SAYS
+msgid "Oh, a new one. Did you hatch? No. None of us did."
+msgstr "Oh, ein Neuer. Bist du geschlüpft? Nein. Keiner von uns."
+
+#. story.gd GLORIA_SAYS
+msgid "She sat on me for eleven weeks. ELEVEN. I'm made of GLASS, darling."
+msgstr "Sie hat elf Wochen auf mir gesessen. ELF. Ich bin aus GLAS, Schätzchen."
+
+#. story.gd GLORIA_SAYS
+msgid "I'm not an egg. I'm a DECORATION."
+msgstr "Ich bin kein Ei. Ich bin DEKORATION."
+
+#. story.gd GLORIA_SAYS
+msgid "Back again? You did not hatch this time, either."
+msgstr "Wieder da? Auch diesmal nicht geschlüpft."
+
+#. story.gd GLORIA_SAYS
+msgid "That is Howard over there. He is a golf ball. He misses her."
+msgstr "Da drüben, das ist Howard. Er ist ein Golfball. Er vermisst sie."
+
+#. story.gd GLORIA_SAYS
+msgid "Do you know what I think? She doesn't want an egg."
+msgstr "Weißt du, was ich glaube? Sie will gar kein Ei."
+
+#. story.gd GLORIA_SAYS
+msgid "She just doesn't want to sit up there on her own."
+msgstr "Sie will da oben nur nicht allein sitzen."
+
+#. story.gd GLORIA_SAYS
+msgid "The pipe, darling. At the end. Mind the leaves."
+msgstr "Das Rohr, Schätzchen. Am Ende. Vorsicht mit dem Laub."
+
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
 msgstr "MAMAS LEBENSMITTEL"
@@ -2821,6 +3341,38 @@ msgstr "Ihn festgehalten"
 #. story.gd RECEIPT
 msgid "Hands held out"
 msgstr "Hände ausgestreckt"
+
+#. story.gd RECEIPT
+msgid "Spoonfuls of himself"
+msgstr "Löffel von sich selbst"
+
+#. story.gd RECEIPT
+msgid "Ridden on a cat, in avocados"
+msgstr "Auf der Katze geritten, in Avocados"
+
+#. story.gd RECEIPT
+msgid "Jumps on a cat"
+msgstr "Sprünge auf der Katze"
+
+#. story.gd RECEIPT
+msgid "Shiny things found"
+msgstr "Glitzerndes gefunden"
+
+#. story.gd RECEIPT
+msgid "Times the cat got wet"
+msgstr "Katze wurde nass"
+
+#. story.gd RECEIPT
+msgid "Times the crow met a paw"
+msgstr "Krähe bekam eine Pfote ab"
+
+#. story.gd RECEIPT
+msgid "Times she got stuck"
+msgstr "Krähe klebte fest"
+
+#. story.gd RECEIPT
+msgid "Things mended"
+msgstr "Dinge geflickt"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -2977,6 +3529,18 @@ msgstr "DIE GEHEIME ZUTAT"
 #. story.gd TITLES
 msgid "It would not have been the same without him."
 msgstr "Ohne ihn wäre es nicht dasselbe gewesen."
+
+#. story.gd TITLES
+msgid "THE COWBOY"
+msgstr "DER COWBOY"
+
+#. story.gd TITLES
+msgid "THE GLUE"
+msgstr "DER KLEBER"
+
+#. story.gd TITLES
+msgid "Everything held together because of him."
+msgstr "Seinetwegen hielt alles zusammen."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -3333,6 +3897,78 @@ msgstr "ZUSAMMEN BESSER"
 #. sticker.gd half, hint
 msgid "Guacamole. Stay a little longer."
 msgstr "Guacamole. Bleib noch ein bisschen."
+
+#. sticker.gd gnome, top of the sticker, short!
+msgid "GARDEN SIZE"
+msgstr "GARTENGRÖSSE"
+
+#. sticker.gd gnome, bottom of the sticker, short!
+msgid "DOES NOT MOVE"
+msgstr "BEWEGT SICH NICHT"
+
+#. sticker.gd gnome, hint
+msgid "The Garden. Where somebody used to stand."
+msgstr "Der Garten. Wo früher jemand stand."
+
+#. sticker.gd night, top of the sticker, short!
+msgid "BEST AT NIGHT"
+msgstr "NACHTS AM BESTEN"
+
+#. sticker.gd night, bottom of the sticker, short!
+msgid "GLOWS A LITTLE"
+msgstr "LEUCHTET EIN BISSCHEN"
+
+#. sticker.gd night, hint
+msgid "The Garden. The corner that is furthest away from all the lights."
+msgstr "Der Garten. Die Ecke, die am weitesten von allen Lichtern weg ist."
+
+#. sticker.gd slow, top of the sticker, short!
+msgid "SLOW FOOD"
+msgstr "SLOW FOOD"
+
+#. sticker.gd slow, bottom of the sticker, short!
+msgid "NO RUSH"
+msgstr "KEINE EILE"
+
+#. sticker.gd slow, hint
+msgid "The Garden. Sit down next to somebody who is in a hurry."
+msgstr "Der Garten. Setz dich zu jemandem, der es eilig hat."
+
+#. sticker.gd acorn, top of the sticker, short!
+msgid "ADD WATER"
+msgstr "WASSER DAZUGEBEN"
+
+#. sticker.gd acorn, bottom of the sticker, short!
+msgid "WAIT 80 YEARS"
+msgstr "80 JAHRE WARTEN"
+
+#. sticker.gd acorn, hint
+msgid "The Garden. Nobody is at home, but the door is round."
+msgstr "Der Garten. Niemand ist zu Hause, aber die Tür ist rund."
+
+#. sticker.gd bauble, top of the sticker, short!
+msgid "NOT AN EGG"
+msgstr "KEIN EI"
+
+#. sticker.gd bauble, bottom of the sticker, short!
+msgid "WE ARE SURE"
+msgstr "GANZ SICHER"
+
+#. sticker.gd bauble, hint
+msgid "The Garden. You only find this one where everything goes that did not hatch."
+msgstr "Der Garten. Den findest du nur dort, wo alles landet, was nicht geschlüpft ist."
+
+#. sticker.gd feather, top of the sticker, short!
+msgid "AIRMAIL"
+msgstr "LUFTPOST"
+
+#. sticker.gd feather, bottom of the sticker, short!
+msgid "FLOWN ONCE"
+msgstr "EINMAL GEFLOGEN"
+
+#. sticker.gd feather, hint
+msgid "The Garden. A present from somebody with wings."
+msgstr "Der Garten. Ein Geschenk von jemandem mit Flügeln."
 
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"

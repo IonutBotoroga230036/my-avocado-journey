@@ -38,6 +38,12 @@ const LOOKS := {
 	"fire": {"colors": [Color("ffe2a0"), Color("c4261c"), Color("fff0c8")], "top": "EXTRA HOT", "bottom": "HAVE MILK READY", "hat": "flame", "where": "Guacamole. High up in the flames at the back."},
 	"bread": {"colors": [Color("f6e4c0"), Color("93562a"), Color("fff6e0")], "top": "A DAY OLD", "bottom": "STILL GOOD", "hat": "loaf", "where": "Guacamole. You only find this one when you have gone too brown for dinner."},
 	"half": {"colors": [Color("e4edc0"), Color("40622c"), Color("f8fbe6")], "top": "ONE OF TWO", "bottom": "BETTER TOGETHER", "hat": "other", "where": "Guacamole. Stay a little longer."},
+	"gnome": {"colors": [Color("e6f0d8"), Color("b8352c"), Color("fff4ec")], "top": "GARDEN SIZE", "bottom": "DOES NOT MOVE", "hat": "gnome", "where": "The Garden. Where somebody used to stand."},
+	"night": {"colors": [Color("dfe4ff"), Color("20265a"), Color("ffeeb0")], "top": "BEST AT NIGHT", "bottom": "GLOWS A LITTLE", "hat": "moon", "where": "The Garden. The corner that is furthest away from all the lights."},
+	"slow": {"colors": [Color("f6e6cc"), Color("8a5330"), Color("fff7ea")], "top": "SLOW FOOD", "bottom": "NO RUSH", "hat": "snail", "where": "The Garden. Sit down next to somebody who is in a hurry."},
+	"acorn": {"colors": [Color("eee0c0"), Color("6e5a2c"), Color("fff8e2")], "top": "ADD WATER", "bottom": "WAIT 80 YEARS", "hat": "cupule", "where": "The Garden. Nobody is at home, but the door is round."},
+	"bauble": {"colors": [Color("ffe6ea"), Color("c22a44"), Color("fff0c4")], "top": "NOT AN EGG", "bottom": "WE ARE SURE", "hat": "bauble", "where": "The Garden. You only find this one where everything goes that did not hatch."},
+	"feather": {"colors": [Color("e8ecf6"), Color("2c3148"), Color("ffffff")], "top": "AIRMAIL", "bottom": "FLOWN ONCE", "hat": "feather", "where": "The Garden. A present from somebody with wings."},
 	"over": {"colors": [Color("e8cf9a"), Color("5a3a1e"), Color("f7e3b8")], "top": "OVERRIPE", "bottom": "BEST BEFORE: NO", "hat": "halo", "where": "Finish the Fridge and the Kitchen in overripe mode."},
 }
 

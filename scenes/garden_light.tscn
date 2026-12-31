@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/gradient_sky.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("1")
+shader_parameter/above = Color(0.42, 0.52, 0.86, 1)
+shader_parameter/around = Color(0.36, 0.44, 0.74, 1)
+shader_parameter/below = Color(0.20, 0.27, 0.36, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+radiance_size = 0
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.06, 0.08, 0.17, 1)
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.36, 0.46, 0.80, 1)
+ambient_light_energy = 0.66
+tonemap_mode = 3
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 2.2
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.05
+glow_hdr_threshold = 1.1
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0024
+volumetric_fog_albedo = Color(0.80, 0.86, 1, 1)
+volumetric_fog_anisotropy = 0.45
+volumetric_fog_length = 150.0
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.16
+
+[node name="Light" type="Node3D"]
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+light_color = Color(0.66, 0.77, 1, 1)
+light_energy = 1.35
+light_angular_distance = 0.4
+light_specular = 0.4
+light_volumetric_fog_energy = 1.2
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.6
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.12
+directional_shadow_split_2 = 0.30
+directional_shadow_split_3 = 0.60
+directional_shadow_max_distance = 170.0
+directional_shadow_pancake_size = 120.0
