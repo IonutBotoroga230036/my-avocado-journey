@@ -14,7 +14,7 @@ const CHAPTERS := [
 	{"name": "The Other Half", "scene": "res://scenes/chapter_4.tscn", "best": 75},
 	{"name": "Guacamole", "scene": "res://scenes/chapter_5.tscn", "best": 65},
 	{"name": "The Garden", "scene": "res://scenes/chapter_6.tscn", "best": 55},
-	{"name": "Soil", "scene": ""},
+	{"name": "Soil", "scene": "res://scenes/chapter_7.tscn", "best": 40},
 ]
 
 # Only for test players, see playtest.gd.
@@ -378,7 +378,6 @@ const OVER_LINES := ["Everybody has to go one day.", "He had a good run.", "So c
 const OVER_AGAIN := "{restart} Once more, from the beginning"
 const LEMON_OVER := "You look terrible. No lime this time, kid."
 const OUTSIDE := "The garden smells of soil. This could be the place."
-const CONTINUED := "To be continued"
 const CHAPTER_LINE := "Chapter %d: %s"
 
 # Chapter 4. The whole afternoon in a few words, and the key that does it.
@@ -714,6 +713,98 @@ const GLORIA_SAYS := [
 	["Do you know what I think? She doesn't want an egg.", "She just doesn't want to sit up there on her own."],
 	["The pipe, darling. At the end. Mind the leaves."]]
 
+# Chapter 7. The part that nobody saw.
+const Z_DIG := "Hold {use} Dig"
+const Z_WAY := "{move} and {use} Dig that way"
+const Z_HOT := "Too hot! Dig around it"
+const Z_STONE := "Stone. Dig around it"
+const Z_NOT_UP := "Not up. Down there"
+const Z_CALL := "Hold {call} Call your seed"
+const Z_GLOW := "It answers! Dig there"
+const Z_NOT_ALONE := "Not without your seed"
+const Z_GET_IN := "{use} Get in"
+const Z_HOP := "{jump} Hop"
+const Z_COAT := "{swap} Put it down next to you"
+const Z_SIT := "Sit down next to it"
+const Z_BOTH := "Hold {use} and {alt}"
+const Z_BOTH_TOO := "Or hold {swap} and {call}"  ## on most touchpads one can't press left and right at the same time
+const Z_LET_GO := "Let go."
+const TASK_ARROW := "Follow the arrow"
+const TASK_DOWN := "Dig down"
+const TASK_DARK := "Find your seed"
+const TASK_PLACE := "There is room for two"
+const MARK_HERE := "here"
+## He was seven, and he has drawn it: words...
+const SOIL_WORDS := ["DIG!", "stones (Dad)", "too small", "a worm (nice)", "HOT!!!", "compost", "the big tree", "down here", "leaves from before I was born", "10 meters", "50 meters", "a dinosaur!!", "this used to be the sea", "1000 meters", "NOT before 2050!!"]
+## ...where they are, how big, and how crooked.
+const SOIL_PLACES := [[-31.6, -2.3, 1.1, 0.10], [-55.0, -8.45, 0.9, 0.02], [-33.5, -11.6, 0.8, 0.05], [-19.4, 1.25, 1.0, 0.05], [-1.2, 5.2, 2.6, 0.08], [13.5, 15.5, 1.7, -0.06], [35.4, -8.2, 1.1, 0.72], [13.4, -10.6, 1.0, -0.04], [-47.0, -34.6, 1.0, 0.03], [3.0, -54.0, 1.2, -0.28], [14.0, -70.2, 1.2, 0.24], [-16.0, -91.0, 2.0, 0.05], [-40.0, -76.4, 1.2, 0.06], [-50.0, -91.4, 1.3, 0.0], [19.4, 5.0, 0.72, 0.05]]
+const R_BED := ["Nobody saw this part.", "I was in bed. I was supposed to be asleep.", "So I have to make it up.", "But I have drawn it so many times that I know exactly what it looked like."]
+# He lives down there. He doesn't see anything, and he has never missed it.
+const HUMUS := "Humus"
+const HUMUS_HELLO := [
+	"Oh! Somebody is digging. With a SPOON! How old-fashioned.",
+	"Humus. With one M. The other one is a dip. We don't talk about dips down here.",
+	"Let me smell you. Mmh. Brown from top to bottom. WONDERFUL!",
+	"Up there they make such a fuss about it. Down here everybody wants to be brown.",
+	"You want to go DOWN? Everybody else always wants to go up. Then mind the middle. It is seventy degrees in there."]
+const HUMUS_MORE := [
+	["Everything comes down to me in the end. Peels. Leaves. Homework.", "I don't see anything, by the way. I have never missed it."],
+	["Below it or over it. Just not through it."]]
+const HUMUS_HOT := "Not through the middle, my friend!"
+const HUMUS_BYE := "I'll take the long way. I always do."
+# The last line on the list.
+const M_COMPOST := ["Compost. And that was the last one.", "Good night, everybody."]
+const R_THURSDAY := "And that was Thursday."
+const R_DARK := ["It was very dark.", "And very quiet."]
+const R_ANSWER := ["It had always come when he called.", "This time it couldn't.", "So he went to it."]
+const LEMON_BOTTOM := [
+	"Kid? KID! Is that you? You smell different.",
+	"I saw the TOP! And now look at me: the very bottom. Nobody I know has ever seen both.",
+	"They squeezed me to the last drop. Ninety-seven days I have waited for that. It tickled.",
+	"Where is your... Oh. It came past here. It was glowing, kid. As if it knew the way.",
+	"Down there. And don't look so sad. I told you on the first day. That is not a wound. That is a tree."]
+const LEMON_MORE := "Go on, kid. I'm staying. It's warm, and nobody turns off the light. There isn't one."
+const BANANA_BOTTOM := ["They made bread out of me.", "And do you know what? It was REALLY good bread."]
+const R_COAT := ["It was his coat. The rest of the name was still on it.", "And in the middle of it lay the seed. He had caught it.", "He always caught it."]
+const R_SLIDE := ["It was a hundred meters deep. At least.", "There was a dinosaur. There is always a dinosaur.", "And for a moment they were round again."]
+const R_BOTTOM := "It wasn't dark down there at all."
+const R_BEFORE := ["Somebody had been here before.", "On the very first night. With a teaspoon.", "He could have stayed.", "He had gone back up. Because there was room for two."]
+const R_HANDS := ["He had thrown it, and he had lost it.", "He had called it, and it had always come.", "He had carried it for two days. For an avocado, that is a whole life."]
+const R_HESITATE := ["It's all right.", "Take your time.", "There is no hurry."]
+const R_THAT := "That is how I think it was."
+# Friday. And then all the other days.
+const R_MORNING := "In the morning I went out to look."
+const R_HOLE := ["There was a hole, exactly as big as he was.", "And a stick with his name on it. The whole name.", "I never found out who had put it there."]
+const KID_WATER_2 := "I brought you some water."
+const KID_FOUR := "I'll be back at four."
+const R_WATER := ["And I was.", "I was there the next day, too. And the day after that.", "I forgot a lot of things. My gym bag. My maths book. My own birthday, once.", "I never forgot the water."]
+const R_NOTHING := ["For a long time nothing happened.", "That's how it is with trees."]
+const KID_LEAVES := "MOM! It has LEAVES!"
+const M_OH := "...Oh."
+const CROW_LAST := "SHHH! They are SLEEPING!"
+
+# What has gone missing in this house over the years. It was all down there.
+const R_FOUND := {
+	"marble": "My best marble! I had blamed the cat.",
+	"car": "My red car! I had looked for it everywhere. Except in the compost.",
+	"sock": "One sock. It is always one sock.",
+	"key": "The key to the shed. Dad had bought a new shed.",
+	"homework": "My maths homework. I had said the cat had eaten it.",
+	"star": "I have no idea what that is. But it was mine."}
+
+# The very last receipt. Everybody who was in it, and what has become of them.
+const CAST := "Everybody"
+const THE_CAT := "The cat"
+const THE_HAMSTER := "The hamster"
+const THE_SEED := "The seed"
+const CAST_WHO := ["", "?", MOM, LEMON, POP, THE_CAT, KID, THE_HAMSTER, "Dustin", "Blenda", BANANA, "Lenore", GLORIA, SNAIL, HUMUS, THE_SEED]  ## "" is his name, "?" is the rest of it
+const CAST_NOW := ["a tree", "caught it", "priceless", "squeezed", "melted", "asleep", "grown up", "full", "charging", "salty", "good bread", "Shhh!", "not an egg", "still first", "one M", "see above"]
+const ALL_OF_IT := "All of it"
+const NEVER_MIND := "never mind"
+## A "#" in front makes it small. Whoever made this game goes in here, too.
+const THE_MAKERS := ["My Avocado Journey", "#An idea from a childhood. It took a while to get ripe.", "", "#Made with the Godot Engine, by its contributors (MIT licence)", "#Font: Pixelify Sans, by the Pixelify Sans Project Authors (OFL)", ""]
+const FOR_YOU := "And thank YOU."
+
 # The receipt at the end of every chapter. Each line: what Stats counts, what it is called.
 const SHOP := "MOM'S GROCERIES"
 const SHOP_LINE := "one avocado, sold in halves"
@@ -757,6 +848,9 @@ const RECEIPT := [
 	["paws", "Times the crow met a paw"],
 	["sticky", "Times she got stuck"],
 	["mended", "Things mended"],
+	["dug", "Spoonfuls of soil"],
+	["found", "Lost things found"],
+	["watered", "Glasses of water"],
 	["hurt", "Times you got hurt"],
 	["limes", "Limes eaten"],
 	["browned", "Times gone brown"],
@@ -790,6 +884,7 @@ const TITLES := [
 	["THE SECRET INGREDIENT", "It would not have been the same without him.", "seasoned", 0.27],
 	["THE COWBOY", "You don't steer a cat. You steer the string.", "ridden", 95],
 	["THE GLUE", "Everything held together because of him.", "glued", 34],
+	["THE GARDENER", "Left nothing behind but a hole.", "dug", 14],
 	["THE JUMPING BEAN", "Technically still an avocado.", "jumps", 24.0],
 	["ALMOST GUACAMOLE", "Took every hit and kept going.", "hurt", 2.4],
 	["A VERY FINE AVOCADO", "Ripe, calm and in one piece."],

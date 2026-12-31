@@ -12,6 +12,8 @@ uniform float shine = 0.2;
 uniform float shade : hint_range(0.0, 1.0) = 0.55;  // darker down there
 uniform vec4 pusher = vec4(0.0, -1000.0, 0.0, 3.0);  // a cat
 global uniform vec3 view_target;  // and the avocado
+uniform vec3 tint = vec3(1.0);  // another time of the year
+uniform float snow = 0.0;  // it lies on top of everything
 
 varying vec3 world;
 varying float up;
@@ -50,8 +52,10 @@ void fragment() {
 			discard;
 		}
 	}
-	ALBEDO = COLOR.rgb * mix(1.0 - shade, 1.0, up);
+	vec3 c = COLOR.rgb * tint;
+	c = mix(c, vec3(0.86, 0.91, 1.0), snow * smoothstep(0.25, 0.7, up));
+	ALBEDO = c * mix(1.0 - shade, 1.0, up);
 	ROUGHNESS = rough;
 	SPECULAR = shine;
-	BACKLIGHT = COLOR.rgb * 0.35 * up;
+	BACKLIGHT = c * 0.35 * up;
 }

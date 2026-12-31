@@ -27,7 +27,16 @@ const GRIP := Vector3(0, -1.6, 0.55)  ## from the wrist to the thing in her hand
 const CLOTHES := {
 	"jumper": [Color8(232, 176, 72), Color8(212, 152, 54), Color8(72, 98, 142), Color8(60, 82, 124), Color8(126, 78, 52), Color8(240, 236, 226)],
 	"pyjamas": [Color8(150, 196, 214), Color8(232, 242, 246), Color8(150, 196, 214), Color8(170, 210, 226), Color8(236, 150, 168), Color8(250, 236, 240)],
-	"school": [Color8(250, 208, 84), Color8(238, 186, 56), Color8(82, 118, 172), Color8(68, 100, 152), Color8(212, 66, 56), Color8(248, 246, 240)]}
+	"school": [Color8(250, 208, 84), Color8(238, 186, 56), Color8(82, 118, 172), Color8(68, 100, 152), Color8(212, 66, 56), Color8(248, 246, 240)],
+	"morning": [Color8(150, 196, 214), Color8(232, 242, 246), Color8(150, 196, 214), Color8(170, 210, 226), Color8(238, 184, 44), Color8(206, 146, 30)],
+	"rain": [Color8(244, 200, 52), Color8(228, 178, 36), Color8(82, 118, 172), Color8(68, 100, 152), Color8(56, 128, 92), Color8(44, 104, 74)],
+	"winter": [Color8(196, 62, 58), Color8(238, 232, 222), Color8(66, 72, 102), Color8(56, 62, 90), Color8(104, 74, 56), Color8(236, 230, 220)],
+	"summer": [Color8(104, 176, 178), Color8(84, 152, 156), Color8(196, 158, 110), Color8(176, 138, 92), Color8(236, 232, 222), Color8(206, 84, 64)],
+	"teen": [Color8(66, 74, 86), Color8(54, 62, 74), Color8(92, 96, 106), Color8(78, 82, 92), Color8(232, 228, 220), Color8(60, 60, 66)],
+	"man": [Color8(172, 66, 52), Color8(116, 40, 40), Color8(74, 90, 122), Color8(62, 76, 106), Color8(112, 76, 50), Color8(66, 50, 40)],
+	"old": [Color8(126, 150, 196), Color8(240, 238, 232), Color8(108, 96, 120), Color8(94, 82, 106), Color8(150, 92, 78), Color8(236, 230, 220)]}
+const HAIR := [Color8(104, 64, 44), Color8(84, 50, 36), Color8(132, 84, 58)]
+const GREY := [Color8(206, 202, 198), Color8(178, 174, 172), Color8(228, 224, 220)]
 
 @export var outfit := "jumper"
 
@@ -175,6 +184,24 @@ func dress(what: String) -> void:
 			continue
 		var g: VoxelGrid = mi.get_meta("grid")
 		var pal := dyed(g.palette, what)
+		if pal != g.palette:
+			var big: float = mi.get_meta("size")
+			mi.mesh = VoxelMesher.whole_mesh(g, big, -(mi.get_meta("middle") as Vector3) * big, pal)
+
+
+## Many years later.
+func turn_grey() -> void:
+	for mi: MeshInstance3D in head.find_children("*", "MeshInstance3D", true, false):
+		if not mi.has_meta("grid"):
+			continue
+		var g: VoxelGrid = mi.get_meta("grid")
+		var pal := g.palette.duplicate()
+		for i in range(1, 64):
+			for k in HAIR.size():
+				var c := (HAIR[k] as Color).srgb_to_linear()
+				if absf(pal[i].r - c.r) + absf(pal[i].g - c.g) + absf(pal[i].b - c.b) < 0.004:
+					pal[i] = Color((GREY[k] as Color).srgb_to_linear(), 0.0)
+					break
 		if pal != g.palette:
 			var big: float = mi.get_meta("size")
 			mi.mesh = VoxelMesher.whole_mesh(g, big, -(mi.get_meta("middle") as Vector3) * big, pal)

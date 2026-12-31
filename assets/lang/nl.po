@@ -1410,10 +1410,6 @@ msgstr "Je ziet er vreselijk uit. Deze keer geen limoen, jochie."
 msgid "The garden smells of soil. This could be the place."
 msgstr "De tuin ruikt naar aarde. Dit zou de plek kunnen zijn."
 
-#. story.gd CONTINUED
-msgid "To be continued"
-msgstr "Wordt vervolgd"
-
 #. story.gd CHAPTER_LINE
 msgid "Chapter %d: %s"
 msgstr "Hoofdstuk %d: %s"
@@ -3210,6 +3206,530 @@ msgstr "Ze wil daarboven gewoon niet alleen zitten."
 msgid "The pipe, darling. At the end. Mind the leaves."
 msgstr "De pijp, lieverd. Aan het eind. Pas op voor de bladeren."
 
+#. story.gd Z_DIG
+msgid "Hold {use} Dig"
+msgstr "Hou {use} vast Graven"
+
+#. story.gd Z_WAY
+msgid "{move} and {use} Dig that way"
+msgstr "{move} en {use} Graaf die kant op"
+
+#. story.gd Z_HOT
+msgid "Too hot! Dig around it"
+msgstr "Te heet! Graaf eromheen"
+
+#. story.gd Z_STONE
+msgid "Stone. Dig around it"
+msgstr "Steen. Graaf eromheen"
+
+#. story.gd Z_NOT_UP
+msgid "Not up. Down there"
+msgstr "Niet omhoog. Daar beneden"
+
+#. story.gd Z_CALL
+msgid "Hold {call} Call your seed"
+msgstr "Hou {call} vast Roep je pit"
+
+#. story.gd Z_GLOW
+msgid "It answers! Dig there"
+msgstr "Hij antwoordt! Graaf daarheen"
+
+#. story.gd Z_NOT_ALONE
+msgid "Not without your seed"
+msgstr "Niet zonder je pit"
+
+#. story.gd Z_GET_IN
+msgid "{use} Get in"
+msgstr "{use} Instappen"
+
+#. story.gd Z_HOP
+msgid "{jump} Hop"
+msgstr "{jump} Hup"
+
+#. story.gd Z_COAT
+msgid "{swap} Put it down next to you"
+msgstr "{swap} Leg hem naast je neer"
+
+#. story.gd Z_SIT
+msgid "Sit down next to it"
+msgstr "Ga ernaast zitten"
+
+#. story.gd Z_BOTH
+msgid "Hold {use} and {alt}"
+msgstr "Hou {use} en {alt} vast"
+
+#. story.gd Z_BOTH_TOO
+msgid "Or hold {swap} and {call}"
+msgstr "Of hou {swap} en {call} vast"
+
+#. story.gd Z_LET_GO
+msgid "Let go."
+msgstr "Laat los."
+
+#. story.gd TASK_ARROW
+msgid "Follow the arrow"
+msgstr "Volg de pijl"
+
+#. story.gd TASK_DOWN
+msgid "Dig down"
+msgstr "Graaf naar beneden"
+
+#. story.gd TASK_DARK
+msgid "Find your seed"
+msgstr "Zoek je pit"
+
+#. story.gd TASK_PLACE
+msgid "There is room for two"
+msgstr "Er is plek voor twee"
+
+#. story.gd MARK_HERE
+msgid "here"
+msgstr "hier"
+
+#. story.gd SOIL_WORDS
+msgid "DIG!"
+msgstr "GRAVEN!"
+
+#. story.gd SOIL_WORDS
+msgid "stones (Dad)"
+msgstr "stenen (papa)"
+
+#. story.gd SOIL_WORDS
+msgid "too small"
+msgstr "te klein"
+
+#. story.gd SOIL_WORDS
+msgid "a worm (nice)"
+msgstr "een worm (lief)"
+
+#. story.gd SOIL_WORDS
+msgid "HOT!!!"
+msgstr "HEET!!!"
+
+#. story.gd SOIL_WORDS
+msgid "compost"
+msgstr "compost"
+
+#. story.gd SOIL_WORDS
+msgid "the big tree"
+msgstr "de grote boom"
+
+#. story.gd SOIL_WORDS
+msgid "down here"
+msgstr "hier beneden"
+
+#. story.gd SOIL_WORDS
+msgid "leaves from before I was born"
+msgstr "bladeren van voor ik geboren was"
+
+#. story.gd SOIL_WORDS
+msgid "10 meters"
+msgstr "10 meter"
+
+#. story.gd SOIL_WORDS
+msgid "50 meters"
+msgstr "50 meter"
+
+#. story.gd SOIL_WORDS
+msgid "a dinosaur!!"
+msgstr "een dinosaurus!!"
+
+#. story.gd SOIL_WORDS
+msgid "this used to be the sea"
+msgstr "dit was vroeger de zee"
+
+#. story.gd SOIL_WORDS
+msgid "1000 meters"
+msgstr "1000 meter"
+
+#. story.gd SOIL_WORDS
+msgid "NOT before 2050!!"
+msgstr "NIET voor 2050!!"
+
+#. story.gd R_BED
+msgid "Nobody saw this part."
+msgstr "Dit stuk heeft niemand gezien."
+
+#. story.gd R_BED
+msgid "I was in bed. I was supposed to be asleep."
+msgstr "Ik lag in bed. Ik had moeten slapen."
+
+#. story.gd R_BED
+msgid "So I have to make it up."
+msgstr "Dus ik moet het verzinnen."
+
+#. story.gd R_BED
+msgid "But I have drawn it so many times that I know exactly what it looked like."
+msgstr "Maar ik heb het zo vaak getekend dat ik precies weet hoe het eruitzag."
+
+#. story.gd HUMUS
+msgid "Humus"
+msgstr "Humus"
+
+#. story.gd HUMUS_HELLO
+msgid "Oh! Somebody is digging. With a SPOON! How old-fashioned."
+msgstr "O! Er graaft iemand. Met een LEPEL! Wat ouderwets."
+
+#. story.gd HUMUS_HELLO
+msgid "Humus. With one M. The other one is a dip. We don't talk about dips down here."
+msgstr "Humus. Met één M. Die andere is een dipsaus. Over dipsaus praten we hier beneden niet."
+
+#. story.gd HUMUS_HELLO
+msgid "Let me smell you. Mmh. Brown from top to bottom. WONDERFUL!"
+msgstr "Laat me eens ruiken. Mmh. Bruin van top tot teen. PRACHTIG!"
+
+#. story.gd HUMUS_HELLO
+msgid "Up there they make such a fuss about it. Down here everybody wants to be brown."
+msgstr "Boven doen ze er zo moeilijk over. Hier beneden wil iedereen bruin zijn."
+
+#. story.gd HUMUS_HELLO
+msgid "You want to go DOWN? Everybody else always wants to go up. Then mind the middle. It is seventy degrees in there."
+msgstr "Wil je naar BENEDEN? Alle anderen willen altijd omhoog. Pas dan op voor het midden. Daar is het zeventig graden."
+
+#. story.gd HUMUS_MORE
+msgid "Everything comes down to me in the end. Peels. Leaves. Homework."
+msgstr "Uiteindelijk komt alles bij mij terecht. Schillen. Bladeren. Huiswerk."
+
+#. story.gd HUMUS_MORE
+msgid "I don't see anything, by the way. I have never missed it."
+msgstr "Ik zie trouwens niets. Ik heb het nooit gemist."
+
+#. story.gd HUMUS_MORE
+msgid "Below it or over it. Just not through it."
+msgstr "Eronderdoor of eroverheen. Alleen niet erdoorheen."
+
+#. story.gd HUMUS_HOT
+msgid "Not through the middle, my friend!"
+msgstr "Niet door het midden, vriend!"
+
+#. story.gd HUMUS_BYE
+msgid "I'll take the long way. I always do."
+msgstr "Ik neem de lange weg. Dat doe ik altijd."
+
+#. story.gd M_COMPOST
+msgid "Compost. And that was the last one."
+msgstr "Compost. En dat was de laatste."
+
+#. story.gd M_COMPOST
+msgid "Good night, everybody."
+msgstr "Welterusten, allemaal."
+
+#. story.gd R_THURSDAY
+msgid "And that was Thursday."
+msgstr "En dat was donderdag."
+
+#. story.gd R_DARK
+msgid "It was very dark."
+msgstr "Het was heel donker."
+
+#. story.gd R_DARK
+msgid "And very quiet."
+msgstr "En heel stil."
+
+#. story.gd R_ANSWER
+msgid "It had always come when he called."
+msgstr "Hij was altijd gekomen als hij riep."
+
+#. story.gd R_ANSWER
+msgid "This time it couldn't."
+msgstr "Deze keer kon het niet."
+
+#. story.gd R_ANSWER
+msgid "So he went to it."
+msgstr "Dus ging hij zelf naar zijn pit toe."
+
+#. story.gd LEMON_BOTTOM
+msgid "Kid? KID! Is that you? You smell different."
+msgstr "Jochie? JOCHIE! Ben jij dat? Je ruikt anders."
+
+#. story.gd LEMON_BOTTOM
+msgid "I saw the TOP! And now look at me: the very bottom. Nobody I know has ever seen both."
+msgstr "Ik heb de TOP gezien! En kijk nu eens: helemaal onderaan. Ik ken niemand die allebei heeft gezien."
+
+#. story.gd LEMON_BOTTOM
+msgid "They squeezed me to the last drop. Ninety-seven days I have waited for that. It tickled."
+msgstr "Ze hebben me tot de laatste druppel uitgeperst. Zevenennegentig dagen heb ik daarop gewacht. Het kietelde."
+
+#. story.gd LEMON_BOTTOM
+msgid "Where is your... Oh. It came past here. It was glowing, kid. As if it knew the way."
+msgstr "Waar is je... O. Hij kwam hier langs. Hij gloeide, jochie. Alsof hij de weg wist."
+
+#. story.gd LEMON_BOTTOM
+msgid "Down there. And don't look so sad. I told you on the first day. That is not a wound. That is a tree."
+msgstr "Daar beneden. En kijk niet zo sip. Ik heb het je de eerste dag al gezegd. Dat is geen wond. Dat is een boom."
+
+#. story.gd LEMON_MORE
+msgid "Go on, kid. I'm staying. It's warm, and nobody turns off the light. There isn't one."
+msgstr "Ga maar, jochie. Ik blijf hier. Het is warm, en niemand doet het licht uit. Er is er geen."
+
+#. story.gd BANANA_BOTTOM
+msgid "They made bread out of me."
+msgstr "Ze hebben brood van me gemaakt."
+
+#. story.gd BANANA_BOTTOM
+msgid "And do you know what? It was REALLY good bread."
+msgstr "En weet je wat? Het was ECHT lekker brood."
+
+#. story.gd R_COAT
+msgid "It was his coat. The rest of the name was still on it."
+msgstr "Het was zijn jas. De rest van de naam stond er nog op."
+
+#. story.gd R_COAT
+msgid "And in the middle of it lay the seed. He had caught it."
+msgstr "En midden erin lag de pit. Hij had hem gevangen."
+
+#. story.gd R_COAT
+msgid "He always caught it."
+msgstr "Hij ving hem altijd."
+
+#. story.gd R_SLIDE
+msgid "It was a hundred meters deep. At least."
+msgstr "Het was honderd meter diep. Minstens."
+
+#. story.gd R_SLIDE
+msgid "There was a dinosaur. There is always a dinosaur."
+msgstr "Er was een dinosaurus. Er is altijd een dinosaurus."
+
+#. story.gd R_SLIDE
+msgid "And for a moment they were round again."
+msgstr "En heel even waren ze weer rond."
+
+#. story.gd R_BOTTOM
+msgid "It wasn't dark down there at all."
+msgstr "Het was daar beneden helemaal niet donker."
+
+#. story.gd R_BEFORE
+msgid "Somebody had been here before."
+msgstr "Er was hier al iemand geweest."
+
+#. story.gd R_BEFORE
+msgid "On the very first night. With a teaspoon."
+msgstr "Al in de allereerste nacht. Met een theelepel."
+
+#. story.gd R_BEFORE
+msgid "He could have stayed."
+msgstr "Hij had kunnen blijven."
+
+#. story.gd R_BEFORE
+msgid "He had gone back up. Because there was room for two."
+msgstr "Hij was weer naar boven gegaan. Omdat er plek was voor twee."
+
+#. story.gd R_HANDS
+msgid "He had thrown it, and he had lost it."
+msgstr "Hij had hem gegooid en hij was hem kwijtgeraakt."
+
+#. story.gd R_HANDS
+msgid "He had called it, and it had always come."
+msgstr "Hij had hem geroepen en hij was altijd gekomen."
+
+#. story.gd R_HANDS
+msgid "He had carried it for two days. For an avocado, that is a whole life."
+msgstr "Twee dagen had hij hem gedragen. Voor een avocado is dat een heel leven."
+
+#. story.gd R_HESITATE
+msgid "It's all right."
+msgstr "Het is goed."
+
+#. story.gd R_HESITATE
+msgid "Take your time."
+msgstr "Neem de tijd."
+
+#. story.gd R_HESITATE
+msgid "There is no hurry."
+msgstr "Er is geen haast."
+
+#. story.gd R_THAT
+msgid "That is how I think it was."
+msgstr "Zo is het gegaan, denk ik."
+
+#. story.gd R_MORNING
+msgid "In the morning I went out to look."
+msgstr "De volgende ochtend ging ik kijken."
+
+#. story.gd R_HOLE
+msgid "There was a hole, exactly as big as he was."
+msgstr "Er was een gat, precies zo groot als hij."
+
+#. story.gd R_HOLE
+msgid "And a stick with his name on it. The whole name."
+msgstr "En een stokje met zijn naam erop. De hele naam."
+
+#. story.gd R_HOLE
+msgid "I never found out who had put it there."
+msgstr "Ik ben er nooit achter gekomen wie het daar had neergezet."
+
+#. story.gd KID_WATER_2
+msgid "I brought you some water."
+msgstr "Ik heb wat water voor je meegenomen."
+
+#. story.gd KID_FOUR
+msgid "I'll be back at four."
+msgstr "Om vier uur ben ik terug."
+
+#. story.gd R_WATER
+msgid "And I was."
+msgstr "En dat was ik."
+
+#. story.gd R_WATER
+msgid "I was there the next day, too. And the day after that."
+msgstr "De volgende dag was ik er ook. En de dag daarna."
+
+#. story.gd R_WATER
+msgid "I forgot a lot of things. My gym bag. My maths book. My own birthday, once."
+msgstr "Ik ben van alles vergeten. Mijn gymtas. Mijn rekenboek. Eén keer mijn eigen verjaardag."
+
+#. story.gd R_WATER
+msgid "I never forgot the water."
+msgstr "Het water ben ik nooit vergeten."
+
+#. story.gd R_NOTHING
+msgid "For a long time nothing happened."
+msgstr "Heel lang gebeurde er niets."
+
+#. story.gd R_NOTHING
+msgid "That's how it is with trees."
+msgstr "Zo gaat dat met bomen."
+
+#. story.gd KID_LEAVES
+msgid "MOM! It has LEAVES!"
+msgstr "MAM! Hij heeft BLAADJES!"
+
+#. story.gd M_OH
+msgid "...Oh."
+msgstr "...O."
+
+#. story.gd CROW_LAST
+msgid "SHHH! They are SLEEPING!"
+msgstr "SSST! Ze SLAPEN!"
+
+#. story.gd R_FOUND
+msgid "My best marble! I had blamed the cat."
+msgstr "Mijn beste knikker! Ik had de kat de schuld gegeven."
+
+#. story.gd R_FOUND
+msgid "My red car! I had looked for it everywhere. Except in the compost."
+msgstr "Mijn rode auto! Ik had overal gezocht. Behalve in de compost."
+
+#. story.gd R_FOUND
+msgid "One sock. It is always one sock."
+msgstr "Eén sok. Het is altijd één sok."
+
+#. story.gd R_FOUND
+msgid "The key to the shed. Dad had bought a new shed."
+msgstr "De sleutel van de schuur. Papa had een nieuwe schuur gekocht."
+
+#. story.gd R_FOUND
+msgid "My maths homework. I had said the cat had eaten it."
+msgstr "Mijn rekenhuiswerk. Ik had gezegd dat de kat het had opgegeten."
+
+#. story.gd R_FOUND
+msgid "I have no idea what that is. But it was mine."
+msgstr "Ik heb geen idee wat dat is. Maar het was van mij."
+
+#. story.gd CAST
+msgid "Everybody"
+msgstr "Iedereen"
+
+#. story.gd THE_CAT
+msgid "The cat"
+msgstr "De kat"
+
+#. story.gd THE_HAMSTER
+msgid "The hamster"
+msgstr "De hamster"
+
+#. story.gd THE_SEED
+msgid "The seed"
+msgstr "De pit"
+
+#. story.gd CAST_NOW
+msgid "a tree"
+msgstr "een boom"
+
+#. story.gd CAST_NOW
+msgid "caught it"
+msgstr "ving hem"
+
+#. story.gd CAST_NOW
+msgid "priceless"
+msgstr "onbetaalbaar"
+
+#. story.gd CAST_NOW
+msgid "squeezed"
+msgstr "uitgeperst"
+
+#. story.gd CAST_NOW
+msgid "melted"
+msgstr "gesmolten"
+
+#. story.gd CAST_NOW
+msgid "asleep"
+msgstr "slaapt"
+
+#. story.gd CAST_NOW
+msgid "grown up"
+msgstr "groot nu"
+
+#. story.gd CAST_NOW
+msgid "charging"
+msgstr "laadt op"
+
+#. story.gd CAST_NOW
+msgid "salty"
+msgstr "zout"
+
+#. story.gd CAST_NOW
+msgid "good bread"
+msgstr "lekker brood"
+
+#. story.gd CAST_NOW
+msgid "Shhh!"
+msgstr "Ssst!"
+
+#. story.gd CAST_NOW
+msgid "not an egg"
+msgstr "geen ei"
+
+#. story.gd CAST_NOW
+msgid "still first"
+msgstr "nog eerste"
+
+#. story.gd CAST_NOW
+msgid "one M"
+msgstr "één M"
+
+#. story.gd CAST_NOW
+msgid "see above"
+msgstr "zie boven"
+
+#. story.gd ALL_OF_IT
+msgid "All of it"
+msgstr "Alles bij elkaar"
+
+#. story.gd NEVER_MIND
+msgid "never mind"
+msgstr "maakt niet uit"
+
+#. story.gd THE_MAKERS
+msgid "My Avocado Journey"
+msgstr "My Avocado Journey"
+
+#. story.gd THE_MAKERS
+msgid "#An idea from a childhood. It took a while to get ripe."
+msgstr "#Een idee uit een kindertijd. Het moest even rijpen."
+
+#. story.gd THE_MAKERS
+msgid "#Made with the Godot Engine, by its contributors (MIT licence)"
+msgstr "#Gemaakt met de Godot Engine, door de makers daarvan (MIT-licentie)"
+
+#. story.gd THE_MAKERS
+msgid "#Font: Pixelify Sans, by the Pixelify Sans Project Authors (OFL)"
+msgstr "#Lettertype: Pixelify Sans, door de Pixelify Sans Project Authors (OFL)"
+
+#. story.gd FOR_YOU
+msgid "And thank YOU."
+msgstr "En JIJ ook bedankt."
+
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
 msgstr "MAMA'S KRUIDENIER"
@@ -3373,6 +3893,18 @@ msgstr "Kraai zat vast"
 #. story.gd RECEIPT
 msgid "Things mended"
 msgstr "Dingen gerepareerd"
+
+#. story.gd RECEIPT
+msgid "Spoonfuls of soil"
+msgstr "Lepels aarde"
+
+#. story.gd RECEIPT
+msgid "Lost things found"
+msgstr "Verloren dingen gevonden"
+
+#. story.gd RECEIPT
+msgid "Glasses of water"
+msgstr "Glazen water"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -3541,6 +4073,14 @@ msgstr "DE LIJM"
 #. story.gd TITLES
 msgid "Everything held together because of him."
 msgstr "Alles hield het dankzij hem."
+
+#. story.gd TITLES
+msgid "THE GARDENER"
+msgstr "DE TUINMAN"
+
+#. story.gd TITLES
+msgid "Left nothing behind but a hole."
+msgstr "Liet alleen een gat achter."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -3970,6 +4510,38 @@ msgstr "ÉÉN KEER GEVLOGEN"
 msgid "The Garden. A present from somebody with wings."
 msgstr "De tuin. Een cadeautje van iemand met vleugels."
 
+#. sticker.gd deep, top of the sticker, short!
+msgid "MINED BY HAND"
+msgstr "HANDGEGRAVEN"
+
+#. sticker.gd deep, bottom of the sticker, short!
+msgid "WITH A TEASPOON"
+msgstr "MET EEN THEELEPEL"
+
+#. sticker.gd deep, hint
+msgid "Soil. Somebody has buried it, and it is much too early."
+msgstr "Aarde. Iemand heeft het begraven, en het is nog veel te vroeg."
+
+#. sticker.gd worm, top of the sticker, short!
+msgid "COMPOSTABLE"
+msgstr "COMPOSTEERBAAR"
+
+#. sticker.gd worm, hint
+msgid "Soil. Everybody digs down. Hardly anybody digs up."
+msgstr "Aarde. Iedereen graaft naar beneden. Bijna niemand graaft omhoog."
+
+#. sticker.gd tree, top of the sticker, short!
+msgid "GROWN UP"
+msgstr "GROOT GEWORDEN"
+
+#. sticker.gd tree, bottom of the sticker, short!
+msgid "JUST ADD TIME"
+msgstr "ALLEEN NOG TIJD"
+
+#. sticker.gd tree, hint
+msgid "Finish the game. It takes a little longer than that."
+msgstr "Speel het spel uit. Het duurt ietsje langer dan dat."
+
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"
 msgstr "THT: NEE"
@@ -4065,10 +4637,6 @@ msgstr "Muziek"
 #. menu_ui.gd
 msgid "Effects"
 msgstr "Effecten"
-
-#. menu_ui.gd
-msgid "The cat"
-msgstr "De kat"
 
 #. menu_ui.gd
 msgid "Mouse speed"
@@ -4193,10 +4761,6 @@ msgstr "Aan"
 #. receipt.gd
 msgid "half"
 msgstr "half"
-
-#. receipt.gd
-msgid "here"
-msgstr "hier"
 
 #. receipt.gd
 msgid "so far"

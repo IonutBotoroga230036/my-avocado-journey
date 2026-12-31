@@ -44,6 +44,9 @@ const LOOKS := {
 	"acorn": {"colors": [Color("eee0c0"), Color("6e5a2c"), Color("fff8e2")], "top": "ADD WATER", "bottom": "WAIT 80 YEARS", "hat": "cupule", "where": "The Garden. Nobody is at home, but the door is round."},
 	"bauble": {"colors": [Color("ffe6ea"), Color("c22a44"), Color("fff0c4")], "top": "NOT AN EGG", "bottom": "WE ARE SURE", "hat": "bauble", "where": "The Garden. You only find this one where everything goes that did not hatch."},
 	"feather": {"colors": [Color("e8ecf6"), Color("2c3148"), Color("ffffff")], "top": "AIRMAIL", "bottom": "FLOWN ONCE", "hat": "feather", "where": "The Garden. A present from somebody with wings."},
+	"deep": {"colors": [Color("ffe7b0"), Color("6a4326"), Color("fff6dd")], "top": "MINED BY HAND", "bottom": "WITH A TEASPOON", "hat": "miner", "where": "Soil. Somebody has buried it, and it is much too early."},
+	"worm": {"colors": [Color("f7dcd2"), Color("a34f4a"), Color("fff4ee")], "top": "COMPOSTABLE", "bottom": "100 %", "hat": "worm", "where": "Soil. Everybody digs down. Hardly anybody digs up."},
+	"tree": {"colors": [Color("e4f2cc"), Color("33702f"), Color("fbffe9")], "top": "GROWN UP", "bottom": "JUST ADD TIME", "hat": "tree", "where": "Finish the game. It takes a little longer than that."},
 	"over": {"colors": [Color("e8cf9a"), Color("5a3a1e"), Color("f7e3b8")], "top": "OVERRIPE", "bottom": "BEST BEFORE: NO", "hat": "halo", "where": "Finish the Fridge and the Kitchen in overripe mode."},
 }
 

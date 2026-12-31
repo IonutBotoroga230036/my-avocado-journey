@@ -247,7 +247,7 @@ func _show_name() -> void:
 
 ## The album. What he has found he can wear, for the rest there is a hint.
 func _show_stickers() -> void:
-	var list := _column(true, 700)
+	var list := _column(true, 840)
 	var have := Sticker.found()
 	_title(list, tr("Stickers") + "  %d / %d" % [have.size(), Sticker.LOOKS.size()], 52)
 	var panel := PanelContainer.new()
@@ -256,12 +256,12 @@ func _show_stickers() -> void:
 	rows.add_theme_constant_override("separation", 12)
 	panel.add_child(rows)
 	var grid := GridContainer.new()
-	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.columns = 7  # all of them have to fit on one page, together with the hint below
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
 	rows.add_child(grid)
 	var words := Label.new()
-	words.custom_minimum_size = Vector2(640, 74)
+	words.custom_minimum_size = Vector2(760, 74)
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.add_theme_font_size_override("font_size", 26)
 	rows.add_child(words)
@@ -270,7 +270,7 @@ func _show_stickers() -> void:
 	for look: String in Sticker.LOOKS:
 		var got := have.has(look)
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(122, 86)
+		b.custom_minimum_size = Vector2(110, 76)
 		b.draw.connect(func() -> void: _draw_look(b, look, got, now[0] == look))
 		b.mouse_entered.connect(b.grab_focus)
 		b.focus_entered.connect(func() -> void:
@@ -328,16 +328,16 @@ func _show_overripe() -> void:
 
 
 func _draw_look(b: Button, look: String, got: bool, worn: bool) -> void:
-	var size := Vector2(108, 72)
+	var size := Vector2(1.5, 1.0) * (b.size.y - 12.0)
 	var at := (b.size - size) * 0.5
 	if got:
 		b.draw_set_transform(at)
 		Sticker.paint(b, Story.hero_name(), look, size, at)
 	else:
 		b.draw_set_transform(b.size * 0.5, 0.0, Vector2(1.48, 1.0))
-		b.draw_circle(Vector2.ZERO, 34.0, Color(Ui.INK, 0.22))
+		b.draw_circle(Vector2.ZERO, size.y * 0.47, Color(Ui.INK, 0.22))
 		b.draw_set_transform(Vector2.ZERO)
-		b.draw_string(Ui.bold(), Vector2(0, b.size.y * 0.5 + 14), "?", HORIZONTAL_ALIGNMENT_CENTER, b.size.x, 40, Color(Ui.INK, 0.45))
+		b.draw_string(Ui.bold(), Vector2(0, b.size.y * 0.5 + 14), "?", HORIZONTAL_ALIGNMENT_CENTER, b.size.x, 38, Color(Ui.INK, 0.45))
 	if worn:
 		b.draw_set_transform(Vector2.ZERO)
 		b.draw_rect(Rect2(Vector2(3, 3), b.size - Vector2(6, 6)), Ui.RUST, false, 6)

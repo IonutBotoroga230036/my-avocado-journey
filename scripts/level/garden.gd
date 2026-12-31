@@ -643,7 +643,7 @@ func _multi(mesh: Mesh, spots: Array[Transform3D], colors: PackedColorArray, loo
 # --- everything that grows ---------------------------------------------------------------------------------
 
 ## Two blocks on top of each other, the upper one thinner. Nobody looks from below.
-func _blade() -> ArrayMesh:
+static func blade() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var lean := [0.0, 0.13]
@@ -699,7 +699,7 @@ func _is_bare(p: Vector2) -> bool:
 func _build_green() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 12
-	var blade := _blade()
+	var one := blade()
 	var look := _sway(1.0, 0.16)
 	var much := [60, 110, 150][clampi(int(Save.read("video", "quality")), 0, 2)] as int
 	const CELL := 20.0
@@ -721,7 +721,7 @@ func _build_green() -> void:
 				colors.append(Color8(56, 96, 42).lerp(Color8(116, 156, 66), rng.randf()).srgb_to_linear())
 			if spots.is_empty():
 				continue
-			var node := _multi(blade, spots, colors, look)
+			var node := _multi(one, spots, colors, look)
 			node.visibility_range_end = 96.0
 			node.visibility_range_end_margin = 14.0
 		await Loading.breath()

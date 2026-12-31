@@ -5,7 +5,7 @@ extends Node
 signal heard(what: String, at: Vector3, volume: float)  ## someone in this kitchen has very good ears. INF: wherever the avocado is
 
 const DIR := "res://assets/audio/"
-const NAMES := ["wood", "metal", "glass", "paper", "plant", "stone", "meow", "robot", "diva"]
+const NAMES := ["dig", "wood", "metal", "glass", "paper", "plant", "stone", "meow", "robot", "diva"]
 const CAT := ["meow", "chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "snore", "yawn"]  ## these follow the cat slider
 const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "pop", "door", "knife", "hum", "crinkle", "mumble", "power", "slide", "print", "register", "throw", "catch", "jump", "jump2", "land", "dash", "slam", "seed_hit", "hurt", "lose_seed", "heal", "call", "ui", "win", "lose",
 	"chirp", "yowl", "hiss", "cat_hurt", "purr", "bell", "crash", "dizzy", "crunch", "snore", "freeze", "ice_break", "drip", "click", "clunk", "clink", "peel", "jingle", "creak", "heart", "hum_small", "fridge_hum", "squeak", "beep", "yawn", "tick", "birds", "rip", "whoosh",
@@ -14,7 +14,7 @@ const SINGLE := ["twang", "stick", "tink", "zip", "climb", "boing", "splat", "po
 	"music_sneak", "music_home", "music_fridge", "music_cat", "music_ice", "music_room", "music_hamster", "reunion",
 	"vacuum", "boot", "good_night", "powder", "gulp", "strike", "music_two", "music_vacuum",
 	"clap", "chop", "stream", "gurgle", "blender", "jam", "lid", "wind", "zap", "music_dinner", "music_blender", "goodbye", "music_alone",
-	"thunder", "crickets", "rain", "music_garden", "music_ride", "music_crow", "music_rain", "music_flight"]
+	"thunder", "crickets", "rain", "rumble", "sprout", "grow", "music_soil", "music_dark", "music_down_there", "music_hands", "music_years_1", "music_years_2", "music_years_3", "music_end", "music_garden", "music_ride", "music_crow", "music_rain", "music_flight"]
 const IN_TUNE := ["toy_note"]  ## everything else is a bit different every time
 
 var _streams := {}

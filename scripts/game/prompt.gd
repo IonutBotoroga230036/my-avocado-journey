@@ -14,7 +14,7 @@ const GAP := 14.0
 ## What can stand between { and }, and how it looks on a controller. On a keyboard it is whatever
 ## he picked, see controls.gd.
 const LOOKS := {
-	"move": "stick:L", "look": "stick:R", "jump": "round:A", "dash": "round:X", "call": "round:Y", "swap": "key:LB", "slam": "round:B", "use": "key:RT", "alt": "key:LT",
+	"move": "stick:L", "forward": "stick:L", "back": "stick:L", "look": "stick:R", "jump": "round:A", "dash": "round:X", "call": "round:Y", "swap": "key:LB", "slam": "round:B", "use": "key:RT", "alt": "key:LT",
 	"skip": "round:Y", "restart": "round:A", "help": "key:Back", "pause": "key:Start", "mute": "", "picture": "round:X", "view": "stick:R", "tips": "key:Up"}
 const ROUND := {"A": Color(0.36, 0.70, 0.32), "B": Color(0.86, 0.32, 0.28), "X": Color(0.28, 0.54, 0.88), "Y": Color(0.93, 0.72, 0.22)}
 

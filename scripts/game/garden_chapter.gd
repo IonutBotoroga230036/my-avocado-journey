@@ -1499,13 +1499,6 @@ func _say(text: String, who := "") -> void:
 		crow.voice(0.9, 1.1)
 
 
-var _goodbye := false
 
 func _after_the_end() -> void:
-	if _goodbye:
-		super()
-		return
-	_goodbye = true
-	receipt.queue_free()
-	receipt = null
-	hud.card([Story.CONTINUED, tr(Story.CHAPTER_LINE) % [7, tr(Story.CHAPTERS[6].name)], "", tr(Story.ANY_KEY)], 0.0, true)
+	_next(7)

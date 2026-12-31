@@ -30,13 +30,17 @@ A story-driven game in which everything is made of voxels and everything can be 
 
 ![Lenore](docs/lenore.jpg)
 
+![Soil](docs/soil.jpg)
+
+![There is always a dinosaur](docs/dinosaur.jpg)
+
 ## Play it
 
 1. Open Godot 4.8 and choose **Import**, then pick `project.godot` in this folder.
 2. Wait a few seconds the first time while it imports.
 3. Press **F5**. The game starts in the main menu.
 
-To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_6.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
+To jump straight into a chapter while you work on it, open its scene (`scenes/chapter_1.tscn` to `chapter_7.tscn`) and press **F6**. In the editor every finished chapter is open in the menu.
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|
@@ -51,13 +55,14 @@ To jump straight into a chapter while you work on it, open its scene (`scenes/ch
 | Bow: come here | Right mouse | LT |
 | Tiptoe (while sneaking) | Ctrl | B |
 | Call the seed or take something, hold | E | Y |
+| Dig (in the last chapter), hold | Left mouse and a direction | RT and left stick |
 | Through his eyes, and back | V | Press the right stick |
 | Tips on or off | H | D-pad up |
 | Pause, restart, music, controls list | Esc, R, M, Tab | Start, none, none, Back |
 
 Every key can be changed: Settings > Keys. There is also a ready-made set for playing without a mouse: arrows to walk, W A S D to look around, Enter to throw. The tips on screen always show the keys that are set.
 
-**V** switches between looking at him from behind and looking through his eyes, at any time and in every room. Then he also sees his own arms. Two things are always shown from behind, because they would make you seasick: rolling, and tumbling after a crash. The field of view starts at 55 and goes down to 40: Settings > Field of view.
+**V** switches between looking at him from behind and looking through his eyes, at any time and in every room. Then he also sees his own arms. Two things are always shown from behind, because they would make you seasick: rolling, and tumbling after a crash. The last chapter is a picture, so it is always seen from the side. The field of view starts at 55 and goes down to 40: Settings > Field of view.
 
 Talking goes on with Space (or A), and with Enter (or Y) while you play. Hold Enter (or Y) to skip a whole scene. How long texts stay on screen is up to you: Settings > Time to read.
 
@@ -188,6 +193,20 @@ Whoever goes brown ends up in the rain gutter, with everything that did not hatc
 
 There is a garden gnome. He does not move.
 
+## Chapter 7: Soil
+
+The same night, at the bottom of the garden, and it rains. Nobody saw this part. The one who tells the story was in bed, so he has to make it up, and that is why it looks like one of his drawings: the ground is cut open, and next to everything it says what it is.
+
+- **Digging:** hold the throw button and a direction. Left, right, down, and up like a flight of stairs. He has no toys left, no string and no cat. He has a teaspoon.
+- Stones are too hard for a teaspoon. The middle of a compost heap is seventy degrees hot. Dig around both.
+- **In the dark**, hold **E** and call the seed. This time it can't come. But it answers, so watch where it glows.
+- On the way down there is nothing to do but **hop**.
+- Nobody can lose in here, and nobody has to hurry. The bar that says how fresh he is has gone. It does not matter any more.
+
+Six things that this family has been looking for lie in the soil. One of them should not be opened before 2050. And everybody digs down. Hardly anybody digs up.
+
+For the very last thing there is no button. Before that one needs both hands: left and right mouse button, or Q and E on a laptop without a mouse.
+
 ## The wishbone bow
 
 - The sight shows what a toothpick would hit. **Green arrow up**: "take me there" works. **Blue arrow down**: "come here" works. **Red cross**: toothpicks do not stick in metal and glass.
@@ -196,11 +215,11 @@ There is a garden gnome. He does not move.
 - You have **two toothpicks**. They grow back while you stand on the ground.
 - Every chapter gives him one toy and takes it away at the end. He leaves the string to the cat.
 
-At the end of each chapter you get a receipt with everything you did.
+At the end of each chapter you get a receipt with everything you did. The credits are the longest one.
 
 ## Hidden stickers
 
-There are 35 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
+There are 38 of them, and he starts with a plain one: one on every shelf of the fridge, more in every other room, and a few that have to be earned. Each is a new label on his back and comes with something to wear. He only ever has half of a label: the knife in the opening film went right through it, and through his name. The rest is on the other half, wherever that is. The album in the main menu keeps them, and has a hint for every one that is still missing.
 
 ## Test rooms
 
@@ -263,6 +282,14 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | Glue: how fast it comes, how fast he climbs on it | The numbers at the top of `scripts/toys/glue.gd` |
 | The tree, the planks, the pond, the wall, the lamps, the weather | The lists at the top of `scripts/level/garden.gd`. Clouds, rain and wind are three numbers from 0 to 1 |
 | The sprinkler, the snail, the ants | `scripts/garden` |
+| The ground in chapter 7: every stone, every cave, the road and the dinosaur | `tools/build_soil.py` paints two pictures, `assets/soil/ground.png` (what color) and `form.png` (what is hard, what is hot, and what is hollow already). One pixel is one voxel |
+| What is written in the ground, and where | `SOIL_WORDS` and `SOIL_PLACES` in `scripts/game/story.gd` |
+| How fast he digs, how much fits on a teaspoon, where it gets hot | The numbers at the top of `scripts/soil/digger.gd` |
+| The slide: how fast, the stones, and the song that the dinosaur plays | The numbers at the top of `scripts/soil/sledge.gd` |
+| What happens after what in chapter 7 | `Step` and the functions below it in `scripts/game/soil_chapter.gd` |
+| The films in chapter 7 | `scripts/game/soil_films.gd`, one function per film |
+| Everything that comes after it | `scripts/game/ending.gd`, one function per part. What the garden looks like in which time of the year: `LOOKS` in `scripts/level/garden_day.gd` |
+| Who is in the credits, and **the name of whoever made this** | `CAST_WHO`, `CAST_NOW` and `THE_MAKERS` in `scripts/game/story.gd`. Everything the player has done is added by itself |
 | The loading screen: its colors, how fast the seed hops | `scripts/game/loading_show.gd`. When it opens and closes: `loading.gd` |
 | The title with the seed that can be pulled out | `scripts/game/title.gd` |
 | What happens after what in chapter 3 | `Step` and `_follow_steps` in `scripts/game/room_chapter.gd` |
@@ -274,7 +301,7 @@ He gets older, too: in the kitchen he can only be 90 % fresh, in the kid's room 
 | How long it takes to freeze, how slippery ice is | `CHILL` in `scripts/level/freezer.gd`, **Butter and ice** on the Avocado |
 | Which bottles stand in the door, and when they tip over | The top of `scripts/level/door_rack.gd` |
 | Stickers: colours, texts, hats and hints | `LOOKS` in `scripts/player/sticker.gd`. Where they are hidden: look for `hide_sticker` in the chapter scripts |
-| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house`, the kitchen counter in `assets/props/counter`, everything outside in `assets/props/garden` |
+| Colours and shapes of props and cat | Open the `.vox` files in `assets/` with MagicaVoxel (free). The kitchen uses the finer ones in `assets/props/fine`, new food is in `assets/props/fridge`, hats are in `assets/props/hats`, the toys are in `assets/props/toys`, the kid's room is in `assets/props/room`, the rest of the house in `assets/props/house`, the kitchen counter in `assets/props/counter`, everything outside in `assets/props/garden`, everything below it in `assets/props/soil` |
 | The things on the walls, counters and floor | `tools/build_kitchen_props.py`, one small function each |
 | The portrait of the boss | Paint over `tools/art/cat_portrait.png` (44 x 50 pixels), then run `python build_wall_props.py` in `tools/` |
 | Sounds and music | Replace the `.wav` with the same name in `assets/audio` |
@@ -294,6 +321,7 @@ scripts/blender/ the same for BLENDA
 scripts/counter/ the knife, the sink, the stove, the recipe and the bread bin
 scripts/crow/    the same for LENORE
 scripts/garden/  ants, the sprinkler, the snail, her nest, and everything that glitters
+scripts/soil/    the last chapter: ground that can be dug away, the teaspoon, a worm, a coat, and a very long slide
 scripts/level/   the rooms and pickups
 scripts/toys/    one script for every new toy. toy.gd explains how they work
 scripts/rooms/   the test rooms
@@ -302,6 +330,7 @@ assets/lang/     every language except English
 assets/hero/     your original 2023 avocado, converted from avocado.blend. the_first_one.glb is him exactly as he came out of Blender
 tools/           Python scripts that generated the assets
 docs/            GAME_DESIGN.md: story and ideas (spoilers). roadmap.xlsx: what comes next, and the balancing list. playtest.xlsx: how to test with other people
+LICENSES.txt     what Godot and the font want to have said about them. It goes into every build
 ```
 
 The game starts in `scenes/start.tscn`, which only shows the loading screen until the menu is there. A big room gets built piece by piece while the loading screen plays: `_build()` in the script of the room, with `await Loading.breath()` between two pieces.
@@ -309,6 +338,8 @@ The game starts in `scenes/start.tscn`, which only shows the loading screen unti
 `game.gd` is what all chapters share. A new chapter is a script that extends `Game` plus a scene, and one line in `Story.CHAPTERS`.
 
 Settings, progress and statistics are stored in `user://save.cfg` (Project > Open User Data Folder).
+
+**The last chapter is flat.** `Earth` keeps two numbers for each of its 258,000 spots: what it is, and how deep it has been dug away from the front. That is all it takes for ground that can be dug away everywhere. The camera looks at it from the side, and he can't leave his path.
 
 **How it stays fast:** neighbouring voxels that look the same are drawn as one bigger face, a whole piece of furniture is one draw call, and a wall nobody has hit yet is a single picture. Only what breaks turns into real voxels. The kitchen has about 4 million of them and needs about 200 draw calls.
 
@@ -325,9 +356,11 @@ All of that is in `scripts/game/playtest.gd`. Set `ON` to `false` before the gam
 ## Before this goes on Steam
 
 - The avocado, his rig and his three animations are Ionut's own work.
-- The cat, the hamster, the robot vacuum, the blender, the food, the furniture, Mom, the kid, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
+- The cat, the hamster, the robot vacuum, the blender, the crow, the worm, the food, the furniture, the garden, Mom, the kid, the old lemon, every sound, the music and the text are **AI-made placeholders**. Whatever is still in the game at release has to be declared on the Steam page, so replace what you can.
 - The translations are AI-made too. Let somebody who speaks the language read each one before the release.
 - The font is Pixelify Sans, free for commercial use under the Open Font License, with the digits 2 and 5 redrawn. Keep `PixelifySans-OFL.txt` next to it.
+- Godot is free, and it only asks for one thing: that its license comes along with the game. That is `LICENSES.txt`. The credits name both of them, too.
+- Nobody's name stands in the credits yet. Yours belongs there, and everybody's who tested it: `THE_MAKERS` in `scripts/game/story.gd`.
 
 ## Make a Windows build
 

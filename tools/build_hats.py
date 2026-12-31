@@ -192,6 +192,24 @@ def feather():
     m = Model(21, 33, 21); r = np.hypot(m.X - 10.5, m.Z - 10.5); m.where((r < 9.6) & (r > 7.8) & (m.Y > 1) & (m.Y < 5), (150, 104, 62)); m.paint((m.Y > 2) & (m.Y < 4) & (np.sin(np.arctan2(m.Z - 10.5, m.X - 10.5) * 12) > 0), (222, 184, 110))
     B, B2 = (40, 42, 60), (72, 80, 118); L = np.clip((m.Y - 3) / 29, 0, 1); x0 = 10.5 + 3.4 * L ** 2; w = 4.4 * np.sin(np.pi * np.clip(L * .94 + .05, 0, 1)) ** .6 * (m.Y > 5); m.where((np.abs(m.X - x0) < w) & (np.abs(m.Z - 1.9) < .9), B); m.paint((np.abs(m.Z - 1.9) < .9) & (m.Y > 5) & (((m.Y + np.abs(m.X - x0)).astype(int) % 4) == 0) & (np.abs(m.X - x0) < w), B2); m.where((np.abs(m.X - x0) < .8) & (np.abs(m.Z - 1.9) < 1.2) & (m.Y > 2), (196, 200, 214)); return m
 @hat
+def miner():
+    """Somebody has to go first."""
+    m = Model(26, 17, 28); c, z = 13, 13; r = np.hypot((m.X - c) / 11.0, (m.Z - z) / 11.6); m.where((r ** 2 + ((m.Y - 1) / 12.5) ** 2 < 1) & (m.Y > 1), (240, 176, 44)); m.where((r ** 2 + ((m.Y - 1) / 10.6) ** 2 < .72) & (m.Y < 9), None)
+    m.where((np.hypot((m.X - c) / 12.6, (m.Z - z - .8) / 13.6) < 1) & (r > .86) & (m.Y > .4) & (m.Y < 2.6), (214, 146, 30)); m.paint((np.abs(m.X - c) < 1.4) & (m.Y > 4), (250, 204, 92)); m.disc(c, 8.0, 3.6, 22.4, 26.4, (92, 96, 104)); m.disc(c, 8.0, 2.7, 26.0, 27.4, (255, 246, 196, 1)); return m
+@hat
+def worm():
+    """He likes it up there. He can't see anything, but the air is nice."""
+    m = Model(26, 20, 22); P, P2, P3 = (204, 138, 122), (184, 114, 102), (224, 166, 148); a = np.linspace(0, 5.1, 46)
+    for i, q in enumerate(a): R = 7.4 - .55 * q; m.ball(13 + R * np.cos(q), 2.6 + .12 * q, 11 + R * np.sin(q), 2.5, 2.3, 2.5, P2 if i % 5 == 0 else P)
+    for k in range(12): m.ball(13.6 + .15 * k, 3.4 + 1.0 * k, 11.6 + .16 * k, 2.5 - .02 * k, 2.2, 2.5 - .02 * k, P2 if k % 4 == 0 else P)
+    m.speckle(P, P3, .12); m.box(12, 13, 15, 14, 14, 17, (74, 44, 44)); m.box(16, 13, 15, 18, 14, 17, (74, 44, 44)); m.box(12, 10, 15, 18, 12, 17, (246, 240, 230)); m.tube(15.4, 13.2, 3.3, 16, 19, (206, 58, 52)); m.paint((m.Y > 16) & (m.Y < 17.4) & (np.sin(np.arctan2(m.Z - 13.2, m.X - 15.4) * 9) > 0), (246, 240, 230)); return m
+@hat
+def tree():
+    """It started as a stone."""
+    m = Model(26, 30, 26); c = 13; m.tube(c, c, 2.0, 0, 14, (128, 98, 70), 1.4); m.tube(c, c, 3.6, 0, 1.6, (128, 98, 70), 2.4); r = np.sqrt(((m.X - c) / 11.0) ** 2 + ((m.Y - 19.5) / 9.4) ** 2 + ((m.Z - c) / 11.0) ** 2) + .10 * np.sin(m.X * 1.1) * np.sin(m.Y * 1.3) * np.sin(m.Z * 1.2); m.where(r < 1, (74, 132, 56)); m.paint((m.Y > 22) & (r < 1), (112, 170, 72)); m.speckle((74, 132, 56), (56, 108, 48), .25); m.speckle((112, 170, 72), (140, 194, 88), .22)
+    for x, y, z in ((3.6, 15, 17), (13, 13, 23.4), (22, 16, 15), (18, 12.6, 20), (8, 12.6, 5), (19, 20, 4.4), (6, 21, 21.4)): m.ball(x, y, z, 1.6, 2.1, 1.6, (44, 70, 34))
+    return m
+@hat
 def halo():
     m = Model(21, 15, 21); r = np.hypot(np.hypot(m.X - 10.5, m.Z - 10.5) - 8, m.Y - 13); m.where(r < 1.7, (255, 226, 120, 1)); return m
 

@@ -10,6 +10,8 @@ uniform vec4 bed_a = vec4(0.0);  // vegetables
 uniform vec4 bed_b = vec4(0.0);  // flowers
 uniform vec4 bare = vec4(0.0);  // x, z, radius: the tree
 uniform float wet = 0.0;
+uniform vec3 tint = vec3(1.0);  // another time of the year
+uniform float snow = 0.0;
 
 varying vec3 world;
 
@@ -41,6 +43,8 @@ void fragment() {
 	vec2 e = abs(fract(p * 3.6) - 0.5) * 2.0;
 	float far = fwidth(p.x * 3.6) + fwidth(p.y * 3.6);
 	c *= 1.0 - 0.16 * smoothstep(0.8, 1.0, max(e.x, e.y)) * clamp(1.2 - far * 1.6, 0.0, 1.0);
+	c *= tint;
+	c = mix(c, vec3(0.86, 0.91, 1.0) * (0.92 + 0.10 * n), snow * step(n * 0.55, snow));
 	ALBEDO = c * mix(1.0, 0.7, wet);
 	ROUGHNESS = mix(0.95, 0.45, wet);
 	SPECULAR = mix(0.15, 0.5, wet);

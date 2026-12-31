@@ -5,6 +5,9 @@ render_mode world_vertex_coords, diffuse_burley, specular_schlick_ggx;
 uniform float gust = 0.35;
 uniform float wind_speed = 1.0;
 uniform float wet = 0.0;
+uniform vec3 tint = vec3(1.0);  // another time of the year
+uniform float snow = 0.0;
+uniform float gone = 0.0;  // how many of them lie on the ground already
 global uniform vec3 view_target;
 
 varying vec3 world;
@@ -15,6 +18,9 @@ void vertex() {
 	float a = sin(t * 1.3 + mid.x * 0.12 + mid.y * 0.09) + 0.5 * sin(t * 3.4 + mid.z * 0.4 + mid.x * 0.3);
 	float b = cos(t * 1.05 + mid.z * 0.13 + mid.y * 0.07) + 0.5 * cos(t * 2.9 + mid.y * 0.5);
 	VERTEX += vec3(a, 0.35 * b, b) * gust;
+	if (fract(sin(dot(mid.xz, vec2(12.99, 78.2)) + mid.y * 3.1) * 43758.5) < gone) {
+		VERTEX = mid;
+	}
 	world = VERTEX;
 }
 
@@ -31,8 +37,9 @@ void fragment() {
 			discard;
 		}
 	}
-	ALBEDO = COLOR.rgb;
+	vec3 c = mix(COLOR.rgb * tint, vec3(0.86, 0.91, 1.0), snow * step(0.4, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y));
+	ALBEDO = c;
 	ROUGHNESS = mix(0.8, 0.35, wet);
 	SPECULAR = mix(0.25, 0.6, wet);
-	BACKLIGHT = COLOR.rgb * 0.45;
+	BACKLIGHT = c * 0.45;
 }

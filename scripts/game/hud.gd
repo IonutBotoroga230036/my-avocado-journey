@@ -26,6 +26,7 @@ var exit_point := Vector3.INF  ## an arrow points here
 var exit_label := Story.MARK_OUT
 
 var fighting := false  ## bars, crosshair and markers
+var bare := false  ## in the end there is nothing left to count: only what he wants to do, and nothing else
 var seed_matters := true  ## off where he has something else to do than looking for it
 var boss_awake := false  ## its bar at the top
 var boss: Node3D  ## whose energy that is, when it is not the cat's
@@ -101,6 +102,9 @@ var _task_was := ""
 var _help := false
 var _time := 0.0
 var _fade: ColorRect
+var _hands := Vector2(-1.0, -1.0)  ## the last thing in this game needs two buttons, one for each hand
+var _hands_text := ""
+var _hands_in := 0.0
 
 
 func _ready() -> void:
@@ -283,6 +287,17 @@ func _input(event: InputEvent) -> void:
 
 func is_hinting(text: String) -> bool:
 	return _hint_time > 0.0 and _hint == _fill(text)
+
+
+## Two buttons at once, in the middle, also for whoever has turned the tips off. How far each of them
+## is pressed, or -1 for nothing at all.
+func both(left: float, right: float, text := "") -> void:
+	_hands = Vector2(left, right)
+	if text != "" and text != _hands_text:
+		_hands_text = text
+		_hands_in = 0.0
+	if left < 0.0:
+		_hands_text = ""
 
 
 func clear_hint() -> void:
@@ -485,6 +500,7 @@ func _process(delta: float) -> void:
 	_look_time -= delta
 	_empty -= delta
 	_hint_in = minf(_hint_in + delta * 5.0, 1.0)
+	_hands_in = minf(_hands_in + delta * 0.9, 1.0)
 	_hint_age += delta
 	_silence = 0.0 if _subtitle != "" else _silence + delta
 	if _subtitle != "" and _hint_big and _hint_age < HINT_STAYS:  # make room
@@ -545,7 +561,7 @@ func _draw_all() -> void:
 	var s := _paper.size
 	if _flash > 0.0:
 		_edges(DANGER, _flash * 0.55)
-	if fighting and hero:
+	if fighting and hero and not bare:
 		if hero.freshness < 30.0:
 			_edges(ROT, 0.35 + 0.15 * sin(_time * 5.0))
 		_draw_limes()
@@ -579,6 +595,8 @@ func _draw_all() -> void:
 		_draw_skip(s)
 	if next_key != "" and _subtitle != "" and not is_typing():
 		_draw_next()
+	if _hands_text != "":
+		_draw_hands(s)
 	if _note_time > 0.0:
 		_text(FONT, Vector2(s.x - 430, s.y - 36), _note, 26, Color(PAPER, minf(_note_time * 2.0, 0.8)), HORIZONTAL_ALIGNMENT_RIGHT, 400)
 	if _name_card > 0.0:
@@ -599,6 +617,22 @@ func _draw_skip(s: Vector2) -> void:
 	Prompt.draw(_paper, line, at, 0.62, a, 1.0 if skip_hold > 0.0 else 0.0)
 	_paper.draw_rect(Rect2(at.x, s.y - 18.0, wide, 6), Color(PAPER, 0.25 * a))
 	_paper.draw_rect(Rect2(at.x, s.y - 18.0, wide * clampf(skip_hold, 0.0, 1.0), 6), Color(SEED_COLOR, a))
+
+
+func _draw_hands(s: Vector2) -> void:
+	var line := Prompt.cut(tr(_hands_text))
+	var a := smoothstep(0.0, 1.0, _hands_in)
+	var at := Vector2(s.x * 0.5 - Prompt.width(line, 1.0) * 0.5, s.y * 0.855)
+	if _subtitle != "":
+		at.y = minf(at.y, _caption.position.y - 54.0)
+	var which := 0
+	for part: Variant in line:
+		var press := 0.0
+		if part is Array:
+			press = _hands[mini(which, 1)]
+			which += 1
+		Prompt.draw(_paper, [part], at, 1.0, a, press)
+		at.x += Prompt.width([part], 1.0) + Prompt.GAP
 
 
 ## Read it already? This is how to go on.

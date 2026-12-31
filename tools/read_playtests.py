@@ -57,6 +57,9 @@ def parts(lines):
     return took
 
 
+LOST = ("went brown", "caught by the cat", "eaten by the hamster", "sucked in", "bread bin", "rain gutter")
+
+
 def main():
     if len(sys.argv) < 2: print(__doc__); return
     lines = read(sys.argv[1:])
@@ -66,7 +69,7 @@ def main():
     print("MINUTES FROM ONE CHECKPOINT TO THE NEXT (chapter.checkpoint)"); print("%-8s %7s  %s" % ("part", "median", "  ".join("%8s" % p[:8] for p in people)))
     for part, by in sorted(parts(lines).items()):
         print("%-8s %7.1f  %s" % (part, median(by.values()), "  ".join("%8.1f" % by[p] if p in by else "       -" for p in people))); out.append([part, round(median(by.values()), 1)] + [round(by[p], 1) if p in by else "" for p in people])
-    for title, events in (("HOW OFTEN THEY LOST", ("went brown", "caught by the cat", "eaten by the hamster", "sucked in")), ("HINTS THEY NEEDED MORE THAN ONCE", ("hint",))):
+    for title, events in (("HOW OFTEN THEY LOST", LOST), ("HINTS THEY NEEDED MORE THAN ONCE", ("hint",))):
         count = defaultdict(int)
         for r in lines:
             if r["event"] in events: count[(r["chapter"], r["detail"] or r["event"])] += 1
@@ -82,11 +85,12 @@ def main():
     try: import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     except ImportError: print("(pip install matplotlib, and there will be maps, too)"); return
     for chapter in sorted({r["chapter"] for r in lines if r["event"] == "here"}):
-        fig, ax = plt.subplots(figsize=(10, 7))
+        fig, ax = plt.subplots(figsize=(10, 7)); side = chapter == "7"  # the last one is seen from the side
         for event, look in (("here", dict(s=70, c="#5b9a34", alpha=.22, label="10 seconds", linewidths=0)), ("lost", dict(s=90, c="#c0392b", marker="X", label="lost")), ("note", dict(s=110, c="#e6a21a", marker="*", label="note"))):
-            spots = [r for r in lines if r["chapter"] == chapter and (r["event"] == event or event == "lost" and r["event"] in ("went brown", "caught by the cat", "eaten by the hamster", "sucked in"))]
-            if spots: ax.scatter([number(r["x"]) for r in spots], [number(r["z"]) for r in spots], **look)
-        ax.invert_yaxis(); ax.set_aspect("equal"); ax.set_title("Chapter %s from above: where the time went" % chapter); ax.legend(loc="upper right"); ax.set_xlabel("x"); ax.set_ylabel("z"); fig.savefig("playtest_map_%s.png" % chapter, dpi=110, bbox_inches="tight"); plt.close(fig); print("Saved a map: playtest_map_%s.png" % chapter)
+            spots = [r for r in lines if r["chapter"] == chapter and (r["event"] == event or event == "lost" and r["event"] in LOST)]
+            if spots: ax.scatter([number(r["x"]) for r in spots], [number(r["y" if side else "z"]) for r in spots], **look)
+        if not side: ax.invert_yaxis()
+        ax.set_aspect("equal"); ax.set_title("Chapter %s from %s: where the time went" % (chapter, "the side" if side else "above")); ax.legend(loc="upper right"); ax.set_xlabel("x"); ax.set_ylabel("y" if side else "z"); fig.savefig("playtest_map_%s.png" % chapter, dpi=110, bbox_inches="tight"); plt.close(fig); print("Saved a map: playtest_map_%s.png" % chapter)
 
 
 if __name__ == "__main__": main()

@@ -1410,10 +1410,6 @@ msgstr "Tu as une mine affreuse. Pas de citron vert cette fois, petit."
 msgid "The garden smells of soil. This could be the place."
 msgstr "Le jardin sent la terre. Ça pourrait être ici."
 
-#. story.gd CONTINUED
-msgid "To be continued"
-msgstr "À suivre"
-
 #. story.gd CHAPTER_LINE
 msgid "Chapter %d: %s"
 msgstr "Chapitre %d : %s"
@@ -3210,6 +3206,530 @@ msgstr "Elle ne veut juste pas rester seule là-haut."
 msgid "The pipe, darling. At the end. Mind the leaves."
 msgstr "Le tuyau, mon chou. Au bout. Attention aux feuilles."
 
+#. story.gd Z_DIG
+msgid "Hold {use} Dig"
+msgstr "Maintiens {use} Creuser"
+
+#. story.gd Z_WAY
+msgid "{move} and {use} Dig that way"
+msgstr "{move} et {use} Creuse par là"
+
+#. story.gd Z_HOT
+msgid "Too hot! Dig around it"
+msgstr "Trop chaud ! Creuse autour"
+
+#. story.gd Z_STONE
+msgid "Stone. Dig around it"
+msgstr "De la pierre. Creuse autour"
+
+#. story.gd Z_NOT_UP
+msgid "Not up. Down there"
+msgstr "Pas en haut. Là, en bas"
+
+#. story.gd Z_CALL
+msgid "Hold {call} Call your seed"
+msgstr "Maintiens {call} Appelle ton noyau"
+
+#. story.gd Z_GLOW
+msgid "It answers! Dig there"
+msgstr "Il répond ! Creuse par là"
+
+#. story.gd Z_NOT_ALONE
+msgid "Not without your seed"
+msgstr "Pas sans ton noyau"
+
+#. story.gd Z_GET_IN
+msgid "{use} Get in"
+msgstr "{use} Monter"
+
+#. story.gd Z_HOP
+msgid "{jump} Hop"
+msgstr "{jump} Sauter"
+
+#. story.gd Z_COAT
+msgid "{swap} Put it down next to you"
+msgstr "{swap} Pose-le à côté de toi"
+
+#. story.gd Z_SIT
+msgid "Sit down next to it"
+msgstr "Assieds-toi à côté"
+
+#. story.gd Z_BOTH
+msgid "Hold {use} and {alt}"
+msgstr "Maintiens {use} et {alt}"
+
+#. story.gd Z_BOTH_TOO
+msgid "Or hold {swap} and {call}"
+msgstr "Ou maintiens {swap} et {call}"
+
+#. story.gd Z_LET_GO
+msgid "Let go."
+msgstr "Lâche."
+
+#. story.gd TASK_ARROW
+msgid "Follow the arrow"
+msgstr "Suis la flèche"
+
+#. story.gd TASK_DOWN
+msgid "Dig down"
+msgstr "Creuse vers le bas"
+
+#. story.gd TASK_DARK
+msgid "Find your seed"
+msgstr "Trouve ton noyau"
+
+#. story.gd TASK_PLACE
+msgid "There is room for two"
+msgstr "Il y a de la place pour deux"
+
+#. story.gd MARK_HERE
+msgid "here"
+msgstr "ici"
+
+#. story.gd SOIL_WORDS
+msgid "DIG!"
+msgstr "CREUSE !"
+
+#. story.gd SOIL_WORDS
+msgid "stones (Dad)"
+msgstr "pierres (papa)"
+
+#. story.gd SOIL_WORDS
+msgid "too small"
+msgstr "trop petit"
+
+#. story.gd SOIL_WORDS
+msgid "a worm (nice)"
+msgstr "un ver (gentil)"
+
+#. story.gd SOIL_WORDS
+msgid "HOT!!!"
+msgstr "CHAUD !!!"
+
+#. story.gd SOIL_WORDS
+msgid "compost"
+msgstr "compost"
+
+#. story.gd SOIL_WORDS
+msgid "the big tree"
+msgstr "le grand arbre"
+
+#. story.gd SOIL_WORDS
+msgid "down here"
+msgstr "ici en bas"
+
+#. story.gd SOIL_WORDS
+msgid "leaves from before I was born"
+msgstr "des feuilles d'avant ma naissance"
+
+#. story.gd SOIL_WORDS
+msgid "10 meters"
+msgstr "10 mètres"
+
+#. story.gd SOIL_WORDS
+msgid "50 meters"
+msgstr "50 mètres"
+
+#. story.gd SOIL_WORDS
+msgid "a dinosaur!!"
+msgstr "un dinosaure !!"
+
+#. story.gd SOIL_WORDS
+msgid "this used to be the sea"
+msgstr "avant, c'était la mer"
+
+#. story.gd SOIL_WORDS
+msgid "1000 meters"
+msgstr "1000 mètres"
+
+#. story.gd SOIL_WORDS
+msgid "NOT before 2050!!"
+msgstr "PAS avant 2050 !!"
+
+#. story.gd R_BED
+msgid "Nobody saw this part."
+msgstr "Cette partie, personne ne l'a vue."
+
+#. story.gd R_BED
+msgid "I was in bed. I was supposed to be asleep."
+msgstr "J'étais au lit. J'aurais dû dormir."
+
+#. story.gd R_BED
+msgid "So I have to make it up."
+msgstr "Alors je dois l'inventer."
+
+#. story.gd R_BED
+msgid "But I have drawn it so many times that I know exactly what it looked like."
+msgstr "Mais je l'ai dessinée tellement de fois que je sais exactement à quoi ça ressemblait."
+
+#. story.gd HUMUS
+msgid "Humus"
+msgstr "Humus"
+
+#. story.gd HUMUS_HELLO
+msgid "Oh! Somebody is digging. With a SPOON! How old-fashioned."
+msgstr "Oh ! Quelqu'un creuse. Avec une CUILLÈRE ! Comme c'est démodé."
+
+#. story.gd HUMUS_HELLO
+msgid "Humus. With one M. The other one is a dip. We don't talk about dips down here."
+msgstr "Humus. Avec un seul M. L'autre, c'est une sauce. Ici en bas, on ne parle pas de sauces."
+
+#. story.gd HUMUS_HELLO
+msgid "Let me smell you. Mmh. Brown from top to bottom. WONDERFUL!"
+msgstr "Laisse-moi te sentir. Mmh. Brun de haut en bas. MERVEILLEUX !"
+
+#. story.gd HUMUS_HELLO
+msgid "Up there they make such a fuss about it. Down here everybody wants to be brown."
+msgstr "Là-haut, ils en font toute une histoire. Ici en bas, tout le monde veut être brun."
+
+#. story.gd HUMUS_HELLO
+msgid "You want to go DOWN? Everybody else always wants to go up. Then mind the middle. It is seventy degrees in there."
+msgstr "Tu veux aller en BAS ? Tous les autres veulent toujours monter. Alors attention au milieu. Il y fait soixante-dix degrés."
+
+#. story.gd HUMUS_MORE
+msgid "Everything comes down to me in the end. Peels. Leaves. Homework."
+msgstr "À la fin, tout arrive chez moi. Épluchures. Feuilles. Devoirs."
+
+#. story.gd HUMUS_MORE
+msgid "I don't see anything, by the way. I have never missed it."
+msgstr "Je ne vois rien, d'ailleurs. Ça ne m'a jamais manqué."
+
+#. story.gd HUMUS_MORE
+msgid "Below it or over it. Just not through it."
+msgstr "Par-dessous ou par-dessus. Mais pas à travers."
+
+#. story.gd HUMUS_HOT
+msgid "Not through the middle, my friend!"
+msgstr "Pas par le milieu, mon ami !"
+
+#. story.gd HUMUS_BYE
+msgid "I'll take the long way. I always do."
+msgstr "Moi, je prends le long chemin. Comme toujours."
+
+#. story.gd M_COMPOST
+msgid "Compost. And that was the last one."
+msgstr "Le compost. Et c'était le dernier."
+
+#. story.gd M_COMPOST
+msgid "Good night, everybody."
+msgstr "Bonne nuit, tout le monde."
+
+#. story.gd R_THURSDAY
+msgid "And that was Thursday."
+msgstr "Et voilà, c'était jeudi."
+
+#. story.gd R_DARK
+msgid "It was very dark."
+msgstr "Il faisait très noir."
+
+#. story.gd R_DARK
+msgid "And very quiet."
+msgstr "Et c'était très silencieux."
+
+#. story.gd R_ANSWER
+msgid "It had always come when he called."
+msgstr "Il était toujours venu quand il l'appelait."
+
+#. story.gd R_ANSWER
+msgid "This time it couldn't."
+msgstr "Cette fois, il ne pouvait pas."
+
+#. story.gd R_ANSWER
+msgid "So he went to it."
+msgstr "Alors c'est lui qui est allé le chercher."
+
+#. story.gd LEMON_BOTTOM
+msgid "Kid? KID! Is that you? You smell different."
+msgstr "Petit ? PETIT ! C'est toi ? Tu sens différent."
+
+#. story.gd LEMON_BOTTOM
+msgid "I saw the TOP! And now look at me: the very bottom. Nobody I know has ever seen both."
+msgstr "J'ai vu le SOMMET ! Et regarde-moi maintenant : tout au fond. Je ne connais personne qui ait vu les deux."
+
+#. story.gd LEMON_BOTTOM
+msgid "They squeezed me to the last drop. Ninety-seven days I have waited for that. It tickled."
+msgstr "Ils m'ont pressé jusqu'à la dernière goutte. Quatre-vingt-dix-sept jours que j'attendais ça. Ça chatouillait."
+
+#. story.gd LEMON_BOTTOM
+msgid "Where is your... Oh. It came past here. It was glowing, kid. As if it knew the way."
+msgstr "Où est ton... Oh. Il est passé par ici. Il brillait, petit. Comme s'il connaissait le chemin."
+
+#. story.gd LEMON_BOTTOM
+msgid "Down there. And don't look so sad. I told you on the first day. That is not a wound. That is a tree."
+msgstr "Là, en bas. Et ne fais pas cette tête. Je te l'ai dit le premier jour. Ce n'est pas une blessure. C'est un arbre."
+
+#. story.gd LEMON_MORE
+msgid "Go on, kid. I'm staying. It's warm, and nobody turns off the light. There isn't one."
+msgstr "Vas-y, petit. Moi, je reste. Il fait chaud, et personne n'éteint la lumière. Il n'y en a pas."
+
+#. story.gd BANANA_BOTTOM
+msgid "They made bread out of me."
+msgstr "Ils ont fait du pain avec moi."
+
+#. story.gd BANANA_BOTTOM
+msgid "And do you know what? It was REALLY good bread."
+msgstr "Et tu sais quoi ? C'était du VRAIMENT bon pain."
+
+#. story.gd R_COAT
+msgid "It was his coat. The rest of the name was still on it."
+msgstr "C'était son manteau. Le reste du nom était encore dessus."
+
+#. story.gd R_COAT
+msgid "And in the middle of it lay the seed. He had caught it."
+msgstr "Et au milieu, il y avait le noyau. Il l'avait attrapé."
+
+#. story.gd R_COAT
+msgid "He always caught it."
+msgstr "Il l'attrapait toujours."
+
+#. story.gd R_SLIDE
+msgid "It was a hundred meters deep. At least."
+msgstr "C'était à cent mètres de profondeur. Au moins."
+
+#. story.gd R_SLIDE
+msgid "There was a dinosaur. There is always a dinosaur."
+msgstr "Il y avait un dinosaure. Il y a toujours un dinosaure."
+
+#. story.gd R_SLIDE
+msgid "And for a moment they were round again."
+msgstr "Et pendant un instant, ils étaient de nouveau tout ronds."
+
+#. story.gd R_BOTTOM
+msgid "It wasn't dark down there at all."
+msgstr "Il ne faisait pas noir du tout, là en bas."
+
+#. story.gd R_BEFORE
+msgid "Somebody had been here before."
+msgstr "Quelqu'un était déjà venu ici."
+
+#. story.gd R_BEFORE
+msgid "On the very first night. With a teaspoon."
+msgstr "Dès la toute première nuit. Avec une petite cuillère."
+
+#. story.gd R_BEFORE
+msgid "He could have stayed."
+msgstr "Il aurait pu rester."
+
+#. story.gd R_BEFORE
+msgid "He had gone back up. Because there was room for two."
+msgstr "Il était remonté. Parce qu'il y avait de la place pour deux."
+
+#. story.gd R_HANDS
+msgid "He had thrown it, and he had lost it."
+msgstr "Il l'avait lancé, et il l'avait perdu."
+
+#. story.gd R_HANDS
+msgid "He had called it, and it had always come."
+msgstr "Il l'avait appelé, et il était toujours venu."
+
+#. story.gd R_HANDS
+msgid "He had carried it for two days. For an avocado, that is a whole life."
+msgstr "Il l'avait porté pendant deux jours. Pour un avocat, c'est toute une vie."
+
+#. story.gd R_HESITATE
+msgid "It's all right."
+msgstr "Tout va bien."
+
+#. story.gd R_HESITATE
+msgid "Take your time."
+msgstr "Prends ton temps."
+
+#. story.gd R_HESITATE
+msgid "There is no hurry."
+msgstr "Rien ne presse."
+
+#. story.gd R_THAT
+msgid "That is how I think it was."
+msgstr "Je crois que ça s'est passé comme ça."
+
+#. story.gd R_MORNING
+msgid "In the morning I went out to look."
+msgstr "Le matin, je suis sorti voir."
+
+#. story.gd R_HOLE
+msgid "There was a hole, exactly as big as he was."
+msgstr "Il y avait un trou, exactement de sa taille."
+
+#. story.gd R_HOLE
+msgid "And a stick with his name on it. The whole name."
+msgstr "Et un bâtonnet avec son nom dessus. Le nom entier."
+
+#. story.gd R_HOLE
+msgid "I never found out who had put it there."
+msgstr "Je n'ai jamais su qui l'avait mis là."
+
+#. story.gd KID_WATER_2
+msgid "I brought you some water."
+msgstr "Je t'ai apporté de l'eau."
+
+#. story.gd KID_FOUR
+msgid "I'll be back at four."
+msgstr "Je reviens à quatre heures."
+
+#. story.gd R_WATER
+msgid "And I was."
+msgstr "Et je suis revenu."
+
+#. story.gd R_WATER
+msgid "I was there the next day, too. And the day after that."
+msgstr "Le lendemain aussi. Et le jour d'après."
+
+#. story.gd R_WATER
+msgid "I forgot a lot of things. My gym bag. My maths book. My own birthday, once."
+msgstr "J'ai oublié beaucoup de choses. Mon sac de sport. Mon livre de maths. Une fois, mon propre anniversaire."
+
+#. story.gd R_WATER
+msgid "I never forgot the water."
+msgstr "Je n'ai jamais oublié l'eau."
+
+#. story.gd R_NOTHING
+msgid "For a long time nothing happened."
+msgstr "Pendant longtemps, il ne s'est rien passé."
+
+#. story.gd R_NOTHING
+msgid "That's how it is with trees."
+msgstr "C'est comme ça, avec les arbres."
+
+#. story.gd KID_LEAVES
+msgid "MOM! It has LEAVES!"
+msgstr "MAMAN ! Il a des FEUILLES !"
+
+#. story.gd M_OH
+msgid "...Oh."
+msgstr "...Oh."
+
+#. story.gd CROW_LAST
+msgid "SHHH! They are SLEEPING!"
+msgstr "CHUT ! Ils DORMENT !"
+
+#. story.gd R_FOUND
+msgid "My best marble! I had blamed the cat."
+msgstr "Ma plus belle bille ! J'avais accusé le chat."
+
+#. story.gd R_FOUND
+msgid "My red car! I had looked for it everywhere. Except in the compost."
+msgstr "Ma voiture rouge ! Je l'avais cherchée partout. Sauf dans le compost."
+
+#. story.gd R_FOUND
+msgid "One sock. It is always one sock."
+msgstr "Une chaussette. Il n'y en a toujours qu'une."
+
+#. story.gd R_FOUND
+msgid "The key to the shed. Dad had bought a new shed."
+msgstr "La clé de la cabane. Papa avait racheté une cabane."
+
+#. story.gd R_FOUND
+msgid "My maths homework. I had said the cat had eaten it."
+msgstr "Mes devoirs de maths. J'avais dit que le chat les avait mangés."
+
+#. story.gd R_FOUND
+msgid "I have no idea what that is. But it was mine."
+msgstr "Aucune idée de ce que c'est. Mais c'était à moi."
+
+#. story.gd CAST
+msgid "Everybody"
+msgstr "Tout le monde"
+
+#. story.gd THE_CAT
+msgid "The cat"
+msgstr "Le chat"
+
+#. story.gd THE_HAMSTER
+msgid "The hamster"
+msgstr "Le hamster"
+
+#. story.gd THE_SEED
+msgid "The seed"
+msgstr "Le noyau"
+
+#. story.gd CAST_NOW
+msgid "a tree"
+msgstr "un arbre"
+
+#. story.gd CAST_NOW
+msgid "caught it"
+msgstr "l'a attrapé"
+
+#. story.gd CAST_NOW
+msgid "priceless"
+msgstr "inestimable"
+
+#. story.gd CAST_NOW
+msgid "squeezed"
+msgstr "pressé"
+
+#. story.gd CAST_NOW
+msgid "melted"
+msgstr "fondue"
+
+#. story.gd CAST_NOW
+msgid "asleep"
+msgstr "dort"
+
+#. story.gd CAST_NOW
+msgid "grown up"
+msgstr "grand"
+
+#. story.gd CAST_NOW
+msgid "charging"
+msgstr "se recharge"
+
+#. story.gd CAST_NOW
+msgid "salty"
+msgstr "salée"
+
+#. story.gd CAST_NOW
+msgid "good bread"
+msgstr "bon pain"
+
+#. story.gd CAST_NOW
+msgid "Shhh!"
+msgstr "Chut !"
+
+#. story.gd CAST_NOW
+msgid "not an egg"
+msgstr "pas un œuf"
+
+#. story.gd CAST_NOW
+msgid "still first"
+msgstr "premier"
+
+#. story.gd CAST_NOW
+msgid "one M"
+msgstr "un seul M"
+
+#. story.gd CAST_NOW
+msgid "see above"
+msgstr "voir en haut"
+
+#. story.gd ALL_OF_IT
+msgid "All of it"
+msgstr "Le tout"
+
+#. story.gd NEVER_MIND
+msgid "never mind"
+msgstr "peu importe"
+
+#. story.gd THE_MAKERS
+msgid "My Avocado Journey"
+msgstr "My Avocado Journey"
+
+#. story.gd THE_MAKERS
+msgid "#An idea from a childhood. It took a while to get ripe."
+msgstr "#Une idée d'enfance. Il lui a fallu du temps pour mûrir."
+
+#. story.gd THE_MAKERS
+msgid "#Made with the Godot Engine, by its contributors (MIT licence)"
+msgstr "#Fait avec Godot Engine, par ses contributeurs (licence MIT)"
+
+#. story.gd THE_MAKERS
+msgid "#Font: Pixelify Sans, by the Pixelify Sans Project Authors (OFL)"
+msgstr "#Police : Pixelify Sans, par les Pixelify Sans Project Authors (OFL)"
+
+#. story.gd FOR_YOU
+msgid "And thank YOU."
+msgstr "Et merci à TOI."
+
 #. story.gd SHOP
 msgid "MOM'S GROCERIES"
 msgstr "L'ÉPICERIE DE MAMAN"
@@ -3373,6 +3893,18 @@ msgstr "Fois où elle est restée collée"
 #. story.gd RECEIPT
 msgid "Things mended"
 msgstr "Choses réparées"
+
+#. story.gd RECEIPT
+msgid "Spoonfuls of soil"
+msgstr "Cuillerées de terre"
+
+#. story.gd RECEIPT
+msgid "Lost things found"
+msgstr "Objets perdus retrouvés"
+
+#. story.gd RECEIPT
+msgid "Glasses of water"
+msgstr "Verres d'eau"
 
 #. story.gd RECEIPT
 msgid "Times you got hurt"
@@ -3541,6 +4073,14 @@ msgstr "LA COLLE"
 #. story.gd TITLES
 msgid "Everything held together because of him."
 msgstr "Tout a tenu grâce à lui."
+
+#. story.gd TITLES
+msgid "THE GARDENER"
+msgstr "LE JARDINIER"
+
+#. story.gd TITLES
+msgid "Left nothing behind but a hole."
+msgstr "N'a laissé derrière lui qu'un trou."
 
 #. story.gd TITLES
 msgid "THE JUMPING BEAN"
@@ -3970,6 +4510,38 @@ msgstr "A VOLÉ UNE FOIS"
 msgid "The Garden. A present from somebody with wings."
 msgstr "Le jardin. Un cadeau de quelqu'un qui a des ailes."
 
+#. sticker.gd deep, top of the sticker, short!
+msgid "MINED BY HAND"
+msgstr "CREUSÉ À LA MAIN"
+
+#. sticker.gd deep, bottom of the sticker, short!
+msgid "WITH A TEASPOON"
+msgstr "À LA PETITE CUILLÈRE"
+
+#. sticker.gd deep, hint
+msgid "Soil. Somebody has buried it, and it is much too early."
+msgstr "La terre. Quelqu'un l'a enterrée, et c'est beaucoup trop tôt."
+
+#. sticker.gd worm, top of the sticker, short!
+msgid "COMPOSTABLE"
+msgstr "COMPOSTABLE"
+
+#. sticker.gd worm, hint
+msgid "Soil. Everybody digs down. Hardly anybody digs up."
+msgstr "La terre. Tout le monde creuse vers le bas. Presque personne vers le haut."
+
+#. sticker.gd tree, top of the sticker, short!
+msgid "GROWN UP"
+msgstr "DEVENU GRAND"
+
+#. sticker.gd tree, bottom of the sticker, short!
+msgid "JUST ADD TIME"
+msgstr "AJOUTER DU TEMPS"
+
+#. sticker.gd tree, hint
+msgid "Finish the game. It takes a little longer than that."
+msgstr "Finis le jeu. Ça prend un peu plus de temps que ça."
+
 #. sticker.gd over, bottom of the sticker, short!
 msgid "BEST BEFORE: NO"
 msgstr "À CONSOMMER : NON"
@@ -4065,10 +4637,6 @@ msgstr "Musique"
 #. menu_ui.gd
 msgid "Effects"
 msgstr "Effets"
-
-#. menu_ui.gd
-msgid "The cat"
-msgstr "Le chat"
 
 #. menu_ui.gd
 msgid "Mouse speed"
@@ -4193,10 +4761,6 @@ msgstr "Oui"
 #. receipt.gd
 msgid "half"
 msgstr "moitié"
-
-#. receipt.gd
-msgid "here"
-msgstr "ici"
 
 #. receipt.gd
 msgid "so far"

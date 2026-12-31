@@ -8,7 +8,7 @@ const DEFAULTS := {
 	"controls": {"mouse": 1.0, "stick": 1.0, "invert_y": false, "follow": false, "keys": {}},
 	"video": {"fullscreen": false, "quality": 2, "shake": 1.0, "fov": 55.0, "view": 0},
 	"game": {"tips": 0, "reading": 1.0, "language": "", "records": {}, "notes": true, "title_seed": 0},
-	"progress": {"chapter": 0, "checkpoint": 0, "unlocked": 0, "bow": false, "name": "", "sticker": "plain", "stickers": [], "overripe": 0.0},
+	"progress": {"chapter": 0, "checkpoint": 0, "unlocked": 0, "bow": false, "name": "", "sticker": "plain", "stickers": [], "overripe": 0.0, "finished": false},
 }
 ## Loudness of each channel when its slider is all the way up, in decibels.
 const LOUDEST := {"master": 0.0, "music": -9.0, "effects": 0.0, "cat": -3.0}

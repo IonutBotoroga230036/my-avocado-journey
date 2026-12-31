@@ -35,9 +35,9 @@ Mom has a list. It hangs in the kitchen, next to the back door, and the whole ga
 | 4 | The Other Half (done) | 15:30 | he is only half | rolling together | the robot vacuum | 15 |
 | 5 | Guacamole (done) | evening | he is an ingredient | the pocket again: ice, chili, salt. The toaster | the blender | 15 |
 | 6 | The Garden (done) | night | he is getting old | the cat as a horse, glue | the crow | 20 |
-| 7 | Soil | night, rain | he is a tree | none. Just hands | | 10 |
+| 7 | Soil (done) | night, rain. Then a morning, and then years | he is a tree | none. A teaspoon, and two hands | | 15 |
 
-The minutes are for somebody who plays for the first time. On 23 December Ionuț needed 10 to 15 minutes for chapters 1 and 2, when he already knew the way, 15 minutes for chapter 3 the first time, and 15 to 20 minutes for chapter 4. In chapter 5 the fight with BLENDA alone took him 5 minutes. The rest are estimates. Together that is a bit less than two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
+The minutes are for somebody who plays for the first time. On 23 December Ionuț needed 10 to 15 minutes for chapters 1 and 2, when he already knew the way, 15 minutes for chapter 3 the first time, and 15 to 20 minutes for chapter 4. In chapter 5 the fight with BLENDA alone took him 5 minutes. The rest are estimates. Chapter 7 is about 7 minutes of digging and sliding and 7 minutes of film, the ending and the credits included. Together that is a bit less than two hours. It should not get shorter than that: [Steam refunds games played for less than two hours](https://store.steampowered.com/steam_refunds/).
 
 ## The house
 
@@ -175,15 +175,34 @@ Whoever loses ends up in **the rain gutter**, where she puts everything that did
 
 **Hidden:** a garden gnome who never moves. He is just not always where he was.
 
-### 7. Soil
+### 7. Soil: he is a tree
 
-He is brown and slow and has no toys left. It rains, and at his size every drop is a bucket. The compost ("take it out!") lies in the corner of the garden. The last green arrow points down. Between the peels lies a piece of sticker: BLO. He digs with the teaspoon, the one that made the scars. That is where he puts the seed. Next to it he plants Popsicle's stick, with the joke still on it.
+"Nobody saw this part. I was in bed. I was supposed to be asleep. So I have to make it up." Steps on the stairs, the light goes out, and then a flashlight under a blanket. "But I have drawn it so many times that I know exactly what it looked like." The front of the garden falls away, and behind it is **his drawing**: the ground cut open like a cake, seen from the side, and next to everything it says what it is. HOT!!! A worm (nice). Stones (Dad). Too small.
 
-There is no button for letting go. The player takes the hands off the keys, and the game waits.
+So the last chapter looks like nothing before it, and nobody has to explain it. There is no bar, because how fresh he is does not matter any more. Nobody can lose, because there is nothing left to lose but one thing. No seed to throw, no string, no cat. He is brown from top to bottom, he walks slowly, and he has the teaspoon that once made two scars.
 
-In the morning somebody finds the stick and writes a name on it. Years later there is a tree, a house and a sun, exactly like the drawing on the kitchen wall. Somebody picks an avocado, squeezes it and says: "Hm. Not ripe yet."
+1. **Rain.** Every drop is a bucket. The last green arrow points under a board. Dig.
+2. **The heap.** It is warm in here, and somebody lives here. "HUMUS. With one M. The other one is a dip." He does not see anything, and he has never missed it. "Up there they make such a fuss about it. Down here everybody wants to be brown." For three days brown was the worst that could happen. From here on it is a compliment.
+3. **The last line on the list.** Mom comes out in the rain, with an umbrella and a pail. "Compost. And that was the last one. Good night, everybody." All of it comes down on him, and the seed is gone. "And that was Thursday."
+4. **The dark.** He calls. "It had always come when he called. This time it couldn't. So he went to it." It answers with a green glow and a heartbeat, and he digs to where it comes from. On the way he meets everybody who has been thrown away tonight, and nobody is sad about it. Old Lemon: "I saw the TOP! And now look at me: the very bottom. Nobody I know has ever seen both." The banana: "They made bread out of me. And do you know what? It was REALLY good bread."
+5. **The coat.** The skin of the other half, empty, with the rest of the name on it. In the middle of it lies the seed. "He had caught it. He always caught it."
+6. **The slide.** The road of the worm goes down a hundred meters, at least, and a coat is the best sledge there is. There was a dinosaur. There is always a dinosaur, and its back plays the song that Mom was humming on Wednesday. Near the end the coat closes around him, and for a moment they are round again.
+7. **The bottom.** "It wasn't dark down there at all." A tree on the wall, in green paint, and marks of a teaspoon. This is the answer to the question from chapter 6. The other half was here on the very first night. He painted every arrow on the way back up, all the way to the bowl. "He could have stayed. He had gone back up. Because there was room for two."
+8. **Both hands.** He puts the coat down on one side of the hollow and sits down on the other. Then the player holds two buttons, one for each hand, because a crow has told him to hold it with both hands. Three lines: he had thrown it, he had called it, he had carried it. And then: "Let go." There is no button for that. The game waits for as long as it takes. Whoever grabs it again hears: "Take your time. There is no hurry."
 
-Black. A fridge hums. Two pairs of eyes open.
+"That is how I think it was."
+
+**Friday.** The kid comes out with a glass of water. There is a hole, exactly as big as he was, and in it a popsicle stick with both halves of the name on it. "I never found out who had put it there." The player sees six ants walking away. He says that he will be back at four. He forgets everything, always, and that is what three glasses of water were about in chapter 3. "I never forgot the water."
+
+Then one summer, one autumn, one winter, and nothing happens. "That's how it is with trees." Below, the crack opens. The shoot climbs past everybody we have met down there, and it goes through the crack that was "too small" for him. "MOM! It has LEAVES!" "That's nice, dear." Then she looks. "...Oh."
+
+**Years.** The kid gets taller and so does the tree, the cat lies in its shade, Lenore sits in it with three small ones of her own ("SHHH! They are SLEEPING!"). Mom goes gray. In the end a man with a beard reaches for the lowest avocado, presses it a little and says: **"Hm. Not ripe yet."** That is what Mom said about him, on Tuesday, in the first minute of the game. There is a teaspoon in the bark. And from far away it looks exactly the way he has drawn it, with the sun in the top left corner.
+
+The drawing on the kitchen wall. A fridge. Two halves, the door closes, the light goes out, and two pairs of eyes open.
+
+**The credits are a receipt**, the longest one of all: everybody who was in it and what has become of them, everything the player has broken in seven chapters, and where the sum should be it says "never mind".
+
+**Hidden:** six things that this family has been looking for, a tin box that must not be opened before 2050, and a way up.
 
 ## Every toy has a job
 
@@ -200,7 +219,7 @@ Black. A fridge hums. Two pairs of eyes open.
 | Toaster | 5 | The way out |
 | The cat as a horse | 6 | The garden is big, and he is old |
 | Glue | 6 | A bridge that isn't his, a way up, a trap, and then her nest |
-| Nothing | 7 | |
+| Nothing | 7 | A teaspoon to dig with, a coat to slide on, and in the end two empty hands |
 
 ## Making people care about him
 
@@ -252,4 +271,5 @@ Ionuț's ideas from 23 December, and what this game already does for them.
 - 27 December: chapter 5 has salt as a third thing for the pocket, because the first version of BLENDA needed something hard, and it had to be something that a kitchen has. The race against the recipe is gone: the recipe is a list of what they have survived. The freshness of Old Lemon replaces the limes the player has eaten since chapter 1.
 - 27 December, afternoon: Ionuț played chapter 5. The evening at the window is what he likes most. Too fast, too many things at once, and the toaster was easy to miss, so every toy now has a moment without danger first, then a job, and only then a hurry. The window at the bottom is shut. Speed three is no longer something that just happens. The loading screen is only a loading screen: nothing to press, nothing to understand. Tiptoeing matters now. The seed in the title can be pulled out, that was his idea.
 - 27 December, evening: chapter 6. The first plan had chili against the crow and ants against everything, but every new thing needs its own quiet minute, so it is only the cat, the string and the glue. Glue works differently than in the test room: it grows up walls like ivy and he climbs on it himself, because building steps in the dark was fiddly and climbing on yourself is the point of the chapter. The crow is not beaten, she is given something. The kid is the voice that tells the story, and here he says so for the first time.
+- 31 December: chapter 7. The kid was in bed and can't have seen it, so the chapter is his drawing. That solved three problems at once: the ground can be cut open, everything can be labeled instead of explained, and nobody has to ask how deep a garden is. The first plan said that there is no button for letting go, one just takes the hands off the keys. But whoever is not touching anything can't let go of anything. So now one has to hold on first, with both hands, and long enough to notice it. The one who painted the green arrows was the other half, on the first night. The game used to end with the garden and a card that said thank you. Now it ends with a tree.
 - Toys first, chapters later: every new toy gets a small test room, and what isn't fun goes in the bin. The toys are in `scripts/toys`, and the verdicts go into the sheet "Toys" in `roadmap.xlsx`.

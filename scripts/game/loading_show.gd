@@ -17,6 +17,7 @@ const TALL := 230.0
 
 var share := 0.0  ## how much of the next room is ready
 var is_ready := false  ## all of it
+var dark := false  ## no picture at all, only something very small that is still there
 
 var _who := 0
 var _quick := false
@@ -61,6 +62,9 @@ func _process(delta: float) -> void:
 	_paper.queue_redraw()
 	if not _playing or Loading.hurry:
 		return
+	if dark:
+		_in_the_dark(delta)
+		return
 	if _home:
 		_home_for += delta
 		if _home_for > (0.18 if _quick else 0.42):
@@ -86,6 +90,32 @@ func _process(delta: float) -> void:
 			_t = 0.0
 
 
+## It is black, and it stays black. But one can hear it.
+func _in_the_dark(delta: float) -> void:
+	var before := _rest
+	_rest += delta
+	for beat: float in [0.55, 0.83]:
+		if before < beat and _rest >= beat:
+			Sfx.play("heart", 0.42 if beat < 0.6 else 0.30, 0.72)
+	if _rest > 1.9:
+		_rest = 0.0
+		_on += 1
+		if is_ready and _on >= 2:
+			_playing = false
+			finished.emit()
+
+
+func _draw_the_dark() -> void:
+	_paper.draw_rect(Rect2(Vector2.ZERO, _paper.size), Color.BLACK)
+	var bright := 0.0
+	if _playing:
+		for beat: float in [0.55, 0.83]:
+			bright += exp(-maxf(_rest - beat, 0.0) * 5.0) * float(_rest > beat) * (0.75 if beat < 0.6 else 0.6)
+	var at := _paper.size * Vector2(0.5, 0.62)
+	for ring: Array in [[78.0, 0.05], [48.0, 0.09], [26.0, 0.20], [11.0, 0.80]]:
+		_paper.draw_circle(at, float(ring[0]), Color(0.72, 1.0, 0.42, clampf(float(ring[1]) * (0.25 + bright), 0.0, 1.0)))
+
+
 func _dot(i: float) -> Vector2:
 	var s := _paper.size
 	return Vector2(lerpf(s.x * 0.27, s.x * 0.61, i / (DOTS - 1)), s.y * (0.52 if _title() == "" else 0.68))
@@ -101,6 +131,9 @@ func _title() -> String:
 
 
 func _draw_all() -> void:
+	if dark:
+		_draw_the_dark()
+		return
 	var s := _paper.size
 	var tone: Color = TONES[_who % TONES.size()]
 	_paper.draw_rect(Rect2(Vector2.ZERO, s), tone)
